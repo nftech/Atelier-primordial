@@ -55,7 +55,7 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 <p class="by">Atelier primordial · Sébastien Rouxel · updated 6 December 2026 · <a href="#fr">résumé en français</a></p>
 <h1>A 3D artificial-life lab on a home PC, and what held up when I tested it</h1>
 <p class="lead">One effect replicated. Several hypotheses failed. Some observations are still open. This page explains the project in plain words and keeps the papers and the videos in one place.</p>
-<nav><a href="#what">What it is</a><a href="#crispr">The CRISPR result</a><a href="#failed">What failed</a><a href="#videos">Videos</a><a href="#papers">Papers</a><a href="#guide">How to read them</a></nav>
+<nav><a href="#what">What it is</a><a href="#crispr">The CRISPR result</a><a href="#failed">What failed</a><a href="#videos">Videos</a><a href="#papers">Papers</a><a href="#guide">How to read them</a><a href="#thanks">Thanks</a></nav>
 <figure><img src="world.jpg" alt="A cube seen in 3D, filled with green and yellow clouds of matter" width="1040" height="980"><figcaption>One world of the lab: a cube of cells holding matter. The colours show which rule each bit of matter carries.</figcaption></figure>
 
 <h2 id="what">What it is</h2>
@@ -93,8 +93,10 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 </ul>
 
 <h2 id="videos">Videos</h2>
-<p class="note">The players below are YouTube's own, so watching here counts as a view there.</p>
-<div class="vids" id="vids"></div>
+<p>All the videos of the channel play here, newest first. Use the list button at the top of the player to pick one. The player is YouTube's own, so watching here counts as a view there.</p>
+<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUfYEuej7SHj5liSl4rpD2dg" title="Videos of Atelier primordial" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="note">New videos appear here by themselves as they are published.</p>
+<p><a class="btn" href="https://www.youtube.com/@SebastienRouxel-gf3oe">Open the channel on YouTube</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe?sub_confirmation=1">Subscribe</a></p>
 
 <h2 id="papers">Papers</h2>
 <p>The files are kept on this page as well as on Zenodo, so they stay readable when Zenodo is unreachable. The Zenodo record is the reference to cite.</p>
@@ -103,12 +105,18 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 <div class="card"><h3>L'article (français)</h3><p>Un laboratoire Flow-Lenia en 3D aux protocoles scellés : un effet répliqué, plusieurs résultats négatifs et des observations ouvertes. 30 pages.</p><a class="btn" href="Rouxel_2026_laboratoire_Flow-Lenia_3D_FR.pdf">Lire le PDF</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24855332">Zenodo</a></div>
 <div class="card"><h3>Pre-registration of Study 6</h3><p>Does simulated CRISPR raise rule diversity beyond the new rules it creates? Deposited before any of its worlds was run. 5 pages.</p><a class="btn" href="Rouxel_2026_Study6_preregistration.pdf">Read the PDF</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24856157">Zenodo record</a></div>
 </div>
+<h3>All the records on Zenodo</h3>
+<ul>
+<li>The paper, English and French, version 2: <a href="https://doi.org/10.5281/zenodo.24855332">doi.org/10.5281/zenodo.24855332</a></li>
+<li>The pre-registration of Study 6: <a href="https://doi.org/10.5281/zenodo.24856157">doi.org/10.5281/zenodo.24856157</a></li>
+</ul>
+<p class="note">Zenodo keeps every version. If a link does not answer, Zenodo is probably down for a moment: the PDF buttons above work without it.</p>
 <h3>How to cite</h3>
 <p>S. Rouxel (2026). <em>A three-dimensional Flow-Lenia laboratory with sealed protocols: one replicated effect, several negative results, and open observations</em> (version 2). Zenodo. doi:10.5281/zenodo.24855332</p>
 
 <h2 id="guide">How to read them</h2>
 <ul>
-<li><strong>Two minutes:</strong> watch the CRISPR Short, then read "What this does not show" above.</li>
+<li><strong>Two minutes:</strong> watch the CRISPR Short in the player above, then read "What this does not show" above.</li>
 <li><strong>Ten minutes:</strong> read the paper's abstract and introduction, then its section on Studies 4 and 5, then its limits.</li>
 <li><strong>If you work on Lenia or artificial life:</strong> start with the negative results on gliders and on motion in closed dishes. They say the most about what the lab can and cannot show yet.</li>
 <li><strong>If you work on CRISPR:</strong> the model keeps 20-letter spacers, needs N-G-G after the match, and repairs a cut by loss, insertion or template copy. Tell me what you would change first to make it less wrong.</li>
@@ -119,6 +127,18 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 <h3>Credits</h3>
 <p>The lab builds on Lenia, by Bert Wang-Chak Chan, and on Flow-Lenia, by Erwan Plantec, Gautier Hamon, Mayalen Etcheverry, Pierre-Yves Oudeyer, Clément Moulin-Frier and Bert Wang-Chak Chan. Their work is open for anyone to read, and this project would not exist without it. The code was written with Claude, under rules set by the author.</p>
 
+<h2 id="thanks">Thanks</h2>
+<p>Thank you to everyone who made this possible or took the time to look at it.</p>
+<ul>
+<li>Bert Wang-Chak Chan, for Lenia and for his creatures, shared openly.</li>
+<li>Erwan Plantec, Gautier Hamon, Mayalen Etcheverry, Pierre-Yves Oudeyer and Clément Moulin-Frier, for Flow-Lenia.</li>
+<li>The Lenia and artificial-life community, for the first answers, the criticism and the pointers to work I did not know.</li>
+<li>The researchers who are trying the preview now.</li>
+<li>Zenodo and CERN, for hosting open research for free, and the people behind NumPy, Qt and PySide.</li>
+<li>Everyone who watched, read, commented or shared.</li>
+</ul>
+<p>The mistakes are mine.</p>
+
 <h2 id="fr">Résumé en français</h2>
 <p>L'Atelier primordial est un laboratoire de vie artificielle en 3D (Flow-Lenia), écrit en Python, qui tourne sur un ordinateur de maison. Chaque hypothèse a été écrite avant de lancer le moindre monde, et les études principales ont été menées à l'aveugle.</p>
 <p>Un effet s'est répliqué : un CRISPR simulé (un modèle sur des lettres, pas de la biologie) a augmenté la diversité des règles dans 16 paires de mondes sur 18, puis encore dans 16 sur 18 avec de nouvelles graines. Plusieurs hypothèses ont échoué, et c'est publié aussi. L'étude 6, enregistrée à l'avance, teste si les nouvelles règles expliquent à elles seules cet effet. Rien ici n'est déclaré vivant.</p>
@@ -126,33 +146,6 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 
 <footer>Atelier primordial · Sébastien Rouxel, hobbyist (not a professional biologist), France. This page holds no tracking and no cookies of its own; the video players are YouTube's privacy-enhanced players.</footer>
 </main>
-<script>
-// The videos: put each YouTube id here (the part after "v=" or after "shorts/"). An empty id shows "coming soon".
-const VIDEOS = [
-  {id: "", tall: false, title: "A simulated CRISPR in artificial life", note: "84 seconds: the mechanism, the blind test, the result and its limits."},
-  {id: "", tall: true,  title: "CRISPR in 8 seconds, then in digital creatures", note: "The Short: what CRISPR is, and what happened in the lab."},
-  {id: "", tall: true,  title: "From a grid of dots to a 3D world", note: "The first Short: Game of Life, Lenia, Flow-Lenia, then the lab."},
-  {id: "", tall: false, title: "A tour of the lab", note: "The live world, its cuts and its parameters."}
-];
-const box = document.getElementById('vids');
-for (const v of VIDEOS) {
-  const card = document.createElement('div');
-  const frame = document.createElement('div');
-  frame.className = 'video' + (v.tall ? ' tall' : '');
-  if (v.id) {
-    const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id);
-    f.title = v.title; f.loading = 'lazy'; f.allowFullscreen = true;
-    f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share';
-    f.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.appendChild(f);
-  } else {
-    const w = document.createElement('div'); w.className = 'wait'; w.textContent = 'Coming soon'; frame.appendChild(w);
-  }
-  const h = document.createElement('h3'); h.textContent = v.title;
-  const p = document.createElement('p'); p.className = 'note'; p.textContent = v.note;
-  card.append(frame, h, p); box.appendChild(card);
-}
-</script>
+
 </body>
 </html>
