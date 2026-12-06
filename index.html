@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier primordial · a 3D artificial-life lab, its papers and videos</title>
+<meta name="description" content="A 3D Flow-Lenia laboratory on a home PC: what it is, what held and what failed in blinded studies, the papers and the videos. By Sébastien Rouxel.">
+<meta property="og:title" content="Atelier primordial · a 3D artificial-life lab">
+<meta property="og:description" content="One replicated effect, several negative results, open observations. Papers and videos.">
+<meta property="og:image" content="world.jpg">
+<style>
+:root{--bg:#0b0d14;--panel:#12151f;--ink:#e9ecf4;--soft:#a3abbe;--line:#252a3a;--teal:#4fd1c0;--amber:#f2b441;--coral:#ef7a63}
+@media (prefers-color-scheme:light){:root{--bg:#f7f7f4;--panel:#fff;--ink:#1b1e27;--soft:#565d70;--line:#dcdfe6;--teal:#0f7f72;--amber:#9a6400;--coral:#b8432c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:1.5rem 0 .5rem;text-wrap:balance}
+h2{font-size:1.5rem;margin:3rem 0 .75rem;padding-top:1rem;border-top:1px solid var(--line)}
+h3{font-size:1.08rem;margin:1.5rem 0 .4rem}
+a{color:var(--teal)}
+p,li{max-width:65ch}
+.lead{font-size:1.2rem;color:var(--soft)}
+.by{color:var(--soft);font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.95rem;margin:1rem 0}
+figure{margin:1.5rem 0}
+figure img{width:100%;height:auto;border-radius:12px;display:block}
+figcaption,.note{color:var(--soft);font-size:.9rem;margin-top:.5rem}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.card h3{margin-top:0}
+.btn{display:inline-block;background:var(--teal);color:var(--bg);font-weight:650;text-decoration:none;padding:.5rem .9rem;border-radius:8px;margin:.3rem .4rem .3rem 0}
+.btn.ghost{background:none;color:var(--teal);border:1px solid var(--teal)}
+.big{font-size:2.6rem;font-weight:800;color:var(--teal);line-height:1}
+.charts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+svg{width:100%;height:auto}
+.grid{stroke:var(--line)}.tick,.lab{fill:var(--soft);font-size:11px}.lab{fill:var(--ink);font-size:12px}
+.pair line{stroke-width:2}.pair.up line{stroke:var(--teal)}.pair.up circle{fill:var(--teal)}
+.pair.down line{stroke:var(--soft);stroke-dasharray:4 3}.pair.down circle{fill:var(--soft)}
+.pair:hover line{stroke-width:4}
+table{border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+td,th{padding:.2rem .8rem;border-bottom:1px solid var(--line);text-align:right}
+details{margin:.75rem 0}summary{cursor:pointer;color:var(--teal)}
+.video{position:relative;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:.5rem 0}
+.video.tall{aspect-ratio:9/16;max-width:20rem}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);text-align:center;padding:1rem}
+.vids{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));align-items:start}
+.limit{border-left:4px solid var(--coral);padding:.2rem 0 .2rem 1rem;margin:1rem 0}
+footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<p class="by">Atelier primordial · Sébastien Rouxel · updated 6 December 2026 · <a href="#fr">résumé en français</a></p>
+<h1>A 3D artificial-life lab on a home PC, and what held up when I tested it</h1>
+<p class="lead">One effect replicated. Several hypotheses failed. Some observations are still open. This page explains the project in plain words and keeps the papers and the videos in one place.</p>
+<nav><a href="#what">What it is</a><a href="#crispr">The CRISPR result</a><a href="#failed">What failed</a><a href="#videos">Videos</a><a href="#papers">Papers</a><a href="#guide">How to read them</a></nav>
+<figure><img src="world.jpg" alt="A cube seen in 3D, filled with green and yellow clouds of matter" width="1040" height="980"><figcaption>One world of the lab: a cube of cells holding matter. The colours show which rule each bit of matter carries.</figcaption></figure>
+
+<h2 id="what">What it is</h2>
+<p>In 1970, the Game of Life showed that a few rules on a grid can make shapes that move. <strong>Lenia</strong> (Bert Chan) made those shapes smooth. <strong>Flow-Lenia</strong> (Erwan Plantec and colleagues) added two things: matter is conserved, and each bit of matter carries its own rule, so several "species" can share one world, mix and mutate.</p>
+<p>The Atelier primordial runs Flow-Lenia in <strong>three dimensions</strong>, in Python with NumPy, on one home computer. You can turn a world around, cut through it, and change its physics while it runs. Every run writes down its settings, its measures and every change, so it can be checked and replayed.</p>
+<p>It is built for experiments more than for pictures. Each hypothesis was written before any world was run. The main studies were sealed and run blind: the conditions were hidden behind codes until the analysis was done. Failures are reported with the successes.</p>
+<p><strong>Nothing here is declared alive.</strong> Words like species, body or CRISPR name measurable things in a simulation. They are likenesses, chosen so you know what to look at.</p>
+
+<h2 id="crispr">The result that held twice: a simulated CRISPR</h2>
+<h3>CRISPR in four sentences</h3>
+<p>Bacteria remember the viruses that attack them. They keep a piece of the attacker's DNA. At the next attack they recognise that piece and cut it. People turned this into a tool to edit genes, which earned the Nobel Prize in Chemistry in 2020.</p>
+<h3>The same idea, on letters, in the lab</h3>
+<p>In the lab, each rule is written as a gene in four letters, A, C, G and T. Species that carry Cas9 keep 20-letter pieces of the genes they touch. When a stored piece matches, some of the touched cells are cut. The cut is then repaired in one of two ways: a letter is inserted, which makes a new rule, or a template is copied, and the cell takes the rule of the species that cut it. This is a model on letters. It has no biochemistry.</p>
+<h3>The test</h3>
+<p>Pairs of identical worlds, one with this mechanism and one without, with the conditions hidden until the end. The measure is the effective number of rules in the world: how varied it is.</p>
+<div class="cards">
+<div class="card"><div class="big">16 / 18</div><p>pairs with more diversity in Study 4. Average 5.6 without, 9.1 with (p = 0.002).</p></div>
+<div class="card"><div class="big">16 / 18</div><p>again in Study 5, on new seeds. Average 6.3 without, 10.6 with (corrected p = 0.0005).</p></div>
+</div>
+<div class="charts">
+<figure><svg viewBox="0 0 340 300" role="img" aria-labelledby="c4"><title id="c4">Study 4: effective number of rules without and with CRISPR, 18 pairs</title><line x1="50" x2="290" y1="250.0" y2="250.0" class="grid"/><text x="42" y="254.0" class="tick" text-anchor="end">0</text><line x1="50" x2="290" y1="176.7" y2="176.7" class="grid"/><text x="42" y="180.7" class="tick" text-anchor="end">10</text><line x1="50" x2="290" y1="103.3" y2="103.3" class="grid"/><text x="42" y="107.3" class="tick" text-anchor="end">20</text><line x1="50" x2="290" y1="30.0" y2="30.0" class="grid"/><text x="42" y="34.0" class="tick" text-anchor="end">30</text><g class="pair up"><title>Pair 1: 4.42 without, 7.02 with</title><line x1="70" y1="217.6" x2="270" y2="198.5"/><circle cx="70" cy="217.6" r="3.5"/><circle cx="270" cy="198.5" r="3.5"/></g><g class="pair up"><title>Pair 2: 8.8 without, 17.16 with</title><line x1="70" y1="185.5" x2="270" y2="124.2"/><circle cx="70" cy="185.5" r="3.5"/><circle cx="270" cy="124.2" r="3.5"/></g><g class="pair up"><title>Pair 3: 5.32 without, 8.74 with</title><line x1="70" y1="211.0" x2="270" y2="185.9"/><circle cx="70" cy="211.0" r="3.5"/><circle cx="270" cy="185.9" r="3.5"/></g><g class="pair down"><title>Pair 4: 11.06 without, 6.82 with</title><line x1="70" y1="168.9" x2="270" y2="200.0"/><circle cx="70" cy="168.9" r="3.5"/><circle cx="270" cy="200.0" r="3.5"/></g><g class="pair up"><title>Pair 5: 6.23 without, 8.97 with</title><line x1="70" y1="204.3" x2="270" y2="184.2"/><circle cx="70" cy="204.3" r="3.5"/><circle cx="270" cy="184.2" r="3.5"/></g><g class="pair up"><title>Pair 6: 7.13 without, 12.33 with</title><line x1="70" y1="197.7" x2="270" y2="159.6"/><circle cx="70" cy="197.7" r="3.5"/><circle cx="270" cy="159.6" r="3.5"/></g><g class="pair up"><title>Pair 7: 6.75 without, 10.4 with</title><line x1="70" y1="200.5" x2="270" y2="173.7"/><circle cx="70" cy="200.5" r="3.5"/><circle cx="270" cy="173.7" r="3.5"/></g><g class="pair up"><title>Pair 8: 2.72 without, 5.25 with</title><line x1="70" y1="230.1" x2="270" y2="211.5"/><circle cx="70" cy="230.1" r="3.5"/><circle cx="270" cy="211.5" r="3.5"/></g><g class="pair up"><title>Pair 9: 8.08 without, 8.39 with</title><line x1="70" y1="190.7" x2="270" y2="188.5"/><circle cx="70" cy="190.7" r="3.5"/><circle cx="270" cy="188.5" r="3.5"/></g><g class="pair up"><title>Pair 10: 7.54 without, 17.76 with</title><line x1="70" y1="194.7" x2="270" y2="119.8"/><circle cx="70" cy="194.7" r="3.5"/><circle cx="270" cy="119.8" r="3.5"/></g><g class="pair up"><title>Pair 11: 9.6 without, 28.83 with</title><line x1="70" y1="179.6" x2="270" y2="38.6"/><circle cx="70" cy="179.6" r="3.5"/><circle cx="270" cy="38.6" r="3.5"/></g><g class="pair up"><title>Pair 12: 11.91 without, 14.27 with</title><line x1="70" y1="162.7" x2="270" y2="145.4"/><circle cx="70" cy="162.7" r="3.5"/><circle cx="270" cy="145.4" r="3.5"/></g><g class="pair up"><title>Pair 13: 2.55 without, 4.47 with</title><line x1="70" y1="231.3" x2="270" y2="217.2"/><circle cx="70" cy="231.3" r="3.5"/><circle cx="270" cy="217.2" r="3.5"/></g><g class="pair down"><title>Pair 14: 2.41 without, 2.15 with</title><line x1="70" y1="232.3" x2="270" y2="234.2"/><circle cx="70" cy="232.3" r="3.5"/><circle cx="270" cy="234.2" r="3.5"/></g><g class="pair up"><title>Pair 15: 2.09 without, 3.07 with</title><line x1="70" y1="234.7" x2="270" y2="227.5"/><circle cx="70" cy="234.7" r="3.5"/><circle cx="270" cy="227.5" r="3.5"/></g><g class="pair up"><title>Pair 16: 2.3 without, 2.9 with</title><line x1="70" y1="233.1" x2="270" y2="228.7"/><circle cx="70" cy="233.1" r="3.5"/><circle cx="270" cy="228.7" r="3.5"/></g><g class="pair up"><title>Pair 17: 1.36 without, 1.8 with</title><line x1="70" y1="240.0" x2="270" y2="236.8"/><circle cx="70" cy="240.0" r="3.5"/><circle cx="270" cy="236.8" r="3.5"/></g><g class="pair up"><title>Pair 18: 1.26 without, 3.48 with</title><line x1="70" y1="240.8" x2="270" y2="224.5"/><circle cx="70" cy="240.8" r="3.5"/><circle cx="270" cy="224.5" r="3.5"/></g><text x="70" y="274" class="lab" text-anchor="middle">without</text><text x="270" y="274" class="lab" text-anchor="middle">with CRISPR</text></svg><figcaption>Study 4. Each line is one pair of worlds. Solid: diversity rose. Dashed: it fell.</figcaption></figure>
+<figure><svg viewBox="0 0 340 300" role="img" aria-labelledby="c5"><title id="c5">Study 5: effective number of rules without and with CRISPR, 18 pairs</title><line x1="50" x2="290" y1="250.0" y2="250.0" class="grid"/><text x="42" y="254.0" class="tick" text-anchor="end">0</text><line x1="50" x2="290" y1="176.7" y2="176.7" class="grid"/><text x="42" y="180.7" class="tick" text-anchor="end">10</text><line x1="50" x2="290" y1="103.3" y2="103.3" class="grid"/><text x="42" y="107.3" class="tick" text-anchor="end">20</text><line x1="50" x2="290" y1="30.0" y2="30.0" class="grid"/><text x="42" y="34.0" class="tick" text-anchor="end">30</text><g class="pair up"><title>Pair 1: 9.21 without, 12.44 with</title><line x1="70" y1="182.5" x2="270" y2="158.8"/><circle cx="70" cy="182.5" r="3.5"/><circle cx="270" cy="158.8" r="3.5"/></g><g class="pair down"><title>Pair 2: 12.4 without, 11.87 with</title><line x1="70" y1="159.1" x2="270" y2="163.0"/><circle cx="70" cy="159.1" r="3.5"/><circle cx="270" cy="163.0" r="3.5"/></g><g class="pair up"><title>Pair 3: 4.19 without, 10.36 with</title><line x1="70" y1="219.3" x2="270" y2="174.0"/><circle cx="70" cy="219.3" r="3.5"/><circle cx="270" cy="174.0" r="3.5"/></g><g class="pair down"><title>Pair 4: 8.68 without, 7.88 with</title><line x1="70" y1="186.3" x2="270" y2="192.2"/><circle cx="70" cy="186.3" r="3.5"/><circle cx="270" cy="192.2" r="3.5"/></g><g class="pair up"><title>Pair 5: 11.97 without, 14.74 with</title><line x1="70" y1="162.2" x2="270" y2="141.9"/><circle cx="70" cy="162.2" r="3.5"/><circle cx="270" cy="141.9" r="3.5"/></g><g class="pair up"><title>Pair 6: 7.13 without, 13.81 with</title><line x1="70" y1="197.7" x2="270" y2="148.7"/><circle cx="70" cy="197.7" r="3.5"/><circle cx="270" cy="148.7" r="3.5"/></g><g class="pair up"><title>Pair 7: 2.74 without, 11.46 with</title><line x1="70" y1="229.9" x2="270" y2="166.0"/><circle cx="70" cy="229.9" r="3.5"/><circle cx="270" cy="166.0" r="3.5"/></g><g class="pair up"><title>Pair 8: 4.41 without, 10.38 with</title><line x1="70" y1="217.7" x2="270" y2="173.9"/><circle cx="70" cy="217.7" r="3.5"/><circle cx="270" cy="173.9" r="3.5"/></g><g class="pair up"><title>Pair 9: 10.25 without, 10.36 with</title><line x1="70" y1="174.8" x2="270" y2="174.0"/><circle cx="70" cy="174.8" r="3.5"/><circle cx="270" cy="174.0" r="3.5"/></g><g class="pair up"><title>Pair 10: 12.24 without, 26.2 with</title><line x1="70" y1="160.2" x2="270" y2="57.9"/><circle cx="70" cy="160.2" r="3.5"/><circle cx="270" cy="57.9" r="3.5"/></g><g class="pair up"><title>Pair 11: 11.34 without, 28.25 with</title><line x1="70" y1="166.8" x2="270" y2="42.8"/><circle cx="70" cy="166.8" r="3.5"/><circle cx="270" cy="42.8" r="3.5"/></g><g class="pair up"><title>Pair 12: 6.08 without, 15.63 with</title><line x1="70" y1="205.4" x2="270" y2="135.4"/><circle cx="70" cy="205.4" r="3.5"/><circle cx="270" cy="135.4" r="3.5"/></g><g class="pair up"><title>Pair 13: 2.23 without, 3.1 with</title><line x1="70" y1="233.6" x2="270" y2="227.3"/><circle cx="70" cy="233.6" r="3.5"/><circle cx="270" cy="227.3" r="3.5"/></g><g class="pair up"><title>Pair 14: 3.04 without, 3.11 with</title><line x1="70" y1="227.7" x2="270" y2="227.2"/><circle cx="70" cy="227.7" r="3.5"/><circle cx="270" cy="227.2" r="3.5"/></g><g class="pair up"><title>Pair 15: 2.35 without, 2.98 with</title><line x1="70" y1="232.8" x2="270" y2="228.1"/><circle cx="70" cy="232.8" r="3.5"/><circle cx="270" cy="228.1" r="3.5"/></g><g class="pair up"><title>Pair 16: 2.46 without, 3.38 with</title><line x1="70" y1="232.0" x2="270" y2="225.2"/><circle cx="70" cy="232.0" r="3.5"/><circle cx="270" cy="225.2" r="3.5"/></g><g class="pair up"><title>Pair 17: 1.23 without, 2.02 with</title><line x1="70" y1="241.0" x2="270" y2="235.2"/><circle cx="70" cy="241.0" r="3.5"/><circle cx="270" cy="235.2" r="3.5"/></g><g class="pair up"><title>Pair 18: 1.21 without, 2.38 with</title><line x1="70" y1="241.1" x2="270" y2="232.5"/><circle cx="70" cy="241.1" r="3.5"/><circle cx="270" cy="232.5" r="3.5"/></g><text x="70" y="274" class="lab" text-anchor="middle">without</text><text x="270" y="274" class="lab" text-anchor="middle">with CRISPR</text></svg><figcaption>Study 5: 18 new pairs, new seeds.</figcaption></figure>
+</div>
+<details><summary>The numbers behind the two charts</summary>
+<div class="charts"><table><tr><th>Study 4 pair</th><th>without</th><th>with</th></tr><tr><td>1</td><td>4.42</td><td>7.02</td></tr><tr><td>2</td><td>8.8</td><td>17.16</td></tr><tr><td>3</td><td>5.32</td><td>8.74</td></tr><tr><td>4</td><td>11.06</td><td>6.82</td></tr><tr><td>5</td><td>6.23</td><td>8.97</td></tr><tr><td>6</td><td>7.13</td><td>12.33</td></tr><tr><td>7</td><td>6.75</td><td>10.4</td></tr><tr><td>8</td><td>2.72</td><td>5.25</td></tr><tr><td>9</td><td>8.08</td><td>8.39</td></tr><tr><td>10</td><td>7.54</td><td>17.76</td></tr><tr><td>11</td><td>9.6</td><td>28.83</td></tr><tr><td>12</td><td>11.91</td><td>14.27</td></tr><tr><td>13</td><td>2.55</td><td>4.47</td></tr><tr><td>14</td><td>2.41</td><td>2.15</td></tr><tr><td>15</td><td>2.09</td><td>3.07</td></tr><tr><td>16</td><td>2.3</td><td>2.9</td></tr><tr><td>17</td><td>1.36</td><td>1.8</td></tr><tr><td>18</td><td>1.26</td><td>3.48</td></tr></table><table><tr><th>Study 5 pair</th><th>without</th><th>with</th></tr><tr><td>1</td><td>9.21</td><td>12.44</td></tr><tr><td>2</td><td>12.4</td><td>11.87</td></tr><tr><td>3</td><td>4.19</td><td>10.36</td></tr><tr><td>4</td><td>8.68</td><td>7.88</td></tr><tr><td>5</td><td>11.97</td><td>14.74</td></tr><tr><td>6</td><td>7.13</td><td>13.81</td></tr><tr><td>7</td><td>2.74</td><td>11.46</td></tr><tr><td>8</td><td>4.41</td><td>10.38</td></tr><tr><td>9</td><td>10.25</td><td>10.36</td></tr><tr><td>10</td><td>12.24</td><td>26.2</td></tr><tr><td>11</td><td>11.34</td><td>28.25</td></tr><tr><td>12</td><td>6.08</td><td>15.63</td></tr><tr><td>13</td><td>2.23</td><td>3.1</td></tr><tr><td>14</td><td>3.04</td><td>3.11</td></tr><tr><td>15</td><td>2.35</td><td>2.98</td></tr><tr><td>16</td><td>2.46</td><td>3.38</td></tr><tr><td>17</td><td>1.23</td><td>2.02</td></tr><tr><td>18</td><td>1.21</td><td>2.38</td></tr></table></div></details>
+<div class="limit"><h3>What this does not show</h3>
+<p>About half the cuts create new rules. So the rise might come from new rules alone, with nothing special about the CRISPR mechanism. <strong>Study 6</strong> is registered in advance to test exactly that: it adds a condition that makes as many new rules without CRISPR. Whatever it shows will be published.</p></div>
+
+<h2 id="failed">What failed, and what is still open</h2>
+<ul>
+<li><strong>CRISPR did not make divisions last longer</strong> (3.9 without, 3.5 with, p = 0.79). That hypothesis failed.</li>
+<li><strong>No glider yet.</strong> No body met the criterion for a body that travels on its own, in 27 worlds. The best candidates of a guided search held up in 0, 0 and 1 of 10 new seeds.</li>
+<li><strong>Apparent motion came from the surroundings.</strong> Bodies that seemed to move in their worlds did not move when placed alone in closed dishes (0 of 48 runs).</li>
+<li><strong>Open, not yet tested:</strong> divisions whose daughters stay apart for 200 steps or more, one lineage replacing another every 1,000 to 1,500 steps in a large world, and 541 small motifs that move inside their host bodies. These were each seen in single worlds. They are observations, not results.</li>
+</ul>
+
+<h2 id="videos">Videos</h2>
+<p class="note">The players below are YouTube's own, so watching here counts as a view there.</p>
+<div class="vids" id="vids"></div>
+
+<h2 id="papers">Papers</h2>
+<p>The files are kept on this page as well as on Zenodo, so they stay readable when Zenodo is unreachable. The Zenodo record is the reference to cite.</p>
+<div class="cards">
+<div class="card"><h3>The paper (English)</h3><p>A three-dimensional Flow-Lenia laboratory with sealed protocols: one replicated effect, several negative results, and open observations. Version 2, 27 pages.</p><a class="btn" href="Rouxel_2026_3D_Flow-Lenia_laboratory_v2.pdf">Read the PDF</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24855332">Zenodo record</a></div>
+<div class="card"><h3>L'article (français)</h3><p>Un laboratoire Flow-Lenia en 3D aux protocoles scellés : un effet répliqué, plusieurs résultats négatifs et des observations ouvertes. 30 pages.</p><a class="btn" href="Rouxel_2026_laboratoire_Flow-Lenia_3D_FR.pdf">Lire le PDF</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24855332">Zenodo</a></div>
+<div class="card"><h3>Pre-registration of Study 6</h3><p>Does simulated CRISPR raise rule diversity beyond the new rules it creates? Deposited before any of its worlds was run. 5 pages.</p><a class="btn" href="Rouxel_2026_Study6_preregistration.pdf">Read the PDF</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24856157">Zenodo record</a></div>
+</div>
+<h3>How to cite</h3>
+<p>S. Rouxel (2026). <em>A three-dimensional Flow-Lenia laboratory with sealed protocols: one replicated effect, several negative results, and open observations</em> (version 2). Zenodo. doi:10.5281/zenodo.24855332</p>
+
+<h2 id="guide">How to read them</h2>
+<ul>
+<li><strong>Two minutes:</strong> watch the CRISPR Short, then read "What this does not show" above.</li>
+<li><strong>Ten minutes:</strong> read the paper's abstract and introduction, then its section on Studies 4 and 5, then its limits.</li>
+<li><strong>If you work on Lenia or artificial life:</strong> start with the negative results on gliders and on motion in closed dishes. They say the most about what the lab can and cannot show yet.</li>
+<li><strong>If you work on CRISPR:</strong> the model keeps 20-letter spacers, needs N-G-G after the match, and repairs a cut by loss, insertion or template copy. Tell me what you would change first to make it less wrong.</li>
+<li><strong>If you want to check the design:</strong> the pre-registration of Study 6 is five pages. Criticism is most useful before it runs.</li>
+</ul>
+<h3>Can I try the lab?</h3>
+<p>A preview is shared with researchers who ask, free. A few people from the Lenia community are trying it now. A public release is coming, with no date set.</p>
+<h3>Credits</h3>
+<p>The lab builds on Lenia, by Bert Wang-Chak Chan, and on Flow-Lenia, by Erwan Plantec, Gautier Hamon, Mayalen Etcheverry, Pierre-Yves Oudeyer, Clément Moulin-Frier and Bert Wang-Chak Chan. Their work is open for anyone to read, and this project would not exist without it. The code was written with Claude, under rules set by the author.</p>
+
+<h2 id="fr">Résumé en français</h2>
+<p>L'Atelier primordial est un laboratoire de vie artificielle en 3D (Flow-Lenia), écrit en Python, qui tourne sur un ordinateur de maison. Chaque hypothèse a été écrite avant de lancer le moindre monde, et les études principales ont été menées à l'aveugle.</p>
+<p>Un effet s'est répliqué : un CRISPR simulé (un modèle sur des lettres, pas de la biologie) a augmenté la diversité des règles dans 16 paires de mondes sur 18, puis encore dans 16 sur 18 avec de nouvelles graines. Plusieurs hypothèses ont échoué, et c'est publié aussi. L'étude 6, enregistrée à l'avance, teste si les nouvelles règles expliquent à elles seules cet effet. Rien ici n'est déclaré vivant.</p>
+<p><a class="btn" href="Rouxel_2026_laboratoire_Flow-Lenia_3D_FR.pdf">Lire l'article en français</a></p>
+
+<footer>Atelier primordial · Sébastien Rouxel, hobbyist (not a professional biologist), France. This page holds no tracking and no cookies of its own; the video players are YouTube's privacy-enhanced players.</footer>
+</main>
+<script>
+// The videos: put each YouTube id here (the part after "v=" or after "shorts/"). An empty id shows "coming soon".
+const VIDEOS = [
+  {id: "", tall: false, title: "A simulated CRISPR in artificial life", note: "84 seconds: the mechanism, the blind test, the result and its limits."},
+  {id: "", tall: true,  title: "CRISPR in 8 seconds, then in digital creatures", note: "The Short: what CRISPR is, and what happened in the lab."},
+  {id: "", tall: true,  title: "From a grid of dots to a 3D world", note: "The first Short: Game of Life, Lenia, Flow-Lenia, then the lab."},
+  {id: "", tall: false, title: "A tour of the lab", note: "The live world, its cuts and its parameters."}
+];
+const box = document.getElementById('vids');
+for (const v of VIDEOS) {
+  const card = document.createElement('div');
+  const frame = document.createElement('div');
+  frame.className = 'video' + (v.tall ? ' tall' : '');
+  if (v.id) {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.id);
+    f.title = v.title; f.loading = 'lazy'; f.allowFullscreen = true;
+    f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.appendChild(f);
+  } else {
+    const w = document.createElement('div'); w.className = 'wait'; w.textContent = 'Coming soon'; frame.appendChild(w);
+  }
+  const h = document.createElement('h3'); h.textContent = v.title;
+  const p = document.createElement('p'); p.className = 'note'; p.textContent = v.note;
+  card.append(frame, h, p); box.appendChild(card);
+}
+</script>
+</body>
+</html>
