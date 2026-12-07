@@ -54,7 +54,7 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 <main>
 <p class="by">Atelier primordial · <a href="#author">Sébastien Rouxel</a>, independent researcher · updated 7 December 2026 · <a href="#fr">résumé en français</a></p>
 <h1>A 3D artificial-life lab on a home PC, and what held up when I tested it</h1>
-<p class="lead">One effect was found twice. A third, pre-registered test did not confirm it and points to where it comes from. Several hypotheses failed. Some observations are still open. This page explains the project in plain words and keeps the papers and the videos in one place. <strong>The lab is now open: anyone can download it, watch its worlds, play with them and run Study 6 again.</strong></p>
+<p class="lead">One effect was found twice. A third, pre-registered test did not confirm it and points to where it comes from. Several hypotheses failed. Some observations are still open. This page explains the project in plain words and keeps the papers and the videos in one place. <strong>The lab is now open: anyone can <a href="play/">play it in the browser</a> or download it, watch its worlds and run Study 6 again.</strong></p>
 <nav><a href="#what">What it is</a><a href="#crispr">The CRISPR result</a><a href="#failed">What failed</a><a href="#videos">Videos</a><a href="#kit">Try the lab</a><a href="#papers">Papers</a><a href="#guide">How to read them</a><a href="#live">Follow</a><a href="#author">Author</a><a href="#press">Press</a><a href="#thanks">Thanks</a></nav>
 <figure><img src="world.jpg" alt="A cube seen in 3D, filled with green and yellow clouds of matter" width="1040" height="980"><figcaption>One world of the lab: a cube of cells holding matter. The colours show which rule each bit of matter carries.</figcaption></figure>
 
@@ -126,7 +126,8 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 <li><strong>Keep and share</strong> notes, pictures and "creatures": worlds others can open and replay to the same step.</li>
 <li><strong>Host your own view online:</strong> the kit turns a capture into a web page for GitHub Pages, Netlify or your own server.</li>
 </ul>
-<p><a class="btn" href="Atelier_primordial_1.21.0.zip">Download the kit (1.21.0, MIT, 0.6 MB)</a><a class="btn ghost" href="discord.html">Share your results on the Discord</a></p>
+<p><a class="btn" href="play/">Play in your browser</a><a class="btn" href="https://zenodo.org/search?q=%22Atelier%20primordial%22">Download the kit on Zenodo (1.21.0, MIT, 0.6 MB)</a><a class="btn ghost" href="discord.html">Share your results on the Discord</a></p>
+<p class="note">In the browser, the kit's own Python engine runs in the page: nothing to install, about 9 MB the first time. A game saved there can be checked with the kit, and gives the same score.</p>
 <p class="note">Needs Python 3.12 or later. On Windows, unzip and double-click LANCER.cmd; on macOS and Linux, run ./kit.sh. The manual is in the kit, in English and French. Tested on Linux; please report anything that goes wrong on Windows or macOS.</p>
 <figure><img src="kit_launcher.jpg" alt="The launcher: one button for each thing the kit does" style="max-width:100%;height:auto"><figcaption>The launcher: one button for each thing the kit does, with settings for the look of the pictures and the data folder.</figcaption></figure>
 
@@ -159,7 +160,7 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 <li><strong>If you want to check the design:</strong> the pre-registration of Study 6 is five pages, and its result is on this page. Tell me what the next control should be.</li>
 </ul>
 <h3>Can I try the lab?</h3>
-<p>Yes: <a href="#kit">download the open kit</a>. The editing tools of the full lab (live editor, dishes, bench, searches) are not in it yet; they are still changing.</p>
+<p>Yes: <a href="play/">in your browser</a>, or <a href="#kit">download the open kit</a>. The editing tools of the full lab (live editor, dishes, bench, searches) are not in it yet; they are still changing.</p>
 <h3>Credits</h3>
 <p>The lab builds on Lenia, by Bert Wang-Chak Chan, and on Flow-Lenia, by Erwan Plantec, Gautier Hamon, Mayalen Etcheverry, Pierre-Yves Oudeyer, Clément Moulin-Frier and Bert Wang-Chak Chan. Their work is open for anyone to read, and this project would not exist without it. The code was written with Claude, under rules set by the author.</p>
 
@@ -169,7 +170,7 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 <p class="note">Permanent invite: <a href="https://discord.gg/QUNqCvDHzJ">discord.gg/QUNqCvDHzJ</a>. No sign-up form and no mailing list: nothing about you is collected here.</p>
 <h2 id="press">Press</h2>
 <p>The press kit gives plain explanations in English and French, a fact sheet, images on light and dark backgrounds (CC BY 4.0), screenshots of the interface in six languages, and short descriptions ready to use.</p>
-<p><a class="btn ghost" href="Atelier_primordial_press_kit_2026-12-07.zip">Download the press kit (16 MB)</a></p>
+<p><a class="btn ghost" href="https://zenodo.org/search?q=%22Atelier%20primordial%22">Download the press kit on Zenodo (16 MB)</a></p>
 
 <h2 id="author">About the author</h2>
 <p><strong>Sébastien Rouxel</strong>, independent researcher, France. I build the Atelier primordial and run its studies on a home computer. I am not a professional biologist; I publish what holds and what fails, and I welcome criticism.</p>
@@ -192,7 +193,7 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 <p>L'Atelier primordial est un laboratoire de vie artificielle en 3D (Flow-Lenia), écrit en Python, qui tourne sur un ordinateur de maison. Chaque hypothèse a été écrite avant de lancer le moindre monde, et les études principales ont été menées à l'aveugle.</p>
 <p>Un effet a été trouvé deux fois : un CRISPR simulé (un modèle sur des lettres, pas de la biologie) a augmenté la diversité des règles dans 16 paires de mondes sur 18, puis encore dans 16 sur 18 avec de nouvelles graines. Plusieurs hypothèses ont échoué, et c'est publié aussi. L'étude 6, enregistrée à l'avance et menée à l'aveugle, n'a pas confirmé l'effet une troisième fois (même sens, 12 départs sur 18, mais sous le seuil fixé d'avance). Elle indique d'où il vient sans doute : des nouvelles règles qui naissent, pas de la mémoire ni des coupes ciblées. C'est une piste, à prouver dans l'étude suivante. En regardant de plus près (hors protocole) : CRISPR et les naissances au hasard arrivent à la même diversité par deux chemins, davantage de naissances qui disparaissent plus vite, ou moins de naissances qui durent. Rien ici n'est déclaré vivant.</p>
 <p><strong>Le laboratoire est maintenant ouvert.</strong> Le kit (licence MIT) contient le moteur exact de l'étude 6. On y regarde les mondes à la souris, on joue (nourrir ou détruire, avec des scores vérifiables), on refait l'étude sur ses propres graines, et on partage ses créatures. L'interface existe en français, et le manuel aussi.</p>
-<p><a class="btn" href="Rouxel_2026_3D_Flow-Lenia_laboratory_v3_FR.pdf">Lire l'article en français (version 3)</a><a class="btn ghost" href="Atelier_primordial_1.21.0.zip">Télécharger le kit</a><a class="btn ghost" href="discord.html">Rejoindre le Discord</a></p>
+<p><a class="btn" href="Rouxel_2026_3D_Flow-Lenia_laboratory_v3_FR.pdf">Lire l'article en français (version 3)</a><a class="btn ghost" href="play/">Jouer dans le navigateur</a><a class="btn ghost" href="https://zenodo.org/search?q=%22Atelier%20primordial%22">Télécharger le kit (Zenodo)</a><a class="btn ghost" href="discord.html">Rejoindre le Discord</a></p>
 
 <footer>Atelier primordial · Sébastien Rouxel, independent researcher, France. This page holds no tracking and no cookies of its own; the video players are YouTube's privacy-enhanced players.</footer>
 </main>
