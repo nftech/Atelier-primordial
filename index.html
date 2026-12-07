@@ -6,7 +6,7 @@
 <title>Atelier primordial · a 3D artificial-life lab, its papers and videos</title>
 <meta name="description" content="A 3D Flow-Lenia laboratory on a home PC: what it is, what held and what failed in blinded studies, the papers and the videos. By Sébastien Rouxel.">
 <meta property="og:title" content="Atelier primordial · a 3D artificial-life lab">
-<meta property="og:description" content="One replicated effect, several negative results, open observations. Papers and videos.">
+<meta property="og:description" content="An effect found twice, then opened up by a third blinded test: the new rules seem to explain it. Papers and videos.">
 <meta property="og:image" content="world.jpg">
 <style>
 :root{--bg:#0b0d14;--panel:#12151f;--ink:#e9ecf4;--soft:#a3abbe;--line:#252a3a;--teal:#4fd1c0;--amber:#f2b441;--coral:#ef7a63}
@@ -52,10 +52,10 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 </head>
 <body>
 <main>
-<p class="by">Atelier primordial · Sébastien Rouxel · updated 6 December 2026 · <a href="#fr">résumé en français</a></p>
+<p class="by">Atelier primordial · <a href="#author">Sébastien Rouxel</a>, independent researcher · updated 7 December 2026 · <a href="#fr">résumé en français</a></p>
 <h1>A 3D artificial-life lab on a home PC, and what held up when I tested it</h1>
-<p class="lead">One effect replicated. Several hypotheses failed. Some observations are still open. This page explains the project in plain words and keeps the papers and the videos in one place.</p>
-<nav><a href="#what">What it is</a><a href="#crispr">The CRISPR result</a><a href="#failed">What failed</a><a href="#videos">Videos</a><a href="#papers">Papers</a><a href="#guide">How to read them</a><a href="#thanks">Thanks</a></nav>
+<p class="lead">One effect was found twice. A third, pre-registered test did not confirm it and points to where it comes from. Several hypotheses failed. Some observations are still open. This page explains the project in plain words and keeps the papers and the videos in one place.</p>
+<nav><a href="#what">What it is</a><a href="#crispr">The CRISPR result</a><a href="#failed">What failed</a><a href="#videos">Videos</a><a href="#papers">Papers</a><a href="#guide">How to read them</a><a href="#live">Follow</a><a href="#author">Author</a><a href="#thanks">Thanks</a></nav>
 <figure><img src="world.jpg" alt="A cube seen in 3D, filled with green and yellow clouds of matter" width="1040" height="980"><figcaption>One world of the lab: a cube of cells holding matter. The colours show which rule each bit of matter carries.</figcaption></figure>
 
 <h2 id="what">What it is</h2>
@@ -81,8 +81,26 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 </div>
 <details><summary>The numbers behind the two charts</summary>
 <div class="charts"><table><tr><th>Study 4 pair</th><th>without</th><th>with</th></tr><tr><td>1</td><td>4.42</td><td>7.02</td></tr><tr><td>2</td><td>8.8</td><td>17.16</td></tr><tr><td>3</td><td>5.32</td><td>8.74</td></tr><tr><td>4</td><td>11.06</td><td>6.82</td></tr><tr><td>5</td><td>6.23</td><td>8.97</td></tr><tr><td>6</td><td>7.13</td><td>12.33</td></tr><tr><td>7</td><td>6.75</td><td>10.4</td></tr><tr><td>8</td><td>2.72</td><td>5.25</td></tr><tr><td>9</td><td>8.08</td><td>8.39</td></tr><tr><td>10</td><td>7.54</td><td>17.76</td></tr><tr><td>11</td><td>9.6</td><td>28.83</td></tr><tr><td>12</td><td>11.91</td><td>14.27</td></tr><tr><td>13</td><td>2.55</td><td>4.47</td></tr><tr><td>14</td><td>2.41</td><td>2.15</td></tr><tr><td>15</td><td>2.09</td><td>3.07</td></tr><tr><td>16</td><td>2.3</td><td>2.9</td></tr><tr><td>17</td><td>1.36</td><td>1.8</td></tr><tr><td>18</td><td>1.26</td><td>3.48</td></tr></table><table><tr><th>Study 5 pair</th><th>without</th><th>with</th></tr><tr><td>1</td><td>9.21</td><td>12.44</td></tr><tr><td>2</td><td>12.4</td><td>11.87</td></tr><tr><td>3</td><td>4.19</td><td>10.36</td></tr><tr><td>4</td><td>8.68</td><td>7.88</td></tr><tr><td>5</td><td>11.97</td><td>14.74</td></tr><tr><td>6</td><td>7.13</td><td>13.81</td></tr><tr><td>7</td><td>2.74</td><td>11.46</td></tr><tr><td>8</td><td>4.41</td><td>10.38</td></tr><tr><td>9</td><td>10.25</td><td>10.36</td></tr><tr><td>10</td><td>12.24</td><td>26.2</td></tr><tr><td>11</td><td>11.34</td><td>28.25</td></tr><tr><td>12</td><td>6.08</td><td>15.63</td></tr><tr><td>13</td><td>2.23</td><td>3.1</td></tr><tr><td>14</td><td>3.04</td><td>3.11</td></tr><tr><td>15</td><td>2.35</td><td>2.98</td></tr><tr><td>16</td><td>2.46</td><td>3.38</td></tr><tr><td>17</td><td>1.23</td><td>2.02</td></tr><tr><td>18</td><td>1.21</td><td>2.38</td></tr></table></div></details>
-<div class="limit"><h3>What this does not show</h3>
-<p>About half the cuts create new rules. So the rise might come from new rules alone, with nothing special about the CRISPR mechanism. <strong>Study 6</strong> is registered in advance to test exactly that: it adds a condition that makes as many new rules without CRISPR. Whatever it shows will be published.</p></div>
+<div class="limit"><h3>Study 6 opened the box (7 December 2026)</h3>
+<p>About half the cuts create new rules. So the rise could come from the new rules alone, with nothing special about the CRISPR mechanism. Study 6 was registered in advance to test exactly that, with 18 new starts, each played four ways, conditions hidden until the measures were frozen.</p>
+<table><tr><th>Condition</th><th>Average diversity</th></tr>
+<tr><td>No CRISPR</td><td>6.7</td></tr>
+<tr><td>CRISPR</td><td>8.0</td></tr>
+<tr><td>CRISPR that cannot create new rules</td><td>6.7</td></tr>
+<tr><td>No CRISPR, but as many new rules born at random</td><td>8.5</td></tr></table>
+<p><strong>The registered verdict:</strong> the effect is not replicated a third time. CRISPR was higher in 12 starts of 18, in the same direction as before, but under the threshold fixed in advance (p = 0.10, corrected p = 0.31). By the protocol, the two other registered tests are reported without being interpreted: CRISPR against the random-births control (p = 0.52) and CRISPR without births against no CRISPR (p = 0.97).</p>
+<p><strong>What it points to, as a lead and not as a result:</strong> random new rules alone came out higher than no CRISPR (secondary measure, p = 0.04, uncorrected), and CRISPR without births changed nothing. The rise seen in Studies 4 and 5 seems to come from the new rules that are born, not from the memory or the targeted cuts. That is the next study to register.</p>
+<figure><img src="Study6_diversity_four_arms.png" alt="Study 6: rule diversity in the four conditions, one dot per world, with means and 95% intervals, and the paired differences against zero" style="max-width:100%;height:auto"><figcaption>Every world of Study 6. No registered test passes.</figcaption></figure>
+<h3>Looking closer: two routes to the same diversity (exploratory)</h3>
+<p>This part was looked at after the conditions were revealed. It was not registered, and it decides nothing. The runs record every rule over time, so the fate of each newborn rule can be followed.</p>
+<p>CRISPR and the random control made the same number of birth events (about 525 per world). But CRISPR cuts the same place again and again, so those events fed fewer distinct new rules. Counting only rules that appeared by step 600 and following each for 200 steps: about 147 new rules per world with CRISPR against 263 in the control. After 100 steps, 61% of them were still present with CRISPR against 51% in the control (higher with CRISPR in 12 of 13 comparable starts). In the end about the same number of rules got established in both (about 22), which is why the diversity is the same.</p>
+<p>So births and CRISPR are not rival explanations: CRISPR seems to change what a birth is, repeated and reinforced. A simpler cause is not excluded (a rule that receives cells many times is simply fed more), and the control converted fewer cells per event. The next registered study will test the fate of births directly.</p>
+<p><strong>Correction, 7 December 2026:</strong> a first version of this analysis said new rules lived a median of 101 steps with CRISPR against 25 in the control. That comparison was biased by rules born near the end of the run. The numbers above replace it: same direction, smaller gap.</p>
+<figure><img src="Study6_survival_of_new_rules.png" alt="Share of new rules still present, by steps since they appeared, in the four conditions, with 95% bands" style="max-width:100%;height:auto"><figcaption>Exploratory. How long a new rule lasts, by condition.</figcaption></figure>
+<figure><img src="Study6_cut_and_repair.png" alt="A parent gene of 72 letters, the cut, and the descendant with one inserted letter; below, the 18 numbers of both rules" style="max-width:100%;height:auto"><figcaption>What one cut does: one inserted letter, and every number after it changes. Two real rules from Study 6.</figcaption></figure>
+
+<p><strong>One limit of the control:</strong> it made almost all the planned births but reached only about three quarters of the planned cells (under 90% in 17 starts of 18). It is not a perfect match.</p>
+<p>The paper will be corrected in this sense. One size, one duration, one set of settings. Nothing here is declared alive.</p></div>
 
 <h2 id="failed">What failed, and what is still open</h2>
 <ul>
@@ -101,18 +119,22 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 <h2 id="papers">Papers</h2>
 <p>The files are kept on this page as well as on Zenodo, so they stay readable when Zenodo is unreachable. The Zenodo record is the reference to cite.</p>
 <div class="cards">
-<div class="card"><h3>The paper (English)</h3><p>A three-dimensional Flow-Lenia laboratory with sealed protocols: one replicated effect, several negative results, and open observations. Version 2, 27 pages.</p><a class="btn" href="Rouxel_2026_3D_Flow-Lenia_laboratory_v2.pdf">Read the PDF</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24855332">Zenodo record</a></div>
-<div class="card"><h3>L'article (français)</h3><p>Un laboratoire Flow-Lenia en 3D aux protocoles scellés : un effet répliqué, plusieurs résultats négatifs et des observations ouvertes. 30 pages.</p><a class="btn" href="Rouxel_2026_laboratoire_Flow-Lenia_3D_FR.pdf">Lire le PDF</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24855332">Zenodo</a></div>
+<div class="card"><h3>The paper, version 3 (English)</h3><p>A three-dimensional Flow-Lenia laboratory with sealed protocols: an effect found twice and not confirmed by a third pre-registered test, several negative results, and open observations. 7 December 2026, 37 pages. Preprint, not peer reviewed. It adds Study 6, the follow-up on the fate of new rules, an outlook, and a tour of the tools and their mathematics.</p><a class="btn" href="Rouxel_2026_3D_Flow-Lenia_laboratory_v3_EN.pdf">Read version 3 (PDF)</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24926102">Zenodo record</a></div>
+<div class="card"><h3>L'article, version 3 (français)</h3><p>Le même article en français, même contenu : un effet trouvé deux fois et non confirmé par un troisième test enregistré d'avance, plusieurs résultats négatifs et des observations ouvertes. 39 pages.</p><a class="btn" href="Rouxel_2026_3D_Flow-Lenia_laboratory_v3_FR.pdf">Lire la version 3 (PDF)</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24926102">Zenodo</a></div>
+<div class="card"><h3>Technical addendum (English and French)</h3><p>The equations of the lab, every default parameter of the studies, and short excerpts of the code, so the model can be reimplemented and the analyses checked. 8 pages each.</p><a class="btn" href="Rouxel_2026_technical_addendum_v3_EN.pdf">English (PDF)</a><a class="btn ghost" href="Rouxel_2026_addendum_technique_v3_FR.pdf">Français (PDF)</a></div>
+<div class="card"><h3>Version 2 (English)</h3><p>The version before Study 6, kept as published: one replicated effect, several negative results, and open observations. 27 pages.</p><a class="btn ghost" href="Rouxel_2026_3D_Flow-Lenia_laboratory_v2.pdf">Read version 2 (PDF)</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24855332">Zenodo record</a></div>
+<div class="card"><h3>Version 2 (français)</h3><p>La version d'avant l'étude 6, gardée telle que publiée : un effet répliqué, plusieurs résultats négatifs et des observations ouvertes. 30 pages.</p><a class="btn" href="Rouxel_2026_laboratoire_Flow-Lenia_3D_FR.pdf">Lire le PDF</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24855332">Zenodo</a></div>
 <div class="card"><h3>Pre-registration of Study 6</h3><p>Does simulated CRISPR raise rule diversity beyond the new rules it creates? Deposited before any of its worlds was run. 5 pages.</p><a class="btn" href="Rouxel_2026_Study6_preregistration.pdf">Read the PDF</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24856157">Zenodo record</a></div>
 </div>
 <h3>All the records on Zenodo</h3>
 <ul>
+<li>The paper, English and French, version 3, with the technical addenda and the data: <a href="https://doi.org/10.5281/zenodo.24926102">doi.org/10.5281/zenodo.24926102</a></li>
 <li>The paper, English and French, version 2: <a href="https://doi.org/10.5281/zenodo.24855332">doi.org/10.5281/zenodo.24855332</a></li>
 <li>The pre-registration of Study 6: <a href="https://doi.org/10.5281/zenodo.24856157">doi.org/10.5281/zenodo.24856157</a></li>
 </ul>
 <p class="note">Zenodo keeps every version. If a link does not answer, Zenodo is probably down for a moment: the PDF buttons above work without it.</p>
 <h3>How to cite</h3>
-<p>S. Rouxel (2026). <em>A three-dimensional Flow-Lenia laboratory with sealed protocols: one replicated effect, several negative results, and open observations</em> (version 2). Zenodo. doi:10.5281/zenodo.24855332</p>
+<p>S. Rouxel (2026). <em>A three-dimensional Flow-Lenia laboratory with sealed protocols: an effect found twice and not confirmed by a third pre-registered test, several negative results, and open observations</em> (version 3). Zenodo. doi:10.5281/zenodo.24926102</p>
 
 <h2 id="guide">How to read them</h2>
 <ul>
@@ -120,12 +142,21 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 <li><strong>Ten minutes:</strong> read the paper's abstract and introduction, then its section on Studies 4 and 5, then its limits.</li>
 <li><strong>If you work on Lenia or artificial life:</strong> start with the negative results on gliders and on motion in closed dishes. They say the most about what the lab can and cannot show yet.</li>
 <li><strong>If you work on CRISPR:</strong> the model keeps 20-letter spacers, needs N-G-G after the match, and repairs a cut by loss, insertion or template copy. Tell me what you would change first to make it less wrong.</li>
-<li><strong>If you want to check the design:</strong> the pre-registration of Study 6 is five pages. Criticism is most useful before it runs.</li>
+<li><strong>If you want to check the design:</strong> the pre-registration of Study 6 is five pages, and its result is on this page. Tell me what the next control should be.</li>
 </ul>
 <h3>Can I try the lab?</h3>
 <p>A preview is shared with researchers who ask, free. A few people from the Lenia community are trying it now. A public release is coming, with no date set.</p>
 <h3>Credits</h3>
 <p>The lab builds on Lenia, by Bert Wang-Chak Chan, and on Flow-Lenia, by Erwan Plantec, Gautier Hamon, Mayalen Etcheverry, Pierre-Yves Oudeyer, Clément Moulin-Frier and Bert Wang-Chak Chan. Their work is open for anyone to read, and this project would not exist without it. The code was written with Claude, under rules set by the author.</p>
+
+<h2 id="live">Follow the lab live</h2>
+<p>The studies are run and discussed in the open on the lab's Discord server, Lenia 3D+. New results, the next protocols before they are sealed, and the questions that are still open are posted there first. Anyone can read, ask and criticise.</p>
+<p><a class="btn" href="discord.html">Join the Discord</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe?sub_confirmation=1">Subscribe on YouTube</a></p>
+<p class="note">Permanent invite: <a href="https://discord.gg/QUNqCvDHzJ">discord.gg/QUNqCvDHzJ</a>. No sign-up form and no mailing list: nothing about you is collected here.</p>
+<h2 id="author">About the author</h2>
+<p><strong>Sébastien Rouxel</strong>, independent researcher, France. I build the Atelier primordial and run its studies on a home computer. I am not a professional biologist; I publish what holds and what fails, and I welcome criticism.</p>
+<p><a class="btn" href="https://www.linkedin.com/in/s%C3%A9bastien-rouxel-61730b86/" rel="me">LinkedIn</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe" rel="me">YouTube channel</a></p>
+<p class="note">To write to me, send a message on LinkedIn.</p>
 
 <h2 id="thanks">Thanks</h2>
 <p>Thank you to everyone who made this possible or took the time to look at it.</p>
@@ -141,10 +172,10 @@ footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid va
 
 <h2 id="fr">Résumé en français</h2>
 <p>L'Atelier primordial est un laboratoire de vie artificielle en 3D (Flow-Lenia), écrit en Python, qui tourne sur un ordinateur de maison. Chaque hypothèse a été écrite avant de lancer le moindre monde, et les études principales ont été menées à l'aveugle.</p>
-<p>Un effet s'est répliqué : un CRISPR simulé (un modèle sur des lettres, pas de la biologie) a augmenté la diversité des règles dans 16 paires de mondes sur 18, puis encore dans 16 sur 18 avec de nouvelles graines. Plusieurs hypothèses ont échoué, et c'est publié aussi. L'étude 6, enregistrée à l'avance, teste si les nouvelles règles expliquent à elles seules cet effet. Rien ici n'est déclaré vivant.</p>
-<p><a class="btn" href="Rouxel_2026_laboratoire_Flow-Lenia_3D_FR.pdf">Lire l'article en français</a></p>
+<p>Un effet a été trouvé deux fois : un CRISPR simulé (un modèle sur des lettres, pas de la biologie) a augmenté la diversité des règles dans 16 paires de mondes sur 18, puis encore dans 16 sur 18 avec de nouvelles graines. Plusieurs hypothèses ont échoué, et c'est publié aussi. L'étude 6, enregistrée à l'avance et menée à l'aveugle, n'a pas confirmé l'effet une troisième fois (même sens, 12 départs sur 18, mais sous le seuil fixé d'avance). Elle indique d'où il vient sans doute : des nouvelles règles qui naissent, pas de la mémoire ni des coupes ciblées. C'est une piste, à prouver dans l'étude suivante. En regardant de plus près (hors protocole) : CRISPR et les naissances au hasard arrivent à la même diversité par deux chemins, davantage de naissances qui disparaissent plus vite, ou moins de naissances qui durent. Rien ici n'est déclaré vivant.</p>
+<p><a class="btn" href="Rouxel_2026_3D_Flow-Lenia_laboratory_v3_FR.pdf">Lire l'article en français (version 3)</a><a class="btn ghost" href="discord.html">Rejoindre le Discord</a></p>
 
-<footer>Atelier primordial · Sébastien Rouxel, hobbyist (not a professional biologist), France. This page holds no tracking and no cookies of its own; the video players are YouTube's privacy-enhanced players.</footer>
+<footer>Atelier primordial · Sébastien Rouxel, independent researcher, France. This page holds no tracking and no cookies of its own; the video players are YouTube's privacy-enhanced players.</footer>
 </main>
 
 </body>
