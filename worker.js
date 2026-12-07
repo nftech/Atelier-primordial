@@ -1,12 +1,12 @@
-// The kit's Python engine, in a worker so the page stays responsive. Pyodide and NumPy are served from this folder.
-importScripts('pyodide/pyodide.js');
+// The kit's Python engine, in a worker so the page stays responsive. Pyodide and NumPy are served from the same folder (flat: no sub-folder needed).
+importScripts('pyodide.js');
 let py = null, E = null, running = false, busy = false, every = 2, quality = 'vite';
 
 function post(type, data, transfer) { postMessage(Object.assign({ type }, data || {}), transfer || []); }
 
 async function init() {
   post('status', { text: 'Loading Python (first time only, then cached)…' });
-  py = await loadPyodide({ indexURL: 'pyodide/' });
+  py = await loadPyodide({ indexURL: './' });
   post('status', { text: 'Loading NumPy…' });
   await py.loadPackage('numpy');
   post('status', { text: 'Loading the lab…' });
