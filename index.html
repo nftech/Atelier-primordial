@@ -79,13 +79,7 @@ ol li{margin:.5rem 0}
 <p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>, independent researcher · updated 9 December 2026</p>
 <h2 class="story">A 3D artificial-life lab on a home PC, and what held up when I tested it</h2>
 <p class="lead">It began with one idea: grow a pineapple on a screen. There is no pineapple yet. One effect was found twice. A third, pre-registered test did not confirm it and points to where it comes from. Several hypotheses failed. Some observations are still open. This page explains the project in plain words and keeps the papers and the videos in one place. <strong>The lab is now open: anyone can <a href="models.html">run other researchers' models in it</a> and correct them, <a href="play.html">play it in the browser</a> or download it.</strong></p>
-<nav><a href="#models">Their models</a><a href="#what">What it is</a><a href="#crispr">The CRISPR result</a><a href="#failed">What failed</a><a href="#videos">Videos</a><a href="#kit">Try the lab</a><a href="#papers">Papers</a><a href="#guide">How to read them</a><a href="#glossary">The lab's words</a><a href="wiki.html">Words and translations</a><a href="#side">Side research</a><a href="#live">Follow</a><a href="about.html">Author</a><a href="#press">Press</a><a href="#thanks">Thanks</a></nav>
-<h2 id="models">Try their models in the Atelier</h2>
-<p>Lenia (Bert Chan), asymptotic Lenia (Takako Kawaguchi, Reiji Suzuki, Takaya Arita and Bert Chan), Flow-Lenia (Erwan Plantec and colleagues), MaCE (Vassilis Papadopoulos and Etienne Guichard) and Gray-Scott (as John Pearson simulated it) run in the Atelier, written from their papers' equations. Read each model's math beside its code, switch its parts off, watch all five from the same start, and correct what is wrong: the button opens the file on GitHub, and the change is checked before anyone reviews it.</p>
-<figure><a href="models.html"><img src="models.jpg" alt="Five square pictures side by side: Lenia, asymptotic Lenia, Flow-Lenia, MaCE and Gray-Scott, each grown from the same start" width="1234" height="292" style="max-width:100%;height:auto"></a><figcaption>The five models from the same first world. In the browser, or in the kit (Models of other researchers).</figcaption></figure>
-<p><a class="btn" href="models.html">Open their models</a><a class="btn ghost" href="play.html">Play the 3D lab</a></p>
-<p class="note">These are my implementations of the published equations, not the authors' code. I did not ask the authors for explicit permission before writing them, and no author has reviewed them; if an author wants a change or a removal, I will do it. Our legacy is open science (code MIT, texts CC BY 4.0). The aim is a community of researchers comparing models by running them together from the same seeds, in 1D, 2D and 3D, correcting each other in the open, and following shared glossaries: <a href="models.html#why">why these models are here</a>.</p>
-
+<nav><a href="models.html">Their models</a><a href="#what">What it is</a><a href="#crispr">The CRISPR result</a><a href="#failed">What failed</a><a href="#videos">Videos</a><a href="#kit">Try the lab</a><a href="#devkit">Dev kit</a><a href="#papers">Papers</a><a href="#guide">How to read them</a><a href="#glossary">The lab's words</a><a href="wiki.html">Words and translations</a><a href="#side">Side research</a><a href="#live">Follow</a><a href="about.html">Author</a><a href="#press">Press</a><a href="#thanks">Thanks</a></nav>
 <figure><img src="world.jpg" alt="A cube seen in 3D, filled with green and yellow clouds of matter" width="1040" height="980"><figcaption>One world of the lab: a cube of cells holding matter. The colours show which rule each bit of matter carries.</figcaption></figure>
 
 <h2 id="what">What it is</h2>
@@ -147,19 +141,21 @@ ol li{margin:.5rem 0}
 <p><a class="btn" href="https://www.youtube.com/@SebastienRouxel-gf3oe">Open the channel on YouTube</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe?sub_confirmation=1">Subscribe</a></p>
 
 <h2 id="kit">Try the lab: the open kit</h2>
-<p>The kit is the exact engine that ran Study 6. Its six sealed files are unchanged, and a script checks them against the seal. It opens with one click, in English, French, German, Spanish, Japanese or Chinese.</p>
-<figure><img src="kit_window.jpg" alt="The kit's window: a 3D world drawn as shaded cubes, with buttons to play, keep and share" style="max-width:100%;height:auto"><figcaption>The window: turn the world with the mouse, cut through it, change its colours, or press Play.</figcaption></figure>
+<p>The kit is the whole lab on your PC. It opens with one click, in English, French, German, Spanish, Japanese or Chinese, and its engine is the exact one that ran Study 6: its sealed files are unchanged, and a script checks them against the seal.</p>
 <ul>
-<li><strong>Watch</strong> the worlds of the paper with the mouse only: the nine kept physics, every start of Study 6, and the capture worlds.</li>
-<li><strong>Play:</strong> 30 clicks to feed or destroy matter, then see how varied the world ends up. Every score is saved with a SHA-256 fingerprint, and anyone can replay the game to check it.</li>
-<li><strong>Run Study 6 again,</strong> exactly as it was or on your own seeds. Every seed gives other worlds, and all results will be put side by side, including those that disagree.</li>
-<li><strong>Keep and share</strong> notes, pictures and "creatures": worlds others can open and replay to the same step.</li>
-<li><strong>Host your own view online:</strong> the kit turns a capture into a web page for GitHub Pages, Netlify or your own server.</li>
+<li><strong>The live world in 3D,</strong> with food, heat, terrain, light, plants, fungi and eaters; cut it, colour it, locate one species and follow it.</li>
+<li><strong>The Petri bench:</strong> grow a body alone in a closed dish, take it with the pipette, put it in another world.</li>
+<li><strong>The models of other researchers,</strong> side by side, combined, or sharing one world.</li>
+<li><strong>The studies:</strong> Study 6 again, exactly or on your own seeds, and every result put side by side, including those that disagree.</li>
+<li><strong>Play, keep and share:</strong> the game with checkable scores, notes, pictures and worlds others can replay to the same step; 20 example species to start from.</li>
 </ul>
-<p><a class="btn" href="play.html">Play in your browser</a><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">Download the kit on Zenodo (1.22.0, MIT, 27 MB)</a> <a class="btn" href="MANUAL_EN.pdf">The user manual (PDF, English)</a> <a class="btn ghost" href="https://github.com/nftech/Atelier-primordial">The code on GitHub</a><a class="btn ghost" href="discord.html">Share your results on the Discord</a></p>
-<p class="note">The browser version is a lighter viewer: not the same quality as the kit yet, and its interface is in English. The kit's own Python engine runs in the page: nothing to install, about 9 MB the first time. A game saved there can be checked with the kit, and gives the same score.</p>
-<p class="note">Needs Python 3.12 or later. On Windows, unzip and double-click “Atelier primordial.cmd”; on macOS and Linux, run ./atelier-primordial.sh. Both open the launcher. The user manual (English, with every screen) is in the kit and above; the shorter manuals of 1.21.0, in English and French, are kept in the kit. Tested on Linux; please report anything that goes wrong on Windows or macOS.</p>
-<figure><img src="kit_launcher.jpg" alt="The launcher: one button for each thing the kit does" style="max-width:100%;height:auto"><figcaption>The launcher: one button for each thing the kit does, with settings for the look of the pictures and the data folder.</figcaption></figure>
+<p><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">Download the kit (Zenodo, 27 MB)</a><a class="btn ghost" href="MANUAL_EN.pdf">User manual (PDF)</a></p>
+<p class="note">Needs Python 3.12 or later. On Windows, unzip and double-click “Atelier primordial.cmd”; on macOS and Linux, run ./atelier-primordial.sh. Both open the launcher. Tested on Linux; please report anything that goes wrong on Windows or macOS. The browser version is a lighter viewer, with its interface in English: the kit's own Python engine runs in the page, about 9 MB the first time.</p>
+
+<h2 id="devkit">Make your own model: the dev kit (beta)</h2>
+<p>The models of the Atelier were written with a kit that is open too. Take the equations of a paper, or your own, and turn them into a module by hand or with an AI agent; one checker tells you whether it does what the math says and nothing else. A module that passes runs in the Atelier beside the others.</p>
+<p><a class="btn" href="devkit.html">The dev kit</a><a class="btn ghost" href="writer/index.html">The writer app</a></p>
+<p class="note">These are my implementations of the published equations, not the authors' code. I did not ask the authors for explicit permission before writing them, and no author has reviewed them; if an author wants a change or a removal, I will do it. Our legacy is open science (code MIT, texts CC BY 4.0). The aim is a community of researchers comparing models by running them together from the same seeds, in 1D, 2D and 3D, correcting each other in the open, and following shared glossaries: <a href="models.html#why">why these models are here</a>.</p>
 
 <h2 id="papers">Papers</h2>
 <p>The files are kept on this page as well as on Zenodo, so they stay readable when Zenodo is unreachable. The Zenodo record is the reference to cite.</p>
@@ -249,13 +245,7 @@ ol li{margin:.5rem 0}
 <p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>, chercheur indépendant · mis à jour le 9 décembre 2026</p>
 <h2 class="story">Un laboratoire de vie artificielle en 3D sur un ordinateur de maison, et ce qui a tenu quand je l'ai testé</h2>
 <p class="lead">Tout est parti d'une idée : faire pousser un ananas sur un écran. Il n'y a pas encore d'ananas. Un effet a été trouvé deux fois. Un troisième test, enregistré à l'avance, ne l'a pas confirmé et indique d'où il vient. Plusieurs hypothèses ont échoué. Certaines observations restent ouvertes. Cette page explique le projet en mots simples et réunit les articles et les vidéos. <strong>Le laboratoire est ouvert : chacun peut <a href="models.html">y faire tourner les modèles d'autres chercheurs</a> et les corriger, <a href="play.html">y jouer dans son navigateur</a> ou le télécharger.</strong></p>
-<nav><a href="#models-fr">Leurs modèles</a><a href="#what-fr">Ce que c'est</a><a href="#crispr-fr">Le résultat CRISPR</a><a href="#failed-fr">Ce qui a échoué</a><a href="#videos-fr">Vidéos</a><a href="#kit-fr">Essayer</a><a href="#papers-fr">Articles</a><a href="#guide-fr">Comment les lire</a><a href="#glossary-fr">Les mots du laboratoire</a><a href="#side-fr">Recherches à côté</a><a href="#live-fr">Suivre</a><a href="about.html">L'auteur</a><a href="#press-fr">Presse</a><a href="#thanks-fr">Merci</a><a href="wiki.html">Mots et traductions</a></nav>
-<h2 id="models-fr">Essayer leurs modèles dans l'atelier</h2>
-<p>Lenia (Bert Chan), Lenia asymptotique (Takako Kawaguchi, Reiji Suzuki, Takaya Arita et Bert Chan), Flow-Lenia (Erwan Plantec et ses collègues), MaCE (Vassilis Papadopoulos et Etienne Guichard) et Gray-Scott (tel que John Pearson l'a simulé) tournent dans l'atelier, écrits d'après les équations de leurs articles. On lit les maths de chaque modèle à côté de son code, on enlève une de ses parties, on regarde les cinq depuis le même départ, et on corrige ce qui est faux : le bouton ouvre le fichier sur GitHub, et la correction est vérifiée avant d'être relue.</p>
-<figure><a href="models.html"><img src="models.jpg" alt="Cinq images carrées côte à côte : Lenia, Lenia asymptotique, Flow-Lenia, MaCE et Gray-Scott, nés du même départ" width="1234" height="292" style="max-width:100%;height:auto"></a><figcaption>Les cinq modèles depuis le même premier monde. Dans le navigateur, ou dans le kit (Les modèles des chercheurs).</figcaption></figure>
-<p><a class="btn" href="models.html">Ouvrir leurs modèles</a><a class="btn ghost" href="play.html">Jouer avec l'atelier en 3D</a></p>
-<p class="note">Ce sont mes écritures des équations publiées, pas le code des auteurs. Je n'ai pas demandé la permission explicite des auteurs avant de les écrire, et aucun ne les a relues ; si un auteur souhaite un changement ou un retrait, je le ferai. Notre héritage est la science ouverte (code MIT, textes CC BY 4.0). Le but : une communauté de chercheurs qui comparent leurs modèles en les faisant tourner ensemble, des mêmes graines, en 1D, 2D et 3D, se corrigent en public et suivent des glossaires communs : <a href="models.html#why">pourquoi ces modèles sont ici</a>.</p>
-
+<nav><a href="models.html">Leurs modèles</a><a href="#what-fr">Ce que c'est</a><a href="#crispr-fr">Le résultat CRISPR</a><a href="#failed-fr">Ce qui a échoué</a><a href="#videos-fr">Vidéos</a><a href="#kit-fr">Essayer</a><a href="#devkit-fr">Kit de développement</a><a href="#papers-fr">Articles</a><a href="#guide-fr">Comment les lire</a><a href="#glossary-fr">Les mots du laboratoire</a><a href="#side-fr">Recherches à côté</a><a href="#live-fr">Suivre</a><a href="about.html">L'auteur</a><a href="#press-fr">Presse</a><a href="#thanks-fr">Merci</a><a href="wiki.html">Mots et traductions</a></nav>
 <figure><img src="world.jpg" alt="Un cube vu en 3D, rempli de nuages de matière verts et jaunes" width="1040" height="980"><figcaption>Un monde du laboratoire : un cube de cellules qui contiennent de la matière. Les couleurs montrent la règle que porte chaque morceau de matière.</figcaption></figure>
 
 <h2 id="what-fr">Ce que c'est</h2>
@@ -316,20 +306,22 @@ ol li{margin:.5rem 0}
 <p class="note">Le teaser existe en français et en anglais. Les versions allemande, espagnole, japonaise et chinoise arrivent. Les nouvelles vidéos apparaissent ici toutes seules.</p>
 <p><a class="btn" href="https://www.youtube.com/@SebastienRouxel-gf3oe">Ouvrir la chaîne sur YouTube</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe?sub_confirmation=1">S'abonner</a></p>
 
-<h2 id="kit-fr">Essayer le laboratoire : le kit ouvert</h2>
-<p>Le kit est le moteur exact qui a fait tourner l'étude 6. Ses six fichiers scellés sont inchangés, et un script les vérifie par rapport au sceau. Il s'ouvre en un clic, en français, anglais, allemand, espagnol, japonais ou chinois.</p>
-<figure><img src="kit_window.jpg" alt="La fenêtre du kit : un monde en 3D dessiné en cubes ombrés, avec des boutons pour jouer, garder et partager" style="max-width:100%;height:auto"><figcaption>La fenêtre : tournez le monde à la souris, coupez-le, changez ses couleurs, ou appuyez sur Jouer.</figcaption></figure>
+<h2 id="kit-fr">Essayer le labo : le kit ouvert</h2>
+<p>Le kit, c'est tout le laboratoire sur votre PC. Il s'ouvre en un clic, en français, anglais, allemand, espagnol, japonais ou chinois, et son moteur est exactement celui qui a fait tourner l'étude 6 : ses fichiers scellés sont inchangés, et un script les contrôle par rapport au sceau.</p>
 <ul>
-<li><strong>Regarder</strong> les mondes de l'article à la souris seulement : les neuf physiques gardées, chaque départ de l'étude 6, et les mondes de capture.</li>
-<li><strong>Jouer :</strong> 30 clics pour nourrir ou détruire de la matière, puis voir à quel point le monde finit varié. Chaque score est enregistré avec une empreinte SHA-256, et chacun peut rejouer la partie pour le vérifier.</li>
-<li><strong>Refaire l'étude 6,</strong> à l'identique ou sur vos propres graines. Chaque graine donne d'autres mondes, et tous les résultats seront mis côte à côte, y compris ceux qui ne sont pas d'accord.</li>
-<li><strong>Garder et partager</strong> des notes, des images et des « créatures » : des mondes que d'autres peuvent ouvrir et rejouer jusqu'au même pas.</li>
-<li><strong>Héberger votre propre vue en ligne :</strong> le kit transforme une capture en page web pour GitHub Pages, Netlify ou votre serveur.</li>
+<li><strong>Le monde vivant en 3D,</strong> avec nourriture, chaleur, terrain, lumière, plantes, champignons et mangeurs ; coupez-le, colorez-le, retrouvez une espèce et suivez-la.</li>
+<li><strong>Le banc de Petri :</strong> faites pousser un corps seul dans une boîte fermée, prenez-le à la pipette, posez-le dans un autre monde.</li>
+<li><strong>Les modèles des autres chercheurs,</strong> côte à côte, combinés, ou partageant un même monde.</li>
+<li><strong>Les études :</strong> l'étude 6 à l'identique ou sur vos propres graines, et tous les résultats mis côte à côte, y compris ceux qui ne concordent pas.</li>
+<li><strong>Jouer, garder et partager :</strong> le jeu aux scores vérifiables, des notes, des images et des mondes que d'autres peuvent rejouer jusqu'au même pas ; 20 espèces d'exemple pour commencer.</li>
 </ul>
-<p><a class="btn" href="play.html">Jouer dans le navigateur</a><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">Télécharger le kit sur Zenodo (1.22.0, MIT, 27 Mo)</a> <a class="btn" href="MANUAL_EN.pdf">Le manuel d'utilisation (PDF, en anglais)</a> <a class="btn ghost" href="https://github.com/nftech/Atelier-primordial">Le code sur GitHub</a><a class="btn ghost" href="discord.html">Partager vos résultats sur le Discord</a></p>
-<p class="note">La version navigateur est une vue plus légère : pas encore la même qualité que le kit, et son interface est en anglais. Le moteur Python du kit tourne dans la page : rien à installer, environ 9 Mo la première fois. Une partie enregistrée là peut être vérifiée avec le kit et donne le même score.</p>
-<p class="note">Il faut Python 3.12 ou plus récent. Sous Windows, dézippez et double-cliquez sur « Atelier primordial.cmd » ; sous macOS et Linux, lancez ./atelier-primordial.sh. Les deux ouvrent le lanceur. Le manuel d'utilisation (en anglais, avec tous les écrans) est dans le kit et ci-dessus ; les manuels plus courts de la 1.21.0, en français et en anglais, sont gardés dans le kit. Testé sous Linux ; merci de signaler tout problème sous Windows ou macOS.</p>
-<figure><img src="kit_launcher.jpg" alt="Le lanceur : un bouton pour chaque chose que fait le kit" style="max-width:100%;height:auto"><figcaption>Le lanceur : un bouton pour chaque chose que fait le kit, avec des réglages pour l'aspect des images et le dossier de données.</figcaption></figure>
+<p><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">Télécharger le kit (Zenodo, 27 Mo)</a><a class="btn ghost" href="MANUAL_EN.pdf">Manuel (PDF, anglais)</a></p>
+<p class="note">Il faut Python 3.12 ou plus. Sous Windows, dézippez et double-cliquez « Atelier primordial.cmd » ; sous macOS et Linux, lancez ./atelier-primordial.sh. Les deux ouvrent le lanceur. Testé sous Linux ; signalez tout ce qui se passe mal sous Windows ou macOS. La version navigateur est une vue plus légère, avec une interface en anglais : le moteur Python du kit tourne dans la page, environ 9 Mo la première fois.</p>
+
+<h2 id="devkit-fr">Écrire votre modèle : le kit de développement (bêta)</h2>
+<p>Les modèles de l'Atelier ont été écrits avec un kit, ouvert lui aussi. Prenez les équations d'un article, ou les vôtres, et faites-en un module, à la main ou avec un agent IA ; un seul vérificateur dit s'il fait ce que disent les maths et rien d'autre. Un module qui passe tourne dans l'Atelier à côté des autres.</p>
+<p><a class="btn" href="devkit.html?lang=fr">Le kit de développement</a><a class="btn ghost" href="writer/index.html">L'appli d'écriture</a></p>
+<p class="note">Ce sont mes écritures des équations publiées, pas le code des auteurs. Je n'ai pas demandé la permission explicite des auteurs avant de les écrire, et aucun ne les a relues ; si un auteur souhaite un changement ou un retrait, je le ferai. Notre héritage est la science ouverte (code MIT, textes CC BY 4.0). Le but : une communauté de chercheurs qui comparent leurs modèles en les faisant tourner ensemble, des mêmes graines, en 1D, 2D et 3D, se corrigent en public et suivent des glossaires communs : <a href="models.html#why">pourquoi ces modèles sont ici</a>.</p>
 
 <h2 id="papers-fr">Articles</h2>
 <p>Les fichiers sont gardés sur cette page comme sur Zenodo, pour rester lisibles quand Zenodo est injoignable. La fiche Zenodo est la référence à citer.</p>
@@ -422,7 +414,7 @@ ol li{margin:.5rem 0}
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUfYEuej7SHj5liSl4rpD2dg" title="Atelier primordial" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <h2>Was es auf Deutsch gibt</h2>
 <ul><li>Die Oberfläche des Kits: ja, auf Deutsch.</li><li>Das Video: der Teaser auf Deutsch kommt bald.</li><li>Die Artikel und das Handbuch: auf Englisch und Französisch.</li><li>Die Browser-Version: eine leichtere Ansicht, noch nicht in derselben Qualität wie das Kit, Oberfläche auf Englisch.</li></ul>
-<p><a class="btn" href="play.html">Im Browser spielen</a><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">Kit auf Zenodo herunterladen</a><a class="btn ghost" href="https://github.com/nftech/Atelier-primordial">Code auf GitHub</a><a class="btn ghost" href="discord.html">Zum Discord</a></p>
+<p><a class="btn ghost" href="devkit.html">Ein eigenes Modell schreiben: das Entwickler-Kit (Beta, Englisch)</a></p>
 <p class="note">Die ganze Seite mit allen Zahlen und Grafiken gibt es auf <a href="?lang=en" data-set="en">English</a> · <a href="?lang=fr" data-set="fr">Français</a>.</p>
 <footer>Atelier primordial · Sébastien Rouxel, unabhängiger Forscher, Frankreich. Diese Seite hat keine eigenen Tracker und keine eigenen Cookies.</footer>
 </div>
@@ -452,7 +444,7 @@ ol li{margin:.5rem 0}
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUfYEuej7SHj5liSl4rpD2dg" title="Atelier primordial" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <h2>Lo que existe en español</h2>
 <ul><li>La interfaz del kit: sí, en español.</li><li>El vídeo: el teaser en español llegará pronto.</li><li>Los artículos y el manual: en inglés y en francés.</li><li>La versión de navegador: una vista más ligera, todavía sin la misma calidad que el kit, con la interfaz en inglés.</li></ul>
-<p><a class="btn" href="play.html">Jugar en el navegador</a><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">Descargar el kit en Zenodo</a><a class="btn ghost" href="https://github.com/nftech/Atelier-primordial">El código en GitHub</a><a class="btn ghost" href="discord.html">Unirse al Discord</a></p>
+<p><a class="btn ghost" href="devkit.html">Escribir tu propio modelo: el kit de desarrollo (beta, inglés)</a></p>
 <p class="note">La página completa, con todas las cifras y gráficos, está en <a href="?lang=en" data-set="en">English</a> · <a href="?lang=fr" data-set="fr">Français</a>.</p>
 <footer>Atelier primordial · Sébastien Rouxel, investigador independiente, Francia. Esta página no tiene rastreadores ni cookies propios.</footer>
 </div>
@@ -482,7 +474,7 @@ ol li{margin:.5rem 0}
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUfYEuej7SHj5liSl4rpD2dg" title="Atelier primordial" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <h2>日本語で使えるもの</h2>
 <ul><li>キットの画面：日本語あり。</li><li>動画：日本語のティーザーは近日公開。</li><li>論文とマニュアル：英語とフランス語。</li><li>ブラウザ版：軽いビューアーで、まだキットと同じ品質ではありません。画面は英語です。</li></ul>
-<p><a class="btn" href="play.html">ブラウザで遊ぶ</a><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">Zenodo でキットをダウンロード</a><a class="btn ghost" href="https://github.com/nftech/Atelier-primordial">GitHub のコード</a><a class="btn ghost" href="discord.html">Discord に参加</a></p>
+<p><a class="btn ghost" href="devkit.html">自分のモデルを書く：開発キット（ベータ版、英語）</a></p>
 <p class="note">数値と図をすべて載せた全文ページ： <a href="?lang=en" data-set="en">English</a> · <a href="?lang=fr" data-set="fr">Français</a>.</p>
 <footer>Atelier primordial · Sébastien Rouxel（独立研究者、フランス）。このページ自体はトラッカーもクッキーも使いません。</footer>
 </div>
@@ -512,7 +504,7 @@ ol li{margin:.5rem 0}
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUfYEuej7SHj5liSl4rpD2dg" title="Atelier primordial" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <h2>中文可用的内容</h2>
 <ul><li>工具包的界面：有中文。</li><li>视频：中文预告片即将发布。</li><li>论文和手册：英文和法文。</li><li>浏览器版本：较轻的查看器，画质暂时不及工具包，界面为英文。</li></ul>
-<p><a class="btn" href="play.html">在浏览器里玩</a><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">在 Zenodo 下载工具包</a><a class="btn ghost" href="https://github.com/nftech/Atelier-primordial">GitHub 上的代码</a><a class="btn ghost" href="discord.html">加入 Discord</a></p>
+<p><a class="btn ghost" href="devkit.html">编写你自己的模型：开发工具包（测试版，英文）</a></p>
 <p class="note">包含全部数字和图表的完整页面： <a href="?lang=en" data-set="en">English</a> · <a href="?lang=fr" data-set="fr">Français</a>.</p>
 <footer>Atelier primordial · Sébastien Rouxel，独立研究者，法国。本页面自身不使用跟踪器，也不使用 cookie。</footer>
 </div>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The dev kit (beta) · Atelier primordial</title>
+<meta name="description" content="The open dev kit of the Atelier primordial (beta): write your own math model by hand or with an AI agent, check it, and run it beside Lenia, Flow-Lenia and the others.">
+<meta property="og:title" content="About Sébastien Rouxel">
+<meta property="og:description" content="Independent researcher and founder: the Atelier primordial and uibos.">
+<meta property="og:image" content="world.jpg">
+<style>
+:root{--bg:#0b0d14;--panel:#12151f;--ink:#e9ecf4;--soft:#a3abbe;--line:#252a3a;--teal:#4fd1c0;--amber:#f2b441;--coral:#ef7a63}
+@media (prefers-color-scheme:light){:root{--bg:#f7f7f4;--panel:#fff;--ink:#1b1e27;--soft:#565d70;--line:#dcdfe6;--teal:#0f7f72;--amber:#9a6400;--coral:#b8432c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:1.5rem 0 .5rem;text-wrap:balance}
+h2{font-size:1.5rem;margin:3rem 0 .75rem;padding-top:1rem;border-top:1px solid var(--line)}
+h3{font-size:1.08rem;margin:1.5rem 0 .4rem}
+a{color:var(--teal)}
+p,li{max-width:65ch}
+.lead{font-size:1.2rem;color:var(--soft)}
+.by{color:var(--soft);font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.95rem;margin:1rem 0}
+figure{margin:1.5rem 0}
+figure img{width:100%;height:auto;border-radius:12px;display:block}
+figcaption,.note{color:var(--soft);font-size:.9rem;margin-top:.5rem}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.card h3{margin-top:0}
+.btn{display:inline-block;background:var(--teal);color:var(--bg);font-weight:650;text-decoration:none;padding:.5rem .9rem;border-radius:8px;margin:.3rem .4rem .3rem 0}
+.btn.ghost{background:none;color:var(--teal);border:1px solid var(--teal)}
+.big{font-size:2.6rem;font-weight:800;color:var(--teal);line-height:1}
+.charts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+svg{width:100%;height:auto}
+.grid{stroke:var(--line)}.tick,.lab{fill:var(--soft);font-size:11px}.lab{fill:var(--ink);font-size:12px}
+.pair line{stroke-width:2}.pair.up line{stroke:var(--teal)}.pair.up circle{fill:var(--teal)}
+.pair.down line{stroke:var(--soft);stroke-dasharray:4 3}.pair.down circle{fill:var(--soft)}
+.pair:hover line{stroke-width:4}
+table{border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+td,th{padding:.2rem .8rem;border-bottom:1px solid var(--line);text-align:right}
+details{margin:.75rem 0}summary{cursor:pointer;color:var(--teal)}
+.video{position:relative;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:.5rem 0}
+.video.tall{aspect-ratio:9/16;max-width:20rem}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);text-align:center;padding:1rem}
+.vids{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));align-items:start}
+.limit{border-left:4px solid var(--coral);padding:.2rem 0 .2rem 1rem;margin:1rem 0}
+footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.langbar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.25rem 0 1rem}
+.langbar a{font-size:.95rem;text-decoration:none;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:.2rem .75rem}
+.langbar a[aria-current=true]{color:var(--bg);background:var(--teal);border-color:var(--teal);font-weight:650}
+.L{display:none}.L.en{display:block}
+body[data-l=en] .L{display:none}body[data-l=en] .L.en{display:block}body[data-l=fr] .L{display:none}body[data-l=fr] .L.fr{display:block}body[data-l=de] .L{display:none}body[data-l=de] .L.de{display:block}body[data-l=es] .L{display:none}body[data-l=es] .L.es{display:block}body[data-l=ja] .L{display:none}body[data-l=ja] .L.ja{display:block}body[data-l=zh] .L{display:none}body[data-l=zh] .L.zh{display:block}
+table.gloss{width:100%;font-variant-numeric:normal}
+table.gloss th,table.gloss td{text-align:left;vertical-align:top;padding:.45rem .8rem .45rem 0}
+table.gloss th{width:34%;font-weight:650}
+table.gloss .en{color:var(--soft);font-weight:400;font-size:.85em}
+table.gloss .field{color:var(--teal);font-size:.9em}
+ol li{margin:.5rem 0}
+</style>
+</head>
+<body>
+<main>
+<div class="langbar" role="navigation" aria-label="Language"><a href="?lang=en" data-set="en" lang="en">English</a><a href="?lang=fr" data-set="fr" lang="fr">Français</a></div>
+<div class="L en" lang="en">
+<p class="by"><a href="index.html">← Atelier primordial</a></p>
+<h1>Make your own math model: the dev kit (beta)</h1>
+<p class="lead">The dev kit is how the models of the Atelier were written, opened to everyone: take the equations of a paper, or your own, turn them into a Python module, check that it does what the math says and nothing else, and run it beside Lenia, Flow-Lenia, MaCE and the others, from the same start.</p>
+<p><a class="btn" href="writer/index.html">Open the writer app</a><a class="btn" href="Atelier_primordial_devkit_1.1_beta_manual.pdf">The manual (PDF)</a><a class="btn ghost" href="Atelier_primordial_devkit_1.1_beta.zip">Download the dev kit (zip, 16 MB)</a><a class="btn ghost" href="https://github.com/nftech/Atelier-primordial/tree/main/devkit">The dev kit on GitHub</a></p>
+<figure><img src="devkit_three_parts.png" alt="Three ways in, one checker." style="max-width:100%;height:auto"><figcaption>Three ways in, one checker.</figcaption></figure>
+<h2>Three ways to add a model</h2>
+<div class="cards">
+<div class="card"><h3>1. By hand</h3><p>For a developer or a researcher, no AI: how each piece of math becomes a line of NumPy, twelve recipes checked against values worked by hand, a finished example (Gray-Scott, which is not a Lenia) and a template commented line by line.</p></div>
+<div class="card"><h3>2. With an AI agent</h3><p>A short brief that tells an AI agent exactly how to write the module, and the writer app. On this website the app checks and plays a module you paste; inside Claude it can also write it from your math.</p></div>
+<div class="card"><h3>3. Tuning an agent</h3><p>For engineers: five test cases, three of them traps, a scorer, and a method to measure in a private copy whether a change makes the writer better. The kit's own answers score 28 of 28.</p></div>
+</div>
+<h2>One check for all</h2>
+<p>Whichever way it was written, a module goes through the same checker. It reads the file before running it (only declared imports, a card that names its source), runs it, then compares it with and without each of its parts. A module that passes can be dropped into the <code>modeles/</code> folder of the Atelier, where it appears in the window <em>Models of other researchers</em>, in 1D, 2D and 3D.</p>
+<pre><code>python check_model.py my_model.py --compare</code></pre>
+<figure><img src="devkit_variations.png" alt="Gray-Scott with and without each of its parts: what the checker shows." style="max-width:100%;height:auto"><figcaption>Gray-Scott with and without each of its parts: what the checker shows.</figcaption></figure>
+<h2>Also in the dev kit</h2>
+<ul><li>The seven models of the Atelier 1.22.0, written with the kit, as examples to learn from.</li><li>A comparison tool: several models from the same start, with the same measures, in 1D, 2D and 3D.</li><li>Sealed, blind studies for anyone's model: plan, seal, run, measure from the records, open.</li><li>A port of the models and of the Atelier's own step for fast hardware, which replays the published sealed worlds exactly.</li></ul>
+<p class="note">A beta: shared to be corrected, and it may still change; it is not archived on Zenodo. The models are our implementations of the published equations, not their authors' code, and no author has reviewed them. Nothing here is declared alive. Code MIT, texts and pictures CC BY 4.0.</p>
+<footer>Atelier primordial · Sébastien Rouxel, independent researcher, France. This page has no tracker and no cookie.</footer>
+</div>
+<div class="L fr" lang="fr">
+<p class="by"><a href="index.html">← Atelier primordial</a></p>
+<h1>Écrire votre propre modèle mathématique : le kit de développement (bêta)</h1>
+<p class="lead">Le kit de développement est la façon dont les modèles de l'Atelier ont été écrits, ouverte à tous : prenez les équations d'un article, ou les vôtres, faites-en un module Python, vérifiez qu'il fait ce que disent les maths et rien d'autre, et faites-le tourner à côté de Lenia, Flow-Lenia, MaCE et les autres, depuis le même départ.</p>
+<p><a class="btn" href="writer/index.html">Ouvrir l'appli d'écriture</a><a class="btn" href="Atelier_primordial_devkit_1.1_beta_manual.pdf">Le manuel (PDF, anglais)</a><a class="btn ghost" href="Atelier_primordial_devkit_1.1_beta.zip">Télécharger le kit (zip, 16 Mo)</a><a class="btn ghost" href="https://github.com/nftech/Atelier-primordial/tree/main/devkit">Le kit sur GitHub</a></p>
+<figure><img src="devkit_three_parts.png" alt="Trois entrées, un seul vérificateur." style="max-width:100%;height:auto"><figcaption>Trois entrées, un seul vérificateur.</figcaption></figure>
+<h2>Trois façons d'ajouter un modèle</h2>
+<div class="cards">
+<div class="card"><h3>1. À la main</h3><p>Pour un développeur ou un chercheur, sans IA : comment chaque morceau de maths devient une ligne de NumPy, douze recettes vérifiées contre des valeurs calculées à la main, un exemple fini (Gray-Scott, qui n'est pas un Lenia) et un modèle de fichier commenté ligne par ligne.</p></div>
+<div class="card"><h3>2. Avec un agent IA</h3><p>Une consigne courte qui dit à un agent IA exactement comment écrire le module, et l'appli d'écriture. Sur ce site, l'appli vérifie et fait tourner un module que vous collez ; dans Claude, elle peut aussi l'écrire à partir de vos maths.</p></div>
+<div class="card"><h3>3. Régler un agent</h3><p>Pour les ingénieurs : cinq cas d'essai, dont trois pièges, un barème, et une méthode pour mesurer dans une copie privée si un changement rend l'écrivain meilleur. Les réponses du kit obtiennent 28 sur 28.</p></div>
+</div>
+<h2>Un seul contrôle pour tous</h2>
+<p>Quelle que soit la façon dont il a été écrit, un module passe par le même vérificateur. Il lit le fichier avant de le lancer (seulement des imports déclarés, une fiche qui nomme sa source), le fait tourner, puis le compare avec et sans chacune de ses parties. Un module qui passe peut être déposé dans le dossier <code>modeles/</code> de l'Atelier, où il apparaît dans la fenêtre <em>Modèles des autres chercheurs</em>, en 1D, 2D et 3D.</p>
+<pre><code>python check_model.py my_model.py --compare</code></pre>
+<figure><img src="devkit_variations.png" alt="Gray-Scott avec et sans chacune de ses parties : ce que montre le vérificateur." style="max-width:100%;height:auto"><figcaption>Gray-Scott avec et sans chacune de ses parties : ce que montre le vérificateur.</figcaption></figure>
+<h2>Aussi dans le kit</h2>
+<ul><li>Les sept modèles de l'Atelier 1.22.0, écrits avec le kit, comme exemples.</li><li>Un outil de comparaison : plusieurs modèles depuis le même départ, avec les mêmes mesures, en 1D, 2D et 3D.</li><li>Des études scellées et à l'aveugle pour le modèle de chacun : planifier, sceller, lancer, mesurer depuis les enregistrements, ouvrir.</li><li>Un portage des modèles et du pas de l'Atelier pour du matériel rapide, qui rejoue exactement les mondes scellés publiés.</li></ul>
+<p class="note">Une bêta : partagée pour être corrigée, elle peut encore changer ; elle n'est pas archivée sur Zenodo. Les modèles sont nos écritures des équations publiées, pas le code de leurs auteurs, et aucun ne les a relues. Rien ici n'est déclaré vivant. Code MIT, textes et images CC BY 4.0.</p>
+<footer>Atelier primordial · Sébastien Rouxel, chercheur indépendant, France. Cette page n'a ni traceur ni cookie.</footer>
+</div>
+</main>
+<script>
+(function(){
+  var all=['en', 'fr', 'de', 'es', 'ja', 'zh'], full=['en', 'fr'];
+  function pick(){
+    var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+    if(all.indexOf(q)>=0) return q;
+    try{var s=localStorage.getItem('lang'); if(all.indexOf(s)>=0) return s;}catch(e){}
+    var n=(navigator.language||'en').slice(0,2).toLowerCase();
+    return all.indexOf(n)>=0?n:'en';
+  }
+  function set(l,keep){
+    if(full.indexOf(l)<0) l='en';
+    document.body.setAttribute('data-l',l); document.documentElement.lang=l;
+    var a=document.querySelectorAll('.langbar a');
+    for(var i=0;i<a.length;i++) a[i].setAttribute('aria-current', a[i].getAttribute('data-set')===l?'true':'false');
+    if(keep){try{localStorage.setItem('lang',l);}catch(e){}}
+  }
+  var first=pick(); set(first,false);
+  try{localStorage.getItem('lang')||0;}catch(e){}
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest?ev.target.closest('[data-set]'):null; if(!t) return;
+    ev.preventDefault(); var l=t.getAttribute('data-set'); set(l,true);
+    try{history.replaceState(null,'','?lang='+l+location.hash);}catch(e){}
+    window.scrollTo(0,0);
+  });
+})();
+</script>
+</body>
+</html>

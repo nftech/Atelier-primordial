@@ -1,0 +1,61 @@
+import sys, json, io, contextlib, pathlib, math
+import numpy as np
+sys.path[:0] = ['/kit/agent_writer', '/kit']
+import check_model as K
+import compare as C
+FILMS = {}
+
+
+def clean(x):
+    if isinstance(x, float) and not math.isfinite(x):
+        return None
+    if isinstance(x, dict):
+        return {str(k): clean(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [clean(v) for v in x]
+    if isinstance(x, (np.floating, np.integer)):
+        return clean(x.item())
+    return x
+
+
+def go(size, steps, compare):
+    np.seterr(all='ignore')
+    FILMS.clear()
+    path = '/kit/agent_writer/model_under_test.py'
+    rep = K.Report(quiet=True)
+    got = K.read(path, rep)
+    out = dict(ran=False, table=[], films=[], card=None)
+    if got is not None and not rep.failed:
+        card, name = got
+        out['card'] = card
+        ok = False
+        try:
+            mod = K.load(path)
+            cls = getattr(mod, name)
+            if not (isinstance(cls, type) and issubclass(cls, C.Model)):
+                rep.add('B1', False, f'{name} does not inherit from compare.Model')
+            else:
+                ok = K.run_checks(mod, card, cls, rep, size, steps) and not rep.failed
+        except Exception as e:
+            rep.add('B1', False, f'{type(e).__name__}: {e}')
+        if ok:
+            with contextlib.redirect_stdout(io.StringIO()):
+                out['table'] = K.variations(cls, card, size, steps, 1, compare, pathlib.Path('/tmp/report'))
+            z = np.load('/tmp/report/films_seed1.npz')
+            for k in z.files:
+                f = z[k].astype(float)
+                if f.ndim == 4:
+                    f = f.sum(axis=1)
+                if f.ndim == 2:
+                    f = f[None]
+                f = np.nan_to_num(f, nan=0.0, posinf=0.0, neginf=0.0)
+                lo, hi = float(f.min()), float(f.max())
+                FILMS[k] = ((f - lo) / ((hi - lo) or 1.0) * 255).astype(np.uint8)
+                out['films'].append(dict(key=k, shape=list(FILMS[k].shape)))
+            out['ran'] = True
+    out['lines'] = rep.lines
+    return json.dumps(clean(out))
+
+
+def film(k):
+    return FILMS[k].tobytes()
