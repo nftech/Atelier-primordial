@@ -200,5 +200,6 @@ $('back').onclick = e => { e.preventDefault(); choose(cur); };
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { tab = b.dataset.t; document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); showPane(); });
 W.postMessage({ type: 'init', files: CONFIG.files });
 </script>
+<script data-goatcounter="https://nftech.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
