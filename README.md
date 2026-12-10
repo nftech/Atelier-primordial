@@ -2,6 +2,8 @@
 
 # Atelier primordial 1.22.0: the lab and the open kit in one
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046241.svg)](https://doi.org/10.5281/zenodo.25046241)
+
 *Français plus bas.*
 
 **To start:** on Windows, double-click `Atelier primordial.cmd`; on macOS and Linux, run `./atelier-primordial.sh`. Either one opens the launcher, and everything else opens from there. The first time, it prepares Python and its libraries in a `.venv` folder inside the kit (a few minutes). The manual: `docs/MANUAL_EN.pdf`.
