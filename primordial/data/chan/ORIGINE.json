@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/Chakazul/Lenia (Python/animals.json, Python/animals3D.json)",
+  "commit": "adfc542939266de7f4bb7ebb552e8499701ee107",
+  "date_du_commit": "2022-03-16",
+  "auteur": "Bert Wang-Chak Chan",
+  "licence": "MIT (LICENSE.md, copie jointe)",
+  "sha256": {
+    "animals.json": "09cf0a831c1ef8a73ebfaa9126257fbe076108362b706a98d88650ca9848d206",
+    "animals3D.json": "e678520127af498c28f06398f7ff922cb39fb5f3688fe01e35c97588322cfe72"
+  },
+  "regle": "Copies non modifiées. Motifs authentiques, à ne pas confondre avec les graines synthétiques de l'atelier."
+}

@@ -1,0 +1,4 @@
+Moraome viridula · substrat : nu · milieu : pauvre · 60.0 °C (333.15 K)
+pas 126 · tout conservé à 1e-14 près, en comptant le bain (+5352.787 de chaleur), la pipette (+0.000 de matière), la lumière entrée (0.000) et la chaleur sortie (0.000)
+se défait · 37 corps · 2616 cases (16 % du départ)
+Moraome viridula 45 %, prof. 0.84 · Riloara indigescens 11 %, hors du corps · Ithome chlorans 42 %, prof. 0.95 · Ithaara flavoides 3 %, hors du corps (chaque partenaire compte avec ses mutantes)

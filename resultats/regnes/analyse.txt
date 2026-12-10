@@ -1,0 +1,14 @@
+18 mondes
+R1 matière vivante, avec plantes − sans : moyenne +0.0025, 8 sur 18 positifs, p = 0.8767
+R2 nourriture libre, avec champignons − sans : moyenne -0.0326, 6 sur 18 positifs, p = 0.01268
+
+Description (moyennes sur les mondes) :
+ensemble                        matiere_vi nourriture    chaleur lumiere_en      corps  divisions   durables    fusions regles_plu   planeurs
+plante                               0.830      0.120      0.020      0.802      2.722      2.556      0.778     16.111      8.333      0.000
+champignon                           0.869      0.076      0.024      0.811      2.667      2.167      1.056     14.111     10.389      0.000
+mangeur                              0.830      0.108      0.030      0.810      2.500      2.389      1.056     15.500     10.889      0.000
+plante + champignon                  0.875      0.075      0.019      0.817      2.444      1.944      0.611     15.833      9.889      0.000
+plante + mangeur                     0.872      0.078      0.019      0.815      2.500      2.611      0.944     17.111      9.056      0.000
+champignon + mangeur                 0.886      0.057      0.025      0.803      2.500      2.056      0.889     16.556     10.056      0.000
+plante + champignon + mangeur        0.880      0.069      0.020      0.815      2.444      2.611      1.556     14.722     10.444      0.000
+écart de conservation max 1.4621513025181959e-13

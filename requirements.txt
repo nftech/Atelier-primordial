@@ -1,0 +1,7 @@
+# Atelier primordial 1.22.0: the lab and the open kit in one
+numpy>=2.5.5
+PySide6_Essentials>=6.12.1
+# numpy 2.5.5 needs Python 3.12 or later. Study 6 was run with these versions.
+# PySide6_Addons (QtMultimedia, the mp4 films): added once by Atelier primordial.cmd (outils/verifier.py --film), apart, so a
+# failed download never stops the lab; without it the films keep their pictures.
+# Optional: scipy>=1.11 (faster; NOT for the sealed studies, whose fingerprints need NumPy's Fourier transform), psutil>=5.9.

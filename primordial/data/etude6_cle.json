@@ -1,0 +1,439 @@
+{
+ "format": "etude6-cle/1",
+ "taille": 40,
+ "pas": 800,
+ "cle": {
+  "X00": {
+   "physique": 7,
+   "graine": 1826278665,
+   "depart": 14,
+   "bras": "T"
+  },
+  "X01": {
+   "physique": 8,
+   "graine": 2003235062,
+   "depart": 17,
+   "bras": "M"
+  },
+  "X02": {
+   "physique": 0,
+   "graine": 1880557612,
+   "depart": 1,
+   "bras": "C"
+  },
+  "X03": {
+   "physique": 3,
+   "graine": 572318806,
+   "depart": 7,
+   "bras": "C"
+  },
+  "X04": {
+   "physique": 4,
+   "graine": 17181849,
+   "depart": 8,
+   "bras": "T"
+  },
+  "X05": {
+   "physique": 8,
+   "graine": 2003235062,
+   "depart": 17,
+   "bras": "S"
+  },
+  "X06": {
+   "physique": 0,
+   "graine": 740552717,
+   "depart": 0,
+   "bras": "T"
+  },
+  "X07": {
+   "physique": 8,
+   "graine": 2096073437,
+   "depart": 16,
+   "bras": "C"
+  },
+  "X08": {
+   "physique": 0,
+   "graine": 740552717,
+   "depart": 0,
+   "bras": "S"
+  },
+  "X09": {
+   "physique": 6,
+   "graine": 900118144,
+   "depart": 13,
+   "bras": "C"
+  },
+  "X10": {
+   "physique": 0,
+   "graine": 740552717,
+   "depart": 0,
+   "bras": "M"
+  },
+  "X11": {
+   "physique": 7,
+   "graine": 1093766982,
+   "depart": 15,
+   "bras": "S"
+  },
+  "X12": {
+   "physique": 2,
+   "graine": 758495767,
+   "depart": 5,
+   "bras": "T"
+  },
+  "X13": {
+   "physique": 7,
+   "graine": 1093766982,
+   "depart": 15,
+   "bras": "T"
+  },
+  "X14": {
+   "physique": 5,
+   "graine": 844159307,
+   "depart": 11,
+   "bras": "S"
+  },
+  "X15": {
+   "physique": 0,
+   "graine": 1880557612,
+   "depart": 1,
+   "bras": "S"
+  },
+  "X16": {
+   "physique": 4,
+   "graine": 991961570,
+   "depart": 9,
+   "bras": "T"
+  },
+  "X17": {
+   "physique": 2,
+   "graine": 758495767,
+   "depart": 5,
+   "bras": "M"
+  },
+  "X18": {
+   "physique": 2,
+   "graine": 758495767,
+   "depart": 5,
+   "bras": "S"
+  },
+  "X19": {
+   "physique": 1,
+   "graine": 586887234,
+   "depart": 2,
+   "bras": "M"
+  },
+  "X20": {
+   "physique": 6,
+   "graine": 119095990,
+   "depart": 12,
+   "bras": "S"
+  },
+  "X21": {
+   "physique": 2,
+   "graine": 1235096751,
+   "depart": 4,
+   "bras": "C"
+  },
+  "X22": {
+   "physique": 2,
+   "graine": 758495767,
+   "depart": 5,
+   "bras": "C"
+  },
+  "X23": {
+   "physique": 3,
+   "graine": 1361334090,
+   "depart": 6,
+   "bras": "C"
+  },
+  "X24": {
+   "physique": 1,
+   "graine": 586887234,
+   "depart": 2,
+   "bras": "S"
+  },
+  "X25": {
+   "physique": 6,
+   "graine": 900118144,
+   "depart": 13,
+   "bras": "T"
+  },
+  "X26": {
+   "physique": 8,
+   "graine": 2096073437,
+   "depart": 16,
+   "bras": "S"
+  },
+  "X27": {
+   "physique": 8,
+   "graine": 2003235062,
+   "depart": 17,
+   "bras": "C"
+  },
+  "X28": {
+   "physique": 5,
+   "graine": 1961392017,
+   "depart": 10,
+   "bras": "S"
+  },
+  "X29": {
+   "physique": 5,
+   "graine": 1961392017,
+   "depart": 10,
+   "bras": "T"
+  },
+  "X30": {
+   "physique": 6,
+   "graine": 900118144,
+   "depart": 13,
+   "bras": "M"
+  },
+  "X31": {
+   "physique": 4,
+   "graine": 17181849,
+   "depart": 8,
+   "bras": "M"
+  },
+  "X32": {
+   "physique": 4,
+   "graine": 991961570,
+   "depart": 9,
+   "bras": "C"
+  },
+  "X33": {
+   "physique": 5,
+   "graine": 844159307,
+   "depart": 11,
+   "bras": "M"
+  },
+  "X34": {
+   "physique": 4,
+   "graine": 17181849,
+   "depart": 8,
+   "bras": "C"
+  },
+  "X35": {
+   "physique": 3,
+   "graine": 572318806,
+   "depart": 7,
+   "bras": "S"
+  },
+  "X36": {
+   "physique": 3,
+   "graine": 1361334090,
+   "depart": 6,
+   "bras": "S"
+  },
+  "X37": {
+   "physique": 8,
+   "graine": 2096073437,
+   "depart": 16,
+   "bras": "M"
+  },
+  "X38": {
+   "physique": 6,
+   "graine": 119095990,
+   "depart": 12,
+   "bras": "T"
+  },
+  "X39": {
+   "physique": 3,
+   "graine": 572318806,
+   "depart": 7,
+   "bras": "M"
+  },
+  "X40": {
+   "physique": 3,
+   "graine": 1361334090,
+   "depart": 6,
+   "bras": "M"
+  },
+  "X41": {
+   "physique": 0,
+   "graine": 1880557612,
+   "depart": 1,
+   "bras": "T"
+  },
+  "X42": {
+   "physique": 6,
+   "graine": 119095990,
+   "depart": 12,
+   "bras": "C"
+  },
+  "X43": {
+   "physique": 1,
+   "graine": 1177856478,
+   "depart": 3,
+   "bras": "S"
+  },
+  "X44": {
+   "physique": 0,
+   "graine": 1880557612,
+   "depart": 1,
+   "bras": "M"
+  },
+  "X45": {
+   "physique": 7,
+   "graine": 1093766982,
+   "depart": 15,
+   "bras": "C"
+  },
+  "X46": {
+   "physique": 4,
+   "graine": 991961570,
+   "depart": 9,
+   "bras": "S"
+  },
+  "X47": {
+   "physique": 1,
+   "graine": 1177856478,
+   "depart": 3,
+   "bras": "T"
+  },
+  "X48": {
+   "physique": 2,
+   "graine": 1235096751,
+   "depart": 4,
+   "bras": "T"
+  },
+  "X49": {
+   "physique": 4,
+   "graine": 991961570,
+   "depart": 9,
+   "bras": "M"
+  },
+  "X50": {
+   "physique": 7,
+   "graine": 1826278665,
+   "depart": 14,
+   "bras": "S"
+  },
+  "X51": {
+   "physique": 3,
+   "graine": 1361334090,
+   "depart": 6,
+   "bras": "T"
+  },
+  "X52": {
+   "physique": 0,
+   "graine": 740552717,
+   "depart": 0,
+   "bras": "C"
+  },
+  "X53": {
+   "physique": 7,
+   "graine": 1826278665,
+   "depart": 14,
+   "bras": "M"
+  },
+  "X54": {
+   "physique": 1,
+   "graine": 586887234,
+   "depart": 2,
+   "bras": "C"
+  },
+  "X55": {
+   "physique": 5,
+   "graine": 844159307,
+   "depart": 11,
+   "bras": "T"
+  },
+  "X56": {
+   "physique": 5,
+   "graine": 1961392017,
+   "depart": 10,
+   "bras": "C"
+  },
+  "X57": {
+   "physique": 8,
+   "graine": 2003235062,
+   "depart": 17,
+   "bras": "T"
+  },
+  "X58": {
+   "physique": 2,
+   "graine": 1235096751,
+   "depart": 4,
+   "bras": "S"
+  },
+  "X59": {
+   "physique": 7,
+   "graine": 1093766982,
+   "depart": 15,
+   "bras": "M"
+  },
+  "X60": {
+   "physique": 2,
+   "graine": 1235096751,
+   "depart": 4,
+   "bras": "M"
+  },
+  "X61": {
+   "physique": 3,
+   "graine": 572318806,
+   "depart": 7,
+   "bras": "T"
+  },
+  "X62": {
+   "physique": 4,
+   "graine": 17181849,
+   "depart": 8,
+   "bras": "S"
+  },
+  "X63": {
+   "physique": 6,
+   "graine": 119095990,
+   "depart": 12,
+   "bras": "M"
+  },
+  "X64": {
+   "physique": 1,
+   "graine": 1177856478,
+   "depart": 3,
+   "bras": "C"
+  },
+  "X65": {
+   "physique": 1,
+   "graine": 586887234,
+   "depart": 2,
+   "bras": "T"
+  },
+  "X66": {
+   "physique": 1,
+   "graine": 1177856478,
+   "depart": 3,
+   "bras": "M"
+  },
+  "X67": {
+   "physique": 7,
+   "graine": 1826278665,
+   "depart": 14,
+   "bras": "C"
+  },
+  "X68": {
+   "physique": 8,
+   "graine": 2096073437,
+   "depart": 16,
+   "bras": "T"
+  },
+  "X69": {
+   "physique": 6,
+   "graine": 900118144,
+   "depart": 13,
+   "bras": "S"
+  },
+  "X70": {
+   "physique": 5,
+   "graine": 844159307,
+   "depart": 11,
+   "bras": "C"
+  },
+  "X71": {
+   "physique": 5,
+   "graine": 1961392017,
+   "depart": 10,
+   "bras": "M"
+  }
+ }
+}

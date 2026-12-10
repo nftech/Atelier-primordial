@@ -1,0 +1,13 @@
+{
+ "tag": "ko-x-chan-native",
+ "name": "한국어 (Chan 용어, 원어민)",
+ "language": "ko",
+ "method": "chan-native",
+ "notes": "OPEN, no text yet: for native speakers, using the terms of Bert Chan's AI & ALife Glossary (langs/glossaire.json). Missing texts fall back along the parents.",
+ "parents": [
+  "en"
+ ],
+ "authors": [],
+ "licence": "CC BY 4.0",
+ "visibility": "public"
+}

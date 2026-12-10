@@ -1,0 +1,21 @@
+{
+ "format": "primordial-replication/1",
+ "lignes": [
+  {
+   "candidat": "candidat_essaim",
+   "nom": "Scénario : candidat planeur (variation d'Essaim)",
+   "graine": 11,
+   "corps": [],
+   "compte": false,
+   "secondes": 113
+  },
+  {
+   "candidat": "candidat_essaim",
+   "nom": "Scénario : candidat planeur (variation d'Essaim)",
+   "graine": 12,
+   "corps": [],
+   "compte": false,
+   "secondes": 115
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "tag": "zh-Hans-x-auto",
+ "name": "简体中文 (auto)",
+ "language": "zh-Hans",
+ "method": "auto",
+ "notes": "Translated with AI for kit 1.21.0 (the kit's texts only); not checked by a native speaker. Missing texts fall back to English.",
+ "parents": [
+  "en"
+ ],
+ "authors": [
+  "Claude (Anthropic)"
+ ],
+ "licence": "CC BY 4.0",
+ "visibility": "public"
+}

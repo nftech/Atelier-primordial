@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier primordial · words and translations</title>
+<meta name="description" content="Every text of the Atelier primordial interface by its ID, in every language variant. Propose a better wording; once approved it is committed to the repository.">
+<style>
+:root{--bg:#0b0d14;--panel:#12151f;--ink:#e9ecf4;--soft:#a3abbe;--line:#252a3a;--teal:#4fd1c0;--amber:#f2b441;--coral:#ef7a63}
+@media (prefers-color-scheme:light){:root{--bg:#f7f7f4;--panel:#fff;--ink:#1b1e27;--soft:#565d70;--line:#dcdfe6;--teal:#0f7f72;--amber:#9a6400;--coral:#b8432c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:64rem;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.15;margin:1rem 0 .4rem;text-wrap:balance}
+h2{font-size:1.25rem;margin:2rem 0 .6rem}
+a{color:var(--teal)}
+p{max-width:70ch}
+.soft{color:var(--soft)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.95rem;margin:.6rem 0}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem;position:sticky;top:0;z-index:2}
+label{font-size:.85rem;color:var(--soft);display:flex;flex-direction:column;gap:.2rem}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.45rem .55rem}
+input[type=search]{min-width:16rem}
+textarea{width:100%;min-height:4.5rem}
+button,.btn{font:inherit;font-weight:600;background:var(--teal);color:var(--bg);border:0;border-radius:8px;padding:.45rem .8rem;cursor:pointer;text-decoration:none;display:inline-block}
+button.ghost,.btn.ghost{background:none;color:var(--teal);border:1px solid var(--teal)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.count{font-size:.9rem;color:var(--soft);margin:.6rem 0}
+.row{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;margin:.6rem 0;scroll-margin-top:7rem}
+.row.open{border-color:var(--teal)}
+.id{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--amber);word-break:break-all}
+.where{font-size:.8rem;color:var(--soft)}
+.grid{display:grid;grid-template-columns:7.5rem 1fr;gap:.25rem .8rem;margin:.5rem 0}
+.grid>span:not(.k){white-space:pre-wrap}
+.k{font-size:.8rem;color:var(--soft)}
+.from{font-size:.75rem;color:var(--coral);margin-left:.4rem}
+.miss{color:var(--soft);font-style:italic}
+.terms{display:flex;flex-direction:column;gap:.4rem;margin:.5rem 0}
+.term{border-left:3px solid var(--teal);padding:.2rem .6rem;font-size:.92rem}
+.term b{color:var(--teal)}
+.chan{color:var(--amber)}
+.form{display:none;margin-top:.6rem;border-top:1px solid var(--line);padding-top:.6rem}
+.row.open .form{display:block}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.pill{font-size:.75rem;border:1px solid var(--line);border-radius:99px;padding:0 .5rem;color:var(--soft)}
+#paste{width:100%;min-height:3rem;font-size:.85rem}
+.err{color:var(--coral);font-size:.85rem;min-height:1.2em}
+footer{margin-top:3rem;color:var(--soft);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="index.html">← Atelier primordial</a><a href="#how">How it works</a><a href="#variant">New variant</a><a href="#glossary">The words</a></nav>
+<h1>Words and translations</h1>
+<p class="lead soft">Every text of the Atelier primordial's interface, by its ID, in every language variant. Find a text, read the definitions offered for its words, and propose a better wording. A maintainer approves it, and it is committed to the repository.</p>
+
+<div class="bar" role="search">
+  <label for="variant-pick">Language variant<select id="variant-pick"></select></label>
+  <label for="q">Find an ID or a text<input id="q" type="search" placeholder="lab.window.lancer_le_plan, Run the plan…"></label>
+  <label for="show">Show<select id="show"><option value="all">all texts</option><option value="missing">missing in this variant</option><option value="lab">the lab</option><option value="kit">the kit</option></select></label>
+</div>
+
+<h2 id="paste-h">Pasted from the app</h2>
+<p class="soft">In the app, click on any text, press Ctrl+C, and paste here: the page finds its ID. (Ctrl+Shift+C copies the ID alone.)</p>
+<textarea id="paste" aria-labelledby="paste-h" placeholder='{"atelier_copy": 1, "id": "…"}'></textarea>
+<div class="err" id="paste-err" role="status"></div>
+
+<div class="count" id="count" role="status"></div>
+<div id="list"></div>
+
+<h2 id="how">How it works</h2>
+<p><b>IDs.</b> Each text has an ID written in the code, such as <span class="id">lab.window.lancer_le_plan</span>, with its source text beside it. The file and the function that show it are given with it.</p>
+<p><b>Variants.</b> A variant is a language and a way of making it: <span class="id">ko-x-auto</span> (translated by a machine or an AI, not checked), <span class="id">ko-x-native</span> (written or checked by native speakers), <span class="id">ja-x-chan-native</span> (native, with the terms of Bert Chan's AI &amp; ALife Glossary). A missing text falls back along the variant's parents, then English, then the source. Nothing is ever blank.</p>
+<p><b>Proposing.</b> "Propose" opens a GitHub issue already filled in, with your text, the definition you followed and your reason. You need a GitHub account. When a maintainer adds the label <span class="id">approved</span>, a workflow commits the change to <span class="id">langs/&lt;variant&gt;/strings.json</span>, with the issue number in the commit. People who use git can also edit the file directly and open a pull request.</p>
+<p><b>Private variants.</b> A variant, or a model's code, can live in your own repository, public or private: start one from the template, clone it into <span class="id">Documents/Atelier primordial/langues/</span>, and the app lists it in its Language menu. A private variant with the same tag wins over the public one on your computer.</p>
+<p class="actions"><a class="btn ghost" id="tpl" href="#">Make your own variant (template)</a><a class="btn ghost" id="repo" href="#">The repository</a></p>
+
+<h2 id="variant">Propose a new variant</h2>
+<div class="row open"><div class="form" style="display:block">
+  <div class="grid">
+    <label for="nv-lang" class="k">Language</label><input id="nv-lang" placeholder="ko, pt-BR, wo, oc…">
+    <label for="nv-method" class="k">Made how</label><select id="nv-method"><option value="native">native: written or checked by native speakers</option><option value="auto">auto: machine or AI, not checked</option><option value="chan-native">chan-native: native, with Chan's terms</option></select>
+    <label for="nv-name" class="k">Name in the menu</label><input id="nv-name" placeholder="한국어 (원어민)">
+    <label for="nv-parent" class="k">Falls back to</label><select id="nv-parent"></select>
+    <label for="nv-why" class="k">Who and why</label><textarea id="nv-why" placeholder="Who will write it, for whom (a dialect, a region, a school)…"></textarea>
+  </div>
+  <div class="err" id="nv-err" role="status"></div>
+  <button id="nv-go">Propose this variant</button> <span class="soft" id="nv-tag"></span>
+</div></div>
+
+<h2 id="glossary">The words</h2>
+<p class="soft">The project's own words and definitions. Where one exists, the matching term of Bert Wang-Chak Chan's <a id="chan-link" href="#">AI &amp; ALife Glossary</a> is given in Chinese, Japanese and Korean, as a reference; no endorsement is implied, and his definitions stay on his glossary.</p>
+<div id="words"></div>
+
+<footer>Atelier primordial · Sébastien Rouxel · texts CC BY 4.0, code MIT · nothing here is declared alive · data of this page built <span id="built"></span></footer>
+</main>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const REPO = D.project.repo, BRANCH = D.project.branch || 'main';
+const GH = 'https://github.com/' + REPO;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tags = Object.keys(D.variants).sort((a, b) => (!['en','fr'].includes(a)) - (!['en','fr'].includes(b)) || a.localeCompare(b));
+const base = t => t.split('-x-')[0];
+
+function chain(tag) {
+  const out = [], todo = [tag];
+  while (todo.length) { const t = todo.shift(); if (t && !out.includes(t)) { out.push(t); todo.push(...((D.variants[t] || {}).meta?.parents || [])); } }
+  for (const t of [base(tag), 'en']) if (!out.includes(t)) out.push(t);
+  return out;
+}
+function shown(tag, id) {
+  for (const t of chain(tag)) { const s = D.variants[t]?.strings?.[id]; if (s) return [s, t]; }
+  return [D.ids[id].source, 'source'];
+}
+function termsIn(id) {
+  const txt = ((D.variants.en?.strings?.[id] || '') + ' ' + D.ids[id].source).toLowerCase();
+  return D.glossary.terms.filter(w => [w.en, w.fr].some(x => new RegExp('(^|[^a-zà-ÿ])' + x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(s|es)?([^a-zà-ÿ]|$)').test(txt)));
+}
+function chanFor(w, tag) {
+  if (!w.chan) return '';
+  const lang = base(tag), keys = lang === 'ko' ? ['ko', 'ko-Hanja'] : lang.startsWith('zh-Hant') ? ['zh-Hant'] : lang.startsWith('zh') ? ['zh-Hans'] : lang === 'ja' ? ['ja'] : [];
+  const vals = keys.map(k => w.chan[k]).filter(Boolean);
+  return `<div class="chan">Chan: ${esc(w.chan.term)}${vals.length ? ' → ' + esc(vals.join(' · ')) : ''} <span class="soft">(${esc(w.chan.closeness)})</span></div>`;
+}
+
+function issueURL(title, block, extra) {
+  const body = `${extra}\n\n\`\`\`atelier-proposition\n${JSON.stringify(block, null, 1)}\n\`\`\`\n\nProposed from the words page. A maintainer approves by adding the label \`approved\`.`;
+  return `${GH}/issues/new?labels=proposition&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+
+function render() {
+  const tag = $('variant-pick').value, q = $('q').value.trim().toLowerCase(), show = $('show').value;
+  const out = [];
+  let n = 0;
+  for (const id of Object.keys(D.ids)) {
+    const e = D.ids[id];
+    if (show === 'lab' && e.kind !== 'lab' || show === 'kit' && e.kind !== 'kit') continue;
+    const own = D.variants[tag]?.strings?.[id];
+    if (show === 'missing' && own) continue;
+    const [txt, from] = shown(tag, id), en = D.variants.en?.strings?.[id] || '';
+    if (q && !(id.toLowerCase().includes(q) || e.source.toLowerCase().includes(q) || en.toLowerCase().includes(q) || txt.toLowerCase().includes(q))) continue;
+    n++;
+    if (out.length < 200) out.push(rowHTML(id, e, tag, txt, from, en, own));
+  }
+  $('count').textContent = `${n} texts` + (n > 200 ? ' · the first 200 are shown: search to narrow' : '');
+  $('list').innerHTML = out.join('');
+}
+
+function rowHTML(id, e, tag, txt, from, en, own) {
+  const terms = termsIn(id);
+  return `<div class="row" id="${esc(id)}">
+    <div><span class="id">${esc(id)}</span> <span class="pill">${esc(e.kind)}</span> <button class="ghost" data-copy="${esc(id)}" aria-label="Copy the ID ${esc(id)}">Copy ID</button></div>
+    <div class="where">${esc(e.module)}${e.function ? ' · ' + esc(e.function) : ''}</div>
+    <div class="grid">
+      <span class="k">Source (${esc(e.source_lang)})</span><span>${esc(e.source)}</span>
+      ${e.source_lang !== 'en' ? `<span class="k">English</span><span>${en ? esc(en) : '<span class="miss">missing</span>'}</span>` : ''}
+      <span class="k">${esc(tag)}</span><span>${own ? esc(own) : `<span class="miss">${esc(txt)}</span><span class="from">shown from ${esc(from)}</span>`}</span>
+    </div>
+    ${terms.length ? `<div class="terms">${terms.map(w => `<div class="term"><b>${esc(w.en)}</b> · ${esc(w.fr)} — ${esc(w.definition)}${chanFor(w, tag)}</div>`).join('')}</div>` : ''}
+    <div class="actions"><button data-open="${esc(id)}">Propose a wording</button></div>
+    <div class="form">
+      <label for="p-${esc(id)}">Your text in ${esc(tag)}</label>
+      <textarea id="p-${esc(id)}">${esc(own || '')}</textarea>
+      ${terms.length ? `<label for="d-${esc(id)}">Definition followed<select id="d-${esc(id)}"><option value="">—</option>${terms.map(w => `<option>${esc(w.en)}${w.chan ? ' (Chan: ' + esc(w.chan.term) + ')' : ''}</option>`).join('')}</select></label>` : ''}
+      <label for="r-${esc(id)}">Why (a wrong word, a dialect, a clearer phrase)<input id="r-${esc(id)}"></label>
+      <div class="err" id="e-${esc(id)}" role="status"></div>
+      <div class="actions"><button data-propose="${esc(id)}">Propose on GitHub</button>
+      <a class="btn ghost" href="${GH}/edit/${BRANCH}/langs/${encodeURIComponent(tag)}/strings.json" target="_blank" rel="noopener">Edit the file (git users)</a></div>
+    </div></div>`;
+}
+
+function openRow(id, scroll = true) {
+  let el = document.getElementById(id);
+  if (!el && D.ids[id]) { $('q').value = id; render(); el = document.getElementById(id); scroll = true; }
+  if (!el) return;
+  el.classList.add('open');
+  if (scroll) el.scrollIntoView({block: 'center'});
+}
+
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  if (b.dataset.copy) { navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = b.dataset.copy; }); }
+  if (b.dataset.open) { document.getElementById(b.dataset.open).classList.toggle('open'); history.replaceState(null, '', '#' + b.dataset.open); }
+  if (b.dataset.propose) {
+    const id = b.dataset.propose, tag = $('variant-pick').value;
+    const text = document.getElementById('p-' + id).value.trim(), why = document.getElementById('r-' + id).value.trim();
+    const def = document.getElementById('d-' + id)?.value || '';
+    if (!text) { document.getElementById('e-' + id).textContent = 'Write the text first.'; return; }
+    document.getElementById('e-' + id).textContent = '';
+    const block = {variant: tag, id, text, was: shown(tag, id)[0], source: D.ids[id].source, definition: def || null, reason: why || null};
+    window.open(issueURL(`[${tag}] ${id}`, block, `Proposed wording for \`${id}\` in \`${tag}\`.`), '_blank', 'noopener');
+  }
+});
+
+$('paste').addEventListener('input', () => {
+  const s = $('paste').value.trim();
+  if (!s) { $('paste-err').textContent = ''; return; }
+  let id = null;
+  try { const d = JSON.parse(s); id = d.id || (d.ids || [])[0]; } catch (e) { id = /^[a-z]+\.[\w.]+$/.test(s) ? s : null; }
+  if (!id || !D.ids[id]) { $('paste-err').textContent = id ? `The ID ${id} is not in this page's catalogue (built ${D.built}).` : 'No ID found in what was pasted.'; return; }
+  $('paste-err').textContent = '';
+  $('q').value = ''; $('show').value = 'all'; render(); history.replaceState(null, '', '#' + id); openRow(id);
+});
+
+$('nv-go').addEventListener('click', () => {
+  const lang = $('nv-lang').value.trim(), method = $('nv-method').value;
+  if (!/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(lang)) { $('nv-err').textContent = 'Write a language code: ko, pt-BR, zh-Hant, oc…'; return; }
+  const tag = `${lang}-x-${method}`;
+  if (D.variants[tag]) { $('nv-err').textContent = `${tag} already exists: choose it above and propose texts.`; return; }
+  $('nv-err').textContent = '';
+  const block = {new_variant: {tag, language: lang, method, name: $('nv-name').value.trim() || tag, parents: [$('nv-parent').value]}, reason: $('nv-why').value.trim() || null};
+  window.open(issueURL(`[new variant] ${tag}`, block, `Proposed new variant \`${tag}\`.`), '_blank', 'noopener');
+});
+$('nv-lang').addEventListener('input', () => { $('nv-tag').textContent = $('nv-lang').value ? `tag: ${$('nv-lang').value.trim()}-x-${$('nv-method').value}` : ''; });
+$('nv-method').addEventListener('change', () => $('nv-lang').dispatchEvent(new Event('input')));
+
+for (const t of tags) {
+  const m = D.variants[t].meta, filled = Object.keys(D.variants[t].strings).length;
+  $('variant-pick').insertAdjacentHTML('beforeend', `<option value="${esc(t)}">${esc(m.name || t)} · ${esc(t)} · ${filled}/${Object.keys(D.ids).length}</option>`);
+  $('nv-parent').insertAdjacentHTML('beforeend', `<option value="${esc(t)}">${esc(t)}</option>`);
+}
+$('variant-pick').value = tags.includes('fr') ? 'fr' : tags[0];
+$('nv-parent').value = 'en';
+$('variant-pick').addEventListener('change', render);
+$('q').addEventListener('input', render);
+$('show').addEventListener('change', render);
+$('tpl').href = GH + '/tree/' + BRANCH + '/modeles_langue';
+$('repo').href = GH;
+$('chan-link').href = D.glossary.chan_link;
+$('built').textContent = D.built;
+$('words').innerHTML = D.glossary.terms.map(w => `<div class="term"><b>${esc(w.en)}</b> · ${esc(w.fr)} — ${esc(w.definition)}${w.chan ? `<div class="chan">Chan: ${esc(w.chan.term)} → ${esc([w.chan['zh-Hans'], w.chan['zh-Hant'], w.chan.ja, w.chan.ko].filter(Boolean).join(' · '))} <span class="soft">(${esc(w.chan.closeness)})</span></div>` : ''}</div>`).join('');
+window.addEventListener('hashchange', () => openRow(decodeURIComponent(location.hash.slice(1))));
+render();
+if (location.hash.length > 1) openRow(decodeURIComponent(location.hash.slice(1)));
+</script>
+</body>
+</html>

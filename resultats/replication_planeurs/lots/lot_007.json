@@ -1,0 +1,21 @@
+{
+ "format": "primordial-replication/1",
+ "lignes": [
+  {
+   "candidat": "candidat_lagune",
+   "nom": "Scénario : candidat planeur (variation de Lagune)",
+   "graine": 9,
+   "corps": [],
+   "compte": false,
+   "secondes": 116
+  },
+  {
+   "candidat": "candidat_lagune",
+   "nom": "Scénario : candidat planeur (variation de Lagune)",
+   "graine": 10,
+   "corps": [],
+   "compte": false,
+   "secondes": 117
+  }
+ ]
+}

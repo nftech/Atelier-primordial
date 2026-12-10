@@ -1,0 +1,17 @@
+name: Propose a wording
+description: Better words for one text of the interface. Easiest from the words page (wiki.html), which fills this in.
+labels: [proposition]
+body:
+  - type: markdown
+    attributes:
+      value: "The words page fills this in for you. By hand: keep the block below, with the variant, the ID and your text."
+  - type: textarea
+    id: block
+    attributes:
+      label: Proposal
+      value: |
+        ```atelier-proposition
+        {"variant": "ko-x-native", "id": "lab.window.lancer_le_plan", "text": "your text"}
+        ```
+    validations:
+      required: true

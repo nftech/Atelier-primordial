@@ -1,0 +1,104 @@
+{
+ "P1": {
+  "r20": {
+   "pas": 249,
+   "part_ordre": 1.0
+  },
+  "r60": {
+   "pas": 479,
+   "part_ordre": 0.902
+  },
+  "rimp": {
+   "pas": 99,
+   "part_ordre": 1.0
+  },
+  "tenue": true
+ },
+ "P2": {
+  "pente_avant_20C": 0.1779,
+  "pas_avant": 31,
+  "pente_apres_60C": -0.0755,
+  "pente_boite_20C": -0.0237,
+  "tenue": true
+ },
+ "P3": {
+  "debut": 542,
+  "n": 237,
+  "test_scelle": [
+   874.4779555987167,
+   118.5,
+   2417.202952549557,
+   false
+  ],
+  "bruit_rouge": {
+   "pic": 874.5,
+   "periode": 118.5,
+   "centile95": 4693.1,
+   "p": 0.56,
+   "a": 0.814
+  }
+ },
+ "P4": {
+  "n": 517,
+  "test_scelle": [
+   42.22995887864175,
+   34.46666666666667,
+   58.81070264109634,
+   false
+  ],
+  "bruit_rouge": {
+   "pic": 42.2,
+   "periode": 34.5,
+   "centile95": 229.6,
+   "p": 1.0,
+   "a": 0.76
+  }
+ },
+ "P5": {
+  "m_avec": {
+   "n": 126,
+   "test_scelle": [
+    110592.78452210153,
+    126.0,
+    111331.37544606613,
+    false
+   ],
+   "bruit_rouge": {
+    "pic": 110592.8,
+    "periode": 126.0,
+    "centile95": 109291.0,
+    "p": 0.046,
+    "a": 0.945
+   }
+  },
+  "m_sans": {
+   "n": 132,
+   "test_scelle": [
+    10132.783518908478,
+    26.4,
+    15572.95429113638,
+    false
+   ],
+   "bruit_rouge": {
+    "pic": 10132.8,
+    "periode": 26.4,
+    "centile95": 40333.1,
+    "p": 0.807,
+    "a": 0.855
+   }
+  }
+ },
+ "detecteur_boite_pas_644": {
+  "n": 256,
+  "k": 2,
+  "periode": 128.0,
+  "part_du_pic": 0.36,
+  "bruit_rouge_taille": {
+   "pic": 35605569.1,
+   "periode": 128.0,
+   "centile95": 21059659.1,
+   "p": 0.003,
+   "a": 0.766
+  }
+ }
+}

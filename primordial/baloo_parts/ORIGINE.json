@@ -1,0 +1,6 @@
+{
+  "source": "Baloo 8.17.0.0 « Relire et décider », baloo/matrice4d.py",
+  "sha256": "aa8d64c731940df87b0a22f5e618f1d007418d12b0a521923a8b652b06aab3b4",
+  "usage": "POLES et Measure pour les quatre mesures de pôle d'un point (observation seulement)",
+  "regle": "Copie non modifiée. Un test vérifie l'empreinte. Pour suivre Baloo, recopier le fichier et mettre l'empreinte à jour."
+}

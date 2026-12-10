@@ -1,0 +1,487 @@
+{
+ "format": "etude5-cle/1",
+ "taille": 40,
+ "pas": 800,
+ "cle": {
+  "S00": {
+   "physique": 1,
+   "graine": 852974375,
+   "A": true,
+   "B": false,
+   "paire": 3,
+   "crispr": true
+  },
+  "S01": {
+   "physique": 6,
+   "graine": 1311597988,
+   "A": false,
+   "B": true,
+   "paire": 14,
+   "crispr": false
+  },
+  "S02": {
+   "physique": 7,
+   "graine": 1327366575,
+   "A": false,
+   "B": true,
+   "paire": 21,
+   "crispr": true
+  },
+  "S03": {
+   "physique": 7,
+   "graine": 310081534,
+   "A": false,
+   "B": true,
+   "paire": 23,
+   "crispr": true
+  },
+  "S04": {
+   "physique": 0,
+   "graine": 686037816,
+   "A": true,
+   "B": false,
+   "paire": 1,
+   "crispr": true
+  },
+  "S05": {
+   "physique": 6,
+   "graine": 125283828,
+   "A": false,
+   "B": true,
+   "paire": 15,
+   "crispr": true
+  },
+  "S06": {
+   "physique": 7,
+   "graine": 436998680,
+   "A": false,
+   "B": true,
+   "paire": 20,
+   "crispr": false
+  },
+  "S07": {
+   "physique": 7,
+   "graine": 1557580347,
+   "A": true,
+   "B": true,
+   "paire": 19,
+   "crispr": true
+  },
+  "S08": {
+   "physique": 8,
+   "graine": 615091750,
+   "A": false,
+   "B": true,
+   "paire": 26,
+   "crispr": false
+  },
+  "S09": {
+   "physique": 2,
+   "graine": 955458376,
+   "A": true,
+   "B": false,
+   "paire": 5,
+   "crispr": false
+  },
+  "S10": {
+   "physique": 0,
+   "graine": 2124349486,
+   "A": true,
+   "B": false,
+   "paire": 0,
+   "crispr": false
+  },
+  "S11": {
+   "physique": 6,
+   "graine": 423579761,
+   "A": true,
+   "B": true,
+   "paire": 13,
+   "crispr": true
+  },
+  "S12": {
+   "physique": 6,
+   "graine": 1218494548,
+   "A": false,
+   "B": true,
+   "paire": 16,
+   "crispr": false
+  },
+  "S13": {
+   "physique": 8,
+   "graine": 871107475,
+   "A": false,
+   "B": true,
+   "paire": 28,
+   "crispr": false
+  },
+  "S14": {
+   "physique": 8,
+   "graine": 581793624,
+   "A": true,
+   "B": true,
+   "paire": 25,
+   "crispr": true
+  },
+  "S15": {
+   "physique": 3,
+   "graine": 581986664,
+   "A": true,
+   "B": false,
+   "paire": 7,
+   "crispr": true
+  },
+  "S16": {
+   "physique": 1,
+   "graine": 1803662375,
+   "A": true,
+   "B": false,
+   "paire": 2,
+   "crispr": true
+  },
+  "S17": {
+   "physique": 8,
+   "graine": 1662597555,
+   "A": true,
+   "B": true,
+   "paire": 24,
+   "crispr": false
+  },
+  "S18": {
+   "physique": 3,
+   "graine": 469458348,
+   "A": true,
+   "B": false,
+   "paire": 6,
+   "crispr": true
+  },
+  "S19": {
+   "physique": 5,
+   "graine": 729355727,
+   "A": true,
+   "B": false,
+   "paire": 10,
+   "crispr": false
+  },
+  "S20": {
+   "physique": 7,
+   "graine": 174395946,
+   "A": false,
+   "B": true,
+   "paire": 22,
+   "crispr": true
+  },
+  "S21": {
+   "physique": 8,
+   "graine": 1372054531,
+   "A": false,
+   "B": true,
+   "paire": 29,
+   "crispr": false
+  },
+  "S22": {
+   "physique": 6,
+   "graine": 125283828,
+   "A": false,
+   "B": true,
+   "paire": 15,
+   "crispr": false
+  },
+  "S23": {
+   "physique": 8,
+   "graine": 1274162963,
+   "A": false,
+   "B": true,
+   "paire": 27,
+   "crispr": true
+  },
+  "S24": {
+   "physique": 6,
+   "graine": 1254493030,
+   "A": false,
+   "B": true,
+   "paire": 17,
+   "crispr": false
+  },
+  "S25": {
+   "physique": 8,
+   "graine": 1372054531,
+   "A": false,
+   "B": true,
+   "paire": 29,
+   "crispr": true
+  },
+  "S26": {
+   "physique": 4,
+   "graine": 2072180586,
+   "A": true,
+   "B": false,
+   "paire": 9,
+   "crispr": true
+  },
+  "S27": {
+   "physique": 4,
+   "graine": 2072180586,
+   "A": true,
+   "B": false,
+   "paire": 9,
+   "crispr": false
+  },
+  "S28": {
+   "physique": 7,
+   "graine": 436998680,
+   "A": false,
+   "B": true,
+   "paire": 20,
+   "crispr": true
+  },
+  "S29": {
+   "physique": 7,
+   "graine": 1501887130,
+   "A": true,
+   "B": true,
+   "paire": 18,
+   "crispr": false
+  },
+  "S30": {
+   "physique": 1,
+   "graine": 852974375,
+   "A": true,
+   "B": false,
+   "paire": 3,
+   "crispr": false
+  },
+  "S31": {
+   "physique": 5,
+   "graine": 413083679,
+   "A": true,
+   "B": false,
+   "paire": 11,
+   "crispr": false
+  },
+  "S32": {
+   "physique": 4,
+   "graine": 375623393,
+   "A": true,
+   "B": false,
+   "paire": 8,
+   "crispr": false
+  },
+  "S33": {
+   "physique": 8,
+   "graine": 615091750,
+   "A": false,
+   "B": true,
+   "paire": 26,
+   "crispr": true
+  },
+  "S34": {
+   "physique": 6,
+   "graine": 554043156,
+   "A": true,
+   "B": true,
+   "paire": 12,
+   "crispr": true
+  },
+  "S35": {
+   "physique": 6,
+   "graine": 1254493030,
+   "A": false,
+   "B": true,
+   "paire": 17,
+   "crispr": true
+  },
+  "S36": {
+   "physique": 3,
+   "graine": 581986664,
+   "A": true,
+   "B": false,
+   "paire": 7,
+   "crispr": false
+  },
+  "S37": {
+   "physique": 2,
+   "graine": 955458376,
+   "A": true,
+   "B": false,
+   "paire": 5,
+   "crispr": true
+  },
+  "S38": {
+   "physique": 0,
+   "graine": 686037816,
+   "A": true,
+   "B": false,
+   "paire": 1,
+   "crispr": false
+  },
+  "S39": {
+   "physique": 5,
+   "graine": 729355727,
+   "A": true,
+   "B": false,
+   "paire": 10,
+   "crispr": true
+  },
+  "S40": {
+   "physique": 3,
+   "graine": 469458348,
+   "A": true,
+   "B": false,
+   "paire": 6,
+   "crispr": false
+  },
+  "S41": {
+   "physique": 8,
+   "graine": 871107475,
+   "A": false,
+   "B": true,
+   "paire": 28,
+   "crispr": true
+  },
+  "S42": {
+   "physique": 0,
+   "graine": 2124349486,
+   "A": true,
+   "B": false,
+   "paire": 0,
+   "crispr": true
+  },
+  "S43": {
+   "physique": 6,
+   "graine": 1311597988,
+   "A": false,
+   "B": true,
+   "paire": 14,
+   "crispr": true
+  },
+  "S44": {
+   "physique": 4,
+   "graine": 375623393,
+   "A": true,
+   "B": false,
+   "paire": 8,
+   "crispr": true
+  },
+  "S45": {
+   "physique": 7,
+   "graine": 1501887130,
+   "A": true,
+   "B": true,
+   "paire": 18,
+   "crispr": true
+  },
+  "S46": {
+   "physique": 6,
+   "graine": 423579761,
+   "A": true,
+   "B": true,
+   "paire": 13,
+   "crispr": false
+  },
+  "S47": {
+   "physique": 8,
+   "graine": 1662597555,
+   "A": true,
+   "B": true,
+   "paire": 24,
+   "crispr": true
+  },
+  "S48": {
+   "physique": 6,
+   "graine": 554043156,
+   "A": true,
+   "B": true,
+   "paire": 12,
+   "crispr": false
+  },
+  "S49": {
+   "physique": 7,
+   "graine": 1327366575,
+   "A": false,
+   "B": true,
+   "paire": 21,
+   "crispr": false
+  },
+  "S50": {
+   "physique": 1,
+   "graine": 1803662375,
+   "A": true,
+   "B": false,
+   "paire": 2,
+   "crispr": false
+  },
+  "S51": {
+   "physique": 8,
+   "graine": 581793624,
+   "A": true,
+   "B": true,
+   "paire": 25,
+   "crispr": false
+  },
+  "S52": {
+   "physique": 7,
+   "graine": 1557580347,
+   "A": true,
+   "B": true,
+   "paire": 19,
+   "crispr": false
+  },
+  "S53": {
+   "physique": 6,
+   "graine": 1218494548,
+   "A": false,
+   "B": true,
+   "paire": 16,
+   "crispr": true
+  },
+  "S54": {
+   "physique": 7,
+   "graine": 174395946,
+   "A": false,
+   "B": true,
+   "paire": 22,
+   "crispr": false
+  },
+  "S55": {
+   "physique": 8,
+   "graine": 1274162963,
+   "A": false,
+   "B": true,
+   "paire": 27,
+   "crispr": false
+  },
+  "S56": {
+   "physique": 2,
+   "graine": 1022678822,
+   "A": true,
+   "B": false,
+   "paire": 4,
+   "crispr": true
+  },
+  "S57": {
+   "physique": 5,
+   "graine": 413083679,
+   "A": true,
+   "B": false,
+   "paire": 11,
+   "crispr": true
+  },
+  "S58": {
+   "physique": 7,
+   "graine": 310081534,
+   "A": false,
+   "B": true,
+   "paire": 23,
+   "crispr": false
+  },
+  "S59": {
+   "physique": 2,
+   "graine": 1022678822,
+   "A": true,
+   "B": false,
+   "paire": 4,
+   "crispr": false
+  }
+ }
+}

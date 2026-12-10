@@ -1,0 +1,233 @@
+{
+ "format": "atelier-glossaire/1",
+ "note": "The project's words, with its own definitions, and where one exists the matching term of Bert Wang-Chak Chan's AI & ALife Glossary in Chinese (simplified and traditional), Japanese and Korean. His glossary is used as a reference for terms, as shared on his website; no endorsement is implied, and his definitions are not copied here.",
+ "chan_link": "https://docs.google.com/spreadsheets/d/19apxuAP0esXyNTIuyORDNrhox8nCS1Z8tSYyzTxyl7s/edit?usp=sharing",
+ "terms": [
+  {
+   "en": "rule",
+   "fr": "règle",
+   "definition": "What a cell carries and follows: its weights on the kernels of its world. Several rules share one world."
+  },
+  {
+   "en": "species",
+   "fr": "espèce",
+   "definition": "A rule that carried at least 1 % of the matter of its world. A label for counting, not a claim about life."
+  },
+  {
+   "en": "body",
+   "fr": "corps",
+   "definition": "A connected piece of matter above twice the mean density, followed from look to look."
+  },
+  {
+   "en": "kernel",
+   "fr": "noyau",
+   "definition": "The rings through which a cell looks at its neighbourhood: what it sees is a weighted sum of the matter around it."
+  },
+  {
+   "en": "weight",
+   "fr": "poids",
+   "definition": "How much a rule counts each kernel: the numbers that make one rule differ from another.",
+   "chan": {
+    "term": "Weight / Bias",
+    "closeness": "the same word, in its AI sense",
+    "zh-Hans": "权重 / 偏置",
+    "zh-Hant": "權重 / 偏權",
+    "ja": "重み / 閾値",
+    "ko": "가중치 / 편향",
+    "ko-Hanja": "加重値/偏向"
+   }
+  },
+  {
+   "en": "parameter",
+   "fr": "paramètre",
+   "definition": "A number of the world that can be set (time step, crowding threshold, sizes).",
+   "chan": {
+    "term": "Parameter / Hyperparameter",
+    "closeness": "the same word",
+    "zh-Hans": "参数 / 超参数",
+    "zh-Hant": "參數 / 超參數",
+    "ja": "パラメータ / ハイパーパラメータ",
+    "ko": "파라미터 / 초파라미터",
+    "ko-Hanja": "-/超-"
+   }
+  },
+  {
+   "en": "glider",
+   "fr": "planeur",
+   "definition": "A body that travels straight while keeping its shape and matter (criterion A1). None found in the kept worlds."
+  },
+  {
+   "en": "division",
+   "fr": "division",
+   "definition": "One body becoming two lasting bodies. Not claimed to be self-replication.",
+   "chan": {
+    "term": "Self-Replication",
+    "closeness": "related, not the same: a division copies no instructions",
+    "zh-Hans": "自我复制",
+    "zh-Hant": "自我複製",
+    "ja": "自己複製",
+    "ko": "자기 복제",
+    "ko-Hanja": "自己複製"
+   }
+  },
+  {
+   "en": "mutation",
+   "fr": "mutation",
+   "definition": "A change of a rule's weights, applied once to a small cube of cells; a new rule is born from it.",
+   "chan": {
+    "term": "Mutation",
+    "closeness": "the same idea, on numbers",
+    "zh-Hans": "突变",
+    "zh-Hant": "突變",
+    "ja": "突然変異",
+    "ko": "돌연 변이",
+    "ko-Hanja": "突然變異"
+   }
+  },
+  {
+   "en": "selection",
+   "fr": "sélection",
+   "definition": "Here, no fitness is chosen: rules spread or vanish by the dynamics alone.",
+   "chan": {
+    "term": "Selection",
+    "closeness": "used loosely: nothing selects on purpose",
+    "zh-Hans": "选择",
+    "zh-Hant": "選擇",
+    "ja": "選択",
+    "ko": "선택",
+    "ko-Hanja": "選擇"
+   }
+  },
+  {
+   "en": "cellular automaton",
+   "fr": "automate cellulaire",
+   "definition": "A grid of cells updated by a local rule. Lenia, Flow-Lenia and the Atelier are continuous ones.",
+   "chan": {
+    "term": "Cellular Automaton",
+    "closeness": "the same",
+    "zh-Hans": "细胞自动机",
+    "zh-Hant": "細胞自動機",
+    "ja": "セル・オートマトン",
+    "ko": "세포 자동자",
+    "ko-Hanja": "細胞自動子"
+   }
+  },
+  {
+   "en": "reaction-diffusion",
+   "fr": "réaction-diffusion",
+   "definition": "Substances that react where they meet and spread around (Gray-Scott, in the dev kit).",
+   "chan": {
+    "term": "Reaction-Diffusion System",
+    "closeness": "the same",
+    "zh-Hans": "反应扩散系統",
+    "zh-Hant": "反應擴散系統",
+    "ja": "反応拡散系",
+    "ko": "반응 확산 계",
+    "ko-Hanja": "反應擴散系"
+   }
+  },
+  {
+   "en": "artificial life",
+   "fr": "vie artificielle",
+   "definition": "The field this lab belongs to. Nothing here is declared alive.",
+   "chan": {
+    "term": "Artificial Life",
+    "closeness": "the same",
+    "zh-Hans": "人工生命",
+    "zh-Hant": "人工生命",
+    "ja": "人工生命",
+    "ko": "인공 생명",
+    "ko-Hanja": "人工生命"
+   }
+  },
+  {
+   "en": "artificial chemistry",
+   "fr": "chimie artificielle",
+   "definition": "Simulated reactions: the soup of amino acids, the reaction A+2B→3B.",
+   "chan": {
+    "term": "Artificial Chemistry",
+    "closeness": "the same",
+    "zh-Hans": "人工化学",
+    "zh-Hant": "人工化學",
+    "ja": "人工化学",
+    "ko": "인공 화학",
+    "ko-Hanja": "人工化學"
+   }
+  },
+  {
+   "en": "creature",
+   "fr": "créature",
+   "definition": "One of Bert Chan's Lenia patterns, used as published, in the Chan reference.",
+   "chan": {
+    "term": "Virtual Creature",
+    "closeness": "his creatures are virtual creatures",
+    "zh-Hans": "虛擬生物",
+    "zh-Hant": "虛擬生物",
+    "ja": "仮想生物",
+    "ko": "가상 생물",
+    "ko-Hanja": "假想生物"
+   }
+  },
+  {
+   "en": "self-organization",
+   "fr": "auto-organisation",
+   "definition": "Order that forms from local rules alone, such as bodies forming from scattered matter.",
+   "chan": {
+    "term": "Self-Organization",
+    "closeness": "the same",
+    "zh-Hans": "自组织",
+    "zh-Hant": "自組織",
+    "ja": "自己組織化",
+    "ko": "자기 조직화",
+    "ko-Hanja": "自己組織化"
+   }
+  },
+  {
+   "en": "emergence",
+   "fr": "émergence",
+   "definition": "A pattern seen at the level of bodies that no single rule describes. Used with care: always with a measure.",
+   "chan": {
+    "term": "Emergence",
+    "closeness": "the same, with a measure",
+    "zh-Hans": "涌现",
+    "zh-Hant": "湧現",
+    "ja": "創発",
+    "ko": "창발",
+    "ko-Hanja": "創發"
+   }
+  },
+  {
+   "en": "evolution",
+   "fr": "évolution",
+   "definition": "Here: rules born by mutation, spreading or vanishing over time, measured by the effective number of rules.",
+   "chan": {
+    "term": "Evolutionary Dynamics",
+    "closeness": "close: dynamics of rules, not of organisms",
+    "zh-Hans": "进化动力学",
+    "zh-Hant": "演化動力學",
+    "ja": "進化ダイナミクス",
+    "ko": "진화 동학",
+    "ko-Hanja": "進化動學"
+   }
+  },
+  {
+   "en": "complex system",
+   "fr": "système complexe",
+   "definition": "Many simple parts whose interactions give behaviour none of them has alone.",
+   "chan": {
+    "term": "Complex System",
+    "closeness": "the same",
+    "zh-Hans": "复杂系统",
+    "zh-Hant": "複雜系統",
+    "ja": "複雑系",
+    "ko": "복잡 계",
+    "ko-Hanja": "複雜系"
+   }
+  },
+  {
+   "en": "conservation of matter",
+   "fr": "conservation de la matière",
+   "definition": "The total matter stays the same at every step, to rounding: nothing is created or lost."
+  }
+ ]
+}

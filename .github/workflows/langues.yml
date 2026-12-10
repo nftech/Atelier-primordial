@@ -1,0 +1,15 @@
+# Checks the language files of every pull request that changes them.
+name: Check the language files
+on:
+  pull_request:
+    paths: ['langs/**', 'primordial/i18n.py']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pytest
+      - run: python -m pytest tests/test_langues.py -k "Catalogue or Fallback" -q

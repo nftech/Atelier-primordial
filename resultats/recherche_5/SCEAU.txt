@@ -1,0 +1,5 @@
+Sceau de l'étude n° 5, écrit avant le premier monde.
+protocole PROTOCOLE_RECHERCHE_5.md      cb304b17979e429f9a3867a4e6bc7fd84a290b61f6f95dd5dc22ff80ec0224ec
+script primordial/etude_crispr5.py       51141d8ec497a94a83bcf02d1d216b6ddf03546d4c5947f49e9bf067afc06060
+script primordial/etude_crispr.py        df0803a9b4fddd826729b7d9b76823039147e95232fa66e6e8254c6d39732107
+cle sealed/cle.json                      48f1ee2cb5c1941c1037cebe4ef72a8c8deac35abb9cc5c8c4206705e145b551

@@ -1,0 +1,13 @@
+{
+ "tag": "fr",
+ "name": "Français",
+ "language": "fr",
+ "method": "source",
+ "notes": "The lab's texts are the source (written in French). The kit's texts were translated with AI for kit 1.21.0 and not yet checked.",
+ "parents": [],
+ "authors": [
+  "Atelier primordial"
+ ],
+ "licence": "CC BY 4.0",
+ "visibility": "public"
+}

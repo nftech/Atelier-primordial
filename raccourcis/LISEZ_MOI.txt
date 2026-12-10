@@ -1,0 +1,21 @@
+Raccourcis Windows / Windows shortcuts
+
+Pour commencer, double-cliquez "Atelier primordial.cmd" dans le dossier du dessus : il ouvre le lanceur, d'ou tout s'ouvre.
+Chaque fichier d'ici ouvre directement une fenetre ou une tache, avec la meme preparation la premiere fois.
+
+To start, double-click "Atelier primordial.cmd" in the folder above: it opens the launcher, where everything opens.
+Each file here opens one window or task directly, with the same first-time setup.
+
+ATELIER.cmd       the lab (worlds, views, Petri bench, chambers, searches)
+MONDE_VIVANT.cmd  the live world, full screen
+MODELES.cmd       the models of other researchers (Lenia, Flow-Lenia, MaCE...)
+BIBLIOTHEQUE.cmd  the library of species
+SITUATIONS.cmd    situations drawn and run in series
+REGARDER.cmd      look at the worlds of the paper; JOUER.cmd the same window, for the game
+ESSAI.cmd         Study 6 in miniature, a few minutes
+ETUDE_6.cmd       Study 6 again, exactly (2 to 3 hours)
+RELANCE_6.cmd     Study 6 on new seeds from your master seed
+ETUDE_8.cmd       Study 8, fungal transit (draft: refuses to start while its protocol is unwritten)
+REPLICATION.cmd   replication of the two glider candidates
+BANC_AVEUGLE.cmd  the Petri bench in double blind; BANC_VUES.cmd its coded dishes as resume points
+FILM.cmd          frames for a film

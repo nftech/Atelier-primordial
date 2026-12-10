@@ -1,0 +1,45 @@
+# Correct a model: a pull request that changes a file of modeles/ is checked by check_model.py before anyone reads it.
+# The checker and the comparison tool are taken from the base branch, not from the pull request, so a change cannot
+# loosen the checks it is judged by. The token is read-only and no secret is given to the run.
+name: models
+on:
+  pull_request:
+    paths: ['modeles/**']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - name: Check every model file the pull request adds or changes
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          set -e
+          mkdir -p /tmp/tools
+          git show "origin/$BASE:modeles/check_model.py" > /tmp/tools/check_model.py
+          git show "origin/$BASE:modeles/compare.py" > /tmp/tools/compare.py
+          changed=$(git diff --name-only --diff-filter=AM "origin/$BASE"...HEAD -- modeles | grep '\.py$' || true)
+          status=0
+          for f in $changed; do
+            name=$(basename "$f")
+            if [ "$name" = check_model.py ] || [ "$name" = compare.py ]; then
+              echo "::warning file=$f::the checking tools changed: a maintainer reads this change by hand"
+              continue
+            fi
+            if [ "$name" = monde_partage.py ]; then
+              echo "::warning file=$f::the shared world is a tool, not a model: a maintainer reads this change by hand"
+              continue
+            fi
+            echo "=== $f"
+            cp "$f" "/tmp/tools/$name"
+            (cd /tmp/tools && python check_model.py "$name" --size 32 --steps 100 --seeds 1 --out "/tmp/out_${name%.py}") || status=1
+          done
+          exit $status

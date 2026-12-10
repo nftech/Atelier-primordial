@@ -1,0 +1,5 @@
+Moraome viridula · substrat : nu · milieu : sans · 20.0 °C (293.15 K)
+pas 17 · tout conservé à 1e-15 près, en comptant le bain (+0.000 de chaleur), la pipette (+30.615 de matière), la lumière entrée (0.000) et la chaleur sortie (0.000)
+se divise · 13 corps · 7175 cases (43 % du départ)
+Moraome viridula 55 %, prof. 0.82 · Riloara indigescens 15 %, prof. 0.90 · Ithome chlorans 18 %, prof. 1.12 · Ithaara flavoides 11 %, prof. 1.18 · Ithaara flavoides 0 %, hors du corps · Ithome chlorans 0 %, hors du corps · Riloara indigescens 0 %, hors du corps · autres 1 % (chaque partenaire compte avec ses mutantes)
+partie : Ithaara flavoides, Ithome chlorans, Riloara indigescens

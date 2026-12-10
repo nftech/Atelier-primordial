@@ -1,0 +1,11 @@
+{
+ "tag": "xx-x-native",
+ "name": "Name shown in the Language menu",
+ "language": "xx",
+ "method": "native",
+ "notes": "Who writes it, for whom (a dialect, a region, a school).",
+ "parents": ["en"],
+ "authors": [],
+ "licence": "CC BY 4.0",
+ "visibility": "private"
+}

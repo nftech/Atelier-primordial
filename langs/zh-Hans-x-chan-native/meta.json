@@ -1,0 +1,13 @@
+{
+ "tag": "zh-Hans-x-chan-native",
+ "name": "简体中文 (Chan 术语, 母语)",
+ "language": "zh-Hans",
+ "method": "chan-native",
+ "notes": "OPEN, no text yet: for native speakers, using the terms of Bert Chan's AI & ALife Glossary (langs/glossaire.json). Missing texts fall back along the parents.",
+ "parents": [
+  "zh-Hans-x-auto"
+ ],
+ "authors": [],
+ "licence": "CC BY 4.0",
+ "visibility": "public"
+}

@@ -1,0 +1,64 @@
+# Applies a proposal from the words page (wiki.html) once a maintainer adds the label "approved" to its issue.
+# The issue text is passed as data to outils/appliquer_proposition.py, which checks it and edits langs/ only.
+name: Apply an approved proposal
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  apply:
+    if: github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Apply the proposal
+        id: apply
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.txt"
+          set +e
+          out=$(python outils/appliquer_proposition.py "$RUNNER_TEMP/body.txt")
+          code=$?
+          echo "$out"
+          { echo 'line<<EOF_LINE'; echo "$out"; echo 'EOF_LINE'; echo "code=$code"; } >> "$GITHUB_OUTPUT"
+      - name: Check the language files
+        if: steps.apply.outputs.code == '0'
+        run: |
+          pip install --quiet pytest
+          python -m pytest tests/test_langues.py -k "Catalogue or Fallback" -q
+      - name: Commit
+        if: steps.apply.outputs.code == '0'
+        env:
+          LINE: ${{ steps.apply.outputs.line }}
+          NUMBER: ${{ github.event.issue.number }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          APPROVER: ${{ github.actor }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add langs
+          git commit -m "$LINE (#$NUMBER)" -m "Proposed by $AUTHOR on the words page; approved by $APPROVER."
+          git push
+      - name: Close the issue
+        if: steps.apply.outputs.code == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          LINE: ${{ steps.apply.outputs.line }}
+        run: |
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" --comment "Committed: $LINE. Thank you."
+      - name: Say why it was refused
+        if: steps.apply.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          LINE: ${{ steps.apply.outputs.line }}
+        run: |
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body "Not applied: $LINE"
+          gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label approved

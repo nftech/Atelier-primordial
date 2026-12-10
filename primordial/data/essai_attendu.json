@@ -1,0 +1,11 @@
+{
+ "mesures_sha256": "81687cfad1ddff3ebd6381f07b835b0de85c6a36a1a2d93b5965fa4d936aa502",
+ "mesures_sha256_avec_scipy": "ffa0a26762f52000925372daaa78af6df2704c0c3c4417557f62bbffa0277690",
+ "differences_moyennes": {
+  "C1": 0.001614,
+  "C2": 0.000958,
+  "C3": -0.000244
+ },
+ "fait_sur": "Linux x86_64, Python 3, NumPy 2.5.5; first fingerprint with NumPy's FFT (the kit installs no SciPy), second with SciPy's",
+ "kit": "1.21.0"
+}

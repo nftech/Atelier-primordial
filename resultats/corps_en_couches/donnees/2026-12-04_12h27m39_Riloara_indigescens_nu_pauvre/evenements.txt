@@ -1,0 +1,3 @@
+pas 31 · température : 35.0 °C (308.15 K)
+pas 32 · température : 45.0 °C (318.15 K)
+pas 35 · température : 60.0 °C (333.15 K)

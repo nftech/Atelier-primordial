@@ -1,0 +1,29 @@
+{
+  "title": "Atelier primordial 1.22.0: a 3D artificial-life lab (Rouxel Lenia+), with the models of other researchers",
+  "upload_type": "software",
+  "version": "1.22.0",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Rouxel, Sébastien",
+      "orcid": "0009-0001-4877-6225"
+    }
+  ],
+  "description": "<p>A three-dimensional artificial-life laboratory in Python (NumPy, PySide6): Rouxel Lenia+, the model of the paper doi:10.5281/zenodo.24926102, with food, heat, terrain, light, kingdoms, simulated CRISPR and gravity; Petri dishes and a pipette; a voxel editor; the published models of other researchers (Lenia, asymptotic Lenia, Flow-Lenia, MaCE, Gray-Scott) written from their equations, run side by side in 1D, 2D and 3D, and combined in one rule (the metaordial model); a shared world with meeting rules to compare; an example bank of species; a 43-page user manual with every screen. The engine sealed by Study 6 is included unchanged and checked by verifier.py. These are our implementations of the published equations, not the authors' code; no author has reviewed them. Nothing here is declared alive.</p>",
+  "keywords": [
+    "artificial life",
+    "Lenia",
+    "Flow-Lenia",
+    "cellular automata",
+    "open science",
+    "pre-registration"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24926102",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Builds on Lenia (B. W.-C. Chan) and Flow-Lenia (E. Plantec, G. Hamon, M. Etcheverry, P.-Y. Oudeyer, C. Moulin-Frier, B. W.-C. Chan); also asymptotic Lenia (T. Kawaguchi, R. Suzuki, T. Arita, B. Chan), MaCE (V. Papadopoulos, E. Guichard), Gray-Scott (J. E. Pearson). Code written with Claude (Anthropic) under rules set by the author."
+}

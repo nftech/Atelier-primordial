@@ -1,0 +1,31 @@
+Sphères           graine 0 :   2 organites · rapport médian   1.6 · traversent 0
+Sphères           graine 1 :   2 organites · rapport médian   1.2 · traversent 1
+Sphères           graine 2 :   5 organites · rapport médian   0.8 · traversent 0
+Mosaïque          graine 0 :  19 organites · rapport médian   0.7 · traversent 0
+Mosaïque          graine 1 :  21 organites · rapport médian   0.1 · traversent 2
+Mosaïque          graine 2 :  35 organites · rapport médian   1.0 · traversent 0
+Coulée            graine 0 :   7 organites · rapport médian   0.4 · traversent 0
+Coulée            graine 1 :  14 organites · rapport médian   0.7 · traversent 0
+Coulée            graine 2 :  11 organites · rapport médian   0.5 · traversent 1
+Bulles            graine 0 :   4 organites · rapport médian   0.3 · traversent 1
+Bulles            graine 1 :   5 organites · rapport médian   0.2 · traversent 2
+Bulles            graine 2 :   4 organites · rapport médian   0.2 · traversent 0
+Lagune            graine 0 :   6 organites · rapport médian   0.7 · traversent 0
+Lagune            graine 1 :   0 organites · rapport médian   nan · traversent 0
+Lagune            graine 2 :   1 organites · rapport médian   0.7 · traversent 0
+Braise            graine 0 :  15 organites · rapport médian   0.1 · traversent 3
+Braise            graine 1 :  11 organites · rapport médian   0.4 · traversent 1
+Braise            graine 2 :   9 organites · rapport médian   1.0 · traversent 0
+Essaim            graine 0 :  15 organites · rapport médian   2.8 · traversent 6
+Essaim            graine 1 :  13 organites · rapport médian   1.6 · traversent 6
+Essaim            graine 2 :  13 organites · rapport médian   2.3 · traversent 6
+Bourgeons         graine 0 :   7 organites · rapport médian   4.3 · traversent 1
+Bourgeons         graine 1 :  20 organites · rapport médian   5.3 · traversent 6
+Bourgeons         graine 2 :  13 organites · rapport médian   5.2 · traversent 5
+Scissions lentes  graine 0 :  45 organites · rapport médian   3.7 · traversent 10
+Scissions lentes  graine 1 :  46 organites · rapport médian   2.5 · traversent 9
+Scissions lentes  graine 2 :  42 organites · rapport médian   2.6 · traversent 4
+
+27 mondes · 23 avec au moins 3 organites · rapport médian ≥ 3 dans 4 d'entre eux (17 %)
+mots : onde 225, entre les deux 129, porté par le courant 22, immobile 9 · rapport médian sur tous : 1.8
+VERDICT : ça ne tient pas

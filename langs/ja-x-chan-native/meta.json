@@ -1,0 +1,13 @@
+{
+ "tag": "ja-x-chan-native",
+ "name": "日本語 (Chan の用語, ネイティブ)",
+ "language": "ja",
+ "method": "chan-native",
+ "notes": "OPEN, no text yet: for native speakers, using the terms of Bert Chan's AI & ALife Glossary (langs/glossaire.json). Missing texts fall back along the parents.",
+ "parents": [
+  "ja-x-auto"
+ ],
+ "authors": [],
+ "licence": "CC BY 4.0",
+ "visibility": "public"
+}

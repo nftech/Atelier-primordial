@@ -1,0 +1,182 @@
+[
+ {
+  "id": "lagune_t3",
+  "quoi": "Le corps qui va contre la dérive (recherche relative, essai 3, « Lagune »)",
+  "reglages": [
+   "departs",
+   "Lagune"
+  ],
+  "cote": 40,
+  "graine": [
+   "essai",
+   195039856
+  ],
+  "corps": 43,
+  "pas": 360
+ },
+ {
+  "id": "essaim_t4",
+  "quoi": "Recherche relative, essai 4, « Essaim »",
+  "reglages": [
+   "departs",
+   "Essaim"
+  ],
+  "cote": 40,
+  "graine": [
+   "essai",
+   1541471254
+  ],
+  "corps": 4,
+  "pas": 40
+ },
+ {
+  "id": "essaim_77",
+  "quoi": "Première recherche, Essaim › 17 › 21 › 76 › 77 (rayon 14, 17,6 cases)",
+  "reglages": [
+   "fichier",
+   "/home/claude/atelier/resultats/recherche_planeurs/recherches/2026-12-03_22h32m07_planeurs/meilleurs/04.json"
+  ],
+  "cote": 40,
+  "graine": [
+   "k",
+   1
+  ],
+  "corps": 6,
+  "pas": 140
+ },
+ {
+  "id": "lagune71_a",
+  "quoi": "Première recherche, Lagune › 71, corps 5",
+  "reglages": [
+   "fichier",
+   "/home/claude/atelier/resultats/recherche_planeurs/recherches/2026-12-03_22h32m07_planeurs/meilleurs/08.json"
+  ],
+  "cote": 40,
+  "graine": [
+   "k",
+   2
+  ],
+  "corps": 5,
+  "pas": 180
+ },
+ {
+  "id": "lagune71_b",
+  "quoi": "Première recherche, Lagune › 71, corps 8",
+  "reglages": [
+   "fichier",
+   "/home/claude/atelier/resultats/recherche_planeurs/recherches/2026-12-03_22h32m07_planeurs/meilleurs/08.json"
+  ],
+  "cote": 40,
+  "graine": [
+   "k",
+   2
+  ],
+  "corps": 8,
+  "pas": 200
+ },
+ {
+  "id": "lagune_rep6",
+  "quoi": "Réplication 1, variation de Lagune, graine k = 6 (porté par la dérive)",
+  "reglages": [
+   "scenario",
+   "candidat_lagune"
+  ],
+  "cote": 40,
+  "graine": [
+   "k",
+   6
+  ],
+  "corps": 2,
+  "pas": 80
+ },
+ {
+  "id": "l49_k4_2",
+  "quoi": "Lagune › 49, graine k = 4, corps 2",
+  "reglages": [
+   "fichier",
+   "/home/claude/atelier/resultats/replication_lagune49/candidat_lagune_49.json"
+  ],
+  "cote": 40,
+  "graine": [
+   "k",
+   4
+  ],
+  "corps": 2,
+  "pas": 80
+ },
+ {
+  "id": "l49_k5_2",
+  "quoi": "Lagune › 49, graine k = 5, corps 2",
+  "reglages": [
+   "fichier",
+   "/home/claude/atelier/resultats/replication_lagune49/candidat_lagune_49.json"
+  ],
+  "cote": 40,
+  "graine": [
+   "k",
+   5
+  ],
+  "corps": 2,
+  "pas": 80
+ },
+ {
+  "id": "l49_k11_2",
+  "quoi": "Lagune › 49, graine k = 11, corps 2",
+  "reglages": [
+   "fichier",
+   "/home/claude/atelier/resultats/replication_lagune49/candidat_lagune_49.json"
+  ],
+  "cote": 40,
+  "graine": [
+   "k",
+   11
+  ],
+  "corps": 2,
+  "pas": 100
+ },
+ {
+  "id": "l49_k11_15",
+  "quoi": "Lagune › 49, graine k = 11, corps 15",
+  "reglages": [
+   "fichier",
+   "/home/claude/atelier/resultats/replication_lagune49/candidat_lagune_49.json"
+  ],
+  "cote": 40,
+  "graine": [
+   "k",
+   11
+  ],
+  "corps": 15,
+  "pas": 180
+ },
+ {
+  "id": "l49_k12_14",
+  "quoi": "Lagune › 49, graine k = 12, corps 14",
+  "reglages": [
+   "fichier",
+   "/home/claude/atelier/resultats/replication_lagune49/candidat_lagune_49.json"
+  ],
+  "cote": 40,
+  "graine": [
+   "k",
+   12
+  ],
+  "corps": 14,
+  "pas": 180
+ },
+ {
+  "id": "l49_k12_26",
+  "quoi": "Lagune › 49, graine k = 12, corps 26",
+  "reglages": [
+   "fichier",
+   "/home/claude/atelier/resultats/replication_lagune49/candidat_lagune_49.json"
+  ],
+  "cote": 40,
+  "graine": [
+   "k",
+   12
+  ],
+  "corps": 26,
+  "pas": 200
+ }
+]

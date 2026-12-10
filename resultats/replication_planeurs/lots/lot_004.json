@@ -1,0 +1,43 @@
+{
+ "format": "primordial-replication/1",
+ "lignes": [
+  {
+   "candidat": "candidat_lagune",
+   "nom": "Scénario : candidat planeur (variation de Lagune)",
+   "graine": 5,
+   "corps": [],
+   "compte": false,
+   "secondes": 112
+  },
+  {
+   "candidat": "candidat_lagune",
+   "nom": "Scénario : candidat planeur (variation de Lagune)",
+   "graine": 6,
+   "corps": [
+    {
+     "debut": 80,
+     "fin": 1080,
+     "pas": 1000,
+     "net": 6.519390045148347,
+     "chemin": 7.955715614605434,
+     "droit": 0.8194599154826222,
+     "rayon": 2.9173032555927185,
+     "rayons_par_fenetre": 2.234731693611256,
+     "matiere_stable": true,
+     "avance": true,
+     "vitesse": 0.6519390045148347,
+     "vers_nourriture": null,
+     "vers_chaleur": null,
+     "avec_la_lumiere": null,
+     "pourquoi": "planeur",
+     "corps": 2,
+     "forces": false,
+     "derive_du_monde": 21.856219708914598,
+     "compte": false
+    }
+   ],
+   "compte": false,
+   "secondes": 115
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "C102": {
+  "corps": "l49_k12_14",
+  "partenaires": "sans",
+  "ressources": "sans"
+ },
+ "C108": {
+  "corps": "l49_k12_26",
+  "partenaires": "avec",
+  "ressources": "riche"
+ },
+ "C117": {
+  "corps": "lagune71_a",
+  "partenaires": "avec",
+  "ressources": "riche"
+ },
+ "C121": {
+  "corps": "lagune71_b",
+  "partenaires": "avec",
+  "ressources": "riche"
+ },
+ "C146": {
+  "corps": "l49_k5_2",
+  "partenaires": "avec",
+  "ressources": "sans"
+ },
+ "C177": {
+  "corps": "l49_k11_15",
+  "partenaires": "sans",
+  "ressources": "riche"
+ },
+ "C180": {
+  "corps": "essaim_77",
+  "partenaires": "avec",
+  "ressources": "sans"
+ },
+ "C184": {
+  "corps": "lagune71_b",
+  "partenaires": "sans",
+  "ressources": "riche"
+ },
+ "C202": {
+  "corps": "l49_k11_15",
+  "partenaires": "avec",
+  "ressources": "sans"
+ },
+ "C266": {
+  "corps": "l49_k12_14",
+  "partenaires": "sans",
+  "ressources": "riche"
+ },
+ "C276": {
+  "corps": "l49_k12_26",
+  "partenaires": "avec",
+  "ressources": "sans"
+ },
+ "C280": {
+  "corps": "l49_k11_2",
+  "partenaires": "sans",
+  "ressources": "riche"
+ },
+ "C285": {
+  "corps": "l49_k4_2",
+  "partenaires": "sans",
+  "ressources": "sans"
+ },
+ "C292": {
+  "corps": "l49_k4_2",
+  "partenaires": "avec",
+  "ressources": "sans"
+ },
+ "C300": {
+  "corps": "l49_k5_2",
+  "partenaires": "sans",
+  "ressources": "sans"
+ },
+ "C304": {
+  "corps": "lagune_t3",
+  "partenaires": "avec",
+  "ressources": "sans"
+ },
+ "C308": {
+  "corps": "lagune_rep6",
+  "partenaires": "sans",
+  "ressources": "sans"
+ },
+ "C309": {
+  "corps": "lagune_t3",
+  "partenaires": "avec",
+  "ressources": "riche"
+ },
+ "C369": {
+  "corps": "l49_k11_15",
+  "partenaires": "avec",
+  "ressources": "riche"
+ },
+ "C374": {
+  "corps": "lagune71_b",
+  "partenaires": "sans",
+  "ressources": "sans"
+ },
+ "C403": {
+  "corps": "l49_k5_2",
+  "partenaires": "sans",
+  "ressources": "riche"
+ },
+ "C443": {
+  "corps": "lagune_rep6",
+  "partenaires": "avec",
+  "ressources": "sans"
+ },
+ "C461": {
+  "corps": "l49_k12_26",
+  "partenaires": "sans",
+  "ressources": "riche"
+ },
+ "C480": {
+  "corps": "l49_k11_2",
+  "partenaires": "sans",
+  "ressources": "sans"
+ },
+ "C486": {
+  "corps": "lagune71_b",
+  "partenaires": "avec",
+  "ressources": "sans"
+ },
+ "C508": {
+  "corps": "lagune_rep6",
+  "partenaires": "sans",
+  "ressources": "riche"
+ },
+ "C578": {
+  "corps": "essaim_77",
+  "partenaires": "sans",
+  "ressources": "riche"
+ },
+ "C602": {
+  "corps": "lagune_rep6",
+  "partenaires": "avec",
+  "ressources": "riche"
+ },
+ "C611": {
+  "corps": "lagune71_a",
+  "partenaires": "sans",
+  "ressources": "riche"
+ },
+ "C612": {
+  "corps": "l49_k4_2",
+  "partenaires": "avec",
+  "ressources": "riche"
+ },
+ "C640": {
+  "corps": "l49_k12_14",
+  "partenaires": "avec",
+  "ressources": "riche"
+ },
+ "C664": {
+  "corps": "l49_k12_14",
+  "partenaires": "avec",
+  "ressources": "sans"
+ },
+ "C665": {
+  "corps": "essaim_t4",
+  "partenaires": "sans",
+  "ressources": "riche"
+ },
+ "C673": {
+  "corps": "l49_k11_15",
+  "partenaires": "sans",
+  "ressources": "sans"
+ },
+ "C678": {
+  "corps": "essaim_77",
+  "partenaires": "avec",
+  "ressources": "riche"
+ },
+ "C686": {
+  "corps": "lagune_t3",
+  "partenaires": "sans",
+  "ressources": "riche"
+ },
+ "C689": {
+  "corps": "lagune71_a",
+  "partenaires": "avec",
+  "ressources": "sans"
+ },
+ "C703": {
+  "corps": "essaim_t4",
+  "partenaires": "sans",
+  "ressources": "sans"
+ },
+ "C707": {
+  "corps": "l49_k12_26",
+  "partenaires": "sans",
+  "ressources": "sans"
+ },
+ "C742": {
+  "corps": "lagune_t3",
+  "partenaires": "sans",
+  "ressources": "sans"
+ },
+ "C758": {
+  "corps": "l49_k4_2",
+  "partenaires": "sans",
+  "ressources": "riche"
+ },
+ "C807": {
+  "corps": "l49_k11_2",
+  "partenaires": "avec",
+  "ressources": "sans"
+ },
+ "C825": {
+  "corps": "essaim_t4",
+  "partenaires": "avec",
+  "ressources": "sans"
+ },
+ "C848": {
+  "corps": "essaim_t4",
+  "partenaires": "avec",
+  "ressources": "riche"
+ },
+ "C888": {
+  "corps": "lagune71_a",
+  "partenaires": "sans",
+  "ressources": "sans"
+ },
+ "C903": {
+  "corps": "l49_k5_2",
+  "partenaires": "avec",
+  "ressources": "riche"
+ },
+ "C953": {
+  "corps": "essaim_77",
+  "partenaires": "sans",
+  "ressources": "sans"
+ },
+ "C969": {
+  "corps": "l49_k11_2",
+  "partenaires": "avec",
+  "ressources": "riche"
+ }
+}

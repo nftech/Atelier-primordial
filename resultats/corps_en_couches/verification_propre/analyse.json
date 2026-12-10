@@ -1,0 +1,1164 @@
+{
+ "C1": {
+  "graines": [
+   {
+    "graine": 1,
+    "pas": 801,
+    "part": 0.674
+   },
+   {
+    "graine": 2,
+    "pas": 801,
+    "part": 0.774
+   },
+   {
+    "graine": 3,
+    "pas": 801,
+    "part": 0.513
+   },
+   {
+    "graine": 4,
+    "pas": 801,
+    "part": 0.754
+   },
+   {
+    "graine": 5,
+    "pas": 801,
+    "part": 1.0
+   }
+  ],
+  "tenue": false
+ },
+ "C2": {
+  "paires": [
+   {
+    "graine": 1,
+    "pente20": 0.009,
+    "pente60": 0.0158,
+    "plus_bas_a_60": false
+   },
+   {
+    "graine": 2,
+    "pente20": 0.0048,
+    "pente60": -0.0612,
+    "plus_bas_a_60": true
+   },
+   {
+    "graine": 3,
+    "pente20": 0.0124,
+    "pente60": 0.01,
+    "plus_bas_a_60": true
+   },
+   {
+    "graine": 4,
+    "pente20": 0.0178,
+    "pente60": -0.0212,
+    "plus_bas_a_60": true
+   },
+   {
+    "graine": 5,
+    "pente20": 0.0268,
+    "pente60": -0.0388,
+    "plus_bas_a_60": true
+   }
+  ],
+  "tenue": false
+ },
+ "A_etats": {
+  "20C g1": "tient",
+  "20C g2": "defait",
+  "20C g3": "defait",
+  "20C g4": "defait",
+  "20C g5": "tient",
+  "60C g1": "defait",
+  "60C g2": "defait",
+  "60C g3": "defait",
+  "60C g4": "tient",
+  "60C g5": "tient"
+ },
+ "B": [
+  {
+   "qui": "jaune + vert clair + vert sombre + violet",
+   "celsius": 10,
+   "etat": "tient",
+   "taille": 54,
+   "corps_fin": 1,
+   "coupures": 5,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "violet < vert clair < jaune",
+   "au_coeur": [
+    "vert clair",
+    0.56
+   ],
+   "parts_fin": {
+    "jaune": 0.28,
+    "vert clair": 0.47,
+    "vert sombre": 0.0,
+    "violet": 0.25
+   }
+  },
+  {
+   "qui": "jaune + vert clair + vert sombre + violet",
+   "celsius": 20,
+   "etat": "tient",
+   "taille": 53,
+   "corps_fin": 2,
+   "coupures": 1,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "vert clair < jaune",
+   "au_coeur": [
+    "violet",
+    0.51
+   ],
+   "parts_fin": {
+    "jaune": 0.61,
+    "vert clair": 0.36,
+    "vert sombre": 0.01,
+    "violet": 0.02
+   }
+  },
+  {
+   "qui": "jaune + vert clair + vert sombre + violet",
+   "celsius": 40,
+   "etat": "tient",
+   "taille": 71,
+   "corps_fin": 2,
+   "coupures": 1,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "vert clair < jaune < violet",
+   "au_coeur": [
+    "vert clair",
+    0.67
+   ],
+   "parts_fin": {
+    "jaune": 0.44,
+    "vert clair": 0.5,
+    "vert sombre": 0.01,
+    "violet": 0.05
+   }
+  },
+  {
+   "qui": "jaune + vert clair + vert sombre + violet",
+   "celsius": 60,
+   "etat": "defait",
+   "taille": 50,
+   "corps_fin": 2,
+   "coupures": 2,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "violet < jaune < vert clair",
+   "au_coeur": [
+    "violet",
+    0.63
+   ],
+   "parts_fin": {
+    "jaune": 0.66,
+    "vert clair": 0.25,
+    "vert sombre": 0.0,
+    "violet": 0.1
+   }
+  },
+  {
+   "qui": "jaune + vert clair + vert sombre",
+   "celsius": 10,
+   "etat": "defait",
+   "taille": 25,
+   "corps_fin": 1,
+   "coupures": 3,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "vert clair",
+   "au_coeur": [
+    "vert clair",
+    0.72
+   ],
+   "parts_fin": {
+    "jaune": 0.02,
+    "vert clair": 0.98,
+    "vert sombre": 0.0
+   }
+  },
+  {
+   "qui": "jaune + vert clair + vert sombre",
+   "celsius": 20,
+   "etat": "defait",
+   "taille": 46,
+   "corps_fin": 1,
+   "coupures": 2,
+   "partis": [],
+   "ordre_fin": "jaune < vert clair < vert sombre",
+   "au_coeur": [
+    "vert clair",
+    0.44
+   ],
+   "parts_fin": {
+    "jaune": 0.51,
+    "vert clair": 0.46,
+    "vert sombre": 0.03
+   }
+  },
+  {
+   "qui": "jaune + vert clair + vert sombre",
+   "celsius": 40,
+   "etat": "defait",
+   "taille": 39,
+   "corps_fin": 1,
+   "coupures": 5,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "vert clair < jaune",
+   "au_coeur": [
+    "vert clair",
+    0.6
+   ],
+   "parts_fin": {
+    "jaune": 0.5,
+    "vert clair": 0.5,
+    "vert sombre": 0.0
+   }
+  },
+  {
+   "qui": "jaune + vert clair + vert sombre",
+   "celsius": 60,
+   "etat": "tient",
+   "taille": 58,
+   "corps_fin": 1,
+   "coupures": 3,
+   "partis": [],
+   "ordre_fin": "jaune < vert clair < vert sombre",
+   "au_coeur": [
+    "jaune",
+    0.48
+   ],
+   "parts_fin": {
+    "jaune": 0.18,
+    "vert clair": 0.78,
+    "vert sombre": 0.04
+   }
+  },
+  {
+   "qui": "jaune + vert clair + violet",
+   "celsius": 10,
+   "etat": "tient",
+   "taille": 52,
+   "corps_fin": 1,
+   "coupures": 2,
+   "partis": [],
+   "ordre_fin": "jaune < violet < vert clair",
+   "au_coeur": [
+    "violet",
+    0.84
+   ],
+   "parts_fin": {
+    "jaune": 0.14,
+    "vert clair": 0.3,
+    "violet": 0.55
+   }
+  },
+  {
+   "qui": "jaune + vert clair + violet",
+   "celsius": 20,
+   "etat": "tient",
+   "taille": 53,
+   "corps_fin": 1,
+   "coupures": 0,
+   "partis": [],
+   "ordre_fin": "jaune < violet < vert clair",
+   "au_coeur": [
+    "vert clair",
+    0.58
+   ],
+   "parts_fin": {
+    "jaune": 0.21,
+    "vert clair": 0.15,
+    "violet": 0.64
+   }
+  },
+  {
+   "qui": "jaune + vert clair + violet",
+   "celsius": 40,
+   "etat": "tient",
+   "taille": 52,
+   "corps_fin": 2,
+   "coupures": 2,
+   "partis": [],
+   "ordre_fin": "jaune < violet < vert clair",
+   "au_coeur": [
+    "vert clair",
+    0.52
+   ],
+   "parts_fin": {
+    "jaune": 0.3,
+    "vert clair": 0.15,
+    "violet": 0.55
+   }
+  },
+  {
+   "qui": "jaune + vert clair + violet",
+   "celsius": 60,
+   "etat": "defait",
+   "taille": 35,
+   "corps_fin": 5,
+   "coupures": 2,
+   "partis": [],
+   "ordre_fin": "jaune < violet < vert clair",
+   "au_coeur": [
+    "violet",
+    0.58
+   ],
+   "parts_fin": {
+    "jaune": 0.46,
+    "vert clair": 0.21,
+    "violet": 0.32
+   }
+  },
+  {
+   "qui": "jaune + vert clair",
+   "celsius": 10,
+   "etat": "defait",
+   "taille": 28,
+   "corps_fin": 1,
+   "coupures": 9,
+   "partis": [],
+   "ordre_fin": "jaune < vert clair",
+   "au_coeur": [
+    "vert clair",
+    0.67
+   ],
+   "parts_fin": {
+    "jaune": 0.47,
+    "vert clair": 0.53
+   }
+  },
+  {
+   "qui": "jaune + vert clair",
+   "celsius": 20,
+   "etat": "defait",
+   "taille": 14,
+   "corps_fin": 3,
+   "coupures": 1,
+   "partis": [],
+   "ordre_fin": "jaune < vert clair",
+   "au_coeur": [
+    "vert clair",
+    0.7
+   ],
+   "parts_fin": {
+    "jaune": 0.65,
+    "vert clair": 0.35
+   }
+  },
+  {
+   "qui": "jaune + vert clair",
+   "celsius": 40,
+   "etat": "defait",
+   "taille": 23,
+   "corps_fin": 2,
+   "coupures": 3,
+   "partis": [],
+   "ordre_fin": "vert clair < jaune",
+   "au_coeur": [
+    "vert clair",
+    0.74
+   ],
+   "parts_fin": {
+    "jaune": 0.3,
+    "vert clair": 0.7
+   }
+  },
+  {
+   "qui": "jaune + vert clair",
+   "celsius": 60,
+   "etat": "defait",
+   "taille": 27,
+   "corps_fin": 3,
+   "coupures": 4,
+   "partis": [],
+   "ordre_fin": "vert clair < jaune",
+   "au_coeur": [
+    "vert clair",
+    0.73
+   ],
+   "parts_fin": {
+    "jaune": 0.41,
+    "vert clair": 0.59
+   }
+  },
+  {
+   "qui": "jaune + vert sombre + violet",
+   "celsius": 10,
+   "etat": "defait",
+   "taille": 18,
+   "corps_fin": 2,
+   "coupures": 3,
+   "partis": [],
+   "ordre_fin": "jaune < violet",
+   "au_coeur": [
+    "violet",
+    0.73
+   ],
+   "parts_fin": {
+    "jaune": 0.52,
+    "vert sombre": 0.02,
+    "violet": 0.46
+   }
+  },
+  {
+   "qui": "jaune + vert sombre + violet",
+   "celsius": 20,
+   "etat": "defait",
+   "taille": 25,
+   "corps_fin": 4,
+   "coupures": 4,
+   "partis": [
+    "jaune",
+    "vert sombre"
+   ],
+   "ordre_fin": "violet",
+   "au_coeur": [
+    "violet",
+    0.87
+   ],
+   "parts_fin": {
+    "jaune": 0.0,
+    "vert sombre": 0.0,
+    "violet": 1.0
+   }
+  },
+  {
+   "qui": "jaune + vert sombre + violet",
+   "celsius": 40,
+   "etat": "defait",
+   "taille": 15,
+   "corps_fin": 4,
+   "coupures": 9,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "jaune < violet",
+   "au_coeur": [
+    "violet",
+    0.91
+   ],
+   "parts_fin": {
+    "jaune": 0.35,
+    "vert sombre": 0.0,
+    "violet": 0.65
+   }
+  },
+  {
+   "qui": "jaune + vert sombre + violet",
+   "celsius": 60,
+   "etat": "defait",
+   "taille": 19,
+   "corps_fin": 4,
+   "coupures": 1,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "jaune < violet",
+   "au_coeur": [
+    "violet",
+    0.67
+   ],
+   "parts_fin": {
+    "jaune": 0.47,
+    "vert sombre": 0.0,
+    "violet": 0.53
+   }
+  },
+  {
+   "qui": "jaune + vert sombre",
+   "celsius": 10,
+   "etat": "tient",
+   "taille": 86,
+   "corps_fin": 1,
+   "coupures": 0,
+   "partis": [],
+   "ordre_fin": "jaune < vert sombre",
+   "au_coeur": [
+    "jaune",
+    0.79
+   ],
+   "parts_fin": {
+    "jaune": 0.97,
+    "vert sombre": 0.03
+   }
+  },
+  {
+   "qui": "jaune + vert sombre",
+   "celsius": 20,
+   "etat": "tient",
+   "taille": 91,
+   "corps_fin": 1,
+   "coupures": 0,
+   "partis": [],
+   "ordre_fin": "jaune < vert sombre",
+   "au_coeur": [
+    "jaune",
+    0.82
+   ],
+   "parts_fin": {
+    "jaune": 0.9,
+    "vert sombre": 0.1
+   }
+  },
+  {
+   "qui": "jaune + vert sombre",
+   "celsius": 40,
+   "etat": "tient",
+   "taille": 146,
+   "corps_fin": 1,
+   "coupures": 0,
+   "partis": [],
+   "ordre_fin": "jaune < vert sombre",
+   "au_coeur": [
+    "jaune",
+    0.87
+   ],
+   "parts_fin": {
+    "jaune": 0.93,
+    "vert sombre": 0.07
+   }
+  },
+  {
+   "qui": "jaune + vert sombre",
+   "celsius": 60,
+   "etat": "gonfle",
+   "taille": 213,
+   "corps_fin": 1,
+   "coupures": 0,
+   "partis": [],
+   "ordre_fin": "jaune < vert sombre",
+   "au_coeur": [
+    "jaune",
+    0.8
+   ],
+   "parts_fin": {
+    "jaune": 0.95,
+    "vert sombre": 0.05
+   }
+  },
+  {
+   "qui": "jaune + violet",
+   "celsius": 10,
+   "etat": "defait",
+   "taille": 36,
+   "corps_fin": 5,
+   "coupures": 1,
+   "partis": [
+    "jaune"
+   ],
+   "ordre_fin": "violet",
+   "au_coeur": [
+    "jaune",
+    0.57
+   ],
+   "parts_fin": {
+    "jaune": 0.0,
+    "violet": 1.0
+   }
+  },
+  {
+   "qui": "jaune + violet",
+   "celsius": 20,
+   "etat": "defait",
+   "taille": 14,
+   "corps_fin": 5,
+   "coupures": 1,
+   "partis": [
+    "jaune"
+   ],
+   "ordre_fin": "violet",
+   "au_coeur": [
+    "violet",
+    0.54
+   ],
+   "parts_fin": {
+    "jaune": 0.0,
+    "violet": 1.0
+   }
+  },
+  {
+   "qui": "jaune + violet",
+   "celsius": 40,
+   "etat": "tient",
+   "taille": 69,
+   "corps_fin": 2,
+   "coupures": 2,
+   "partis": [],
+   "ordre_fin": "jaune < violet",
+   "au_coeur": [
+    "jaune",
+    0.52
+   ],
+   "parts_fin": {
+    "jaune": 0.37,
+    "violet": 0.63
+   }
+  },
+  {
+   "qui": "jaune + violet",
+   "celsius": 60,
+   "etat": "defait",
+   "taille": 40,
+   "corps_fin": 3,
+   "coupures": 1,
+   "partis": [],
+   "ordre_fin": "jaune < violet",
+   "au_coeur": [
+    "jaune",
+    0.65
+   ],
+   "parts_fin": {
+    "jaune": 0.22,
+    "violet": 0.78
+   }
+  },
+  {
+   "qui": "jaune",
+   "celsius": 10,
+   "etat": "tient",
+   "taille": 74,
+   "corps_fin": 1,
+   "coupures": 0,
+   "partis": [],
+   "ordre_fin": "jaune",
+   "au_coeur": null,
+   "parts_fin": {
+    "jaune": 1.0
+   }
+  },
+  {
+   "qui": "jaune",
+   "celsius": 20,
+   "etat": "tient",
+   "taille": 76,
+   "corps_fin": 1,
+   "coupures": 0,
+   "partis": [],
+   "ordre_fin": "jaune",
+   "au_coeur": null,
+   "parts_fin": {
+    "jaune": 1.0
+   }
+  },
+  {
+   "qui": "jaune",
+   "celsius": 40,
+   "etat": "tient",
+   "taille": 139,
+   "corps_fin": 1,
+   "coupures": 0,
+   "partis": [],
+   "ordre_fin": "jaune",
+   "au_coeur": null,
+   "parts_fin": {
+    "jaune": 1.0
+   }
+  },
+  {
+   "qui": "jaune",
+   "celsius": 60,
+   "etat": "gonfle",
+   "taille": 236,
+   "corps_fin": 1,
+   "coupures": 0,
+   "partis": [],
+   "ordre_fin": "jaune",
+   "au_coeur": null,
+   "parts_fin": {
+    "jaune": 1.0
+   }
+  },
+  {
+   "qui": "vert clair + vert sombre + violet",
+   "celsius": 10,
+   "etat": "defait",
+   "taille": 13,
+   "corps_fin": 4,
+   "coupures": 2,
+   "partis": [],
+   "ordre_fin": "violet",
+   "au_coeur": [
+    "violet",
+    0.92
+   ],
+   "parts_fin": {
+    "vert clair": 0.08,
+    "vert sombre": 0.09,
+    "violet": 0.83
+   }
+  },
+  {
+   "qui": "vert clair + vert sombre + violet",
+   "celsius": 20,
+   "etat": "defait",
+   "taille": 11,
+   "corps_fin": 4,
+   "coupures": 5,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "vert clair < violet",
+   "au_coeur": [
+    "violet",
+    0.7
+   ],
+   "parts_fin": {
+    "vert clair": 0.18,
+    "vert sombre": 0.0,
+    "violet": 0.82
+   }
+  },
+  {
+   "qui": "vert clair + vert sombre + violet",
+   "celsius": 40,
+   "etat": "defait",
+   "taille": 15,
+   "corps_fin": 7,
+   "coupures": 3,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "violet < vert clair",
+   "au_coeur": [
+    "violet",
+    0.91
+   ],
+   "parts_fin": {
+    "vert clair": 0.13,
+    "vert sombre": 0.0,
+    "violet": 0.87
+   }
+  },
+  {
+   "qui": "vert clair + vert sombre + violet",
+   "celsius": 60,
+   "etat": "defait",
+   "taille": 9,
+   "corps_fin": 8,
+   "coupures": 1,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "violet",
+   "au_coeur": [
+    "violet",
+    0.83
+   ],
+   "parts_fin": {
+    "vert clair": 0.09,
+    "vert sombre": 0.0,
+    "violet": 0.91
+   }
+  },
+  {
+   "qui": "vert clair + vert sombre",
+   "celsius": 10,
+   "etat": "defait",
+   "taille": 21,
+   "corps_fin": 2,
+   "coupures": 0,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "vert clair",
+   "au_coeur": [
+    "vert clair",
+    0.7
+   ],
+   "parts_fin": {
+    "vert clair": 1.0,
+    "vert sombre": 0.0
+   }
+  },
+  {
+   "qui": "vert clair + vert sombre",
+   "celsius": 20,
+   "etat": "defait",
+   "taille": 22,
+   "corps_fin": 2,
+   "coupures": 0,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "vert clair",
+   "au_coeur": [
+    "vert clair",
+    0.73
+   ],
+   "parts_fin": {
+    "vert clair": 0.99,
+    "vert sombre": 0.01
+   }
+  },
+  {
+   "qui": "vert clair + vert sombre",
+   "celsius": 40,
+   "etat": "defait",
+   "taille": 42,
+   "corps_fin": 1,
+   "coupures": 0,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "vert clair",
+   "au_coeur": [
+    "vert clair",
+    0.65
+   ],
+   "parts_fin": {
+    "vert clair": 1.0,
+    "vert sombre": 0.0
+   }
+  },
+  {
+   "qui": "vert clair + vert sombre",
+   "celsius": 60,
+   "etat": "tient",
+   "taille": 51,
+   "corps_fin": 1,
+   "coupures": 0,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "vert clair",
+   "au_coeur": [
+    "vert clair",
+    0.67
+   ],
+   "parts_fin": {
+    "vert clair": 1.0,
+    "vert sombre": 0.0
+   }
+  },
+  {
+   "qui": "vert clair + violet",
+   "celsius": 10,
+   "etat": "defait",
+   "taille": 8,
+   "corps_fin": 4,
+   "coupures": 7,
+   "partis": [],
+   "ordre_fin": "violet < vert clair",
+   "au_coeur": [
+    "violet",
+    0.8
+   ],
+   "parts_fin": {
+    "vert clair": 0.05,
+    "violet": 0.95
+   }
+  },
+  {
+   "qui": "vert clair + violet",
+   "celsius": 20,
+   "etat": "defait",
+   "taille": 11,
+   "corps_fin": 3,
+   "coupures": 5,
+   "partis": [],
+   "ordre_fin": "violet",
+   "au_coeur": [
+    "violet",
+    0.83
+   ],
+   "parts_fin": {
+    "vert clair": 0.05,
+    "violet": 0.95
+   }
+  },
+  {
+   "qui": "vert clair + violet",
+   "celsius": 40,
+   "etat": "defait",
+   "taille": 19,
+   "corps_fin": 4,
+   "coupures": 9,
+   "partis": [],
+   "ordre_fin": "violet",
+   "au_coeur": [
+    "violet",
+    0.86
+   ],
+   "parts_fin": {
+    "vert clair": 0.04,
+    "violet": 0.96
+   }
+  },
+  {
+   "qui": "vert clair + violet",
+   "celsius": 60,
+   "etat": "defait",
+   "taille": 17,
+   "corps_fin": 4,
+   "coupures": 5,
+   "partis": [],
+   "ordre_fin": "violet < vert clair",
+   "au_coeur": [
+    "violet",
+    0.9
+   ],
+   "parts_fin": {
+    "vert clair": 0.04,
+    "violet": 0.96
+   }
+  },
+  {
+   "qui": "vert clair",
+   "celsius": 10,
+   "etat": "defait",
+   "taille": 0,
+   "corps_fin": 0,
+   "coupures": 0,
+   "partis": [],
+   "ordre_fin": "",
+   "au_coeur": null,
+   "parts_fin": {
+    "vert clair": 1.0
+   }
+  },
+  {
+   "qui": "vert clair",
+   "celsius": 20,
+   "etat": "defait",
+   "taille": 0,
+   "corps_fin": 0,
+   "coupures": 0,
+   "partis": [],
+   "ordre_fin": "",
+   "au_coeur": null,
+   "parts_fin": {
+    "vert clair": 1.0
+   }
+  },
+  {
+   "qui": "vert clair",
+   "celsius": 40,
+   "etat": "defait",
+   "taille": 0,
+   "corps_fin": 0,
+   "coupures": 0,
+   "partis": [],
+   "ordre_fin": "",
+   "au_coeur": null,
+   "parts_fin": {
+    "vert clair": 1.0
+   }
+  },
+  {
+   "qui": "vert clair",
+   "celsius": 60,
+   "etat": "defait",
+   "taille": 0,
+   "corps_fin": 0,
+   "coupures": 0,
+   "partis": [],
+   "ordre_fin": "",
+   "au_coeur": null,
+   "parts_fin": {
+    "vert clair": 1.0
+   }
+  },
+  {
+   "qui": "vert sombre + violet",
+   "celsius": 10,
+   "etat": "defait",
+   "taille": 6,
+   "corps_fin": 4,
+   "coupures": 2,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "violet",
+   "au_coeur": [
+    "violet",
+    0.93
+   ],
+   "parts_fin": {
+    "vert sombre": 0.0,
+    "violet": 1.0
+   }
+  },
+  {
+   "qui": "vert sombre + violet",
+   "celsius": 20,
+   "etat": "defait",
+   "taille": 16,
+   "corps_fin": 2,
+   "coupures": 1,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "violet",
+   "au_coeur": [
+    "violet",
+    0.86
+   ],
+   "parts_fin": {
+    "vert sombre": 0.0,
+    "violet": 1.0
+   }
+  },
+  {
+   "qui": "vert sombre + violet",
+   "celsius": 40,
+   "etat": "defait",
+   "taille": 6,
+   "corps_fin": 6,
+   "coupures": 3,
+   "partis": [
+    "vert sombre"
+   ],
+   "ordre_fin": "violet",
+   "au_coeur": [
+    "violet",
+    0.99
+   ],
+   "parts_fin": {
+    "vert sombre": 0.0,
+    "violet": 1.0
+   }
+  },
+  {
+   "qui": "vert sombre + violet",
+   "celsius": 60,
+   "etat": "defait",
+   "taille": 23,
+   "corps_fin": 5,
+   "coupures": 5,
+   "partis": [],
+   "ordre_fin": "violet",
+   "au_coeur": [
+    "violet",
+    0.87
+   ],
+   "parts_fin": {
+    "vert sombre": 0.05,
+    "violet": 0.95
+   }
+  },
+  {
+   "qui": "vert sombre",
+   "celsius": 10,
+   "etat": "defait",
+   "taille": 24,
+   "corps_fin": 1,
+   "coupures": 3,
+   "partis": [],
+   "ordre_fin": "vert sombre",
+   "au_coeur": null,
+   "parts_fin": {
+    "vert sombre": 1.0
+   }
+  },
+  {
+   "qui": "vert sombre",
+   "celsius": 20,
+   "etat": "defait",
+   "taille": 24,
+   "corps_fin": 1,
+   "coupures": 3,
+   "partis": [],
+   "ordre_fin": "vert sombre",
+   "au_coeur": null,
+   "parts_fin": {
+    "vert sombre": 1.0
+   }
+  },
+  {
+   "qui": "vert sombre",
+   "celsius": 40,
+   "etat": "defait",
+   "taille": 36,
+   "corps_fin": 2,
+   "coupures": 1,
+   "partis": [],
+   "ordre_fin": "vert sombre",
+   "au_coeur": null,
+   "parts_fin": {
+    "vert sombre": 1.0
+   }
+  },
+  {
+   "qui": "vert sombre",
+   "celsius": 60,
+   "etat": "tient",
+   "taille": 54,
+   "corps_fin": 2,
+   "coupures": 0,
+   "partis": [],
+   "ordre_fin": "vert sombre",
+   "au_coeur": null,
+   "parts_fin": {
+    "vert sombre": 1.0
+   }
+  },
+  {
+   "qui": "violet",
+   "celsius": 10,
+   "etat": "defait",
+   "taille": 24,
+   "corps_fin": 2,
+   "coupures": 4,
+   "partis": [],
+   "ordre_fin": "violet",
+   "au_coeur": null,
+   "parts_fin": {
+    "violet": 1.0
+   }
+  },
+  {
+   "qui": "violet",
+   "celsius": 20,
+   "etat": "defait",
+   "taille": 13,
+   "corps_fin": 3,
+   "coupures": 4,
+   "partis": [],
+   "ordre_fin": "violet",
+   "au_coeur": null,
+   "parts_fin": {
+    "violet": 1.0
+   }
+  },
+  {
+   "qui": "violet",
+   "celsius": 40,
+   "etat": "defait",
+   "taille": 14,
+   "corps_fin": 4,
+   "coupures": 4,
+   "partis": [],
+   "ordre_fin": "violet",
+   "au_coeur": null,
+   "parts_fin": {
+    "violet": 1.0
+   }
+  },
+  {
+   "qui": "violet",
+   "celsius": 60,
+   "etat": "defait",
+   "taille": 15,
+   "corps_fin": 5,
+   "coupures": 1,
+   "partis": [],
+   "ordre_fin": "violet",
+   "au_coeur": null,
+   "parts_fin": {
+    "violet": 1.0
+   }
+  }
+ ]
+}

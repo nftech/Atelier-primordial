@@ -1,0 +1,4 @@
+Riloara indigescens · substrat : nu · milieu : sans · 20.0 °C (293.15 K)
+pas 249 · tout conservé à 2e-14 près, en comptant le bain (+0.000 de chaleur), la pipette (-30.615 de matière), la lumière entrée (0.000) et la chaleur sortie (0.000)
+tient · 1 corps · 3650 cases (121 % du départ)
+Riloara indigescens 23 %, prof. 0.80 · Ithaara flavoides 30 %, prof. 0.85 · Moraome viridula 17 %, prof. 0.88 · Ithome chlorans 30 %, prof. 0.84 (chaque partenaire compte avec ses mutantes)

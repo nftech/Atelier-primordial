@@ -1,0 +1,14 @@
+{
+ "tag": "en",
+ "name": "English",
+ "language": "en",
+ "method": "source",
+ "notes": "The kit's texts are the source (written in English). The lab's texts were translated from French with AI (Claude) on 9 December 2026 and not yet checked by a native speaker.",
+ "parents": [],
+ "authors": [
+  "Atelier primordial",
+  "Claude (Anthropic), lab texts"
+ ],
+ "licence": "CC BY 4.0",
+ "visibility": "public"
+}

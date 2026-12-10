@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use the Atelier primordial, please cite the software and the paper below."
+title: "Atelier primordial: a 3D artificial-life lab (Rouxel Lenia+), with the models of other researchers"
+version: "1.22.0"
+date-released: "2026-12-10"
+license: MIT
+type: software
+repository-code: "https://github.com/nftech/Atelier-primordial"
+url: "https://nftech.github.io/Atelier-primordial/"
+authors:
+  - family-names: Rouxel
+    given-names: Sébastien
+    orcid: "https://orcid.org/0009-0001-4877-6225"
+keywords:
+  - artificial life
+  - Lenia
+  - Flow-Lenia
+  - cellular automata
+  - open science
+references:
+  - type: report
+    title: "A three-dimensional Flow-Lenia laboratory with sealed protocols: an effect found twice and not confirmed by a third pre-registered test, several negative results, and open observations"
+    authors:
+      - family-names: Rouxel
+        given-names: Sébastien
+    year: 2026
+    version: "3"
+    doi: "10.5281/zenodo.24926102"
+preferred-citation:
+  type: report
+  title: "A three-dimensional Flow-Lenia laboratory with sealed protocols: an effect found twice and not confirmed by a third pre-registered test, several negative results, and open observations"
+  authors:
+    - family-names: Rouxel
+      given-names: Sébastien
+      orcid: "https://orcid.org/0009-0001-4877-6225"
+  year: 2026
+  version: "3"
+  doi: "10.5281/zenodo.24926102"

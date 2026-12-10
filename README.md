@@ -1,0 +1,312 @@
+<img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
+
+# Atelier primordial 1.22.0: the lab and the open kit in one
+
+*Français plus bas.*
+
+**To start:** on Windows, double-click `Atelier primordial.cmd`; on macOS and Linux, run `./atelier-primordial.sh`. Either one opens the launcher, and everything else opens from there. The first time, it prepares Python and its libraries in a `.venv` folder inside the kit (a few minutes). The manual: `docs/MANUAL_EN.pdf`.
+
+A three-dimensional Flow-Lenia world in Python (NumPy, PySide6), **preloaded with the models of other researchers** (Lenia, asymptotic Lenia, Flow-Lenia, MaCE, Gray-Scott) to run, compare and correct, the simulated CRISPR, and everything needed to watch the worlds of the paper and run its studies again.
+
+What the Atelier primordial is, with its dated record and fingerprints: `docs/ATELIER_PRIMORDIAL.md`.
+
+Paper: S. Rouxel (2026), *A three-dimensional Flow-Lenia laboratory with sealed protocols*, version 3, [doi:10.5281/zenodo.24926102](https://doi.org/10.5281/zenodo.24926102). Discussion: [discord.gg/QUNqCvDHzJ](https://discord.gg/QUNqCvDHzJ).
+Website, with the models and a small lab in the browser: [nftech.github.io/Atelier-primordial](https://nftech.github.io/Atelier-primordial/).
+
+Nothing here is declared alive.
+
+## Start here: the models of other researchers
+
+Open the launcher and press **Models of other researchers** (`raccourcis/MODELES.cmd`, or `python -m primordial modeles`).
+Five published models are in it, each written from its paper's equations with the writer kit: **Lenia** (Chan 2019),
+**asymptotic Lenia** (Kawaguchi, Suzuki, Arita and Chan 2021), **Flow-Lenia** (Plantec, Hamon, Etcheverry, Oudeyer,
+Moulin-Frier and Chan 2023), **MaCE** (Papadopoulos and Guichard 2025) and **Gray-Scott** (Pearson 1993).
+
+- **Views at the top left: 1D, 2D, 3D**, each on, auto or off, for every model at once and the same seed. Their
+  models run natively in each dimension; **Rouxel Lenia+**, the Atelier's own engine as published in the paper, runs
+  beside them in 3D, seen through cuts in 1D and 2D.
+- **Petri dishes:** Rouxel Lenia+ has its own bench, the same as in the live world (3D dishes, printer, chambers);
+  their models have a dish bench in 2D and 3D, with Bert Chan's 548 2D and 36 3D creatures from his own files, grown
+  in his Lenia as published or in any other model. Click a body in any view to put it in a dish. The size of a dish can be
+  chosen on both benches (never smaller than what the body needs): the room a future jar will need.
+- **Settings beside the model**, each with its name and what it does, changed while the world runs (as in the live
+  world's settings window); for the metaordial model, tick the models that act.
+- **Night mode**, on by default (launcher, Settings menu).
+- One window or several (a checkbox at the bottom), as many instances of one world as you want, and **dishes**: click a
+  body and it goes alone into a new world of the same model. The Atelier opens in the live world, with its bench.
+- Untick a component to remove it. **Parameters of all models** sets the scale, the size, the density of the start and
+  every setting of every model in one tab.
+- **The metaordial model** (`modeles/metaordial.py`): one rule holding the five published models and Rouxel Lenia+
+  at one rule (`modeles/rouxel_lenia.py`, equal to the sealed engine to rounding). Switch one operator on and it is
+  that model, number for number, in 1D, 2D and 3D (tested); switch several on for mixtures nobody has published.
+- **A shared world** (a tab; `modeles/monde_partage.py`): several populations, each on its model, three meeting rules
+  to compare (blind, seeing all the matter, sharing the room), the density of rules as a setting. None is chosen.
+- **Play with a dish:** click to feed, right click to destroy, as in the game, Chan's creatures included.
+- **Before any public release:** `docs/AVANT_LA_SORTIE.md` lists what must run first.
+- Read its card beside its code: the equations it implements, what it leaves out, where it deviates, every setting
+  with its source. Run the checker on it.
+- **Correct it**: the window opens the file on GitHub; the change becomes a pull request, checked by `check_model.py`
+  before anyone reads it (`modeles/README.md`, `CONTRIBUTING.md`).
+
+These are our implementations, not the authors' code, written without their explicit permission and not reviewed
+by them: corrections are welcome, from the authors first, and any author can ask for a change or a removal. The aim
+is a community of researchers comparing models by running them together, correcting each other in the open, and
+following shared glossaries (`modeles/README.md`, "Why these models are here"). Your own model goes in the same
+folder, written with the dev kit's writer kit.
+
+## The manual
+
+**`docs/MANUAL_EN.pdf`** (also Help → Manual in the launcher): the user manual in English, with a picture of every window and every group of
+settings: installing, the launcher, the live world (choosing or creating a world, every setting, the keyboard),
+locating a spot or a species in the 3D view and in a dish, the bench and the pipette, chambers, other bases and the
+mushroom, the example bank, the voxel lab (building a world cell by cell with the brush, the eraser and the pipette), look and play,
+the library, situations, the models of other researchers, the studies, the files. To remake it after a change:
+`outils/captures_manuel.py` (the pictures) then `outils/manuel/build_manual.py` (the PDF).
+
+## The example bank
+
+`primordial/data/banque_exemple/`: a sample of species found by the author in his own worlds (December 2026), each
+with its rule, the physics of its world and its body, read-only. They appear in the live world's species bank marked
+"Example", to plant at the point of the cuts or to start a world. `catalogue.csv` says what each one did alone in a
+closed dish of its own physics (holds, divides, comes apart, swells; bodies; how far it moved; its kingdom): one run,
+one seed, descriptive. Rules that work together in their world, not organisms. Made by `outils/banque_exemple.py`.
+
+## The live world on any base, the laws per spot, air, and a first mushroom
+
+In the live world's settings window, **Base of the world** runs the whole Atelier (walls, terrain, food, heat, light,
+CRISPR, kingdoms, mutations) on the law of any model: Rouxel Lenia+ (the default, unchanged to the last digit),
+Lenia, asymptotic Lenia, MaCE, Gray-Scott, the metaordial model, or **the laws per spot**: each rule carries a mixture
+of the five laws, its descendants inherit it with small changes, and the **Laws** view shows which law holds which
+spot (`primordial/bases.py`).
+
+- **Shared test base** (a button, or `python -m primordial vivant --essai`): the same world for everyone, run first
+  as it is: the physics of the kept world "Lagune" (a name given by eye at the start; nothing in it is a lagoon), the
+  three kingdoms under light, food, heat, terrain, CRISPR, closed walls, seed 2026, a cube of 48, the laws per spot.
+  First runs: the densest mixtures take over fast (MaCE, as published, has no limit on crowding). One run, not a result.
+- **Air and wet soil** (`primordial/air.py`): every cell is full, air or soil whose pores hold water; matter makes
+  its own room and pushes matter, the same limit for every law. Eaten soil opens room.
+- **A mushroom** (a button, or `python -m primordial vivant --champignon`; `primordial/champignon.py`): a closed jar,
+  wet rich soil, air, one colony of fungi, no plants, no light. The mycelium eats the soil; a large enough colony
+  builds a stipe and a cap; the cap lets spores go, which the air, blown from above, scatters with a normal spread;
+  they land and can start new colonies; the mushroom rots back into food. Nothing is lost (drift about 1e-16).
+  Generations are counted by lineage: a mature mushroom's spores carry a copy of its rule, recorded as its child, so
+  a colony or a mushroom grown from spores is generation 2 wherever it stands.
+  `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
+
+## New in 1.22.0: the whole lab
+
+Kit 1.21.0 carried the engine, the studies and a window to watch. 1.22.0 adds the lab itself, as it stood on
+7 December 2026, with everything it needs. Each window or task opens from the launcher, from its shortcut in `raccourcis/` (Windows), or with its word after `./atelier-primordial.sh` or `python -m primordial`:
+
+- **The lab's window** (`ATELIER.cmd`, or `atelier`): worlds to create and edit, the cuts (XY, XZ, YZ and oblique),
+  the voxel under the cursor, layers, the plan and its checkpoints, history and branches, exports; from its toolbar,
+  the Chan reference, the mixed ecosystem and the tesseract.
+- **The live world** (`MONDE_VIVANT.cmd`, or `vivant`) with its parameters, four views and the body tracker.
+- **The library of species** (`BIBLIOTHEQUE.cmd`, or `bibliotheque`): every species of every saved world, as cards
+  with portraits, numbers, share over time and family tree.
+- **Situations** (`SITUATIONS.cmd`, or `situations`): situations drawn and run in series (walls, food, heat, light,
+  waves, chaos, events on the way), and the glider search.
+- **The Petri bench** (`BANC_AVEUGLE.cmd`, `BANC_VUES.cmd`, or `banc`): a body grown alone in a closed dish, in
+  double blind, with the twelve blind dishes; the chambers, the pile, the grid, folds and pockets, voxels and films.
+- **The searches and the replication** (`REPLICATION.cmd`, or `replication`): gliders, divisions, relative motion.
+- **Study 8, fungal transit** (`ETUDE_8.cmd`, or `etude8`): a DRAFT protocol open for comment, **not sealed, not run
+  on a real world**. Its protocol file is not in the kit yet.
+- **The lab's own tests** (`tests/`, 380 tests: `python -m pytest tests`), the research protocols 1 to 6, the results
+  of Studies 0 to 4 (`docs/RESULTATS_0_4.md`) and the lab's result folders (`resultats/`: the Petri bench, the glider hunt,
+  bodies in layers, folds and poles, research 1 to 4, Chan's Lenia references).
+- **The 4D matrix used by the tesseract** (`primordial/baloo_parts/`).
+- **The lab's notes**, as written while it was built (in French): `LISEZ_MOI.md` (the full history), and in `docs/`:
+  `PLAN_REPRISE.md`, `CONCEPT_TESSERACT.md`, `ETUDE_PROMPTS.md`.
+
+**Languages, copy and paste, and the words page.**
+
+- Every text of the interface has an ID (`lab.window.lancer_le_plan`), its source text written beside it in the code.
+  **English and French are the base: both are complete, 1,197 IDs**, including the labels of the engine's tables
+  (views, walls, kingdoms, surfaces, the dishes' media and places, the words given to movements and repairs). Every other language is built by its speakers
+  from that base, on the words page or by pull request. Variants live in `langs/<tag>/strings.json`: `fr` and `en`,
+  `de-x-auto`, `es-x-auto`, `ja-x-auto`, `zh-Hans-x-auto` (the kit's texts, AI translations not yet checked), and
+  four open variants for native speakers using the terms of Bert Chan's glossary (`ja-x-chan-native`,
+  `ko-x-chan-native`, `zh-Hans-x-chan-native`, `zh-Hant-x-chan-native`). A missing text falls back along the
+  variant's parents, then English, then the source.
+- **The first launch asks two things:** the language (English, French, and every variant that already has texts,
+  with its share of the interface) and a name or nickname, optional, that stays on the computer and signs the game's
+  scores. Everything opens in that language from then on; the Language menu changes it.
+- On screen, everything is in the chosen language. Names stay as they are (worlds, species, the kept physics,
+  scenarios, folders), and the saved files keep one language (French): the journal, the notebooks, the CSV files.
+- **Ctrl+C** after clicking anything copies its ID, its text and source, the file and function that show it, the
+  version, the variant and the world on screen (settings, seed, step, fingerprints). **Ctrl+Shift+C** copies the ID
+  alone. **Ctrl+V** in the live world or the viewer opens a copied world, same settings and seed.
+- The **words page** (`wiki.html` on the website) lists every ID with the definitions of its words, and turns a
+  proposal into a GitHub issue; a maintainer's label `approved` commits it (`CONTRIBUTING.md`).
+- Your own variant, public or private: `modeles_langue/`. About 280 texts still have no ID (mostly style sheets,
+  number formats, file lines and rare messages): `python outils/langues_reste.py` lists them.
+
+The full list of what the lab can do, version by version: `docs/FUNCTIONS_1.22.0.md`.
+
+The kit's launcher opens all of it: `Atelier primordial.cmd` (Windows) or `./atelier-primordial.sh` (macOS, Linux), or
+`python -m primordial` with no command. `raccourcis/ATELIER.cmd` (or `atelier`) opens the lab's window.
+
+**The engine and Study 6.** The engine gained two lines for Study 8: fungi pass food along their body, only in a world
+that switches `champignons.transit` on, which no world of Study 6 does. The engine as Study 6 sealed it is kept
+unchanged in `sceaux/etude6/univers3d.py`. `python verifier.py` checks that copy against the seal, then checks that the
+engine in use is that file plus exactly those two lines. Studies and replays are unchanged: the miniature check gives
+the same fingerprint as kit 1.21.0, and the two sealed worlds of 9 December 2026 replay to the same state.
+
+## What is in it
+
+In it:
+
+- **The engine that ran Study 6.** The six files Study 6 sealed before its first world are here unchanged. `python verifier.py` checks them against the seal (`SCEAU_ETUDE_6.txt`).
+- **A window to watch the worlds, with the mouse only:** the nine kept physics, the 18 starts of Study 6 (without CRISPR, with it, and with CRISPR but no insertions), and the worlds of the capture run. Every world is rebuilt from its settings and seed, so everyone sees the same world.
+- **Study 6, exactly:** the same plan, seeds and key, from the first world to the verdict.
+- **Study 6 on new seeds,** drawn from your own master seed.
+- **Pictures and film frames,** made the same way as in the paper.
+- **A check that takes a few minutes,** and an export of every number to CSV.
+
+Since 1.22.0, the lab's editing tools are in it too (see above). Many of them are still changing: their tests pass, but no study has been sealed on them.
+
+## Start: one click
+
+**Windows:** double-click `Atelier primordial.cmd`. **macOS and Linux:** run `./atelier-primordial.sh`. The launcher opens:
+
+- **Menus:** File (the data folder), Settings (background, lines between colours, colour strength, shading of kept pictures), Language (English, Français, Deutsch, Español, 日本語, 中文), Help.
+- **Buttons:** every command below, one click each. Long tasks show their lines in the panel at the bottom and can be stopped.
+
+The full manual is `docs/MANUAL_EN.pdf` (1.22.0, English). The shorter manuals of 1.21.0, in English and French, are kept in `docs/manuels_1.21.0/`.
+
+## Install
+
+You need Python 3.12 or later, 64-bit.
+
+- **Windows:** double-click `Atelier primordial.cmd`. The first time, it finds Python (and offers to install it with winget if it is missing), then prepares the libraries in a `.venv` folder inside the kit, which takes a few minutes. Nothing is installed outside the kit's folder, except Python itself if you say yes.
+- **macOS and Linux:** run `./atelier-primordial.sh`, or follow it with a command name to open one window or task directly, for example `./atelier-primordial.sh regarder`.
+- **A shortcut with the icon:** in the launcher, File, Shortcut on the desktop (Windows and Linux).
+
+**The folder.**
+
+- `Atelier primordial.cmd`, `atelier-primordial.sh`: start here.
+- `raccourcis/`: Windows shortcuts that open one window or task directly (the table below).
+- `docs/`: the manual, the dated record, the release notes and the lab's notes.
+- `PROTOCOLE_RECHERCHE*.md` and `SCEAU_ETUDE_6.txt`: the research protocols and Study 6's seal. They stay at the top because the sealed code and `verifier.py` read them there.
+- `primordial/` (the lab), `modeles/` (the models of other researchers), `tests/`, `langs/` and `modeles_langue/` (languages), `outils/` (tools), `resultats/` (results), `sceaux/` (the sealed engine).
+
+## Commands
+
+| Windows file (`raccourcis/`) | Command | What it does | Time |
+|---|---|---|---|
+| `Atelier primordial.cmd` (top folder) | none, or `accueil` | The launcher: every command one click away. | live |
+| `MODELES.cmd` | `modeles` | The models of other researchers: run, compare, check, correct on GitHub. | live |
+| `ATELIER.cmd` | `atelier` | The lab's window. `MONDE_VIVANT.cmd`, `BIBLIOTHEQUE.cmd`, `SITUATIONS.cmd`: its other windows. | live |
+| `BANC_AVEUGLE.cmd` | `banc` | The Petri bench in double blind, in the console (`BANC_VUES.cmd`: `banc points`). | minutes to hours |
+| `REPLICATION.cmd` | `replication` | One batch of the sealed replication, in the console. | hours |
+| `ETUDE_8.cmd` | `etude8` | Study 8, a draft not sealed. | several hours |
+| `REGARDER.cmd` | `regarder` | The window. Drag to turn, use the wheel to cut, right-click to change the colours, double-click to pause. Its research notebook is described below. | live |
+| `JOUER.cmd` | `regarder` | The same window; press Play for a game. | 2 to 3 minutes a game |
+| `ESSAI.cmd` | `essai` | Study 6 in miniature (cubes of 16, 40 steps), compared with the result obtained when the kit was made. | a few minutes |
+| `ETUDE_6.cmd` | `etude6` | Study 6 again, exactly: 72 worlds of 40³ for 800 steps, blind, then the verdict. It resumes if stopped. | about 2 to 3 hours |
+| `RELANCE_6.cmd` | `relance6 SEED [--par-physique N]` | Study 6 on new seeds drawn from your master seed: N seeds per physics (2 by default), none used by Studies 4, 5 or 6. | about 2 to 3 hours for N = 2 |
+| | `web FOLDER` | A film capture as a web page you host yourself (GitHub Pages, Netlify, your own server). `servir FOLDER` shows it on your computer. | a few minutes |
+| `FILM.cmd` | `film` | Frames for a film: worlds that move, and the views of the jar on the same instant. | about an hour |
+| | `images` | The pictures of the paper's capture run. | a few minutes |
+| | `csv FOLDER` | Every number of a finished study as CSV files. | seconds |
+
+Everything is written to `Documents/Atelier primordial`, in a new folder each time. Nothing is written over.
+
+## The game: feed or destroy
+
+In the window, press **Play**. The chosen world starts again from step 0 and runs for 600 steps. You have 30 clicks:
+
+- **Left click on matter** adds matter in a ball around that cell. **Right click** removes all the matter in the ball.
+- **+ and -** change the size of the ball.
+- **Score:** the effective number of rules at the end, which counts how many rules really share the world. It is the measure of the paper.
+
+Every game is kept in the notebook (`partie_….json`). The file holds the clicks, each with its step, cell and size, plus the score and a SHA-256 fingerprint of all of it. `meilleurs_scores.json` lists your best games.
+
+A world is a deterministic function of its settings, its seed and the clicks, so anyone can replay a game and check its score: `python -m primordial verifier_partie partie_….json`. A changed score, or a changed click, no longer matches its fingerprint. On another computer the last digits of the score can differ, and the check says by how much.
+
+To post a score, share the game file on the Discord: the fingerprint lets anyone check it.
+
+## The research notebook: keep and share what you see
+
+The window writes everything to `Documents/Atelier primordial/carnet`, with times in UTC:
+
+- **Picture:** the picture and a sheet giving the world, seed, step, view and what the world holds.
+- **Note:** a dated note about what you see, tied to the world and the step. `CARNET.md` lists every note and creature.
+- **Keep creature:** a folder with everything needed to see this world again. It holds the recipe (settings, seed, step), the state (the matter and the rules, as NumPy arrays), the picture, and their SHA-256 fingerprints.
+- **Open:** a creature someone shared. The world is rebuilt from its recipe and played to its step, so you see what they saw. On one computer the replay gives exactly the same matter; across computers the last digits can differ.
+- **Share:** the whole notebook as one zip, with a manifest listing every file, its fingerprint and the time. Post it on the Discord or send it.
+
+## Running Study 6 on your own seeds
+
+This part is **exploratory**. The registered result of Study 6 is the one in the paper. Replays on new seeds describe; they do not decide.
+
+1. Run `raccourcis/ESSAI.cmd` first (or `essai` after `./atelier-primordial.sh`). If the fingerprint differs from the kit's, compare the numbers it prints: the last digits of the FFT can differ between processors. Do not install SciPy in the kit's Python: when present, the engine uses SciPy's FFT instead of NumPy's, and the last digits change.
+2. Run `raccourcis/RELANCE_6.cmd` (or `relance6 SEED`) and pick any whole number as your master seed (not 20261207, which is Study 6's own). Each master seed gives other worlds.
+3. When it is done, run `python -m primordial csv` on the study folder (the `etude` folder inside your `relance6_graine…` folder).
+4. To share your result, zip the whole `relance6_graine…` folder as it is and post it on the Discord, or send it. Please say your master seed, your computer and your Python version.
+
+All results will be put side by side, including the ones that disagree.
+
+## How to cite
+
+S. Rouxel (2026). *A three-dimensional Flow-Lenia laboratory with sealed protocols: an effect found twice and not confirmed by a third pre-registered test, several negative results, and open observations* (version 3). Zenodo. doi:10.5281/zenodo.24926102
+
+## Credits and licence
+
+This kit builds on Lenia by Bert Wang-Chak Chan, and on Flow-Lenia by Erwan Plantec, Gautier Hamon, Mayalen Etcheverry, Pierre-Yves Oudeyer, Clément Moulin-Frier and Bert Wang-Chak Chan. The models folder also writes, from their papers, asymptotic Lenia (Takako Kawaguchi, Reiji Suzuki, Takaya Arita, Bert Chan), MaCE (Vassilis Papadopoulos, Etienne Guichard) and Gray-Scott as simulated by John E. Pearson; these are our implementations, not the authors' code, and no author has reviewed them (`modeles/README.md`). The code was written with Claude (Anthropic), an AI coding assistant, under rules set by the author.
+
+To cite the software itself: `CITATION.cff` (GitHub shows it as "Cite this repository"); `.zenodo.json` gives Zenodo the same record when a GitHub release is archived.
+
+Bert Chan's Lenia creatures (`primordial/data/chan/`) are unchanged copies from his repository, under his MIT licence (`primordial/data/chan/LICENSE.md`).
+
+MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank's data under CC BY 4.0.
+
+---
+
+# Atelier primordial 1.22.0 : l'atelier et le kit ouvert réunis
+
+**Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent le lanceur, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.22.0 : tout l'atelier.** La fenêtre de l'atelier (`ATELIER.cmd`), le monde vivant (`MONDE_VIVANT.cmd`),
+la bibliothèque des espèces (`BIBLIOTHEQUE.cmd`), les situations (`SITUATIONS.cmd`), le banc de Petri en double aveugle
+(`BANC_AVEUGLE.cmd`, `BANC_VUES.cmd`), la réplication (`REPLICATION.cmd`), l'étude 8 (`ETUDE_8.cmd`, un brouillon non
+scellé), les tests de l'atelier (`tests/`), les protocoles 1 à 6, les résultats et les notes de l'atelier. Le lanceur
+(`Atelier primordial.cmd`) ouvre tout ; les raccourcis de chaque fenêtre sont dans `raccourcis/`. Le moteur a deux lignes de plus pour l'étude 8 ; le moteur scellé par l'étude 6 est gardé
+tel quel dans `sceaux/etude6/univers3d.py`, et `python verifier.py` contrôle les deux. Détails en anglais plus haut.
+
+**Les modèles des chercheurs.** Le bouton du haut du lanceur (`raccourcis/MODELES.cmd`) ouvre cinq modèles publiés : Lenia, Lenia asymptotique, Flow-Lenia, MaCE et Gray-Scott, écrits d'après leurs équations. On les lance du même départ, on enlève un composant, on les voit côte à côte, on lit la fiche à côté du code, et on corrige sur GitHub : la correction devient une demande de fusion contrôlée par le vérificateur. Ce sont nos écritures, pas le code des auteurs ; aucun auteur ne les a relues.
+
+**Langues.** Chaque texte de l'interface a un identifiant. Le français et l'anglais sont la base, complets tous les
+deux (1 197 identifiants) ; les autres langues se construisent à partir d'eux, par leurs locuteurs, sur la page des mots
+du site ou par pull request (`CONTRIBUTING.md`). Au premier lancement, on choisit sa langue et, si on veut, un nom pour les scores (il reste sur l'ordinateur).
+Ctrl+C sur n'importe quoi copie son identifiant et le monde à l'écran ; Ctrl+V rouvre un monde copié.
+
+## Le kit ouvert 1.21.0, tel qu'il était
+
+Un monde Flow-Lenia en trois dimensions, écrit en Python (NumPy, PySide6), avec le CRISPR simulé et tout ce qu'il faut pour **regarder les mondes de l'article et refaire l'étude 6**, sur ses graines ou sur les vôtres. Rien ici n'est déclaré vivant.
+
+**Ce qu'il contient**
+
+- **Le moteur qui a fait tourner l'étude 6.** Les six fichiers qu'elle a scellés avant son premier monde sont là, inchangés. `python verifier.py` les compare au sceau.
+- **Un carnet de recherche** dans la fenêtre : Image, Note, Garder la créature (sa recette, son état, son image, avec leurs empreintes), Ouvrir une créature partagée (rejouée jusqu'à son pas), Partager (tout le carnet en un zip avec un manifeste). Le tout est rangé dans `Documents/Atelier primordial/carnet`, avec l'heure en UTC.
+- **Un jeu :** bouton Jouer. Le monde repart de zéro pour 600 pas, avec 30 clics : clic gauche pour nourrir, clic droit pour détruire une boule de matière, + et − pour sa taille. Le score est le nombre effectif de règles à la fin. Chaque partie est gardée avec ses clics et son empreinte SHA-256, les meilleurs scores sont listés, et `python -m primordial verifier_partie` rejoue une partie pour vérifier son score.
+- **Une fenêtre pour regarder, à la souris seulement.** Glisser pour tourner, la molette pour couper, le clic droit pour changer les couleurs, le double-clic pour mettre en pause. On y trouve les neuf physiques gardées, les 18 départs de l'étude 6 et les mondes de la capture.
+- **L'étude 6 à l'identique,** et l'étude 6 sur de nouvelles graines tirées de votre propre graine maîtresse.
+- **Les images et le film,** faits comme dans l'article. Un essai de quelques minutes vérifie le kit, et chaque nombre peut s'exporter en CSV.
+
+Les outils d'édition du laboratoire n'y sont pas : ils changent encore et seront publiés plus tard.
+
+**Installer**
+
+Il faut Python 3.12 ou plus récent, en 64 bits. Sous Windows, double-cliquez sur `Atelier primordial.cmd` : la première fois, il prépare Python et ses bibliothèques dans un dossier `.venv`, dans le dossier du kit. Sous macOS et Linux, lancez `./atelier-primordial.sh` (ou `./atelier-primordial.sh regarder`).
+
+**Relancer l'étude 6 sur vos graines (exploratoire)**
+
+1. Lancez d'abord `raccourcis/ESSAI.cmd`.
+2. Lancez `raccourcis/RELANCE_6.cmd` et choisissez un nombre entier comme graine maîtresse, autre que 20261207. Chaque graine donne d'autres mondes.
+3. Quand c'est fini, lancez `python -m primordial csv` sur le dossier de l'étude.
+4. Pour partager, zippez le dossier `relance6_graine…` tel quel. Postez-le sur le Discord ou envoyez-le, avec votre graine, votre ordinateur et votre version de Python.
+
+Tous les résultats seront mis côte à côte, y compris ceux qui contredisent l'article. Le résultat enregistré de l'étude 6 reste celui de l'article : ces relances décrivent, elles ne tranchent pas.
+
+Pour citer : voir plus haut. Licence MIT.

@@ -1,0 +1,223 @@
+{
+ "format": "etude4-cle/1",
+ "taille": 40,
+ "pas": 800,
+ "cle": {
+  "R00": {
+   "physique": 1,
+   "graine": 1672526832,
+   "paire": 2,
+   "crispr": false
+  },
+  "R01": {
+   "physique": 5,
+   "graine": 64739035,
+   "paire": 11,
+   "crispr": true
+  },
+  "R02": {
+   "physique": 1,
+   "graine": 1289233765,
+   "paire": 3,
+   "crispr": true
+  },
+  "R03": {
+   "physique": 0,
+   "graine": 1799160329,
+   "paire": 1,
+   "crispr": false
+  },
+  "R04": {
+   "physique": 4,
+   "graine": 1146224027,
+   "paire": 9,
+   "crispr": true
+  },
+  "R05": {
+   "physique": 8,
+   "graine": 1567046013,
+   "paire": 16,
+   "crispr": true
+  },
+  "R06": {
+   "physique": 3,
+   "graine": 777007015,
+   "paire": 7,
+   "crispr": true
+  },
+  "R07": {
+   "physique": 5,
+   "graine": 64739035,
+   "paire": 11,
+   "crispr": false
+  },
+  "R08": {
+   "physique": 7,
+   "graine": 832172934,
+   "paire": 14,
+   "crispr": true
+  },
+  "R09": {
+   "physique": 8,
+   "graine": 1107367667,
+   "paire": 17,
+   "crispr": true
+  },
+  "R10": {
+   "physique": 2,
+   "graine": 400144064,
+   "paire": 5,
+   "crispr": false
+  },
+  "R11": {
+   "physique": 4,
+   "graine": 508616528,
+   "paire": 8,
+   "crispr": false
+  },
+  "R12": {
+   "physique": 6,
+   "graine": 387285484,
+   "paire": 12,
+   "crispr": false
+  },
+  "R13": {
+   "physique": 1,
+   "graine": 1289233765,
+   "paire": 3,
+   "crispr": false
+  },
+  "R14": {
+   "physique": 7,
+   "graine": 1987571447,
+   "paire": 15,
+   "crispr": false
+  },
+  "R15": {
+   "physique": 5,
+   "graine": 1389266955,
+   "paire": 10,
+   "crispr": true
+  },
+  "R16": {
+   "physique": 0,
+   "graine": 2088050152,
+   "paire": 0,
+   "crispr": true
+  },
+  "R17": {
+   "physique": 3,
+   "graine": 777007015,
+   "paire": 7,
+   "crispr": false
+  },
+  "R18": {
+   "physique": 1,
+   "graine": 1672526832,
+   "paire": 2,
+   "crispr": true
+  },
+  "R19": {
+   "physique": 2,
+   "graine": 1363889308,
+   "paire": 4,
+   "crispr": false
+  },
+  "R20": {
+   "physique": 4,
+   "graine": 1146224027,
+   "paire": 9,
+   "crispr": false
+  },
+  "R21": {
+   "physique": 5,
+   "graine": 1389266955,
+   "paire": 10,
+   "crispr": false
+  },
+  "R22": {
+   "physique": 7,
+   "graine": 832172934,
+   "paire": 14,
+   "crispr": false
+  },
+  "R23": {
+   "physique": 6,
+   "graine": 47797046,
+   "paire": 13,
+   "crispr": true
+  },
+  "R24": {
+   "physique": 3,
+   "graine": 974706270,
+   "paire": 6,
+   "crispr": true
+  },
+  "R25": {
+   "physique": 6,
+   "graine": 387285484,
+   "paire": 12,
+   "crispr": true
+  },
+  "R26": {
+   "physique": 3,
+   "graine": 974706270,
+   "paire": 6,
+   "crispr": false
+  },
+  "R27": {
+   "physique": 0,
+   "graine": 2088050152,
+   "paire": 0,
+   "crispr": false
+  },
+  "R28": {
+   "physique": 2,
+   "graine": 1363889308,
+   "paire": 4,
+   "crispr": true
+  },
+  "R29": {
+   "physique": 6,
+   "graine": 47797046,
+   "paire": 13,
+   "crispr": false
+  },
+  "R30": {
+   "physique": 2,
+   "graine": 400144064,
+   "paire": 5,
+   "crispr": true
+  },
+  "R31": {
+   "physique": 0,
+   "graine": 1799160329,
+   "paire": 1,
+   "crispr": true
+  },
+  "R32": {
+   "physique": 8,
+   "graine": 1567046013,
+   "paire": 16,
+   "crispr": false
+  },
+  "R33": {
+   "physique": 4,
+   "graine": 508616528,
+   "paire": 8,
+   "crispr": true
+  },
+  "R34": {
+   "physique": 7,
+   "graine": 1987571447,
+   "paire": 15,
+   "crispr": true
+  },
+  "R35": {
+   "physique": 8,
+   "graine": 1107367667,
+   "paire": 17,
+   "crispr": false
+  }
+ }
+}

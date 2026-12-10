@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Atelier primordial 1.22.0 · User manual</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+:root { --ink: #1d2230; --soft: #5b6275; --line: #d9dce4; --teal: #0e7c74; --pale: #f3f5f8; }
+* { box-sizing: border-box; }
+body { font-family: "DejaVu Sans", "Inter", Arial, sans-serif; color: var(--ink); font-size: 10.6pt; line-height: 1.45; margin: 0; }
+h1 { font-size: 22pt; margin: 0 0 6pt; color: var(--ink); }
+h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid var(--teal); color: var(--ink); break-before: page; }
+h2.first { break-before: auto; }
+h3 { font-size: 12.5pt; margin: 14pt 0 4pt; color: var(--teal); break-after: avoid; }
+h4 { font-size: 11pt; margin: 10pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt 16pt; padding: 0; }
+li { margin: 0 0 2pt; }
+figure { margin: 8pt 0 10pt; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 118mm; border: 1px solid var(--line); border-radius: 4px; }
+figure.small img { max-height: 70mm; }
+figure.tall img { max-height: 200mm; }
+figcaption { font-size: 9pt; color: var(--soft); margin-top: 3pt; text-align: left; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 9.4pt; break-inside: auto; }
+th, td { border: 1px solid var(--line); padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: var(--pale); font-weight: 600; }
+tr { break-inside: avoid; }
+code, kbd { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 9pt; }
+kbd { border: 1px solid #b9bfcc; border-bottom-width: 2px; border-radius: 3px; padding: 0 3pt; background: #fbfbfd; }
+.note { border-left: 3px solid var(--teal); background: var(--pale); padding: 5pt 8pt; margin: 6pt 0 10pt; font-size: 9.8pt; break-inside: avoid; }
+.warn { border-left: 3px solid #b5651d; background: #fbf4ec; padding: 5pt 8pt; margin: 6pt 0 10pt; font-size: 9.8pt; break-inside: avoid; }
+.steps { counter-reset: s; list-style: none; margin-left: 0; }
+.steps > li { counter-increment: s; padding-left: 22pt; position: relative; margin-bottom: 4pt; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 15pt; height: 15pt; border-radius: 50%; background: var(--teal); color: #fff; font-size: 8.5pt; text-align: center; line-height: 15pt; font-weight: 700; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+.cover .sub { font-size: 13pt; color: var(--soft); margin-bottom: 18pt; }
+.cover img { width: 100%; border-radius: 6px; border: 1px solid var(--line); }
+.cover .brand { display: flex; align-items: center; gap: 12pt; }
+.cover .brand img { width: 52pt; height: 52pt; border: none; border-radius: 8pt; }
+.cover .brand h1 { margin: 0; }
+.cover .meta { margin-top: 14pt; font-size: 9.5pt; color: var(--soft); }
+.toc { columns: 2; column-gap: 16pt; font-size: 10pt; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc li { break-inside: avoid; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+.two figure img { max-height: 70mm; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; }
+.grid4 figure { margin: 0; }
+.grid4 figure img { max-height: 38mm; }
+.grid4 figcaption { font-size: 7.6pt; line-height: 1.25; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+<div class="brand"><img src="img/icone.png" alt=""><h1>Atelier primordial 1.22.0</h1></div>
+<div class="sub">User manual · how to use the lab, step by step, with every screen and every setting</div>
+<img src="img/live_main.png" alt="The live world: the 3D view and its three cuts">
+<div class="meta">Rouxel Lenia+, the model of S. Rouxel, <i>A three-dimensional Flow-Lenia laboratory with sealed protocols</i>, Version 3, Zenodo (2026), doi:10.5281/zenodo.24926102, beside Lenia (B. W.-C. Chan), asymptotic Lenia (Kawaguchi, Suzuki, Arita, Chan), Flow-Lenia (Plantec, Hamon, Etcheverry, Oudeyer, Moulin-Frier, Chan), MaCE (Papadopoulos, Guichard) and Gray-Scott (Pearson).<br>
+Code under the MIT licence, texts under CC BY 4.0. Nothing here is declared alive.</div>
+</section>
+
+<h2>Contents</h2>
+<ol class="toc" style="list-style:none;margin-left:0">
+<li><a href="#about">What the Atelier is</a></li>
+<li><a href="#start">Installing and starting</a></li>
+<li><a href="#launcher">The launcher</a></li>
+<li><a href="#live">The live world: the window</a></li>
+<li><a href="#create">Choosing or creating a world</a></li>
+<li><a href="#settings">Every setting of the live world</a></li>
+<li><a href="#locate">Locating a spot or a species</a></li>
+<li><a href="#views">What the colour shows</a></li>
+<li><a href="#bench">The bench: Petri dishes</a></li>
+<li><a href="#pipette">The pipette</a></li>
+<li><a href="#chambers">Chambers: contaminate, sterilize, crystals</a></li>
+<li><a href="#bases">Other bases, the shared test base, the mushroom</a></li>
+<li><a href="#example">The example bank</a></li>
+<li><a href="#voxel">The voxel lab: building a world cell by cell</a></li>
+<li><a href="#look">Look and play, the game</a></li>
+<li><a href="#library">The library of species</a></li>
+<li><a href="#situations">Situations</a></li>
+<li><a href="#models">The models of other researchers</a></li>
+<li><a href="#studies">Studies and other tools</a></li>
+<li><a href="#files">Files, folders, saves</a></li>
+<li><a href="#words">Words used in this manual</a></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="about">1 · What the Atelier is</h2>
+<p>The Atelier primordial is a laboratory of artificial life in three dimensions, written in Python. A world is a cube of cells. Each cell holds matter (three channels) and carries a <b>rule</b>: the numbers that say how its matter looks around itself and where it goes. Matter flows, gathers into bodies, splits, merges; rules compete for the cells their matter reaches, mutate, and the ones that hold a share of the matter become <b>species</b>, named and followed with their family tree.</p>
+<p>The engine is <b>Rouxel Lenia+</b>, the model published in the paper cited on the cover: a 3D Flow-Lenia in which the parameters are carried by the matter, with food, heat, terrain, light, kingdoms (plants, fungi, eaters), CRISPR and gravity. Beside it, the Atelier runs the models of other researchers (Lenia, asymptotic Lenia, Flow-Lenia, MaCE, Gray-Scott) from their published equations, and lets you run them together.</p>
+<div class="note"><b>Two rules of the lab.</b> Nothing here is declared alive: the words "species", "body", "plant" or "fungus" name patterns of numbers. And nothing is a result until a study written and sealed beforehand says so: what you see while you play describes; it proves nothing.</div>
+<h3>What you can do with it</h3>
+<ul>
+<li>Watch the worlds of the paper, or draw new ones, in 3D with three linked cuts.</li>
+<li>Change any setting while a world runs, and see what happens.</li>
+<li>Find a species in the 3D view, take a body into a Petri dish, move matter with the pipette from one dish to another.</li>
+<li>Build a world cell by cell in the voxel lab, with a brush, an eraser and a pipette.</li>
+<li>Run other researchers' models side by side, correct their code, mix them.</li>
+<li>Run the studies of the paper again, with the same seeds, and check the verdict.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="start">2 · Installing and starting</h2>
+<h3>What you need</h3>
+<p>Python 3.12 or later, 64-bit (NumPy 2.5 needs it), and a few hundred megabytes for the libraries. The Atelier installs nothing outside its own folder, except Python itself if you agree.</p>
+<h3>On Windows, one click</h3>
+<ol class="steps">
+<li>Unzip the kit anywhere (for example in <code>Documents</code>).</li>
+<li>Double-click <code>Atelier primordial.cmd</code>, at the top of the kit's folder: the launcher. The first time, it finds Python (and offers to install it with winget if it is missing) and prepares the libraries (NumPy, PySide6) in a <code>.venv</code> folder inside the kit, which takes a few minutes; the next times it opens at once, without a console window.</li>
+<li>For a shortcut with the Atelier's icon on the desktop: in the launcher, <b>File → Shortcut on the desktop</b>.</li>
+<li>The folder <code>raccourcis</code> holds shortcuts that open one window or task directly, with the same preparation: <code>MONDE_VIVANT.cmd</code> (the live world), <code>ATELIER.cmd</code> (the voxel lab), <code>MODELES.cmd</code> (the models of other researchers), <code>REGARDER.cmd</code> and <code>JOUER.cmd</code> (look and play, the game), <code>BIBLIOTHEQUE.cmd</code>, <code>SITUATIONS.cmd</code>, and the studies (<code>ESSAI.cmd</code>, <code>ETUDE_6.cmd</code>, <code>RELANCE_6.cmd</code>, <code>ETUDE_8.cmd</code>…). A study writes its lines in its own window and waits for a key at the end.</li>
+</ol>
+<h3>On macOS and Linux</h3>
+<p>In a terminal, in the kit's folder: <code>./atelier-primordial.sh</code> opens the launcher (the first time it prepares Python in <code>.venv</code>); <code>./atelier-primordial.sh vivant</code>, <code>… modeles</code>, <code>… atelier</code>, <code>… regarder</code>, <code>… bibliotheque</code>, <code>… situations</code> open one window. On Linux, <b>File → Shortcut on the desktop</b> in the launcher adds the Atelier, with its icon, to the applications menu and the desktop. With your own Python: <code>pip install -r requirements.txt</code>, then <code>python -m primordial</code> and the same names.</p>
+<p>Options of the live world: <code>vivant --champignon</code> opens the mushroom world, <code>vivant --essai</code> the shared test base, <code>--cpu</code> draws the 3D view without a graphics card. Optional libraries: SciPy (faster, but not for the sealed studies, whose fingerprints need NumPy's Fourier transform) and PySide6_Addons (to write mp4 films).</p>
+<h3>The first launch</h3>
+<p>The first time, a welcome window asks your language and a name (optional, used only for game scores). The language can be changed later in the <b>Language</b> menu; the Atelier speaks English and French, and private variants can be added (see <code>langs/</code>).</p>
+<figure class="small"><img src="img/welcome.png"><figcaption>The welcome window of the first launch.</figcaption></figure>
+<div class="note">A graphics card with OpenGL 3.3 draws the 3D views. Without one, the Atelier draws them on the processor: plainer, but everything works.</div>
+
+<!-- ============================================================ -->
+<h2 id="launcher">3 · The launcher</h2>
+<p>The launcher is the door to every window. Each line is a button and what it does. Windows open in their own process: the launcher stays free, and its log (at the bottom) shows the command each button ran.</p>
+<figure><img src="img/launcher.png"><figcaption>The launcher. The cover picture at the top left is drawn from one of the worlds.</figcaption></figure>
+<table>
+<tr><th>Button</th><th>What it opens or runs</th></tr>
+<tr><td>Models of other researchers</td><td>Lenia, Flow-Lenia, MaCE… beside Rouxel Lenia+, in 1D, 2D and 3D (chapter 17).</td></tr>
+<tr><td>The live world</td><td>Rouxel Lenia+ in 3D: the main lab (chapters 4 to 12).</td></tr>
+<tr><td>Open the lab</td><td>The voxel lab: build a world cell by cell (chapter 13).</td></tr>
+<tr><td>Look and play</td><td>The worlds of the paper with the mouse only, and the game (chapter 14).</td></tr>
+<tr><td>Library of species</td><td>Every species of every saved world, as cards with their family tree (chapter 15).</td></tr>
+<tr><td>Situations</td><td>Situations drawn and run in series (chapter 16).</td></tr>
+<tr><td>Petri bench, double blind</td><td>The bench in the console, in double blind.</td></tr>
+<tr><td>Study 8, fungal transit (draft)</td><td>A protocol open for comment, not sealed. Several hours.</td></tr>
+<tr><td>Check the kit</td><td>Study 6 in miniature, a few minutes: the quickest way to see that everything works.</td></tr>
+<tr><td>Study 6, exactly</td><td>The paper's Study 6 with the same seeds and the same key, to the verdict. About 2 to 3 hours.</td></tr>
+<tr><td>Study 6 on new seeds</td><td>The same protocol on new seeds drawn from your master seed; exploratory. The small <b>⚙ Seeds…</b> button beside it opens its settings.</td></tr>
+<tr><td>Film frames, Pictures of the paper, Web page to host yourself, Export a study to CSV, Check a game</td><td>Tools described in chapter 18.</td></tr>
+</table>
+<div class="two">
+<figure><img src="img/launcher_seeds.png"><figcaption>⚙ Seeds…: the master seed draws every seed of the rerun (the same number gives the same worlds again) and the number of seeds per physics.</figcaption></figure>
+<figure><img src="img/launcher_settings.png"><figcaption>Settings → Settings…: the look of pictures (background, lines between colours, colour strength, shading of kept pictures).</figcaption></figure>
+</div>
+<h3>Menus</h3>
+<ul>
+<li><b>File</b>: open the data folder (where everything is written), choose another data folder, put a shortcut with the Atelier's icon on the desktop (Windows and Linux), quit.</li>
+<li><b>Settings</b>: the look of pictures, and <b>Night mode</b> (dark windows, easier on the eyes).</li>
+<li><b>Language</b>: every language and variant found. <b>Help</b>: about the kit.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="live">4 · The live world: the window</h2>
+<p>The live world is the heart of the lab: Rouxel Lenia+ running in a cube, with everything the paper describes. It opens with a kept world, at the size your computer can run smoothly (it measures itself at the start), and the settings window beside it.</p>
+<figure><img src="img/live_main.png"><figcaption>The live world. Top left: the 3D view, turning slowly. The three other panels are cuts through the cube: plane X, plane Y, plane Z. The dashed lines in each cut show where the two other cuts pass; the three meet at the <b>point of the cuts</b>. The text at the bottom of the 3D view: the world, the step, the speed, the number of rules and species, bodies, divisions, and how well the matter is conserved.</figcaption></figure>
+<h3>The mouse</h3>
+<ul>
+<li>In the 3D view: drag to turn, wheel to come closer.</li>
+<li>In a cut: <b>click</b> to make the three cuts pass through that cell (the point of the cuts); <b>wheel</b> to slide the cut along its axis; for a tilted rectangle or a cylinder, <kbd>Shift</kbd> + wheel turns it and <kbd>Ctrl</kbd> + wheel tilts it.</li>
+<li>The list at the top right of each cut chooses its kind: plane X, Y or Z, a tilted rectangle, an unfolded sphere or an unfolded cylinder.</li>
+</ul>
+<h3>The keyboard</h3>
+<table>
+<tr><th>Key</th><th>What it does</th><th>Key</th><th>What it does</th></tr>
+<tr><td><kbd>Esc</kbd></td><td>leave</td><td><kbd>F</kbd> / <kbd>F11</kbd></td><td>full screen</td></tr>
+<tr><td><kbd>Space</kbd></td><td>pause / go on</td><td><kbd>P</kbd></td><td>show or hide the settings window</td></tr>
+<tr><td><kbd>N</kbd></td><td>a new world drawn at random</td><td><kbd>1</kbd> … <kbd>9</kbd></td><td>the kept worlds (7 to 9 divide)</td></tr>
+<tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>a larger / smaller cube</td><td><kbd>+</kbd> / <kbd>−</kbd></td><td>matter more or less opaque</td></tr>
+<tr><td><kbd>R</kbd></td><td>the cube turns or stays</td><td><kbd>V</kbd></td><td>surfaces or fog</td></tr>
+<tr><td><kbd>M</kbd></td><td>what the colour shows (next view)</td><td><kbd>L</kbd></td><td>smoothed cuts or crisp pixels</td></tr>
+<tr><td><kbd>A</kbd></td><td>arrows of the motion on the cuts</td><td><kbd>T</kbd></td><td>arrows in the 3D view</td></tr>
+<tr><td><kbd>C</kbd></td><td>walls in the voids (bodies stay whole on screen)</td><td><kbd>G</kbd></td><td>show or hide the cuts</td></tr>
+<tr><td><kbd>D</kbd></td><td>layout: automatic, grid, vertical</td><td><kbd>E</kbd></td><td>put the body at the point of the cuts in a Petri dish</td></tr>
+<tr><td><kbd>K</kbd></td><td>film the 3D view (mp4)</td><td><kbd>S</kbd></td><td>a picture now</td></tr>
+<tr><td><kbd>B</kbd></td><td>library of species</td><td><kbd>O</kbd></td><td>motif bank</td></tr>
+<tr><td><kbd>H</kbd></td><td>hide or show the help</td><td></td><td></td></tr>
+</table>
+<figure><img src="img/live_layout_vertical.png"><figcaption>Layout <kbd>D</kbd> → vertical: the 3D view on top, the cuts below (useful on a tall screen).</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="create">5 · Choosing or creating a world</h2>
+<p>Everything starts in the first group of the settings window (<kbd>P</kbd>), <b>The world</b>.</p>
+<figure><img src="group:The world"><figcaption>The world: which world, on which base, at which size, with which walls.</figcaption></figure>
+<h3>The kept worlds</h3>
+<p><b>Kept world</b> lists the physics of the paper: <i>Sphères, Mosaïque, Coulée, Bulles, Lagune, Braise</i> (calm, patterned, flowing, bubbling…) and three that divide: <i>Essaim, Bourgeons, Scissions lentes</i>. Their names say how they looked when they were kept; they describe nothing else. Below them come the shared test base, the mushroom, the scenarios and the worlds you found and saved. Keys <kbd>1</kbd> to <kbd>9</kbd> open the kept worlds directly.</p>
+<h3>Creating a new world</h3>
+<ol class="steps">
+<li><b>New random world</b> (or <kbd>N</kbd>) draws a new physics: new kernels, new rules. Each draw is kept in its folder with its seed, so it can be seen again.</li>
+<li><b>Cube side</b> sets the size. Each choice says how long a step will take on this computer and how much memory it needs: start small (32 or 40), go larger once you like a world.</li>
+<li><b>Walls</b>: by default the walls are "Pac-Man" (matter leaving by one face comes back by the opposite one). Close one direction for a floor and a ceiling, two for a corridor, three for a closed box.</li>
+<li><b>Start this world again</b> restarts the same world from step 0; <b>Pause / resume</b> stops and starts it (<kbd>Space</kbd>).</li>
+<li>To make it yours: change its numbers live (chapter 6), its kernels, its terrain, light and kingdoms, then save it (<b>Recording</b>) or keep its species in the bank.</li>
+</ol>
+<h3>The base of the world</h3>
+<p><b>Base of the world</b> chooses the law that moves and grows the matter, while everything else of the Atelier stays: walls, terrain, food, heat, light, CRISPR, kingdoms, mutations. Rouxel Lenia+ is the default and runs exactly as published. The other bases (Lenia, asymptotic Lenia, MaCE, Gray-Scott, the metaordial model, the laws per spot) are described in chapter 12.</p>
+<h3>Several cubes: stacks and grids</h3>
+<figure><img src="group:Stack of cubes (2 to 4): raise cells, then open the walls"><figcaption>Stack of cubes: two to four rooms on top of each other, or a grid of 16 cubes laid flat.</figcaption></figure>
+<p>Each room has its own physics (top room, bottom room) and its own food, heat and terrain. The wall between rooms can be <b>closed</b> (nothing passes, nothing is felt), <b>permeable</b> (food and heat pass, not matter), <b>sensitive</b> (each side feels the other, nothing passes) or <b>open</b> (everything passes; each side keeps its physics). The wall can be changed while the stack runs. <b>Start the stack</b> launches it; <b>Layout</b> arranges the views.</p>
+
+<!-- ============================================================ -->
+<h2 id="settings">6 · Every setting of the live world</h2>
+<p>The settings window (<kbd>P</kbd>) holds every number of the world, in groups. A number changed in <b>Live settings</b> acts at once, while the world runs; its matter stays. Hover any control to read what it does.</p>
+<figure><img src="group:Live settings: the world goes on, its matter stays"><figcaption>Live settings.</figcaption></figure>
+<table>
+<tr><th>Setting</th><th>Range</th><th>What it does</th></tr>
+<tr><td>Diffusion θ</td><td>0.3 – 6</td><td>Above this amount, matter spreads out instead of drawing together. Small: softer bodies.</td></tr>
+<tr><td>Mutations per step</td><td>0 – 0.5</td><td>Chance, at each step, that a small cube has its rules changed. 0: no new rule.</td></tr>
+<tr><td>Side of a mutation</td><td>2 – 32</td><td>Size of the cube touched by a mutation, in cells.</td></tr>
+<tr><td>Strength of a mutation</td><td>0 – 1</td><td>How far a mutation moves the numbers of a rule.</td></tr>
+<tr><td>Negotiation pressure β</td><td>0 – 1000</td><td>When matter of several rules arrives in a cell, which rule takes it. Large: the rule best suited to the place almost always wins. 0: pure chance.</td></tr>
+<tr><td>Time step</td><td>0.02 – 0.6</td><td>Distance travelled by matter at each step. Small: slower and finer.</td></tr>
+<tr><td>Kernel radius</td><td>2 – 20</td><td>How far each cell looks around itself, in cells. Changes the size of the bodies.</td></tr>
+</table>
+<h3>The kernels</h3>
+<figure><img src="group:The kernels: how each cell looks around itself"><figcaption>The kernels: one line per kernel, editable.</figcaption></figure>
+<table>
+<tr><th>Column</th><th>Meaning</th></tr>
+<tr><td>from → to</td><td>which matter (channel 0, 1 or 2) is looked at, and which matter is pushed.</td></tr>
+<tr><td>r</td><td>size of the kernel, as a share of the radius.</td></tr>
+<tr><td>m, s</td><td>the amount of neighbourhood the kernel prefers, and the tolerance around it.</td></tr>
+<tr><td>a1–a3, b1–b3, w1–w3</td><td>place, strength and width of the kernel's three rings.</td></tr>
+</table>
+<p>A rule is a set of weights on these kernels: two rules of the same world share the kernels and differ by their weights (genes P) and their defence (genes Q).</p>
+<h3>Species present</h3>
+<figure><img src="group:Species present: one colour, one rule"><figcaption>Species present: one colour per rule, its name and its share of the matter; below, the <b>Locate</b> list (chapter 7).</figcaption></figure>
+<p>A species is a rule that has held at least 1 % of the matter. Its name is drawn from its colour and its lineage (genus, species, and a number for its descendants). The bottom line counts the rules alive and all the species seen since the start.</p>
+<h3>Exchanges and terrain</h3>
+<figure><img src="group:Exchanges and terrain"><figcaption>Food, heat and terrain.</figcaption></figure>
+<table>
+<tr><th>Setting</th><th>What it does</th></tr>
+<tr><td>Food and heat (live)</td><td>Turns the exchanges on or off while the world runs.</td></tr>
+<tr><td>Eat food / Eat heat</td><td>Where a species thrives, the share of food or heat it turns into its matter at each step.</td></tr>
+<tr><td>Come apart</td><td>Everywhere, the share of matter that slowly comes apart each step…</td></tr>
+<tr><td>Share that becomes heat</td><td>…and how much of it becomes heat (the rest becomes food).</td></tr>
+<tr><td>Cool into food</td><td>The share of heat that cools into food each step.</td></tr>
+<tr><td>Heat lost</td><td>The share of heat that leaves the world each step (0: a closed world).</td></tr>
+<tr><td>Diffusion</td><td>How fast food and heat spread.</td></tr>
+<tr><td>Terrain: walls, food deposits, heat sources</td><td>Shells and plates become walls (rock), masses become food deposits, hot spots heat sources. Applied when the world starts again with this terrain.</td></tr>
+</table>
+<p>Nothing is created, nothing is lost: the text at the bottom of the 3D view says how well the total (matter, food, heat, stores) is conserved.</p>
+<h3>Light, plants and fungi; forces; hunting</h3>
+<figure class="tall"><img src="group:Light, plants and fungi"><figcaption>Light, plants and fungi; forces; hunt modes.</figcaption></figure>
+<ul>
+<li><b>Light</b> enters through one or two windows on a face (top, bottom, left, right, front, back), as large as the whole face (the sun) or smaller; matter absorbs it and casts shadows. On a plant species it becomes matter. <b>Light per window cell</b> and <b>share of edge heat that leaves</b> set the balance.</li>
+<li><b>Fungi</b>: fungal species recycle the matter that comes apart. <b>See the roles</b> colours plants and fungi (chapter 8). A rule's kingdom comes from its own numbers: plant, fungus, both, or eater if neither.</li>
+<li><b>Gravity</b>: a push towards the bottom of the 3D view, without inertia (as in honey); <b>Heavy and light</b> gives each rule its weight. <b>Boiling</b>: above a heat threshold, matter is agitated. <b>Paddle motor</b>: a slowly turning paddle in the middle, its direction, axis and speed. <b>Controls</b> compare the model with situations whose answer is known.</li>
+<li><b>Hunt</b> prepares a new world with the current physics and chosen kingdoms (fungi, amoebae, green plants, all together, or separated in a stack of three cubes). <b>Search for physics where bodies move forward</b> runs a guided search for gliders.</li>
+</ul>
+<h3>CRISPR-Cas9 in the cells</h3>
+<figure><img src="group:CRISPR-Cas9 in the cells"><figcaption>CRISPR-Cas9.</figcaption></figure>
+<p>Each species has a gene, its rule written in the letters A, C, G, T. A species carrying Cas9 keeps guides of 20 letters copied from the genes of the species it touches; when a guide matches a neighbour's gene, the neighbour's cells can be cut and repaired. Settings: the share of species carrying Cas9 at the start, the chance of keeping a spacer per look, the share of touched cells that are cut, and how repairs go (loss, insertion, template). All are proposals of the model.</p>
+<h3>Other populations in the same cube</h3>
+<figure><img src="group:Other populations in the same cube"><figcaption>Other populations: Bays' life, Chan's creatures, amino acids.</figcaption></figure>
+<p>They share the cube with the species; each senses the other, no matter passes. Positive values draw the species to where the others are, negative values push them away.</p>
+<h3>Species bank, Petri dishes, film</h3>
+<div class="two">
+<figure><img src="group:Species bank: to plant in this world, or to start a world"><figcaption>Species bank: plant a kept species at the point of the cuts, or start a world with it.</figcaption></figure>
+<figure><img src="group:Petri dishes: a body, its dish, its substrate, its medium"><figcaption>Petri dishes (chapter 9).</figcaption></figure>
+</div>
+<figure><img src="group:Film: the 3D view alone, in mp4"><figcaption>Film: one picture per step (or every N steps), no text, played at a fixed speed: smooth even when a step is slow.</figcaption></figure>
+<h3>Display</h3>
+<figure class="tall"><img src="group:Display"><figcaption>Display: the view, the colour, the cuts, and what is measured about bodies.</figcaption></figure>
+<ul>
+<li><b>View</b>: fog (you see through the matter) or surfaces (the dense matter, lit; <b>Opacity of the matter</b> sets from what amount a surface forms).</li>
+<li><b>The colour shows</b>: chapter 8. <b>Smoothed cuts</b> or crisp pixels; <b>arrows</b> on the cuts (where matter goes).</li>
+<li><b>Who chases whom</b> (between the three matters), <b>couples of bodies</b>, <b>divisions followed</b> (a confirmed division is "rejoined" or "lasting" after 200 steps apart), <b>rotations and spirals</b>, <b>motifs</b> (small groups followed inside bodies; the motif bank <kbd>O</kbd>).</li>
+<li><b>Cuts beside the 3D view</b>, <b>Pac-Man walls in the voids</b>, <b>the cube turns</b>, <b>text at the bottom of the screen</b>.</li>
+</ul>
+<h3>Recording; memory, chambers, crystals</h3>
+<figure><img src="group:Recording"><figcaption>Recording: each world in its own folder, pictures, checkpoints.</figcaption></figure>
+<ul>
+<li><b>Save each world in a folder of its own</b> (settings, measures, pictures): a picture at each of the first steps, then every N steps, never two less than 15 seconds apart.</li>
+<li><b>Checkpoint</b>: the exact state of the world (matter, rules, food, heat, terrain, chance, CRISPR). <b>Regular checkpoints</b> sets how often; <b>Resume from a checkpoint…</b> starts a world again at that step, exactly as it was.</li>
+</ul>
+<figure><img src="group:Memory, chambers, crystals"><figcaption>Memory, chambers, crystals (chapter 11).</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="locate">7 · Locating a spot or a species</h2>
+<h3>A spot: the point of the cuts</h3>
+<p>The three cuts always pass through one cell, the <b>point of the cuts</b>; its coordinates are written above each cut (X = …, Y = …, Z = …). To go to a spot:</p>
+<ol class="steps">
+<li>Click in any cut: the two other cuts jump to that cell.</li>
+<li>Turn the wheel over a cut to slide it, one cell at a time.</li>
+<li>The point of the cuts is where the bench takes a body (<kbd>E</kbd>), where the pipette puts matter down, where a bank species is planted, and where a region is copied.</li>
+</ol>
+<h3>A species, in the 3D view</h3>
+<figure><img src="img/live_locate.png"><figcaption>A located species: in the 3D view it alone stands out, the rest fades; the cuts pass through its densest cell.</figcaption></figure>
+<ol class="steps">
+<li>Open the settings window (<kbd>P</kbd>), group <b>Species present</b>.</li>
+<li>In <b>Locate</b>, choose a species. The 3D view fades every other rule; the cuts go to the species' densest cell.</li>
+<li>With <b>Follow</b> ticked, the cuts follow it as it moves. Untick it to look around while the species stays highlighted.</li>
+<li>The line below says how many cells it holds, how much matter, and where it is densest. "Not found" means it has no matter left.</li>
+<li>Choose <b>(none)</b> to see the whole world again.</li>
+</ol>
+<figure class="small"><img src="img/live_locate_box.png"><figcaption>The Locate list, the Follow box and the line that says where it was found.</figcaption></figure>
+<div class="note">While a species is located in the live world, the bench's pipette (with <b>Live world</b>) takes from that species rather than from the densest matter. In a Petri dish, each dish has its own <b>Locate</b> list (chapter 9).</div>
+
+<!-- ============================================================ -->
+<h2 id="views">8 · What the colour shows</h2>
+<p><b>The colour shows</b> (Display group, or <kbd>M</kbd> to go to the next) changes what the 3D view and the cuts paint. The world is the same; only the picture changes.</p>
+<div class="two">
+<figure><img src="img/live_show_especes.png"><figcaption><b>Species</b>: one colour per rule (the default).</figcaption></figure>
+<figure><img src="img/live_show_canaux.png"><figcaption><b>Channels</b>: the three matters in red, green, blue.</figcaption></figure>
+<figure><img src="img/live_show_energie.png"><figcaption><b>Energy</b>: orange, matter is drawn there; blue, it is pushed away.</figcaption></figure>
+<figure><img src="img/live_show_mouvement.png"><figcaption><b>Movement</b>: dark violet still, yellow the fastest.</figcaption></figure>
+<figure><img src="img/live_show_rotation.png"><figcaption><b>Rotation</b>: dark, the matter does not turn; yellow, it turns fast.</figcaption></figure>
+<figure><img src="img/live_show_roles.png"><figcaption><b>Roles</b>: green plant, orange fungus, yellow both, grey none.</figcaption></figure>
+<figure><img src="img/live_show_nourriture.png"><figcaption><b>Food</b>: denser is more opaque (bodies not shown). Here in the shared test base, which has food; a world without exchanges shows nothing.</figcaption></figure>
+<figure><img src="img/live_show_chaleur.png"><figcaption><b>Heat</b>: hotter is more opaque (bodies not shown), in the shared test base.</figcaption></figure>
+</div>
+<p><b>Motifs</b> shows the small followed groups (organelles) in their colour, the rest in pale grey. <b>Laws</b> and <b>Medium</b> belong to the other bases and the mushroom (chapter 12).</p>
+
+<!-- ============================================================ -->
+<h2 id="bench">9 · The bench: Petri dishes</h2>
+<p>The bench holds up to 48 Petri dishes. Each dish is a small closed world with one body (or a few), running on its own beside the live world, followed step by step: does it hold, divide, swell or come apart?</p>
+<h3>Putting a body in a dish</h3>
+<ol class="steps">
+<li>In the live world, put the point of the cuts on a body: click it in a cut (or locate its species, chapter 7).</li>
+<li>Press <kbd>E</kbd>, or <b>Put the body at the point of the cuts in a dish</b> (Petri dishes group). A copy of the body goes into a new dish; the world goes on.</li>
+<li>The bench opens (or <b>Open the bench</b>). <b>Size of the next dishes</b> sets the side of the next dishes: never smaller than the body needs; larger leaves it room to grow (the way to jars later).</li>
+</ol>
+<figure><img src="img/bench.png"><figcaption>The bench: the dishes as tiles on the left; a click on a dish shows its controls on the right.</figcaption></figure>
+<h3>A dish's controls</h3>
+<table>
+<tr><th>Control</th><th>What it does</th></tr>
+<tr><td>Substrate</td><td>Bare (nothing but the dish), printed (what the printer laid), rocks, food deposits, heat sources, or complete.</td></tr>
+<tr><td>Medium</td><td>No medium (the matter alone), poor (exchanges, nothing to eat at the start), rich (food everywhere), hot (heat everywhere).</td></tr>
+<tr><td>Temperature</td><td>In °C (shown in kelvin too), changed while the dish runs.</td></tr>
+<tr><td>Copy without…</td><td>A new dish with the same body minus one of its partner species.</td></tr>
+<tr><td>Locate</td><td>Find a species in this dish (below).</td></tr>
+<tr><td>Pause, Start again, Remove, Folder</td><td>Pause the dish, start it again from its body, take it off the bench, open its folder.</td></tr>
+<tr><td>Compare</td><td>Its partners alone, by two, by three, at several temperatures, with the table of results.</td></tr>
+<tr><td>3D view</td><td>The dish in 3D in its own window, turned with the mouse.</td></tr>
+<tr><td>Copy / Twin</td><td>A new dish starting from this one as it is now, with another chance (copy) or the same chance (twin: a control that must do exactly the same).</td></tr>
+<tr><td>Checkpoint</td><td>Writes the dish's exact state now.</td></tr>
+<tr><td>Contaminate… / Sterilize…</td><td>Chapter 11.</td></tr>
+</table>
+<p>The line under the picture gives the step, the speed, how well matter is conserved, the dish's state (holds, divides…), its bodies and cells, and the share and depth of each species.</p>
+<h3>Locating a species in a dish</h3>
+<figure><img src="img/bench_locate.png"><figcaption>A species located in a dish: the cut passes through its densest cell, the other species fade, a white ring shows where it is.</figcaption></figure>
+<figure class="small" style="float:right;width:46%;margin:0 0 6pt 10pt"><img src="img/bench_dish_3d.png"><figcaption>The dish's 3D view with a located species: only it is drawn.</figcaption></figure>
+<ol class="steps">
+<li>Click the dish, then choose a species in its <b>Locate</b> list.</li>
+<li>The dish's picture becomes the plane through that species' densest cell, the rest faded, with a ring around it. The line below says how many cells and how much matter it holds.</li>
+<li>Its <b>3D view</b> then shows only that species. Its pipette takes that species.</li>
+<li>Choose <b>(none: the densest)</b> to go back.</li>
+</ol>
+<div style="clear:both"></div>
+
+<!-- ============================================================ -->
+<h2 id="pipette">10 · The pipette</h2>
+<p>The pipette moves a small ball of matter by hand: from a dish to another dish, from the live world to a dish, or from a dish into the live world. Nothing passes from one dish to another any other way. Every move is written in both dishes' logs, and the matter moved is counted, so conservation stays exact.</p>
+<figure><img src="img/bench_pipette.png"><figcaption>The pipette is on: the status line says what to click next.</figcaption></figure>
+<ol class="steps">
+<li>Press <b>Pipette</b> on the bench.</li>
+<li>Click the dish to take from (or press <b>Live world</b> to take from the live world). The pipette lifts a ball of radius 2 cells where the matter is densest, or, if a species is located there, where that species is densest.</li>
+<li>Click the dish to put it into (or <b>Live world</b>: it goes down at the point of the cuts). In a dish, the sample goes next to the body where there is room, else in the middle; its rules become new rules of that dish, followed from then on ("arrivals by pipette").</li>
+<li>The status line says how much matter moved and from where. If the destination dish was removed meanwhile, the sample is lost, and counted in the dish it came from.</li>
+</ol>
+<div class="note"><b>To take one particular species</b>: locate it first (in the live world, chapter 7; in the dish, chapter 9), then use the pipette. Without a located species, the pipette takes the densest matter, whatever it is.</div>
+<p>The voxel lab has another tool also called pipette: there it picks a cell to read its values (chapter 13).</p>
+
+<!-- ============================================================ -->
+<h2 id="chambers">11 · Chambers: contaminate, sterilize, crystals, memory</h2>
+<div class="two">
+<figure><img src="img/chamber_contamination.png"><figcaption>Contamination: what contaminates (a species, a body, a motif, a crystal, a whole world), how much, where, and into which worlds.</figcaption></figure>
+<figure><img src="img/chamber_sterilization.png"><figcaption>Sterilization: the core of the bodies becomes rock, the rest hard food; the structure is kept as a crystal.</figcaption></figure>
+</div>
+<ul>
+<li><b>Contaminate…</b> puts a sample into one or several worlds (the live world or dishes): next to its body, in the middle, at random, or at a point. Matter added is counted as added, like the pipette.</li>
+<li><b>Sterilize…</b> turns the bodies into terrain; the structure is kept as a <b>crystal</b>. <b>Crystallized terrain of the new worlds</b> places a crystal in each new world as its first terrain.</li>
+<li><b>Copy a region to the bench</b>: the cube of cells around the point of the cuts becomes a dish.</li>
+<li><b>Memory</b>: the Atelier keeps one state per minute in memory, the last six. <b>Keep the last 5 minutes</b> writes, for the live world and each dish, the state of about five minutes ago and the state now; <b>Save everything</b> writes everything kept in memory. Both go to a new folder in <code>sauvegardes</code>, with a manifest and the SHA-256 of each file. <b>Reopen…</b> on the bench puts any checkpoint back on it.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="bases">12 · Other bases, the shared test base, the mushroom</h2>
+<h3>The base of the world</h3>
+<p><b>Base of the world</b> (The world group) runs the whole Atelier on another law. The same world, the same seed, from step 0:</p>
+<table>
+<tr><th>Base</th><th>What moves and grows the matter</th></tr>
+<tr><td>Rouxel Lenia+</td><td>The Atelier's engine, unchanged to the last digit (the default).</td></tr>
+<tr><td>Lenia, asymptotic Lenia, MaCE, Gray-Scott</td><td>That model's law, from its published equations, with everything else of the Atelier kept.</td></tr>
+<tr><td>Metaordial</td><td>The laws one after the other, in a fixed order.</td></tr>
+<tr><td>Laws per spot</td><td>Each rule carries its own mixture of the five laws, and its descendants inherit it with small changes. The <b>Laws</b> colour view shows which law holds which spot (blue Lenia, orange asymptotic, green Gray-Scott, teal Rouxel Lenia+, pink MaCE), mixed as they are mixed; the bottom text gives each law's share.</td></tr>
+</table>
+<h3>The shared test base</h3>
+<figure><img src="img/live_test_base_laws.png"><figcaption>The shared test base, in the Laws view.</figcaption></figure>
+<p><b>Shared test base</b> opens one fixed world, the same for everyone, to run first as it is: the physics of the kept world "Lagune", the three kingdoms under light, food, heat, terrain, CRISPR, closed walls, seed 2026, a cube of 48, the laws per spot. The boxes of the settings window do not change it. Nothing in it is a result until a sealed study says so.</p>
+<h3>Air, wet soil and the mushroom</h3>
+<figure><img src="img/live_mushroom.png"><figcaption>The mushroom world in the live world, Medium view: the soil in pale brown, the colony in its colour, the mushroom firm, the spores in yellow.</figcaption></figure>
+<div class="two">
+<figure><img src="img/mushroom_film.png"><figcaption>Close up (<code>outils/film_champignon.py</code>): the first mushroom stands on the soil above its colony and lets spores go; the whole jar in the corner.</figcaption></figure>
+<figure><img src="img/mushroom_film_late.png"><figcaption>Later: the first mushroom has rotted into food and the colony fruits again.</figcaption></figure>
+</div>
+<p><b>A mushroom</b> opens a closed jar of 48: wet, rich soil in its lowest third, air above, one colony of fungi in the soil, no plants, no light.</p>
+<ul>
+<li><b>Air and wet soil</b>: every cell is full, of air, or of soil whose pores hold water. Matter has to make its own room: what is over a cell's room is pushed into the cells around it. Eaten soil opens room.</li>
+<li><b>The loop</b>: the mycelium eats the soil; a colony large enough builds a stipe, then a cap; the cap lets spores go; the air, blown from above, scatters them with a normal spread; they land and can start new colonies; the mushroom rots back into food. Nothing is lost.</li>
+<li><b>Generations</b> are counted by lineage: a mature mushroom's spores carry a copy of its rule, so a colony or a mushroom grown from spores is generation 2 wherever it stands. The bottom text gives mushrooms, mycelium and spores.</li>
+</ul>
+<div class="warn">The mushroom's shape (a stipe of 8 cells, a cap of radius 3) is a template written by hand, not a shape the rules found by themselves; in the long runs so far, no second generation has fruited. It is a scaffold to compare against, not a natural mushroom.</div>
+
+<!-- ============================================================ -->
+<h2 id="example">12b · The example bank: species found by the author</h2>
+<p>The kit ships an <b>example bank</b>: a sample of species found by the author in his own worlds (December 2026), kept as the "keep in the bank" button keeps them: each one's rule, the physics of the world it came from, and the body it had at the end of that world. They appear in the live world's <b>Species bank</b> list marked <b>Example ·</b>, beside your own kept species, and in the bench's sources (contamination, printer).</p>
+<ul>
+<li><b>Plant at the point of the cuts</b>: the species goes into the running world. In a world of the same physics ("same physics as this world") it finds its way of being again; in another physics, the same numbers make something else.</li>
+<li><b>New world with the selection</b>: a new world in the species' own physics, started from the selected species.</li>
+<li>Its catalogue (<code>primordial/data/banque_exemple/catalogue.csv</code>) says what each one did alone in a closed dish of its own physics, bare, seed 1, for the same number of steps: <b>holds</b>, <b>divides</b>, <b>comes apart</b> or <b>swells</b>; how many bodies; how far its largest body moved; whether it beats; and its kingdom (plant, fungus, both or eater) read from its numbers.</li>
+</ul>
+__EXAMPLE_TABLE__
+<div class="note">These are rules that work together in their world, not organisms. The behaviour written here is one run in one dish with one seed: it describes, it proves nothing. The files are checked by their SHA-256 (<code>EMPREINTES.txt</code> in the bank's folder).</div>
+
+<!-- ============================================================ -->
+<h2 id="voxel">13 · The voxel lab: building a world cell by cell</h2>
+<p><b>Open the lab</b> opens the voxel lab: a world you build and edit cell by cell (voxel by voxel), with several engines, a plan of steps before running, a history of checkpoints, and observations. The world is edited while it is stopped.</p>
+<figure><img src="img/lab_start.png"><figcaption>The voxel lab. Left: new world, tools, visible layers, oblique cut. Middle: the 3D view and the cuts. Right: the voxel at the cursor and the observed points. Bottom: the plan, the history and the log.</figcaption></figure>
+<h3>Creating a world in voxels, step by step</h3>
+<ol class="steps">
+<li><b>New world</b>: choose the <b>side</b> in voxels (8 to 128), the <b>engine</b> (Bays 3D, a binary control; Lenia 3D, continuous; adapted Flow-Lenia with reintegration; transport through faces; chemistry A+2B→3B), and the <b>territory</b> (warm marsh, fault lands, nourishing sea, open volume, structures). For Bays: its rule, how it treats the terrain, and erosion. Tick <b>Pac-Man walls</b> to let matter leave by one face and come back by the opposite one.</li>
+<li>Press <b>Create this world</b>.</li>
+<li><b>Populate</b> scatters gliders and soups (how many of each, beside the button), or build by hand:</li>
+<li>Choose a tool in <b>Tool</b>: the <b>Brush</b> paints the chosen <b>layer</b> (matter A, matter B, by-product W, gas, water, solid, heat) at the chosen <b>value</b>, in a disc of the chosen <b>radius</b>, by dragging on a cut; the <b>Eraser</b> clears it; the <b>Pipette</b> only picks a cell: the panel <b>Voxel at the cursor</b> shows everything it holds. A right click always picks.</li>
+<li><b>Inject the seed at the cursor</b> places a ready-made seed (a ring, two lobes or a ball) at the picked cell.</li>
+<li><b>Undo</b> and <b>Redo</b> (toolbar, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd>) take any stroke back.</li>
+<li>In <b>The plan, before running</b>, set the <b>steps to compute</b> and a <b>checkpoint every</b> so many steps; the text beside says how long it will take and how much it will write. Press <b>▶ Run the plan</b>, <b>+1 step</b>, or <b>⏸ Stop</b>.</li>
+<li><b>History</b>: slide through the kept checkpoints; <b>Resume here (new branch)</b> starts again from one of them; <b>Back to the current state</b>.</li>
+<li><b>Save…</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) keeps the whole project; <b>Open…</b> (<kbd>Ctrl</kbd>+<kbd>O</kbd>) brings it back.</li>
+</ol>
+<figure><img src="img/lab_running.png"><figcaption>The voxel lab after populating and running a plan.</figcaption></figure>
+<h3>Seeing and measuring</h3>
+<ul>
+<li><b>Visible layers</b>: tick the layers drawn (each in its colour). For Bays, <b>show the next step on the cuts</b> (green is born, amber stays, red dies out).</li>
+<li><b>Oblique cut</b>: azimuth, tilt, rotation and offset of a fourth, tilted cut; <b>Export this cut (CSV)</b>.</li>
+<li><b>Observe</b>: finds the points where a layer is above a threshold, lists them, and shows each one's numbers; <b>Export the points (JSON)</b>. <b>Export the trajectory (CSV)</b> writes the run's history.</li>
+<li>Toolbar: <b>Chan reference</b> (Bert Chan's Lenia as a reference), <b>Mixed ecosystem</b>, <b>Tesseract</b> (a 4D world seen in 3D).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="look">14 · Look and play, the game</h2>
+<figure><img src="img/look_and_play.png"><figcaption>Look and play: one world at a time, the mouse only.</figcaption></figure>
+<p>The worlds of the paper (the nine kept physics, the starts of Study 6 and the worlds of the capture run), each rebuilt from its settings and its seed, so everyone sees the same world.</p>
+<table>
+<tr><th>Mouse</th><th>What it does</th></tr>
+<tr><td>Drag left or right</td><td>turn the world a quarter</td></tr>
+<tr><td>Wheel</td><td>slide the cut plane through it</td></tr>
+<tr><td>Right click</td><td>change what the colours show: rule, kingdom, CRISPR, matter</td></tr>
+<tr><td>Double click</td><td>pause or go on (paused, the picture is drawn finely)</td></tr>
+</table>
+<h3>The game</h3>
+<p><b>Play</b>: the chosen world from its start, 600 steps, 30 clicks. Click to <b>feed</b> (left) or <b>destroy</b> (right) a ball of matter; <kbd>+</kbd> and <kbd>−</kbd> change the ball's size. The score is how many rules really share the world at the end (the effective number). Each game is kept with its clicks and a SHA-256 fingerprint; the best scores are listed, and anyone can replay a game to check its score (<b>Check a game</b> in the launcher).</p>
+<h3>The research notebook</h3>
+<p><b>Picture</b> (the picture and its sheet), <b>Note</b> (a dated note tied to the world and the step), <b>Keep creature</b> (everything needed to see this world again, with fingerprints), <b>Open</b> (a creature someone shared, rebuilt and played to its step), <b>Share</b> (the whole notebook as one zip with a manifest). Nothing is written over; times are UTC.</p>
+
+<!-- ============================================================ -->
+<h2 id="library">15 · The library of species</h2>
+<figure><img src="img/library.png"><figcaption>The library of species (here before any world was saved: it fills as worlds are recorded).</figcaption></figure>
+<p>Every species of every saved world, as cards to browse: its portraits, its numbers, its share over time and its family tree. Choose a world at the top, or search a name, a genus or a colour (viridis, rubr…). Reading only: nothing is written. A species can be kept in the <b>bank</b>, to plant it in a world later (Species bank group of the live world).</p>
+
+<!-- ============================================================ -->
+<h2 id="situations">16 · Situations</h2>
+<figure><img src="img/situations.png"><figcaption>Situations: worlds drawn with walls, starts, food, waves, chaos and events, run in series.</figcaption></figure>
+<p>Set the <b>number of worlds</b>, the <b>steps per world</b>, the <b>cube side</b> and the <b>seed of the series</b> (the same seed makes the same situations again). Tick what may appear: walls, barriers and holes; where the matter starts; food, heat, light; waves; chaos (Lorenz, logistic); Bézier curves and sheets; events on the way (a hole opens, a barrier rises, a wave of food passes, the light goes out). <b>Preview of a situation</b> shows three planes through the middle; nothing is written before <b>Start the series</b>. <b>Search for gliders…</b> looks for bodies that move.</p>
+
+<!-- ============================================================ -->
+<h2 id="models">17 · The models of other researchers</h2>
+<p>The published models, written from their papers' equations (not the authors' code, and not reviewed by them), run beside Rouxel Lenia+ from the same first world. Each file opens with its card: the paper, the equations it implements, what it leaves out, where it deviates, every setting with its source.</p>
+<figure><img src="img/models_side_by_side.png"><figcaption>All side by side, from the same seed.</figcaption></figure>
+<h3>The left side</h3>
+<ul>
+<li><b>Views</b> at the top left: 1D, 2D, 3D, each <b>on</b> (the view for every model; as a cut if the model runs in a higher dimension), <b>auto</b> (only where the model really runs in that dimension) or <b>off</b>. A click goes to the next state.</li>
+<li><b>Seed of the start</b> and <b>Your world</b> (which kept world Rouxel Lenia+ runs).</li>
+<li>The list of models; <b>Open this model in its own window</b> (as many instances as wanted); <b>Open in several windows</b> (one per model).</li>
+<li><b>Rouxel Lenia+ bench</b> (your 3D dishes), <b>Petri dishes of their models</b>, <b>Open the models folder</b>.</li>
+</ul>
+<h3>The tabs</h3>
+<div class="two">
+<figure><img src="img/models_one.png"><figcaption><b>One model</b>: its picture, its settings beside it (changed live), its components (untick one to remove it), its math and card, its code, the checker, and <b>Correct this model on GitHub</b>.</figcaption></figure>
+<figure><img src="img/models_shared.png"><figcaption><b>A shared world</b>: several populations, each on its model, a meeting rule, and the density of rules.</figcaption></figure>
+<figure><img src="img/models_parameters.png"><figcaption><b>Parameters of all models</b>: scale, sizes, density of the start, cuts or shadows, the shared ring and μ, σ, and every model's settings with their source.</figcaption></figure>
+<figure><img src="img/models_why.png"><figcaption><b>Why they are here</b>: the statement on permission, the MIT and open-science legacy, the aim, and every author cited.</figcaption></figure>
+</div>
+<h3>The metaordial model</h3>
+<p>One rule holding the published models and Rouxel Lenia+ at one rule: switch one operator on and it is that model, number for number, in 1D, 2D and 3D; switch several on for mixtures nobody has published. In <b>One model</b>, its operators are checkboxes and its settings have plain names and help lines.</p>
+<h3>A shared world: meeting rules to compare</h3>
+<p>Tick the populations, choose <b>When they meet</b> (blind: they do not see each other, the control; they see all the matter but act only on their own; they share the room: above 1 per cell matter is pushed out), and the <b>density of rules</b> (how many pieces the first world is cut into). The line below gives each population's share and how mixed the cells are. No rule is chosen: they are there to be compared, then sealed.</p>
+<h3>Petri dishes of their models, Chan's creatures</h3>
+<figure><img src="img/models_dish_bench.png"><figcaption>Petri dishes of their models: Bert Chan's creatures from his own files (MIT), in his Lenia as published or in another model.</figcaption></figure>
+<ol class="steps">
+<li>Choose 2D (548 creatures) or 3D (36), search a name (Orbium, O2u…), choose the model <b>In</b> which it grows and the dish size, then <b>Put in a dish</b>.</li>
+<li><b>Click</b> on a dish to <b>feed</b> it (matter added in a ball), <b>right click</b> to <b>destroy</b> (the ball emptied), as in the game; <b>Radius of the ball</b> at the top. In 3D the picture is three cuts through the middle side by side.</li>
+<li><b>Extract a body into a dish</b> (One model tab), then click a body: a body of their models comes here; a body of Rouxel Lenia+ goes to its own bench.</li>
+</ol>
+<h3>Correcting a model, adding yours</h3>
+<p><b>Correct this model on GitHub</b> opens the file in GitHub's editor; the change becomes a pull request, the checker (<code>check_model.py</code>) runs on it, and a maintainer reviews it. To add a model, write it with the writer kit (<code>modeles/README.md</code>) and put the file in the models folder: it appears in the list. The website has the same models in the browser, with the same 1D/2D/3D toggle.</p>
+
+<!-- ============================================================ -->
+<h2 id="studies">18 · Studies and other tools</h2>
+<table>
+<tr><th>Launcher button</th><th>What it does</th></tr>
+<tr><td>Check the kit</td><td>Study 6 in miniature, a few minutes: the quickest check that the kit works on this computer.</td></tr>
+<tr><td>Study 6, exactly</td><td>The sealed Study 6 of the paper, with its seeds and its key, to the verdict (2 to 3 hours). The sealed files are checked first (<code>verifier.py</code>): they must be the ones the study ran.</td></tr>
+<tr><td>Study 6 on new seeds</td><td>The same protocol on seeds drawn from your master seed (⚙ Seeds…): exploratory, not a replication.</td></tr>
+<tr><td>Study 8, fungal transit (draft)</td><td>A protocol open for comment, not sealed.</td></tr>
+<tr><td>Petri bench, double blind</td><td>The bench in the console, without seeing which arm is which.</td></tr>
+<tr><td>Film frames</td><td>Worlds that move and the views of the jar, as pictures (about an hour).</td></tr>
+<tr><td>Pictures of the paper</td><td>The capture run of the paper (a few minutes).</td></tr>
+<tr><td>Web page to host yourself</td><td>Turns a film capture into a page any web host can serve.</td></tr>
+<tr><td>Export a study to CSV</td><td>Every number of a finished study, for any spreadsheet.</td></tr>
+<tr><td>Check a game</td><td>Replays a game file and checks its score and fingerprint.</td></tr>
+</table>
+<p>A study prints its progress in the launcher's log; <b>Stop</b> ends it. Each writes into its own new folder of the data folder; nothing is written over.</p>
+
+<!-- ============================================================ -->
+<h2 id="files">19 · Files, folders, saves</h2>
+<p>Everything is written in the data folder (File → Open the data folder; by default <code>Documents/Atelier primordial</code>):</p>
+<table>
+<tr><th>Folder</th><th>What it holds</th></tr>
+<tr><td><code>mondes</code></td><td>One folder per live world: its settings, its measures (CSV), its pictures, its checkpoints (<code>etats</code>), its species.</td></tr>
+<tr><td><code>paillasse</code>, <code>boites</code></td><td>The dishes of the bench: the body as it was put down, one line per step, pictures, a summary at the end.</td></tr>
+<tr><td><code>sauvegardes</code></td><td>"Keep the last 5 minutes" and "Save everything", each in a new folder with a manifest and the SHA-256 of each file.</td></tr>
+<tr><td><code>banque</code>, <code>cristaux</code></td><td>Kept species; crystals from sterilizations.</td></tr>
+<tr><td><code>carnet</code></td><td>The research notebook of Look and play; game files.</td></tr>
+<tr><td><code>series</code></td><td>The series of situations.</td></tr>
+<tr><td>study folders</td><td>One per study run, with its key, its numbers and its verdict.</td></tr>
+</table>
+<p>The kit itself has <code>EMPREINTES.txt</code>, the SHA-256 of every file, so anyone can check that a kit is the one published.</p>
+
+<!-- ============================================================ -->
+<h2 id="words">20 · Words used in this manual</h2>
+<table>
+<tr><th>Word</th><th>Meaning here</th></tr>
+<tr><td>Cell, voxel</td><td>One small cube of the world; "voxel" in the voxel lab.</td></tr>
+<tr><td>Matter, channels</td><td>What each cell holds, in three kinds (channels 0, 1, 2).</td></tr>
+<tr><td>Kernel</td><td>How a cell looks around itself: rings at a distance, weighted.</td></tr>
+<tr><td>Rule</td><td>The numbers a cell's matter carries: weights on the kernels (genes P) and a defence (genes Q).</td></tr>
+<tr><td>Species</td><td>A rule that has held at least 1 % of the matter; named, with its lineage.</td></tr>
+<tr><td>Body</td><td>A connected lump of matter, followed over time (divisions, fusions).</td></tr>
+<tr><td>Kingdom</td><td>Plant, fungus, both or eater, read from a rule's own numbers.</td></tr>
+<tr><td>Point of the cuts</td><td>The cell where the three cuts meet: where the bench takes a body and the pipette puts matter down.</td></tr>
+<tr><td>Locate</td><td>Highlight a species and find its densest cell.</td></tr>
+<tr><td>Dish</td><td>A small closed world on the bench, holding a body taken from a world.</td></tr>
+<tr><td>Checkpoint</td><td>The exact state of a world or a dish, from which it can start again.</td></tr>
+<tr><td>Base</td><td>The law that moves and grows the matter (Rouxel Lenia+ by default).</td></tr>
+<tr><td>Sealed study</td><td>A study whose protocol, seeds and decision rule were written and fingerprinted before it ran.</td></tr>
+</table>
+<p>The project's words and translations are on the website's word page; the lab follows Bert Chan's <i>AI &amp; ALife Glossary</i> where it can, without claiming that he endorses the project.</p>
+<div class="note">A mistake in this manual or in the lab? Correct it in the open: every file of the kit can be read, run again and changed.</div>
+
+</body>
+</html>

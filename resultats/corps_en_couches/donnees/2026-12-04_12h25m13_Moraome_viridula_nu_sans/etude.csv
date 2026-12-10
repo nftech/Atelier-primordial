@@ -1,0 +1,18 @@
+pas;etat;corps;cases_du_plus_grand;part_de_la_matiere_dans_le_corps;nourriture;chaleur;temperature_K;temperature_C;chaleur_donnee_par_le_bain;part Moraome viridula;part Riloara indigescens;part Ithome chlorans;part Ithaara flavoides;profondeur Moraome viridula;profondeur Riloara indigescens;profondeur Ithome chlorans;profondeur Ithaara flavoides;arrivees_par_pipette
+0;tient;1;16868;0.9721;0.000;0.000;293.15;20.00;0.0000;0.4340;0.2783;0.1366;0.1273;0.981;0.914;0.922;1.087;
+1;tient;2;18158;0.9664;0.000;0.000;293.15;20.00;0.0000;0.4357;0.2831;0.1386;0.1198;0.968;0.892;0.903;1.065;Ithaara flavoides 0.0000 | Ithome chlorans 0.0014 | Riloara indigescens 0.0008
+2;tient;3;18056;0.9583;0.000;0.000;293.15;20.00;0.0000;0.4257;0.2748;0.1474;0.1260;0.968;0.886;0.894;1.080;Ithaara flavoides 0.0000 | Ithome chlorans 0.0013 | Riloara indigescens 0.0007
+3;tient;5;13167;0.6544;0.000;0.000;293.15;20.00;0.0000;0.4361;0.2643;0.1482;0.1234;0.923;0.913;0.990;1.015;Ithaara flavoides 0.0001 | Ithome chlorans 0.0011 | Riloara indigescens 0.0008
+4;tient;6;13154;0.6539;0.000;0.000;293.15;20.00;0.0000;0.4453;0.2581;0.1517;0.1195;0.918;0.917;0.971;1.030;Ithaara flavoides 0.0002 | Ithome chlorans 0.0013 | Riloara indigescens 0.0006
+5;tient;6;13225;0.6533;0.000;0.000;293.15;20.00;0.0000;0.4605;0.2503;0.1535;0.1103;0.918;0.916;0.966;1.030;Ithaara flavoides 0.0001 | Ithome chlorans 0.0013 | Riloara indigescens 0.0003
+6;divise;6;6819;0.3224;0.000;0.000;293.15;20.00;0.0000;0.4741;0.2389;0.1554;0.1081;0.835;0.902;0.983;1.170;Ithaara flavoides 0.0003 | Ithome chlorans 0.0007 | Riloara indigescens 0.0005
+7;tient;8;13151;0.6459;0.000;0.000;293.15;20.00;0.0000;0.4849;0.2282;0.1542;0.1101;0.904;0.933;0.954;1.051;Ithaara flavoides 0.0005 | Ithome chlorans 0.0011 | Riloara indigescens 0.0003
+8;tient;6;13167;0.6449;0.000;0.000;293.15;20.00;0.0000;0.4959;0.2019;0.1630;0.1191;0.900;0.926;0.978;1.056;Ithaara flavoides 0.0005 | Ithome chlorans 0.0005 | Riloara indigescens 0.0004
+9;tient;7;13262;0.6442;0.000;0.000;293.15;20.00;0.0000;0.5104;0.1858;0.1643;0.1184;0.900;0.928;0.958;1.071;Ithaara flavoides 0.0008 | Ithome chlorans 0.0003 | Riloara indigescens 0.0004
+10;defait;9;7183;0.3208;0.000;0.000;293.15;20.00;0.0000;0.5226;0.1732;0.1715;0.1140;0.794;0.959;1.028;1.210;Ithaara flavoides 0.0007 | Ithome chlorans 0.0003 | Riloara indigescens 0.0007
+11;defait;9;7222;0.3202;0.000;0.000;293.15;20.00;0.0000;0.5372;0.1633;0.1694;0.1122;0.801;0.959;1.037;1.205;Ithaara flavoides 0.0009 | Ithome chlorans 0.0003 | Riloara indigescens 0.0007
+12;tient;10;10464;0.4576;0.000;0.000;293.15;20.00;0.0000;0.5436;0.1606;0.1691;0.1090;0.885;0.886;0.987;1.115;Ithaara flavoides 0.0005 | Ithome chlorans 0.0004 | Riloara indigescens 0.0003
+13;tient;10;13082;0.6256;0.000;0.000;293.15;20.00;0.0000;0.5534;0.1555;0.1664;0.1088;0.896;0.909;0.976;1.102;Ithaara flavoides 0.0006 | Ithome chlorans 0.0004 | Riloara indigescens 0.0003
+14;tient;10;13103;0.6249;0.000;0.000;293.15;20.00;0.0000;0.5548;0.1545;0.1692;0.1069;0.892;0.901;0.988;1.102;Ithaara flavoides 0.0006 | Ithome chlorans 0.0004 | Riloara indigescens 0.0003
+15;tient;10;12997;0.6234;0.000;0.000;293.15;20.00;0.0000;0.5534;0.1513;0.1662;0.1150;0.891;0.892;0.988;1.100;Ithaara flavoides 0.0006 | Ithome chlorans 0.0007 | Riloara indigescens 0.0001
+16;divise;12;7154;0.3155;0.000;0.000;293.15;20.00;0.0000;0.5537;0.1528;0.1724;0.1076;0.826;0.909;1.079;1.204;Ithaara flavoides 0.0004 | Ithome chlorans 0.0009 | Riloara indigescens 0.0001
