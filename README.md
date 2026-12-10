@@ -255,6 +255,8 @@ S. Rouxel (2026). *A three-dimensional Flow-Lenia laboratory with sealed protoco
 
 This kit builds on Lenia by Bert Wang-Chak Chan, and on Flow-Lenia by Erwan Plantec, Gautier Hamon, Mayalen Etcheverry, Pierre-Yves Oudeyer, Clément Moulin-Frier and Bert Wang-Chak Chan. The models folder also writes, from their papers, asymptotic Lenia (Takako Kawaguchi, Reiji Suzuki, Takaya Arita, Bert Chan), MaCE (Vassilis Papadopoulos, Etienne Guichard) and Gray-Scott as simulated by John E. Pearson; these are our implementations, not the authors' code, and no author has reviewed them (`modeles/README.md`). The code was written with Claude (Anthropic), an AI coding assistant, under rules set by the author.
 
+Software: S. Rouxel (2026). *Atelier primordial* (version 1.22.0). Zenodo. [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241)
+
 To cite the software itself: `CITATION.cff` (GitHub shows it as "Cite this repository"); `.zenodo.json` gives Zenodo the same record when a GitHub release is archived.
 
 Bert Chan's Lenia creatures (`primordial/data/chan/`) are unchanged copies from his repository, under his MIT licence (`primordial/data/chan/LICENSE.md`).
@@ -265,7 +267,7 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 # Atelier primordial 1.22.0 : l'atelier et le kit ouvert réunis
 
-**Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent le lanceur, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+**Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent le lanceur, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
 
 **Nouveau en 1.22.0 : tout l'atelier.** La fenêtre de l'atelier (`ATELIER.cmd`), le monde vivant (`MONDE_VIVANT.cmd`),
 la bibliothèque des espèces (`BIBLIOTHEQUE.cmd`), les situations (`SITUATIONS.cmd`), le banc de Petri en double aveugle
