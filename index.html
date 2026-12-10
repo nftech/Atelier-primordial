@@ -60,14 +60,24 @@ table.gloss th{width:34%;font-weight:650}
 table.gloss .en{color:var(--soft);font-weight:400;font-size:.85em}
 table.gloss .field{color:var(--teal);font-size:.9em}
 ol li{margin:.5rem 0}
+.hero{margin:.5rem 0 1rem}.hero .brand{display:flex;align-items:center;gap:.8rem;margin-top:1rem}.hero .brand img{width:56px;height:56px;border-radius:12px;flex:none}.hero .kicker{margin:0;color:var(--soft);font-weight:600;font-size:.95rem}.hero h1{margin-top:.6rem}.hero-btns{margin:1rem 0 .5rem}.wide{width:min(72rem,calc(100vw - 2.5rem));margin-left:50%;transform:translateX(-50%)}.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:.5rem}.shots figure{margin:0}.shots img{aspect-ratio:5/3;object-fit:cover}figcaption{font-size:.88rem;color:var(--soft);margin-top:.35rem}@media (max-width:760px){.shots{grid-template-columns:1fr}}h2.story{font-size:clamp(1.5rem,4vw,2rem);border-top:1px solid var(--line);margin-top:2.5rem}
 </style>
 </head>
 <body>
 <main>
 <div class="langbar" role="navigation" aria-label="Language"><a href="?lang=en" data-set="en" lang="en">English</a><a href="?lang=fr" data-set="fr" lang="fr">Français</a><a href="?lang=de" data-set="de" lang="de">Deutsch</a><a href="?lang=es" data-set="es" lang="es">Español</a><a href="?lang=ja" data-set="ja" lang="ja">日本語</a><a href="?lang=zh" data-set="zh" lang="zh">中文</a></div>
 <div class="L en" lang="en">
+<section class="hero">
+<div class="brand"><img src="apple-touch-icon.png" alt="" width="64" height="64"><p class="kicker">Atelier primordial 1.22.0 · free software (MIT)</p></div>
+<h1>A 3D artificial-life lab, with the models of other researchers side by side</h1>
+<p class="lead">Lenia, asymptotic Lenia, Flow-Lenia, MaCE and Gray-Scott run from the same seed, in 1D, 2D and 3D, next to my own model, Rouxel Lenia+. Combine them into one rule, let them meet in a shared world, grow species in Petri dishes and find them again in 3D. In your browser or on your PC.</p>
+<p class="hero-btns"><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">Download the kit (Zenodo, 27 MB)</a><a class="btn" href="models.html">Open their models</a><a class="btn" href="play.html">Play the 3D lab</a><a class="btn ghost" href="MANUAL_EN.pdf">User manual (PDF)</a><a class="btn ghost" href="https://github.com/nftech/Atelier-primordial">Code on GitHub</a><a class="btn ghost" href="discord.html">Discord</a></p>
+<figure class="wide"><a href="models.html"><img src="showcase_models.jpg" alt="All the models from the same first world, in 1D (each line is one step), 2D and 3D (three cuts)." width="1555" height="962"></a><figcaption>All the models from the same first world, in 1D (each line is one step), 2D and 3D (three cuts).</figcaption></figure>
+<div class="shots wide"><figure><a href="play.html"><img src="showcase_world.jpg" alt="The live 3D world and its three cuts." loading="lazy" width="1000" height="600"></a><figcaption>The live 3D world and its three cuts.</figcaption></figure><figure><a href="models.html"><img src="showcase_shared.jpg" alt="Populations of different models sharing one world." loading="lazy" width="1000" height="600"></a><figcaption>Populations of different models sharing one world.</figcaption></figure><figure><a href="MANUAL_EN.pdf"><img src="showcase_locate.jpg" alt="One species located: the rest fades, the cuts follow it." loading="lazy" width="1000" height="600"></a><figcaption>One species located: the rest fades, the cuts follow it.</figcaption></figure></div>
+<p class="note">These are my implementations of the published equations, not the authors' code; no author has reviewed them yet. Nothing here is declared alive. To start: on Windows, double-click “Atelier primordial.cmd”; on macOS and Linux, run ./atelier-primordial.sh.</p>
+</section>
 <p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>, independent researcher · updated 9 December 2026</p>
-<h1>A 3D artificial-life lab on a home PC, and what held up when I tested it</h1>
+<h2 class="story">A 3D artificial-life lab on a home PC, and what held up when I tested it</h2>
 <p class="lead">It began with one idea: grow a pineapple on a screen. There is no pineapple yet. One effect was found twice. A third, pre-registered test did not confirm it and points to where it comes from. Several hypotheses failed. Some observations are still open. This page explains the project in plain words and keeps the papers and the videos in one place. <strong>The lab is now open: anyone can <a href="models.html">run other researchers' models in it</a> and correct them, <a href="play.html">play it in the browser</a> or download it.</strong></p>
 <nav><a href="#models">Their models</a><a href="#what">What it is</a><a href="#crispr">The CRISPR result</a><a href="#failed">What failed</a><a href="#videos">Videos</a><a href="#kit">Try the lab</a><a href="#papers">Papers</a><a href="#guide">How to read them</a><a href="#glossary">The lab's words</a><a href="wiki.html">Words and translations</a><a href="#side">Side research</a><a href="#live">Follow</a><a href="about.html">Author</a><a href="#press">Press</a><a href="#thanks">Thanks</a></nav>
 <h2 id="models">Try their models in the Atelier</h2>
@@ -227,8 +237,17 @@ ol li{margin:.5rem 0}
 </div>
 
 <div class="L fr" lang="fr">
+<section class="hero">
+<div class="brand"><img src="apple-touch-icon.png" alt="" width="64" height="64"><p class="kicker">Atelier primordial 1.22.0 · logiciel libre (MIT)</p></div>
+<h1>Un laboratoire de vie artificielle en 3D, avec les modèles des autres chercheurs côte à côte</h1>
+<p class="lead">Lenia, Lenia asymptotique, Flow-Lenia, MaCE et Gray-Scott tournent depuis la même graine, en 1D, 2D et 3D, à côté de mon propre modèle, Rouxel Lenia+. Combinez-les en une seule règle, faites-les se rencontrer dans un monde partagé, faites pousser des espèces dans des boîtes de Petri et retrouvez-les en 3D. Dans le navigateur ou sur votre PC.</p>
+<p class="hero-btns"><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">Télécharger le kit (Zenodo, 27 Mo)</a><a class="btn" href="models.html">Ouvrir leurs modèles</a><a class="btn" href="play.html">Jouer au labo 3D</a><a class="btn ghost" href="MANUAL_EN.pdf">Manuel (PDF, anglais)</a><a class="btn ghost" href="https://github.com/nftech/Atelier-primordial">Le code sur GitHub</a><a class="btn ghost" href="discord.html">Discord</a></p>
+<figure class="wide"><a href="models.html"><img src="showcase_models.jpg" alt="Tous les modèles depuis le même premier monde, en 1D (chaque ligne est un pas), 2D et 3D (trois coupes)." width="1555" height="962"></a><figcaption>Tous les modèles depuis le même premier monde, en 1D (chaque ligne est un pas), 2D et 3D (trois coupes).</figcaption></figure>
+<div class="shots wide"><figure><a href="play.html"><img src="showcase_world.jpg" alt="Le monde vivant en 3D et ses trois coupes." loading="lazy" width="1000" height="600"></a><figcaption>Le monde vivant en 3D et ses trois coupes.</figcaption></figure><figure><a href="models.html"><img src="showcase_shared.jpg" alt="Des populations de modèles différents dans un même monde." loading="lazy" width="1000" height="600"></a><figcaption>Des populations de modèles différents dans un même monde.</figcaption></figure><figure><a href="MANUAL_EN.pdf"><img src="showcase_locate.jpg" alt="Une espèce localisée : le reste s'efface, les coupes la suivent." loading="lazy" width="1000" height="600"></a><figcaption>Une espèce localisée : le reste s'efface, les coupes la suivent.</figcaption></figure></div>
+<p class="note">Ce sont mes écritures des équations publiées, pas le code des auteurs ; aucun ne les a encore relues. Rien ici n'est déclaré vivant. Pour commencer : sous Windows, double-cliquez « Atelier primordial.cmd » ; sous macOS et Linux, lancez ./atelier-primordial.sh.</p>
+</section>
 <p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>, chercheur indépendant · mis à jour le 9 décembre 2026</p>
-<h1>Un laboratoire de vie artificielle en 3D sur un ordinateur de maison, et ce qui a tenu quand je l'ai testé</h1>
+<h2 class="story">Un laboratoire de vie artificielle en 3D sur un ordinateur de maison, et ce qui a tenu quand je l'ai testé</h2>
 <p class="lead">Tout est parti d'une idée : faire pousser un ananas sur un écran. Il n'y a pas encore d'ananas. Un effet a été trouvé deux fois. Un troisième test, enregistré à l'avance, ne l'a pas confirmé et indique d'où il vient. Plusieurs hypothèses ont échoué. Certaines observations restent ouvertes. Cette page explique le projet en mots simples et réunit les articles et les vidéos. <strong>Le laboratoire est ouvert : chacun peut <a href="models.html">y faire tourner les modèles d'autres chercheurs</a> et les corriger, <a href="play.html">y jouer dans son navigateur</a> ou le télécharger.</strong></p>
 <nav><a href="#models-fr">Leurs modèles</a><a href="#what-fr">Ce que c'est</a><a href="#crispr-fr">Le résultat CRISPR</a><a href="#failed-fr">Ce qui a échoué</a><a href="#videos-fr">Vidéos</a><a href="#kit-fr">Essayer</a><a href="#papers-fr">Articles</a><a href="#guide-fr">Comment les lire</a><a href="#glossary-fr">Les mots du laboratoire</a><a href="#side-fr">Recherches à côté</a><a href="#live-fr">Suivre</a><a href="about.html">L'auteur</a><a href="#press-fr">Presse</a><a href="#thanks-fr">Merci</a><a href="wiki.html">Mots et traductions</a></nav>
 <h2 id="models-fr">Essayer leurs modèles dans l'atelier</h2>
@@ -379,8 +398,17 @@ ol li{margin:.5rem 0}
 </div>
 
 <div class="L de" lang="de">
+<section class="hero">
+<div class="brand"><img src="apple-touch-icon.png" alt="" width="64" height="64"><p class="kicker">Atelier primordial 1.22.0 · freie Software (MIT)</p></div>
+<h1>Ein 3D-Labor für künstliches Leben, mit den Modellen anderer Forschender nebeneinander</h1>
+<p class="lead">Lenia, asymptotisches Lenia, Flow-Lenia, MaCE und Gray-Scott laufen aus demselben Startwert in 1D, 2D und 3D, neben meinem eigenen Modell, Rouxel Lenia+. Kombinieren Sie sie zu einer Regel, lassen Sie sie in einer gemeinsamen Welt aufeinandertreffen, ziehen Sie Arten in Petrischalen und finden Sie sie in 3D wieder. Im Browser oder auf Ihrem PC.</p>
+<p class="hero-btns"><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">Kit herunterladen (Zenodo, 27 MB)</a><a class="btn" href="models.html">Ihre Modelle öffnen</a><a class="btn" href="play.html">Das 3D-Labor spielen</a><a class="btn ghost" href="MANUAL_EN.pdf">Handbuch (PDF, Englisch)</a><a class="btn ghost" href="https://github.com/nftech/Atelier-primordial">Code auf GitHub</a><a class="btn ghost" href="discord.html">Discord</a></p>
+<figure class="wide"><a href="models.html"><img src="showcase_models.jpg" alt="Alle Modelle aus derselben ersten Welt, in 1D (jede Zeile ist ein Schritt), 2D und 3D (drei Schnitte)." width="1555" height="962"></a><figcaption>Alle Modelle aus derselben ersten Welt, in 1D (jede Zeile ist ein Schritt), 2D und 3D (drei Schnitte).</figcaption></figure>
+<div class="shots wide"><figure><a href="play.html"><img src="showcase_world.jpg" alt="Die lebende 3D-Welt und ihre drei Schnitte." loading="lazy" width="1000" height="600"></a><figcaption>Die lebende 3D-Welt und ihre drei Schnitte.</figcaption></figure><figure><a href="models.html"><img src="showcase_shared.jpg" alt="Populationen verschiedener Modelle in einer Welt." loading="lazy" width="1000" height="600"></a><figcaption>Populationen verschiedener Modelle in einer Welt.</figcaption></figure><figure><a href="MANUAL_EN.pdf"><img src="showcase_locate.jpg" alt="Eine Art gefunden: der Rest verblasst, die Schnitte folgen ihr." loading="lazy" width="1000" height="600"></a><figcaption>Eine Art gefunden: der Rest verblasst, die Schnitte folgen ihr.</figcaption></figure></div>
+<p class="note">Dies sind meine Umsetzungen der veröffentlichten Gleichungen, nicht der Code der Autorinnen und Autoren; niemand von ihnen hat sie bisher geprüft. Nichts hier wird für lebendig erklärt.</p>
+</section>
 <p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>, unabhängiger Forscher · aktualisiert am 9. Dezember 2026</p>
-<h1>Ein 3D-Labor für künstliches Leben auf einem Heim-PC, und was den Tests standhielt</h1>
+<h2 class="story">Ein 3D-Labor für künstliches Leben auf einem Heim-PC, und was den Tests standhielt</h2>
 <p class="lead">Alles begann mit einer Idee: eine Ananas auf einem Bildschirm wachsen lassen. Noch gibt es keine Ananas. Diese Seite zeigt, was stattdessen gewachsen ist und wie jeder Schritt geprüft wird. <strong>Das Labor ist offen: Jede und jeder kann es <a href="play.html">im Browser ausprobieren</a> oder herunterladen.</strong></p>
 <figure><img src="world.jpg" alt="Ein Würfel in 3D, gefüllt mit grünen und gelben Wolken aus Materie" width="1040" height="980"><figcaption>Eine Welt des Labors: ein Würfel aus Zellen, die Materie enthalten. Die Farben zeigen, welche Regel jedes Stück Materie trägt.</figcaption></figure>
 <h2>Die Artikel, kurz erklärt</h2>
@@ -400,8 +428,17 @@ ol li{margin:.5rem 0}
 </div>
 
 <div class="L es" lang="es">
+<section class="hero">
+<div class="brand"><img src="apple-touch-icon.png" alt="" width="64" height="64"><p class="kicker">Atelier primordial 1.22.0 · software libre (MIT)</p></div>
+<h1>Un laboratorio de vida artificial en 3D, con los modelos de otros investigadores lado a lado</h1>
+<p class="lead">Lenia, Lenia asintótico, Flow-Lenia, MaCE y Gray-Scott se ejecutan desde la misma semilla, en 1D, 2D y 3D, junto a mi propio modelo, Rouxel Lenia+. Combínalos en una sola regla, haz que se encuentren en un mundo compartido, cultiva especies en placas de Petri y vuelve a encontrarlas en 3D. En el navegador o en tu PC.</p>
+<p class="hero-btns"><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">Descargar el kit (Zenodo, 27 MB)</a><a class="btn" href="models.html">Abrir sus modelos</a><a class="btn" href="play.html">Jugar al laboratorio 3D</a><a class="btn ghost" href="MANUAL_EN.pdf">Manual (PDF, inglés)</a><a class="btn ghost" href="https://github.com/nftech/Atelier-primordial">El código en GitHub</a><a class="btn ghost" href="discord.html">Discord</a></p>
+<figure class="wide"><a href="models.html"><img src="showcase_models.jpg" alt="Todos los modelos desde el mismo primer mundo, en 1D (cada línea es un paso), 2D y 3D (tres cortes)." width="1555" height="962"></a><figcaption>Todos los modelos desde el mismo primer mundo, en 1D (cada línea es un paso), 2D y 3D (tres cortes).</figcaption></figure>
+<div class="shots wide"><figure><a href="play.html"><img src="showcase_world.jpg" alt="El mundo vivo en 3D y sus tres cortes." loading="lazy" width="1000" height="600"></a><figcaption>El mundo vivo en 3D y sus tres cortes.</figcaption></figure><figure><a href="models.html"><img src="showcase_shared.jpg" alt="Poblaciones de modelos distintos en un mismo mundo." loading="lazy" width="1000" height="600"></a><figcaption>Poblaciones de modelos distintos en un mismo mundo.</figcaption></figure><figure><a href="MANUAL_EN.pdf"><img src="showcase_locate.jpg" alt="Una especie localizada: el resto se atenúa y los cortes la siguen." loading="lazy" width="1000" height="600"></a><figcaption>Una especie localizada: el resto se atenúa y los cortes la siguen.</figcaption></figure></div>
+<p class="note">Son mis implementaciones de las ecuaciones publicadas, no el código de sus autores; ninguno las ha revisado todavía. Nada de esto se declara vivo.</p>
+</section>
 <p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>, investigador independiente · actualizado el 9 de diciembre de 2026</p>
-<h1>Un laboratorio de vida artificial en 3D en un PC de casa, y lo que resistió cuando lo puse a prueba</h1>
+<h2 class="story">Un laboratorio de vida artificial en 3D en un PC de casa, y lo que resistió cuando lo puse a prueba</h2>
 <p class="lead">Todo empezó con una idea: hacer crecer una piña en una pantalla. Todavía no hay piña. Esta página muestra lo que creció en su lugar y cómo se comprueba cada paso. <strong>El laboratorio está abierto: cualquiera puede <a href="play.html">probarlo en el navegador</a> o descargarlo.</strong></p>
 <figure><img src="world.jpg" alt="Un cubo visto en 3D, lleno de nubes de materia verdes y amarillas" width="1040" height="980"><figcaption>Un mundo del laboratorio: un cubo de celdas que contienen materia. Los colores muestran qué regla lleva cada trozo de materia.</figcaption></figure>
 <h2>Los artículos, explicados en breve</h2>
@@ -421,8 +458,17 @@ ol li{margin:.5rem 0}
 </div>
 
 <div class="L ja" lang="ja">
+<section class="hero">
+<div class="brand"><img src="apple-touch-icon.png" alt="" width="64" height="64"><p class="kicker">Atelier primordial 1.22.0 · フリーソフトウェア（MIT）</p></div>
+<h1>他の研究者のモデルを並べて動かせる 3D 人工生命の研究室</h1>
+<p class="lead">Lenia、漸近 Lenia、Flow-Lenia、MaCE、Gray-Scott を、同じシードから 1D・2D・3D で、私自身のモデル Rouxel Lenia+ と並べて動かせます。一つのルールに組み合わせたり、共有の世界で出会わせたり、ペトリ皿で種を育てて 3D で見つけ直したりできます。ブラウザでも PC でも。</p>
+<p class="hero-btns"><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">キットをダウンロード（Zenodo、27 MB）</a><a class="btn" href="models.html">モデルを開く</a><a class="btn" href="play.html">3D 研究室で遊ぶ</a><a class="btn ghost" href="MANUAL_EN.pdf">マニュアル（PDF、英語）</a><a class="btn ghost" href="https://github.com/nftech/Atelier-primordial">GitHub のコード</a><a class="btn ghost" href="discord.html">Discord</a></p>
+<figure class="wide"><a href="models.html"><img src="showcase_models.jpg" alt="同じ最初の世界から育ったすべてのモデル。1D（各行が 1 ステップ）、2D、3D（三つの断面）。" width="1555" height="962"></a><figcaption>同じ最初の世界から育ったすべてのモデル。1D（各行が 1 ステップ）、2D、3D（三つの断面）。</figcaption></figure>
+<div class="shots wide"><figure><a href="play.html"><img src="showcase_world.jpg" alt="生きている 3D の世界と三つの断面。" loading="lazy" width="1000" height="600"></a><figcaption>生きている 3D の世界と三つの断面。</figcaption></figure><figure><a href="models.html"><img src="showcase_shared.jpg" alt="異なるモデルの集団が一つの世界を共有する。" loading="lazy" width="1000" height="600"></a><figcaption>異なるモデルの集団が一つの世界を共有する。</figcaption></figure><figure><a href="MANUAL_EN.pdf"><img src="showcase_locate.jpg" alt="一つの種を特定：ほかは薄くなり、断面がそれを追う。" loading="lazy" width="1000" height="600"></a><figcaption>一つの種を特定：ほかは薄くなり、断面がそれを追う。</figcaption></figure></div>
+<p class="note">これらは公開された方程式を私が実装したもので、著者のコードではありません。まだどの著者も確認していません。ここにあるものは生きているとは主張しません。</p>
+</section>
 <p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>（独立研究者）· 2026年12月9日更新</p>
-<h1>家庭用パソコンで動く 3D 人工生命の研究室と、検証に耐えたこと</h1>
+<h2 class="story">家庭用パソコンで動く 3D 人工生命の研究室と、検証に耐えたこと</h2>
 <p class="lead">始まりは一つの思いつきでした。画面の上でパイナップルを育てること。パイナップルはまだありません。このページでは、代わりに育ったものと、各段階をどう確かめたかを紹介します。<strong>研究室は公開中です。<a href="play.html">ブラウザで試す</a>ことも、ダウンロードすることもできます。</strong></p>
 <figure><img src="world.jpg" alt="3D で見た立方体。緑と黄色の物質の雲で満たされている" width="1040" height="980"><figcaption>研究室の世界の一つ：物質を入れたセルの立方体。色は、それぞれの物質が運ぶルールを表します。</figcaption></figure>
 <h2>論文をやさしく説明</h2>
@@ -442,8 +488,17 @@ ol li{margin:.5rem 0}
 </div>
 
 <div class="L zh" lang="zh">
+<section class="hero">
+<div class="brand"><img src="apple-touch-icon.png" alt="" width="64" height="64"><p class="kicker">Atelier primordial 1.22.0 · 自由软件（MIT）</p></div>
+<h1>一个三维人工生命实验室，其他研究者的模型并排运行</h1>
+<p class="lead">Lenia、渐近 Lenia、Flow-Lenia、MaCE 和 Gray-Scott 从同一个种子出发，在一维、二维和三维中运行，与我自己的模型 Rouxel Lenia+ 并排。可以把它们组合成一条规则，让它们在共享世界中相遇，在培养皿中培育物种，并在三维中重新找到它们。在浏览器或你的电脑上都可以。</p>
+<p class="hero-btns"><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">下载工具包（Zenodo，27 MB）</a><a class="btn" href="models.html">打开他们的模型</a><a class="btn" href="play.html">试玩三维实验室</a><a class="btn ghost" href="MANUAL_EN.pdf">使用手册（PDF，英文）</a><a class="btn ghost" href="https://github.com/nftech/Atelier-primordial">GitHub 上的代码</a><a class="btn ghost" href="discord.html">Discord</a></p>
+<figure class="wide"><a href="models.html"><img src="showcase_models.jpg" alt="从同一个初始世界出发的所有模型：一维（每一行是一步）、二维和三维（三个切面）。" width="1555" height="962"></a><figcaption>从同一个初始世界出发的所有模型：一维（每一行是一步）、二维和三维（三个切面）。</figcaption></figure>
+<div class="shots wide"><figure><a href="play.html"><img src="showcase_world.jpg" alt="活的三维世界及其三个切面。" loading="lazy" width="1000" height="600"></a><figcaption>活的三维世界及其三个切面。</figcaption></figure><figure><a href="models.html"><img src="showcase_shared.jpg" alt="不同模型的种群共享一个世界。" loading="lazy" width="1000" height="600"></a><figcaption>不同模型的种群共享一个世界。</figcaption></figure><figure><a href="MANUAL_EN.pdf"><img src="showcase_locate.jpg" alt="定位一个物种：其余部分变淡，切面跟随它。" loading="lazy" width="1000" height="600"></a><figcaption>定位一个物种：其余部分变淡，切面跟随它。</figcaption></figure></div>
+<p class="note">这些是我根据已发表方程写出的实现，不是作者的代码；还没有作者审阅过。这里没有任何东西被宣称是活的。</p>
+</section>
 <p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>，独立研究者 · 2026年12月9日更新</p>
-<h1>家用电脑上的三维人工生命实验室，以及经得起检验的结果</h1>
+<h2 class="story">家用电脑上的三维人工生命实验室，以及经得起检验的结果</h2>
 <p class="lead">一切始于一个想法：在屏幕上种出一个菠萝。菠萝还没有长出来。这个页面介绍长出来的是什么，以及每一步是怎样检验的。<strong>实验室已经开放：任何人都可以<a href="play.html">在浏览器里试玩</a>，或者下载。</strong></p>
 <figure><img src="world.jpg" alt="一个三维立方体，里面充满绿色和黄色的物质云" width="1040" height="980"><figcaption>实验室里的一个世界：由装着物质的细胞组成的立方体。颜色表示每份物质所带的规则。</figcaption></figure>
 <h2>论文简要说明</h2>
