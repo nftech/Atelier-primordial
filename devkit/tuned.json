@@ -1,0 +1,31 @@
+{
+ "lenia": {
+  "likes": {
+   "mu": 0.15,
+   "sigma": 0.015
+  },
+  "score": null,
+  "note": "no setting gave separate bodies from this start; Orbium's published settings are kept, with Orbium as the start"
+ },
+ "asymptotic": {
+  "likes": {
+   "mu": 0.32,
+   "sigma": 0.028
+  },
+  "score": 0.856
+ },
+ "flow": {
+  "likes": {
+   "mu": 0.32,
+   "sigma": 0.07
+  },
+  "score": 0.794
+ },
+ "mace": {
+  "likes": {
+   "mu": 0.26,
+   "sigma": 0.07
+  },
+  "score": 0.857
+ }
+}

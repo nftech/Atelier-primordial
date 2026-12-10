@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier model import</title>
+<meta name="claude:search" content="A tool of the Atelier primordial to bring a model from a paper's math into the lab's comparison tool. Paste the math and let Claude write the Python module, or paste a module written by hand; the page reads it, runs it in the browser, and shows films of the model with and without each of its components. A model importer and checker for cellular automata such as Lenia, Flow-Lenia or reaction-diffusion.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500&display=swap">
+<style>
+/* layout: one column of three numbered steps, each a ruled lab-notebook block; films in a wrapping grid */
+:root{--paper:#f3f4f0;--card:#fbfbf8;--ink:#16202a;--muted:#5a6672;--line:#cfd4cf;--accent:#0a5c63;--accent-ink:#fff;--ok:#1d6b3a;--bad:#a3261c;--note:#7a5a00;
+--display:"IBM Plex Serif",Georgia,serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#12171c;--card:#1a2128;--ink:#e6e9e4;--muted:#9aa5ad;--line:#33404a;--accent:#58c2c4;--accent-ink:#06201f;--ok:#6fcf8f;--bad:#ff8a7a;--note:#e3c15a;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#12171c;--card:#1a2128;--ink:#e6e9e4;--muted:#9aa5ad;--line:#33404a;--accent:#58c2c4;--accent-ink:#06201f;--ok:#6fcf8f;--bad:#ff8a7a;--note:#e3c15a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--body)}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
+p{margin:0;max-width:68ch} a{color:var(--accent)}
+button{font:500 15px var(--body);padding:9px 16px;border-radius:4px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button.quiet{background:transparent;color:var(--accent)} button:disabled{opacity:.45;cursor:default}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+textarea{width:100%;font:13px/1.5 var(--mono);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px;resize:vertical;tab-size:4}
+.muted{color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+header h1{font-size:30px;line-height:1.15}
+header{display:flex;flex-direction:column;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:18px}
+.rule{font-family:var(--display);font-size:19px}
+</style>
+<header>
+<p class="muted">Atelier primordial · writer kit 1.1 (beta)</p>
+<h1>Bring your model into the Atelier</h1>
+<p class="rule">The module does what the math says, and nothing else.</p>
+<p>Paste the math of a paper and let the writer make the module, or paste a module you wrote by hand. The page reads it, then runs it here in your browser, then shows it with and without each of its components. Nothing is declared alive.</p>
+</header>
+
+<style>
+section{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;gap:12px;align-items:baseline}
+.step b{font:500 14px var(--mono);color:var(--accent);border:1px solid var(--accent);border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.step h2{font-size:22px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tag{font:500 12px var(--mono);padding:2px 8px;border:1px solid var(--note);color:var(--note);border-radius:3px}
+#questions{white-space:pre-wrap;background:var(--card);border-left:4px solid var(--note);padding:12px 14px;font-size:15px}
+</style>
+<section>
+<div class="step"><b>1</b><h2>The math</h2><span class="tag" id="mathTag">example: Gray-Scott, Pearson 1993</span></div>
+<p class="muted">The reference, the equations, the settings, and one thing the paper reports that can be checked. Plain text is fine.</p>
+<textarea id="math" rows="11" spellcheck="false" aria-label="The math of your model"></textarea>
+<div class="row">
+<button id="write">Write the module</button>
+<button id="revise" class="quiet" hidden>Send the report back to the writer</button>
+<span id="writeStatus" class="muted" role="status"></span>
+</div>
+<p id="noWriter" class="muted" hidden>The writer is not available in this view (it needs to run inside Claude). Give the brief, <a href="brief.md.txt">1_WRITE_YOUR_MODEL.md</a>, and your math to any AI assistant, or write the module by hand, then paste it in step 2 and check it here.</p>
+<div id="questions" hidden></div>
+</section>
+
+<section>
+<div class="step"><b>2</b><h2>The module</h2><span class="tag" id="codeTag">example</span></div>
+<p class="muted">One Python file: a card, one class, its components, its tests. Edit it here, or paste your own. The guide is 1_WRITE_YOUR_MODEL.md in the dev kit.</p>
+<textarea id="code" rows="18" spellcheck="false" aria-label="The module"></textarea>
+<div class="row">
+<button id="run">Check and run</button>
+<label class="muted" for="steps">Steps <select id="steps"><option>100</option><option selected>200</option><option>400</option></select></label>
+<label class="muted" for="cmp"><input type="checkbox" id="cmp"> next to the four teaching models</label>
+<button id="template" class="quiet">Start from the empty template</button>
+<button id="copy" class="quiet">Copy the module</button>
+<button id="save" class="quiet" hidden>Save it</button>
+<span id="runStatus" class="muted" role="status"></span>
+</div>
+</section>
+
+<style>
+#report{display:grid;grid-template-columns:auto auto 1fr;gap:4px 12px;font-size:14px;align-items:baseline}
+#report .r{font:500 13px var(--mono);color:var(--muted)}
+.pill{font:500 12px var(--mono);padding:1px 8px;border-radius:10px;border:1px solid currentColor}
+.pass{color:var(--ok)} .FAIL{color:var(--bad)} .note{color:var(--note)}
+#films{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+figure canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;background:#0b1020;border:1px solid var(--line)}
+figcaption{font:500 13px var(--mono)} figure .m{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+#player{display:flex;gap:12px;align-items:center} #t{flex:1}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%}
+th,td{padding:5px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap} th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--muted)}
+</style>
+<section>
+<div class="step"><b>3</b><h2>The check, and the films</h2></div>
+<p class="muted" id="empty">Press "Check and run". The first run loads Python and NumPy into this page (about 15 seconds; they come with the page, nothing is fetched from elsewhere). The module is read before anything in it runs; if the reading fails, it does not run.</p>
+<div id="report"></div>
+<div id="viewer" hidden>
+<div id="player"><button id="play" class="quiet">Play</button><input type="range" id="t" min="0" max="20" value="20" aria-label="Time"><span id="tl" class="muted"></span></div>
+<p class="muted" style="margin:8px 0 12px">Same start for every version, one seed. Each film is scaled to its own brightest value. A model that only runs on a line is shown with time going down.</p>
+<div id="films"></div>
+<div class="wrap" style="margin-top:16px"><table id="table"></table></div>
+<p class="muted" style="margin-top:10px">This table describes one seed. It tests nothing: to claim that a component matters, write a sealed study (dev kit manual, part 2, section 3).</p>
+</div>
+</section>
+
+<footer class="muted"><p>Built on Lenia (Bert Chan) and Flow-Lenia (Plantec and colleagues). The checker, the guide and this page are in the Atelier primordial dev kit, MIT licence. The writer is Claude; what it writes is checked by the same rules as a module written by hand.</p></footer>
+</main>
+
+<script src="pyodide/pyodide.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const F = {};
+const names = ['compare.py', 'check_model.py', 'brief.md', 'example.py', 'template.py', 'example_math.md', 'driver.py'];
+const ready = Promise.all(names.map(n => fetch(n + '.txt').then(r => { if (!r.ok) throw new Error(n); return r.text(); }).then(t => F[n] = t)))
+  .then(() => { $('math').value = F['example_math.md']; $('code').value = F['example.py']; })
+  .catch(e => { $('runStatus').textContent = 'A file of the page did not load (' + e.message + '). Reload the page.'; });
+$('math').addEventListener('input', () => $('mathTag').hidden = true);
+$('code').addEventListener('input', () => $('codeTag').hidden = true);
+$('template').onclick = () => { $('code').value = F['template.py']; $('codeTag').hidden = true; };
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('code').value); $('runStatus').textContent = 'Copied.'; } catch (e) { $('runStatus').textContent = 'Copy was refused: select the text and copy it by hand.'; } };
+
+// ---------------------------------------------------------------- the writer (Claude)
+let sample = null, downloads = null, lastReport = '';
+if (window.claude && window.claude.use) {
+  window.claude.use('sample').then(s => { sample = s; if (!s) { $('write').hidden = true; $('noWriter').hidden = false; } });
+  window.claude.use('downloads').then(d => { downloads = d; $('save').hidden = !d; });
+} else { $('write').hidden = true; $('noWriter').hidden = false; }
+$('save').onclick = async () => { try { await downloads.save({ filename: 'my_model.py.txt', data: $('code').value }); $('runStatus').textContent = 'Saved. Remove ".txt" from the name to use it.'; } catch (e) { $('runStatus').textContent = e.code === 'declined' ? '' : 'The file could not be saved here: use Copy.'; } };
+
+function prompt(revision) {
+  const contract = F['compare.py'].split('MODELS = [')[0].split("# ----------------------------------------------------------------------------- the four published models")[0];
+  let p = F['brief.md'] + '\n\n## The contract: the part of compare.py a module may use\n\n```python\n' + contract + '\n```\n\n## A finished example\n\n```python\n' + F['example.py'] +
+    '\n```\n\n## Output format\n\nAnswer with exactly one of these two. (a) One Python code block holding the whole module, and nothing after it. (b) The word QUESTIONS alone on the first line, then your numbered questions, and no code. Choose (b) whenever the guide says to stop and ask.\n\n## The researcher\'s math\n\n' + $('math').value;
+  if (revision) p += '\n\n## Your previous module\n\n```python\n' + $('code').value + '\n```\n\n## The checker\'s report on it\n\n' + lastReport + '\n\nFix what failed. Change nothing that the math says.';
+  return p;
+}
+async function writer(revision) {
+  if (!sample) return;
+  await ready;
+  $('write').disabled = $('revise').disabled = true; $('questions').hidden = true;
+  $('writeStatus').textContent = 'The writer is reading the math…';
+  try {
+    const res = await sample(prompt(revision), { modelTier: 'complex', cache: false, onText: ({ text }) => { $('writeStatus').textContent = 'Writing… ' + text.length + ' characters'; } });
+    const text = (res.text || '').trim();
+    const code = text.match(/```(?:python|py)?\n([\s\S]*?)```/);
+    if (/^QUESTIONS/.test(text) || !code) {
+      $('questions').textContent = text; $('questions').hidden = false;
+      $('writeStatus').textContent = code ? '' : 'The writer has questions. Answer them in the math above, then ask again.';
+    } else {
+      $('code').value = code[1]; $('codeTag').textContent = 'written by Claude: check it'; $('codeTag').hidden = false;
+      $('writeStatus').textContent = res.truncated ? 'The answer was cut short: the module may be incomplete.' : 'Written. Now check and run it.';
+    }
+  } catch (e) {
+    $('writeStatus').textContent = e.code === 'not_granted' ? 'The writer was not allowed in this view.' : e.code === 'rate_limited' ? 'Too many requests: wait a minute and try again.' : 'The writer did not answer: ' + (e.message || e.code || 'unknown reason');
+    if (e.code === 'not_granted') { $('write').hidden = true; $('noWriter').hidden = false; }
+  }
+  $('write').disabled = $('revise').disabled = false;
+}
+$('write').onclick = () => writer(false);
+$('revise').onclick = () => writer(true);
+
+// ---------------------------------------------------------------- the checker (Python in the page)
+let py = null;
+async function python() {
+  if (py) return py;
+  if (typeof loadPyodide !== 'function') throw new Error('Python could not be loaded in this view');
+  $('runStatus').textContent = 'Loading Python and NumPy (first run only)…';
+  const base = new URL('pyodide/', location.href).href;
+  const slow = new Promise((_, no) => setTimeout(() => no(new Error('Python took more than 90 seconds to load')), 90000));
+  const bytes = async name => { const r = await fetch('pyodide/' + name); if (!r.ok) throw new Error(name + ' did not load');
+    const bin = atob((await r.text()).trim()), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; };
+  const stdlib = URL.createObjectURL(new Blob([await bytes('python_stdlib.zip.b64.txt')]));   // the host serves no .zip, so it travels as text
+  const p = await Promise.race([loadPyodide({ indexURL: base, stdLibURL: stdlib }), slow]);
+  await p.unpackArchive(await bytes('numpy.whl.b64.txt'), 'wheel', { extractDir: '/lib/python3.12/site-packages' });
+  p.runPython('import numpy');
+  p.FS.mkdirTree('/kit/agent_writer');
+  p.FS.writeFile('/kit/compare.py', F['compare.py']);
+  p.FS.writeFile('/kit/agent_writer/check_model.py', F['check_model.py']);
+  p.runPython(F['driver.py']);
+  return py = p;
+}
+const LUT = (() => { const a = [[0, 11, 16, 32], [.3, 31, 95, 139], [.6, 63, 179, 157], [.85, 242, 208, 107], [1, 255, 247, 224]], o = new Uint8Array(1024);
+  for (let i = 0; i < 256; i++) { const x = i / 255; let k = 1; while (a[k][0] < x) k++; const f = (x - a[k - 1][0]) / (a[k][0] - a[k - 1][0]);
+    for (let c = 0; c < 3; c++) o[i * 4 + c] = a[k - 1][c + 1] + f * (a[k][c + 1] - a[k - 1][c + 1]); o[i * 4 + 3] = 255; } return o; })();
+let films = [], timer = null;
+function draw() {
+  const t = +$('t').value;
+  for (const f of films) {
+    const [T, H, W] = f.shape, k = Math.min(t, T - 1), img = f.ctx.createImageData(W, H), d = img.data, off = k * H * W;
+    for (let i = 0; i < H * W; i++) { const v = f.data[off + i] * 4; d[i * 4] = LUT[v]; d[i * 4 + 1] = LUT[v + 1]; d[i * 4 + 2] = LUT[v + 2]; d[i * 4 + 3] = 255; }
+    f.ctx.putImageData(img, 0, 0);
+  }
+  $('tl').textContent = 'frame ' + t + ' of ' + $('t').max;
+}
+$('t').oninput = draw;
+$('play').onclick = () => { if (timer) { clearInterval(timer); timer = null; $('play').textContent = 'Play'; return; }
+  $('play').textContent = 'Pause'; timer = setInterval(() => { const s = $('t'); s.value = +s.value >= +s.max ? 0 : +s.value + 1; draw(); }, 180); };
+const fmt = (v, d) => v == null ? '–' : Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(1) : v.toFixed(d);
+function show(out) {
+  const rep = $('report'); rep.textContent = ''; $('empty').hidden = true;
+  lastReport = out.lines.map(l => l.join('  ')).join('\n');
+  for (const [rule, state, text] of out.lines) {
+    const a = document.createElement('span'), b = document.createElement('span'), c = document.createElement('span');
+    a.className = 'r'; a.textContent = rule; b.className = 'pill ' + state; b.textContent = state.toLowerCase(); c.textContent = text; rep.append(a, b, c);
+  }
+  const failed = out.lines.filter(l => l[1] === 'FAIL').length;
+  $('revise').hidden = !(sample && failed);
+  $('viewer').hidden = !out.ran; films = [];
+  if (!out.ran) return failed;
+  const box = $('films'); box.textContent = ''; let frames = 1;
+  const by = Object.fromEntries(out.table.map(r => [r.version.replace(/ /g, '_'), r]));
+  for (const r of out.table) {
+    const key = r.version.replace(/ /g, '_'), meta = out.films.find(f => f.key === key);
+    const fig = document.createElement('figure'), cap = document.createElement('figcaption'), m = document.createElement('div');
+    cap.textContent = r.version; m.className = 'm';
+    if (meta) {
+      const cv = document.createElement('canvas'); cv.width = meta.shape[2]; cv.height = meta.shape[1]; fig.append(cap, cv, m);
+      const bytes = py.globals.get('film')(key).toJs();
+      films.push({ shape: meta.shape, data: bytes, ctx: cv.getContext('2d') }); frames = Math.max(frames, meta.shape[0]);
+      m.textContent = 'contrast ' + fmt(r.contrast, 2) + ' · bodies ' + fmt(r.bodies, 0);
+    } else { m.textContent = r.error; m.className = 'm FAIL'; fig.append(cap, m); }
+    box.append(fig);
+  }
+  $('t').max = frames - 1; $('t').value = frames - 1; $('player').hidden = frames < 2; draw();
+  const tb = $('table'); tb.textContent = '';
+  const head = tb.insertRow(); for (const h of ['version', 'change of the total', 'contrast', 'bodies', 'share of the biggest', 'steadiness']) { const th = document.createElement('th'); th.textContent = h; head.append(th); }
+  for (const r of out.table) { const tr = tb.insertRow(); tr.insertCell().textContent = r.version;
+    if (r.error) { const c = tr.insertCell(); c.colSpan = 5; c.textContent = r.error; c.style.textAlign = 'left'; }
+    else for (const [k, d] of [['total_change', 3], ['contrast', 2], ['bodies', 0], ['biggest_share', 2], ['steadiness', 2]]) tr.insertCell().textContent = fmt(r[k], d); }
+  return failed;
+}
+$('run').onclick = async () => {
+  $('run').disabled = true;
+  try {
+    await ready; const p = await python();
+    $('runStatus').textContent = 'Reading, then running… the page may pause for a few seconds.';
+    await new Promise(r => setTimeout(r, 60));
+    p.FS.writeFile('/kit/agent_writer/model_under_test.py', $('code').value);
+    const out = JSON.parse(p.globals.get('go')(48, +$('steps').value, $('cmp').checked));
+    const failed = show(out);
+    $('runStatus').textContent = failed ? failed + ' failed: the report says what and where.' : out.ran ? 'All checks passed.' : 'Read only.';
+  } catch (e) { $('runStatus').textContent = 'The check could not run here: ' + (e.message || e) + '. Use check_model.py from the dev kit on your computer.'; }
+  $('run').disabled = false;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Atelier primordial — open dev kit (beta)
+
+Tools to build small simulated worlds, run them, and compare them fairly: Lenia, asymptotic Lenia, Flow-Lenia,
+MaCE and the Atelier primordial, in 1D, 2D and 3D, from the same start, with the same measures, and with sealed,
+blind studies for anyone's model.
+
+We are not looking for life, or its meaning. We look for analogues: behaviours of simple rules that resemble
+principles of living things, and can be measured. Nothing here is declared alive.
+
+Start with **MANUAL.md** (part 1 for everyone, part 2 for developers). Every formula is in **MATHS.md**. All of it, with the scaling note and the writer kit, is in one PDF: `Atelier_primordial_devkit_1.1_beta_manual.pdf`.
+
+The strongest result so far that we can confidently not attribute to luck: in the Atelier's engine, a simulated
+CRISPR raised the variety of rules in two blind, sealed studies (16 of 18 paired worlds each time). A third sealed
+study did not confirm that the targeting itself is the cause. Everything else is a lead, listed as such in the manual.
+
+    pip install -r requirements.txt
+    python replicate.py                                   # each model against its own published result
+    python compare.py --space 2d --size 64 --steps 200    # the models side by side
+    python sealed_study.py example_study.py all example_results
+
+**Bring your model.** `agent_writer/`: how to write a model's math in Python by hand, the brief for an AI agent that writes it, and how to tune such an agent. One checker for all.
+
+**Scaling.** `scale.py`, `atelier_scale.py` and `SCALING.md`: the teaching models and the Atelier's own step, written to run on an accelerator and on many worlds at once. The port of the Atelier replays the two published sealed worlds bit for bit. What was measured on a small processor, and what a hundred-fold needs.
+
+![Four models from the same start](figures/four_models.png)
+
+Dev kit 1.1 beta, 10 December 2026: shared to be corrected, not archived yet. It lives in the `devkit/` folder of https://github.com/nftech/Atelier-primordial and on https://nftech.github.io/Atelier-primordial/devkit.html. New since 1.0 (9 December): the checker of the Atelier 1.22.0, and the seven models of the Atelier in `agent_writer/atelier_models/` as examples, each passing the checker. Tested on Linux, Python 3.13, NumPy 2.5. MIT licence.
+Built on Lenia (Bert Chan), Flow-Lenia (Plantec and colleagues) and MaCE (Papadopoulos and Guichard).

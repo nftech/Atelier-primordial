@@ -1,0 +1,4 @@
+numpy>=2.0
+matplotlib>=3.8   # optional: only for the chart
+# optional, for scale.py and atelier_scale.py on an accelerator (they run with NumPy alone):
+# jax

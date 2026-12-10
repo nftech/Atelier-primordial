@@ -31,7 +31,7 @@ reads it and merges it. Say which page or equation of the paper the change follo
 
 ## Code and models
 
-A model of your own goes through the dev kit's writer kit (the dev kit, `agent_writer/`): a card, one class, its
+A model of your own goes through the dev kit's writer kit (`devkit/agent_writer/` in this repository, beta): a card, one class, its
 components and its tests, checked by `check_model.py`. It can live in your own repository, public or private.
 
 ## Rules

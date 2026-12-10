@@ -1,0 +1,19 @@
+version,seed,total_change,contrast,bodies,biggest_share,steadiness,drift,error
+full,1,-0.09961617905159292,1.355,1,0.821,0.9842,0.00198,
+without diffusion,1,0.04266993348733261,2.2361,1,1.0,1.0,0.0,
+without reaction,1,0.04345351240673789,1.116,1,0.57,0.925,0.0,
+without feed,1,-0.11703208231112561,1.077,1,0.5721,0.9182,0.0,
+without kill,1,,,,,,,the numbers stop being finite: this version blows up
+without all,1,0.0,2.2361,1,1.0,1.0,0.0,
+full,2,-0.13376823650036485,1.0638,1,0.6708,0.9653,0.0028,
+without diffusion,2,0.05641831825295829,1.8971,2,0.6068,1.0,0.0,
+without reaction,2,0.05745436872780729,0.8485,1,0.4343,0.8874,0.0,
+without feed,2,-0.15729103763655083,0.8323,1,0.4278,0.8703,0.0,
+without kill,2,,,,,,,the numbers stop being finite: this version blows up
+without all,2,0.0,1.8971,2,0.6068,1.0,0.0,
+full,3,-0.12429606594602183,1.1094,1,0.7257,0.9817,0.01489,
+without diffusion,3,0.05820767478478883,1.8615,1,1.0,1.0,0.0,
+without reaction,3,0.059276584510708386,0.9045,1,0.4614,0.8982,0.0,
+without feed,3,-0.15984944306830418,0.8672,1,0.4417,0.8755,0.0,
+without kill,3,,,,,,,the numbers stop being finite: this version blows up
+without all,3,0.0,1.8615,1,1.0,1.0,0.0,

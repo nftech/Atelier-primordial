@@ -1,0 +1,10 @@
+Files in this folder that are not part of the Atelier primordial
+
+pyodide.js, pyodide.asm.js, pyodide.asm.wasm, pyodide-lock.json, python_stdlib.zip.b64.txt
+  Pyodide 0.26.4, Mozilla Public License 2.0. Source: https://github.com/pyodide/pyodide
+  python_stdlib.zip.b64.txt is Pyodide's python_stdlib.zip, base64-encoded and otherwise unchanged.
+  It holds the Python standard library (Python Software Foundation License).
+
+numpy.whl.b64.txt
+  NumPy 1.26.4 as built by Pyodide (numpy-1.26.4-cp312-cp312-pyodide_2024_0_wasm32.whl), base64-encoded and
+  otherwise unchanged. BSD 3-Clause License; the licence texts are inside the package. Source: https://github.com/numpy/numpy

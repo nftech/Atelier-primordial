@@ -73,7 +73,7 @@ so is the most useful thing the project can receive.
 
 ## Add your model
 
-Write it with the writer kit (the dev kit, `agent_writer/`): a card, one class with `name`, `conserves`,
+Write it with the writer kit (`../devkit/agent_writer/`, the dev kit, beta): a card, one class with `name`, `conserves`,
 `COMPONENTS` and `step`, and its replication tests (`TESTS`). Put the file here and run:
 
     python check_model.py your_model.py --compare
@@ -113,4 +113,4 @@ un corps seul dans un nouveau monde du même modèle.
 
 Pour corriger un modèle : sur GitHub, le crayon sur le fichier de `modeles/` (ou le bouton de la fenêtre), votre
 changement devient une demande de fusion, le vérificateur la contrôle, le mainteneur la relit et la fusionne. Pour
-ajouter le vôtre : le kit d'écriture du kit de développement, puis `python check_model.py votre_modele.py --compare`.
+ajouter le vôtre : le kit d'écriture du kit de développement (dossier `devkit/agent_writer/`, bêta), puis `python check_model.py votre_modele.py --compare`.
