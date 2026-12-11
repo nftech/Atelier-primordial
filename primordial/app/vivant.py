@@ -23,7 +23,7 @@ from ..i18n import size as size_tr, tr, label as label_tr
 from .. import VERSION
 from ..carnet import Carnet, libraries
 from ..univers import BETA, MUT_RATE, THETA, colours
-from .coupes import WALLS, CutPanel
+from .coupes import TINT, WALLS, CutPanel
 from .volume import CpuVolume, Volume
 
 SIZES = (32, 40, 48, 56, 64, 72, 80, 96, 112, 128)
@@ -2462,11 +2462,31 @@ class Live(QWidget):
         self._seen = -1
 
     # ---------- the display
+    def _rims(self):
+        """Where the three flat cuts pass, for the 3D view: the point in the texture's axis order, and each axis's
+        colour as the cut views draw it (X, Y, Z). None when the cuts are hidden."""
+        if not self.cuts or not self.cuts[0].isVisible() or self.point is None:
+            return None
+        shape = self.world_shape()
+        shown = {panel.kind for panel in self.cuts}
+        p = [float(np.floor(v + .5) % n) + .5 if 'XYZ'[i] in shown else -1e4
+             for i, (v, n) in enumerate(zip(self.point, shape))]
+        if max(p) < 0:
+            return None
+        order = (1, 0, 2) if standing(self.settings) else (2, 1, 0)      # texture x, y, z -> world axes
+        rgb = lambda k: tuple(int(TINT[k][i:i + 2], 16) / 255 for i in (1, 3, 5))
+        return tuple(p[a] for a in order), tuple(rgb('XYZ'[a]) for a in order)
+
     def tick(self):
         s = self.stepper
         if isinstance(self.view, Volume) and self.rotate:
             self.view.cam.az += .0016
             self.view.update()
+        if isinstance(self.view, Volume):                       # the cuts outlined on the 3D box, each in its colour (1.22.0)
+            rims = self._rims()
+            if rims != self.view.rims:
+                self.view.rims = rims
+                self.view.update()
         if s.serial != self._seen and s.frame is not None:
             self._seen = s.serial
             self.view.set_volume(np.ascontiguousarray(np.moveaxis(s.frame, 2, 0)) if standing(self.settings) else s.frame)

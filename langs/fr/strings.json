@@ -1195,5 +1195,8 @@
  "lab.accueil.raccourci_bureau": "Raccourci sur le bureau",
  "lab.accueil.raccourci_echec": "Le raccourci n'a pas pu être posé ({why}). À la main : clic droit sur « Atelier primordial.cmd », Envoyer vers, Bureau ; puis Propriétés, Changer d'icône, et choisissez {ico}.",
  "lab.accueil.raccourci_fait": "Raccourci posé, avec l'icône :\n{paths}",
- "lab.accueil.raccourci_mac": "Pas encore sous macOS : ouvrez l'atelier avec atelier-primordial.sh, dans le Terminal."
+ "lab.accueil.raccourci_mac": "Pas encore sous macOS : ouvrez l'atelier avec atelier-primordial.sh, dans le Terminal.",
+ "lab.modeles.peuple": "{name} dans {n} modèles, côte à côte.",
+ "lab.modeles.une_boite_par_modele": "Peupler : la même créature, une boîte par modèle",
+ "lab.modeles.une_boite_par_modele_aide": "La créature choisie dans le Lenia de Chan tel que publié, et dans chaque modèle qui tourne dans sa dimension, côte à côte, du même départ."
 }

@@ -26,6 +26,8 @@ uniform vec3 eye, right, up, fwd, dims, cursor;
 uniform vec4 cut;            // normal (voxel space) and distance
 uniform float aspect, grid, showCut, maxSteps, mode, iso;
 uniform vec3 wallZ, wallCol;  // walls between stacked rooms: heights in -1..1 (9: none), and their colour
+uniform vec3 rimPoint;       // where the three flat cuts pass, in voxels (negative: not shown) (1.22.0)
+uniform vec3 rimA, rimB, rimC; // the colour of the cut across each texture axis: the same as in the cut views
 in vec2 uv;
 out vec4 frag;
 
@@ -35,6 +37,17 @@ float ring(vec3 p, vec3 h) {  // 1 on a wall's line around the side faces of the
     float z = p.z / h.z, w = 1.2 / dims.z;
     float d = min(abs(z - wallZ.x), min(abs(z - wallZ.y), abs(z - wallZ.z)));
     return 1.0 - smoothstep(0.5 * w, w, d);
+}
+
+vec4 rims(vec3 p, vec3 h) {  // the outline of each flat cut on the box's faces, in that cut's colour
+    if (max(rimPoint.x, max(rimPoint.y, rimPoint.z)) < 0.0) return vec4(0.0);   // a hidden cut: far away
+    vec3 v = (p + h) / (2.0 * h) * dims;
+    float w = max(0.35, max(dims.x, max(dims.y, dims.z)) / 170.0);
+    vec3 d = abs(v - rimPoint);
+    vec3 k = vec3(1.0) - smoothstep(vec3(0.5 * w), vec3(w), d);
+    float a = max(k.x, max(k.y, k.z));
+    vec3 c = k.x >= k.y && k.x >= k.z ? rimA : (k.y >= k.z ? rimB : rimC);
+    return vec4(c, a);
 }
 
 void main() {
@@ -78,15 +91,19 @@ void main() {
                 vec3 c = base * (0.28 + 0.72 * dif) + vec3(0.42) * spec + base * rim * 0.30;
                 c = mix(c, bg, 0.35 * (a1 - t0) / (t1 - t0 + 1e-6));
                 c = mix(c, vec3(0.45, 0.5, 0.6), 0.45 * nearEdge);
-                frag = vec4(mix(c, wallCol, 0.55 * ring(eye + dir * t0, h)), 1.0);
+                vec4 rf = rims(eye + dir * t0, h);
+                frag = vec4(mix(mix(c, wallCol, 0.55 * ring(eye + dir * t0, h)), rf.rgb, 0.75 * rf.a), 1.0);
                 return;
             }
             tp = t;
         }
         vec3 c = mix(bg, vec3(0.45, 0.5, 0.6), 0.35 * farEdge);
         c = mix(c, wallCol, 0.6 * ring(eye + dir * t1, h));
+        vec4 rb = rims(eye + dir * t1, h);
+        c = mix(c, rb.rgb, 0.8 * rb.a);
         c = mix(c, vec3(0.45, 0.5, 0.6), 0.45 * nearEdge);
-        frag = vec4(mix(c, wallCol, 0.55 * ring(eye + dir * t0, h)), 1.0);
+        vec4 rf = rims(eye + dir * t0, h);
+        frag = vec4(mix(mix(c, wallCol, 0.55 * ring(eye + dir * t0, h)), rf.rgb, 0.6 * rf.a), 1.0);
         return;
     }
     vec3 col = vec3(0.0);
@@ -95,6 +112,8 @@ void main() {
     if (step(0.985, e.x) + step(0.985, e.y) + step(0.985, e.z) >= 2.0) { col = vec3(0.45, 0.5, 0.6) * 0.5; alpha = 0.5; }
     float rn = 0.55 * ring(eye + dir * t0, h);
     col += (1.0 - alpha) * rn * wallCol; alpha += (1.0 - alpha) * rn;
+    vec4 rfront = rims(eye + dir * t0, h);
+    col += (1.0 - alpha) * 0.6 * rfront.a * rfront.rgb; alpha += (1.0 - alpha) * 0.6 * rfront.a;
     float ds = max(0.5 / m, (t1 - t0) / maxSteps);      // never more than maxSteps samples along a ray
     float prev = 0.0;
     bool first = true;
@@ -123,6 +142,8 @@ void main() {
     if (step(0.985, e.x) + step(0.985, e.y) + step(0.985, e.z) >= 2.0) { col += (1.0 - alpha) * 0.35 * vec3(0.45, 0.5, 0.6); alpha += (1.0 - alpha) * 0.35; }
     float rf = 0.6 * ring(eye + dir * t1, h);
     col += (1.0 - alpha) * rf * wallCol; alpha += (1.0 - alpha) * rf;
+    vec4 rk = rims(eye + dir * t1, h);
+    col += (1.0 - alpha) * 0.85 * rk.a * rk.rgb; alpha += (1.0 - alpha) * 0.85 * rk.a;
     frag = vec4(col + (1.0 - alpha) * bg, 1.0);
 }
 """
@@ -189,6 +210,7 @@ class Volume(QOpenGLWidget):
         self.adaptive = False     # True: scale follows the time a picture really takes on this graphics card
         self.draw_ms, self._fbo = None, None
         self.walls = ()           # walls between stacked rooms: (height as a share of the third side, (r, g, b))
+        self.rims = None          # where the flat cuts pass: ((3 voxel coordinates, texture order), (3 colours, 0..1)) (1.22.0)
         self.setMinimumSize(240, 200)
 
     def set_volume(self, rgba):
@@ -295,6 +317,10 @@ class Volume(QOpenGLWidget):
         p.setUniformValue1f(loc('iso'), float(self.iso))
         heights = [2 * f - 1 for f, _ in self.walls][:3] + [9.] * 3
         p.setUniformValue(loc('wallZ'), QVector3D(*heights[:3]))
+        rp, rc = self.rims if self.rims else ((-9., -9., -9.), ((0., 0., 0.),) * 3)
+        p.setUniformValue(loc('rimPoint'), QVector3D(*[float(c) for c in rp]))
+        for name, col in zip(('rimA', 'rimB', 'rimC'), rc):
+            p.setUniformValue(loc(name), QVector3D(*[float(c) for c in col]))
         p.setUniformValue(loc('wallCol'), QVector3D(*[c / 255 for c in (self.walls[0][1] if self.walls else (0, 0, 0))]))
         gl.glDrawArrays(5, 0, 4)
         if small:                                     # enlarge the small picture to the window
@@ -331,12 +357,12 @@ class Volume(QOpenGLWidget):
 
     def clean_picture(self, max_steps=600):
         """A sharp picture with nothing added: no cut plane, no cursor, no grid. For films."""
-        keep = self.show_cut, self.cursor, self.grid
-        self.show_cut, self.cursor, self.grid = False, (-9., -9., -9.), False
+        keep = self.show_cut, self.cursor, self.grid, self.rims
+        self.show_cut, self.cursor, self.grid, self.rims = False, (-9., -9., -9.), False, None
         try:
             return self.sharp_picture(max_steps)
         finally:
-            self.show_cut, self.cursor, self.grid = keep
+            self.show_cut, self.cursor, self.grid, self.rims = keep
 
     def sharp_picture(self, max_steps=600):
         """One picture at the window's full size and finer sampling, whatever the live view is set to;

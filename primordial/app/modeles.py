@@ -624,6 +624,12 @@ class DishBench(QWidget):
         add = QPushButton(tr('lab.modeles.mettre_en_boite', 'Mettre dans une boîte'))
         add.clicked.connect(self.add_creature)
         left.addWidget(add)
+        every = QPushButton(tr('lab.modeles.une_boite_par_modele', 'Peupler : la même créature, une boîte par modèle'))
+        every.setToolTip(tr('lab.modeles.une_boite_par_modele_aide', 'La créature choisie dans le Lenia de Chan tel que publié, et dans '
+                                                                    'chaque modèle qui tourne dans sa dimension, côte à côte, du même départ.'))
+        every.clicked.connect(self.populate)
+        left.addWidget(every)
+        self.every_b = every
         self.note = QLabel(wordWrap=True)
         left.addWidget(self.note)
         lw = QWidget()
@@ -679,6 +685,25 @@ class DishBench(QWidget):
         n = self.side.currentData()
         side = None if n is None else (n if self.creatures[k].dim == 2 else max(32, n // 2))
         self.add(chan_dish(self.creatures[k], entry, self.opts, side))
+
+    def populate(self):
+        """The chosen creature in Chan's Lenia as published and in every model that runs in its dimension: one dish
+        each, side by side, from the same start (1.22.0). The dishes already on the bench are replaced."""
+        k = self.list.currentRow()
+        if not (0 <= k < len(self.creatures)):
+            return
+        c = self.creatures[k]
+        for tile in list(self.tiles):
+            self.remove(tile)
+        n = self.side.currentData()
+        side = None if n is None else (n if c.dim == 2 else max(32, n // 2))
+        models = [None] + [e for e in self.entries if c.dim in e.native()]
+        for entry in models[:self.MOST]:
+            try:
+                self.add(chan_dish(c, entry, self.opts, side))
+            except Exception as err:                       # a model that cannot take this creature: said, the others go on
+                self.note.setText(f'{entry.title if entry else "Lenia"} : {err}')
+        self.note.setText(tr('lab.modeles.peuple', '{name} dans {n} modèles, côte à côte.').format(name=c.label, n=len(self.tiles)))
 
     def add_body(self, entry, body, title, without=()):
         n = self.side.currentData()

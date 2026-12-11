@@ -1195,5 +1195,8 @@
  "lab.accueil.raccourci_bureau": "Shortcut on the desktop",
  "lab.accueil.raccourci_fait": "Shortcut made, with the icon:\n{paths}",
  "lab.accueil.raccourci_mac": "Not on macOS yet: open the Atelier with atelier-primordial.sh, in the Terminal.",
- "lab.accueil.raccourci_echec": "The shortcut could not be made ({why}). By hand: right-click \"Atelier primordial.cmd\", Send to, Desktop; then Properties, Change Icon, and choose {ico}."
+ "lab.accueil.raccourci_echec": "The shortcut could not be made ({why}). By hand: right-click \"Atelier primordial.cmd\", Send to, Desktop; then Properties, Change Icon, and choose {ico}.",
+ "lab.modeles.une_boite_par_modele": "Populate: the same creature, one dish per model",
+ "lab.modeles.une_boite_par_modele_aide": "The chosen creature in Chan's Lenia as published and in every model that runs in its dimension, side by side, from the same start.",
+ "lab.modeles.peuple": "{name} in {n} models, side by side."
 }

@@ -53,6 +53,7 @@ class CutPanel(QWidget):
         super().__init__(parent)
         self.kind, self.az, self.el, self.offset, self.radius = kind, 30., 20., 0., None
         self.pts, self._img, self._lines, self._note = None, None, None, ''
+        self._line_axes = None           # the axes of the cuts the two lines show: each line in that cut's colour (1.22.0)
         self.smooth = False              # False: crisp cells; True: blended
         self.arrows, self._flow = False, None   # the matter's move in this plane, as arrows (flat cuts)
         self.upright = False             # True (a stack of cubes): in the X and Y cuts the third axis runs up the picture
@@ -93,8 +94,10 @@ class CutPanel(QWidget):
             ax = 'XYZ'.index(self.kind)
             rest = [a for a in range(3) if a != ax]
             self._lines = (p[rest[0]], p[rest[1]])               # row and column where the other two cuts pass
+            self._line_axes = (rest[0], rest[1])
             if stand:
                 self._lines = (shape[2] - 1 - p[2], p[rest[0]])
+                self._line_axes = (2, rest[0])
             if flow is not None and self.arrows:                # the two in-plane parts of the move, and how much matter
                 f = np.take(flow, int(p[ax]), axis=ax)
                 if stand:
@@ -155,11 +158,14 @@ class CutPanel(QWidget):
             n = self._img.width()
             cell = r.width() / n
             row, col = self._lines
-            q.setPen(QPen(QColor(255, 255, 255, 110), 1, Qt.PenStyle.DashLine))
+            a_row, a_col = self._line_axes or (None, None)
             y = r.y() + (row + .5) * cell
             x = r.x() + (col + .5) * cell
-            q.drawLine(r.x(), y, r.right(), y)
-            q.drawLine(x, r.y(), x, r.bottom())
+            for axis, line in ((a_row, (r.x(), y, r.right(), y)), (a_col, (x, r.y(), x, r.bottom()))):
+                c = QColor(TINT['XYZ'[axis]]) if axis is not None else QColor(255, 255, 255)
+                c.setAlpha(200)                              # where that cut passes, in its own colour, as in the 3D view
+                q.setPen(QPen(c, 1.5, Qt.PenStyle.DashLine))
+                q.drawLine(*line)
         if self.upright and self.kind in ('X', 'Y'):
             for level, kind in self.walls:                     # the wall between two rooms, drawn as its kind
                 rgb, style, word = WALLS[kind]

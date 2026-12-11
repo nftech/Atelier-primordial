@@ -3565,6 +3565,13 @@
    "function": "DishBench.__init__",
    "kind": "lab"
   },
+  "lab.modeles.peuple": {
+   "source": "{name} dans {n} modèles, côte à côte.",
+   "source_lang": "fr",
+   "module": "primordial/app/modeles.py",
+   "function": "DishBench.populate",
+   "kind": "lab"
+  },
   "lab.modeles.plusieurs_fenetres": {
    "source": "Ouvrir en plusieurs fenêtres (une par modèle)",
    "source_lang": "fr",
@@ -4032,6 +4039,20 @@
    "source_lang": "fr",
    "module": "primordial/app/modeles.py",
    "function": "Models.__init__",
+   "kind": "lab"
+  },
+  "lab.modeles.une_boite_par_modele": {
+   "source": "Peupler : la même créature, une boîte par modèle",
+   "source_lang": "fr",
+   "module": "primordial/app/modeles.py",
+   "function": "DishBench.__init__",
+   "kind": "lab"
+  },
+  "lab.modeles.une_boite_par_modele_aide": {
+   "source": "La créature choisie dans le Lenia de Chan tel que publié, et dans chaque modèle qui tourne dans sa dimension, côte à côte, du même départ.",
+   "source_lang": "fr",
+   "module": "primordial/app/modeles.py",
+   "function": "DishBench.__init__",
    "kind": "lab"
   },
   "lab.modeles.verif_en_cours": {
