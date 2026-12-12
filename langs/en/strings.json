@@ -1214,5 +1214,16 @@
  "lab.boite.lumiere_recue": "light received {v:.1f}",
  "lab.boite.chaleur_sortie": " · heat out through the faces {v:.1f}",
  "lab.boite.partie": "gone: {names}",
- "lab.paillasse.demarrage": "starting"
+ "lab.paillasse.demarrage": "starting",
+ "lab.bibliotheque.a_la_fin_du_monde": "At the end of the world",
+ "lab.bibliotheque.le_corps_garde_avec_elle": "the body kept with it",
+ "lab.bibliotheque.a_son_apogee_pas": "at its peak (step {n})",
+ "lab.bibliotheque.a_la_fin_de_son_monde": "at the end of its world",
+ "lab.bibliotheque.inconnu_avant_104": "unknown (world saved before 1.0.4)",
+ "lab.bibliotheque.pas_n": "step {n}",
+ "lab.bibliotheque.au_pas": "{pct} at step {n}",
+ "lab.bibliotheque.mutations_depuis_la_fondatrice": "Mutations since the founder",
+ "lab.bibliotheque.aucune_fondatrice": "none: founder of its lineage",
+ "lab.bibliotheque.aucune": "none",
+ "lab.bibliotheque.le_corps_garde_avec_elle_titre": "The body kept with it"
 }

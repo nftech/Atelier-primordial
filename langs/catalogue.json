@@ -1115,11 +1115,32 @@
    "function": "Baseline._tour_next",
    "kind": "lab"
   },
+  "lab.bibliotheque.a_la_fin_de_son_monde": {
+   "source": "à la fin de son monde",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.voxel_mass",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.a_la_fin_du_monde": {
+   "source": "À la fin du monde",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.show_species",
+   "kind": "lab"
+  },
   "lab.bibliotheque.a_son_apogee": {
    "source": "À son apogée",
    "source_lang": "fr",
    "module": "primordial/app/bibliotheque.py",
    "function": "Bibliotheque.show_species",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.a_son_apogee_pas": {
+   "source": "à son apogée (pas {n})",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.voxel_mass",
    "kind": "lab"
   },
   "lab.bibliotheque.a_son_apparition": {
@@ -1143,11 +1164,32 @@
    "function": "Bibliotheque.show_species",
    "kind": "lab"
   },
+  "lab.bibliotheque.au_pas": {
+   "source": "{pct} au pas {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.show_species",
+   "kind": "lab"
+  },
   "lab.bibliotheque.aucun_monde_enregistre_dans_pour_l_insta": {
    "source": "Aucun monde enregistré dans {base} pour l'instant.",
    "source_lang": "fr",
    "module": "primordial/app/bibliotheque.py",
    "function": "Bibliotheque.fill",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.aucune": {
+   "source": "aucune",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.show_species",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.aucune_fondatrice": {
+   "source": "aucune : fondatrice de sa lignée",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.show_species",
    "kind": "lab"
   },
   "lab.bibliotheque.banque_d_especes": {
@@ -1262,6 +1304,27 @@
    "function": "Bibliotheque.reload",
    "kind": "lab"
   },
+  "lab.bibliotheque.inconnu_avant_104": {
+   "source": "inconnu (monde enregistré avant 1.0.4)",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.show_species",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.le_corps_garde_avec_elle": {
+   "source": "le corps gardé avec elle",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.voxel_mass",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.le_corps_garde_avec_elle_titre": {
+   "source": "Le corps gardé avec elle",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.show_species",
+   "kind": "lab"
+  },
   "lab.bibliotheque.les_noyaux_de_son_monde_qu_elle_emporte": {
    "source": "{get} : les noyaux de son monde, qu'elle emporte",
    "source_lang": "fr",
@@ -1274,6 +1337,13 @@
    "source_lang": "fr",
    "module": "primordial/app/bibliotheque.py",
    "function": "Bibliotheque.__init__",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.mutations_depuis_la_fondatrice": {
+   "source": "Mutations depuis la fondatrice",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.show_species",
    "kind": "lab"
   },
   "lab.bibliotheque.mutations_depuis_sa_fondatrice": {
@@ -1327,6 +1397,13 @@
   },
   "lab.bibliotheque.pas_de_portrait_elle_avait_disparu_a_la": {
    "source": "Pas de portrait : elle avait disparu à la fin de ce monde, enregistré avant la version 1.0.4.",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.show_species",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.pas_n": {
+   "source": "pas {n}",
    "source_lang": "fr",
    "module": "primordial/app/bibliotheque.py",
    "function": "Bibliotheque.show_species",

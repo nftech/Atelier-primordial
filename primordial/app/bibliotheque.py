@@ -309,9 +309,9 @@ class Bibliotheque(QWidget):
             if s.get(kind):
                 pms.append((label, QPixmap(s[kind])))
         if not pms and s.get('dossier') == '__banque__' and self._picture(s) is not None:
-            pms.append(('Le corps gardé avec elle', self._picture(s)))
+            pms.append((tr('lab.bibliotheque.le_corps_garde_avec_elle_titre', 'Le corps gardé avec elle'), self._picture(s)))
         if not pms and self._key(s) in self.pictures:
-            pms.append(('À la fin du monde', pixmap(self.pictures[self._key(s)], 3 * self.pictures[self._key(s)].shape[0])))
+            pms.append((tr('lab.bibliotheque.a_la_fin_du_monde', 'À la fin du monde'), pixmap(self.pictures[self._key(s)], 3 * self.pictures[self._key(s)].shape[0])))
         if pms:
             w = 600
             out = QPixmap(w, sum(pm.scaledToWidth(w).height() + 22 for _, pm in pms))
@@ -347,15 +347,15 @@ class Bibliotheque(QWidget):
             self._family(s)
             return
         pct = lambda v: '—' if v is None else f'{v * 100:.1f} %'
-        step = lambda v: 'inconnu (monde enregistré avant 1.0.4)' if v is None else f'pas {v}'
+        step = lambda v: tr('lab.bibliotheque.inconnu_avant_104', 'inconnu (monde enregistré avant 1.0.4)') if v is None else tr('lab.bibliotheque.pas_n', 'pas {n}').format(n=v)
         parent = next((x for x in self.species if x['dossier'] == s['dossier'] and x['numero'] == s.get('espece_parente')), None)
         children = [x for x in self.species if x['dossier'] == s['dossier'] and x.get('espece_parente') == s['numero']]
         for label, value in ((tr('lab.bibliotheque.apparition', 'Apparition'), step(s.get('apparition'))),
-                             (tr('lab.bibliotheque.apogee', 'Apogée'), f"{pct(s.get('apogee'))} au pas {s['pas_apogee']}" if s.get('pas_apogee') is not None else '—'),
-                             ('À la fin du monde', pct(s.get('part_finale'))),
-                             ('Mutations depuis la fondatrice', str(s.get('mutations_depuis_la_fondatrice', '?'))),
-                             (tr('lab.bibliotheque.espece_parente', 'Espèce parente'), parent['nom'] if parent else 'aucune : fondatrice de sa lignée'),
-                             (tr('lab.bibliotheque.especes_filles', 'Espèces filles'), ', '.join(c['nom'] for c in children) or 'aucune')):
+                             (tr('lab.bibliotheque.apogee', 'Apogée'), tr('lab.bibliotheque.au_pas', '{pct} au pas {n}').format(pct=pct(s.get('apogee')), n=s['pas_apogee']) if s.get('pas_apogee') is not None else '—'),
+                             (tr('lab.bibliotheque.a_la_fin_du_monde', 'À la fin du monde'), pct(s.get('part_finale'))),
+                             (tr('lab.bibliotheque.mutations_depuis_la_fondatrice', 'Mutations depuis la fondatrice'), str(s.get('mutations_depuis_la_fondatrice', '?'))),
+                             (tr('lab.bibliotheque.espece_parente', 'Espèce parente'), parent['nom'] if parent else tr('lab.bibliotheque.aucune_fondatrice', 'aucune : fondatrice de sa lignée')),
+                             (tr('lab.bibliotheque.especes_filles', 'Espèces filles'), ', '.join(c['nom'] for c in children) or tr('lab.bibliotheque.aucune', 'aucune'))):
             v = QLabel(value)
             v.setWordWrap(True)
             self.facts.addRow(label, v)
@@ -394,14 +394,14 @@ class Bibliotheque(QWidget):
             try:
                 if s.get('dossier') == '__banque__' and s.get('corps') is not None:
                     total = s['corps'].sum(axis=0)
-                    m, where = V.piece_of(total, total > V.THR), 'le corps gardé avec elle'
+                    m, where = V.piece_of(total, total > V.THR), tr('lab.bibliotheque.le_corps_garde_avec_elle', 'le corps gardé avec elle')
                 elif s.get('corps_apogee'):
                     total = np.load(s['corps_apogee'], allow_pickle=False)['corps'].sum(axis=0)
-                    m, where = V.piece_of(total, total > V.THR), f"à son apogée (pas {s.get('pas_apogee')})"
+                    m, where = V.piece_of(total, total > V.THR), tr('lab.bibliotheque.a_son_apogee_pas', 'à son apogée (pas {n})').format(n=s.get('pas_apogee'))
                 elif s.get('dossier') != '__banque__':
                     total, G = self._final_state(s['dossier'])
                     if total is not None and (G == s['numero']).any():
-                        m, where = V.piece_of(total, G == s['numero']), 'à la fin de son monde'
+                        m, where = V.piece_of(total, G == s['numero']), tr('lab.bibliotheque.a_la_fin_de_son_monde', 'à la fin de son monde')
             except Exception:
                 m, where = None, ''
             self.vox_cache[key] = (m if m is not None and (m > V.THR).any() else None, where)
