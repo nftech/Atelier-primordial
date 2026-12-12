@@ -544,28 +544,32 @@ class Suivi:
         return beat(np.array([r[2] for r in self.rows[-256:]], float), least)
 
     def text(self):
+        from .i18n import tr, label
         m = self.last
         names = self.dish['noms']
         def depth(r):
             d = m['profondeur'].get(r)
-            return f'prof. {d:.2f}' if d is not None else 'hors du corps'
+            return tr('lab.boite.prof', 'prof. {d:.2f}').format(d=d) if d is not None else tr('lab.boite.hors_du_corps', 'hors du corps')
         def role(r):
             if self.roles is None or r >= len(self.roles[0]):
                 return ''
-            words = [w for w, v in (('plante', self.roles[0][r]), ('champignon', self.roles[1][r])) if v >= .5]
+            words = [w for w, v in ((tr('lab.boite.plante', 'plante'), self.roles[0][r]), (tr('lab.boite.champignon', 'champignon'), self.roles[1][r])) if v >= .5]
             return f" ({', '.join(words)})" if words else ''
         who = ' · '.join(f"{names[r]}{role(r)} {m['parts'].get(r, 0) * 100:.0f} %, {depth(r)}" for r in self.partners)
         other = 1 - sum(m['parts'].get(r, 0.) for r in self.partners)
         if other >= .01:                                     # matter of species that were not partners when the body was put down
-            who += f' · autres {other * 100:.0f} %'
-        who += ' (chaque partenaire compte avec ses mutantes)'
+            who += tr('lab.boite.autres', ' · autres {p:.0f} %').format(p=other * 100)
+        who += tr('lab.boite.chaque_partenaire', ' (chaque partenaire compte avec ses mutantes)')
         gone = self.missing()
         per = self.period()
-        return (f"{STATES[self.state()]} · {m['corps']} corps · {m['cases']} cases ({m['cases'] / max(self.first['cases'], 1) * 100:.0f} % du départ)"
-                + (f' · bat tous les {per:.0f} pas' if per else '') + f'\n{who}'
-                + (f'\nlumière reçue {self.energy[0]:.1f}' + (f' · chaleur sortie par les faces {self.energy[1]:.1f}' if self.energy[1] > 0 else '')
+        state = self.state()
+        return (tr('lab.boite.etat_corps_cases', '{state} · {corps} corps · {cases} cases ({p:.0f} % du départ)').format(
+                    state=label('etats', state, STATES[state]), corps=m['corps'], cases=m['cases'], p=m['cases'] / max(self.first['cases'], 1) * 100)
+                + (tr('lab.boite.bat_tous_les', ' · bat tous les {per:.0f} pas').format(per=per) if per else '') + f'\n{who}'
+                + ('\n' + tr('lab.boite.lumiere_recue', 'lumière reçue {v:.1f}').format(v=self.energy[0])
+                   + (tr('lab.boite.chaleur_sortie', ' · chaleur sortie par les faces {v:.1f}').format(v=self.energy[1]) if self.energy[1] > 0 else '')
                    if self.energy else '')
-                + (f"\npartie : {', '.join(names[r] for r in gone)}" if gone else ''))
+                + ('\n' + tr('lab.boite.partie', 'partie : {names}').format(names=', '.join(names[r] for r in gone)) if gone else ''))
 
 
 def picture(u, m=None, focus=None):

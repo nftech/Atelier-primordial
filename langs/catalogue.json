@@ -1444,6 +1444,83 @@
    "function": "Welcome",
    "kind": "lab"
   },
+  "lab.boite.autres": {
+   "source": " · autres {p:.0f} %",
+   "source_lang": "fr",
+   "module": "primordial/boite.py",
+   "function": "Suivi.text",
+   "kind": "lab"
+  },
+  "lab.boite.bat_tous_les": {
+   "source": " · bat tous les {per:.0f} pas",
+   "source_lang": "fr",
+   "module": "primordial/boite.py",
+   "function": "Suivi.text",
+   "kind": "lab"
+  },
+  "lab.boite.chaleur_sortie": {
+   "source": " · chaleur sortie par les faces {v:.1f}",
+   "source_lang": "fr",
+   "module": "primordial/boite.py",
+   "function": "Suivi.text",
+   "kind": "lab"
+  },
+  "lab.boite.champignon": {
+   "source": "champignon",
+   "source_lang": "fr",
+   "module": "primordial/boite.py",
+   "function": "Suivi.text.role",
+   "kind": "lab"
+  },
+  "lab.boite.chaque_partenaire": {
+   "source": " (chaque partenaire compte avec ses mutantes)",
+   "source_lang": "fr",
+   "module": "primordial/boite.py",
+   "function": "Suivi.text",
+   "kind": "lab"
+  },
+  "lab.boite.etat_corps_cases": {
+   "source": "{state} · {corps} corps · {cases} cases ({p:.0f} % du départ)",
+   "source_lang": "fr",
+   "module": "primordial/boite.py",
+   "function": "Suivi.text",
+   "kind": "lab"
+  },
+  "lab.boite.hors_du_corps": {
+   "source": "hors du corps",
+   "source_lang": "fr",
+   "module": "primordial/boite.py",
+   "function": "Suivi.text.depth",
+   "kind": "lab"
+  },
+  "lab.boite.lumiere_recue": {
+   "source": "lumière reçue {v:.1f}",
+   "source_lang": "fr",
+   "module": "primordial/boite.py",
+   "function": "Suivi.text",
+   "kind": "lab"
+  },
+  "lab.boite.partie": {
+   "source": "partie : {names}",
+   "source_lang": "fr",
+   "module": "primordial/boite.py",
+   "function": "Suivi.text",
+   "kind": "lab"
+  },
+  "lab.boite.plante": {
+   "source": "plante",
+   "source_lang": "fr",
+   "module": "primordial/boite.py",
+   "function": "Suivi.text.role",
+   "kind": "lab"
+  },
+  "lab.boite.prof": {
+   "source": "prof. {d:.2f}",
+   "source_lang": "fr",
+   "module": "primordial/boite.py",
+   "function": "Suivi.text.depth",
+   "kind": "lab"
+  },
   "lab.chambres_ui.au_centre": {
    "source": "au centre",
    "source_lang": "fr",
@@ -4083,6 +4160,13 @@
    "function": "DishPanel.refresh",
    "kind": "lab"
   },
+  "lab.paillasse.arretee_sur_une_erreur": {
+   "source": "Arrêtée sur une erreur : {error}",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "DishPanel.refresh",
+   "kind": "lab"
+  },
   "lab.paillasse.aucun": {
    "source": "aucun",
    "source_lang": "fr",
@@ -4109,6 +4193,13 @@
    "source_lang": "fr",
    "module": "primordial/app/paillasse.py",
    "function": "Paillasse.__init__",
+   "kind": "lab"
+  },
+  "lab.paillasse.bain_de_chaleur": {
+   "source": " · bain {v:+.1f} de chaleur",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "DishPanel.refresh",
    "kind": "lab"
   },
   "lab.paillasse.banque_nom": {
@@ -4228,6 +4319,13 @@
    "source_lang": "fr",
    "module": "primordial/app/paillasse.py",
    "function": "DishView.__init__",
+   "kind": "lab"
+  },
+  "lab.paillasse.demarrage": {
+   "source": "démarrage",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "DishPanel.__init__",
    "kind": "lab"
   },
   "lab.paillasse.deux_organismes_a_la_meme_place_donne_a": {
@@ -4384,6 +4482,13 @@
    "function": "Paillasse.__init__",
    "kind": "lab"
   },
+  "lab.paillasse.le_monde_vivant": {
+   "source": "le monde vivant",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "LiveEnd.name",
+   "kind": "lab"
+  },
   "lab.paillasse.localiser": {
    "source": "Localiser",
    "source_lang": "fr",
@@ -4487,6 +4592,13 @@
    "source_lang": "fr",
    "module": "primordial/app/paillasse.py",
    "function": "Comparison.fill",
+   "kind": "lab"
+  },
+  "lab.paillasse.pas_par_seconde": {
+   "source": "{v:.1f} pas/s",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "DishPanel.refresh",
    "kind": "lab"
   },
   "lab.paillasse.pause": {

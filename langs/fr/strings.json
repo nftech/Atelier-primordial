@@ -1198,5 +1198,21 @@
  "lab.accueil.raccourci_mac": "Pas encore sous macOS : ouvrez l'atelier avec atelier-primordial.sh, dans le Terminal.",
  "lab.modeles.peuple": "{name} dans {n} modèles, côte à côte.",
  "lab.modeles.une_boite_par_modele": "Peupler : la même créature, une boîte par modèle",
- "lab.modeles.une_boite_par_modele_aide": "La créature choisie dans le Lenia de Chan tel que publié, et dans chaque modèle qui tourne dans sa dimension, côte à côte, du même départ."
+ "lab.modeles.une_boite_par_modele_aide": "La créature choisie dans le Lenia de Chan tel que publié, et dans chaque modèle qui tourne dans sa dimension, côte à côte, du même départ.",
+ "lab.boite.autres": " · autres {p:.0f} %",
+ "lab.boite.bat_tous_les": " · bat tous les {per:.0f} pas",
+ "lab.boite.chaleur_sortie": " · chaleur sortie par les faces {v:.1f}",
+ "lab.boite.champignon": "champignon",
+ "lab.boite.chaque_partenaire": " (chaque partenaire compte avec ses mutantes)",
+ "lab.boite.etat_corps_cases": "{state} · {corps} corps · {cases} cases ({p:.0f} % du départ)",
+ "lab.boite.hors_du_corps": "hors du corps",
+ "lab.boite.lumiere_recue": "lumière reçue {v:.1f}",
+ "lab.boite.partie": "partie : {names}",
+ "lab.boite.plante": "plante",
+ "lab.boite.prof": "prof. {d:.2f}",
+ "lab.paillasse.arretee_sur_une_erreur": "Arrêtée sur une erreur : {error}",
+ "lab.paillasse.bain_de_chaleur": " · bain {v:+.1f} de chaleur",
+ "lab.paillasse.le_monde_vivant": "le monde vivant",
+ "lab.paillasse.pas_par_seconde": "{v:.1f} pas/s",
+ "lab.paillasse.demarrage": "démarrage"
 }

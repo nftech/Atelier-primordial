@@ -238,7 +238,7 @@ class DishPanel(QFrame):
         self.image = QLabel(alignment=Qt.AlignmentFlag.AlignCenter)
         self.image.setFixedSize(TILE, TILE)
         self.image.setStyleSheet('background: #0b0d12;')
-        self.brief = QLabel('démarrage')
+        self.brief = QLabel(tr('lab.paillasse.demarrage', 'démarrage'))
         self.brief.setStyleSheet('font-size: 10px; color: #8a92a8;')
         for wdg in (self.label, self.image, self.brief):
             tile.addWidget(wdg)
@@ -250,7 +250,7 @@ class DishPanel(QFrame):
         lay.setContentsMargins(8, 8, 8, 8)
         self.title = QLabel()
         self.title.setWordWrap(True)
-        self.facts = QLabel('démarrage')
+        self.facts = QLabel(tr('lab.paillasse.demarrage', 'démarrage'))
         self.facts.setWordWrap(True)
         self.facts.setStyleSheet('font-size: 11px;')
         self.facts.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
@@ -441,16 +441,16 @@ class DishPanel(QFrame):
             tr('lab.paillasse.trouvee', 'Trouvée : {cells} cases, {matter:.2f} de matière, la plus dense en {point}').format(
                 cells=f['cells'], matter=f['matter'], point=tuple(f['point'])) if f else tr('lab.paillasse.introuvable', 'Introuvable : cette espèce n’a plus de matière ici.')))
         if r.error:
-            self.facts.setText('Arrêtée sur une erreur : ' + r.error)
+            self.facts.setText(tr('lab.paillasse.arretee_sur_une_erreur', 'Arrêtée sur une erreur : {error}').format(error=r.error))
             self.brief.setText(tr('lab.paillasse.arretee_erreur', 'arrêtée : erreur'))
             return
         if r.rgb is not None:
             self.image.setPixmap(self._pixmap(r.rgb, TILE))
             if chosen:
                 self.big.setPixmap(self._pixmap(r.rgb, max(64, min(self.big.width(), self.big.height()))))
-        speed = f'{1000 / r.ms:.1f} pas/s' if r.ms else ''
-        bath = f' · bain {r.given:+.1f} de chaleur' if abs(r.given) > 1e-9 else ''
-        self.brief.setText(tr('lab.paillasse.pas', 'pas {tick} · {v}').format(tick=r.tick, v=B.STATES.get(r.word, r.word) if r.word else '…') + (tr('lab.paillasse.pause_t', ' · pause') if r.paused else ''))
+        speed = tr('lab.paillasse.pas_par_seconde', '{v:.1f} pas/s').format(v=1000 / r.ms) if r.ms else ''
+        bath = tr('lab.paillasse.bain_de_chaleur', ' · bain {v:+.1f} de chaleur').format(v=r.given) if abs(r.given) > 1e-9 else ''
+        self.brief.setText(tr('lab.paillasse.pas', 'pas {tick} · {v}').format(tick=r.tick, v=label_tr('etats', r.word, B.STATES.get(r.word, r.word)) if r.word else '…') + (tr('lab.paillasse.pause_t', ' · pause') if r.paused else ''))
         self.facts.setText(tr('lab.paillasse.pas_conserve_a_pres', 'pas {tick} · {speed} · conservé à {drift:.0e} près{bath}').format(tick=r.tick, speed=speed, drift=r.drift, bath=bath) + ('' if r.folder else tr('lab.paillasse.non_enregistre', ' · non enregistré')) + '\n' + r.text
                            + ''.join('\n' + n for n in r.notes[-2:]))
 
@@ -461,7 +461,7 @@ class LiveEnd:
         self.live = live
 
     def name(self):
-        return 'le monde vivant'
+        return tr('lab.paillasse.le_monde_vivant', 'le monde vivant')
 
     def ask(self, fn, label=''):
         return self.live.stepper.ask(fn, label)
@@ -1138,7 +1138,7 @@ class Comparison(QWidget):
     def refresh(self):
         w = self.work
         if w.error:
-            self.said.setText('Arrêtée sur une erreur : ' + w.error)
+            self.said.setText(tr('lab.paillasse.arretee_sur_une_erreur', 'Arrêtée sur une erreur : {error}').format(error=w.error))
             self.timer.stop()
         elif w.isRunning():
             self.said.setText(tr('lab.paillasse.pas_par_essai_substrat_milieu_essai_sur', '{steps} pas par essai · substrat : {substrat} · milieu : {milieu} · essai {v} sur {total}… (les boîtes de la paillasse continuent)').format(steps=self.steps, substrat=self.substrat, milieu=self.milieu, v=w.done + 1, total=w.total))
