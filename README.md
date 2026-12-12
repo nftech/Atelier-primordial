@@ -12,6 +12,10 @@ A three-dimensional Flow-Lenia world in Python (NumPy, PySide6), **preloaded wit
 
 What the Atelier primordial is, with its dated record and fingerprints: `docs/ATELIER_PRIMORDIAL.md`.
 
+[![Atelier primordial in 3 minutes (video)](docs/video_tour_thumbnail.jpg)](https://youtu.be/NkbumUMeLKE)
+
+The 3-minute tour, filmed in the app: [youtu.be/NkbumUMeLKE](https://youtu.be/NkbumUMeLKE).
+
 Paper: S. Rouxel (2026), *A three-dimensional Flow-Lenia laboratory with sealed protocols*, version 3, [doi:10.5281/zenodo.24926102](https://doi.org/10.5281/zenodo.24926102). Discussion: [discord.gg/QUNqCvDHzJ](https://discord.gg/QUNqCvDHzJ).
 Website, with the models and a small lab in the browser: [nftech.github.io/Atelier-primordial](https://nftech.github.io/Atelier-primordial/).
 
