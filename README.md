@@ -178,7 +178,7 @@ Since 1.22.0, the lab's editing tools are in it too (see above). Many of them ar
 - **Menus:** File (the data folder), Settings (background, lines between colours, colour strength, shading of kept pictures), Language (English, Français, Deutsch, Español, 日本語, 中文), Help.
 - **Buttons:** every command below, one click each. Long tasks show their lines in the panel at the bottom and can be stopped.
 
-The full manual is `docs/MANUAL_EN.pdf` (1.22.0, English). The shorter manuals of 1.21.0, in English and French, are kept in `docs/manuels_1.21.0/`.
+The full manual is `docs/MANUAL_EN.pdf` (1.22.0, English) and `docs/MANUEL_FR.pdf` (1.22.0, French, added after the release: it is not in `EMPREINTES.txt` nor in the Zenodo archive; with the launcher in French, Help → Manual opens it). The shorter manuals of 1.21.0, in English and French, are kept in `docs/manuels_1.21.0/`.
 
 ## Install
 

@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Atelier primordial 1.22.0 · Manuel d’utilisation</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+:root { --ink: #1d2230; --soft: #5b6275; --line: #d9dce4; --teal: #0e7c74; --pale: #f3f5f8; }
+* { box-sizing: border-box; }
+body { font-family: "DejaVu Sans", "Inter", Arial, sans-serif; color: var(--ink); font-size: 10.6pt; line-height: 1.45; margin: 0; }
+h1 { font-size: 22pt; margin: 0 0 6pt; color: var(--ink); }
+h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid var(--teal); color: var(--ink); break-before: page; }
+h2.first { break-before: auto; }
+h3 { font-size: 12.5pt; margin: 14pt 0 4pt; color: var(--teal); break-after: avoid; }
+h4 { font-size: 11pt; margin: 10pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt 16pt; padding: 0; }
+li { margin: 0 0 2pt; }
+figure { margin: 8pt 0 10pt; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 118mm; border: 1px solid var(--line); border-radius: 4px; }
+figure.small img { max-height: 70mm; }
+figure.tall img { max-height: 200mm; }
+figcaption { font-size: 9pt; color: var(--soft); margin-top: 3pt; text-align: left; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; font-size: 9.4pt; break-inside: auto; }
+th, td { border: 1px solid var(--line); padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: var(--pale); font-weight: 600; }
+tr { break-inside: avoid; }
+code, kbd { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 9pt; }
+kbd { border: 1px solid #b9bfcc; border-bottom-width: 2px; border-radius: 3px; padding: 0 3pt; background: #fbfbfd; }
+.note { border-left: 3px solid var(--teal); background: var(--pale); padding: 5pt 8pt; margin: 6pt 0 10pt; font-size: 9.8pt; break-inside: avoid; }
+.warn { border-left: 3px solid #b5651d; background: #fbf4ec; padding: 5pt 8pt; margin: 6pt 0 10pt; font-size: 9.8pt; break-inside: avoid; }
+.steps { counter-reset: s; list-style: none; margin-left: 0; }
+.steps > li { counter-increment: s; padding-left: 22pt; position: relative; margin-bottom: 4pt; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 15pt; height: 15pt; border-radius: 50%; background: var(--teal); color: #fff; font-size: 8.5pt; text-align: center; line-height: 15pt; font-weight: 700; }
+.cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+.cover .sub { font-size: 13pt; color: var(--soft); margin-bottom: 18pt; }
+.cover img { width: 100%; border-radius: 6px; border: 1px solid var(--line); }
+.cover .brand { display: flex; align-items: center; gap: 12pt; }
+.cover .brand img { width: 52pt; height: 52pt; border: none; border-radius: 8pt; }
+.cover .brand h1 { margin: 0; }
+.cover .meta { margin-top: 14pt; font-size: 9.5pt; color: var(--soft); }
+.toc { columns: 2; column-gap: 16pt; font-size: 10pt; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc li { break-inside: avoid; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+.two figure img { max-height: 70mm; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6pt; }
+.grid4 figure { margin: 0; }
+.grid4 figure img { max-height: 38mm; }
+.grid4 figcaption { font-size: 7.6pt; line-height: 1.25; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+<div class="brand"><img src="img/icone.png" alt=""><h1>Atelier primordial 1.22.0</h1></div>
+<div class="sub">Manuel d’utilisation · comment se servir du laboratoire, pas à pas, avec chaque écran et chaque réglage</div>
+<img src="img/live_main.png" alt="Le monde vivant : la vue 3D et ses trois coupes">
+<div class="meta">Rouxel Lenia+, le modèle de S. Rouxel, <i>A three-dimensional Flow-Lenia laboratory with sealed protocols</i>, version 3, Zenodo (2026), doi:10.5281/zenodo.24926102, à côté de Lenia (B. W.-C. Chan), Lenia asymptotique (Kawaguchi, Suzuki, Arita, Chan), Flow-Lenia (Plantec, Hamon, Etcheverry, Oudeyer, Moulin-Frier, Chan), MaCE (Papadopoulos, Guichard) et Gray-Scott (Pearson).<br>
+Code sous licence MIT, textes sous CC BY 4.0. Rien ici n’est déclaré vivant.</div>
+</section>
+
+<h2>Sommaire</h2>
+<ol class="toc" style="list-style:none;margin-left:0">
+<li><a href="#about">Ce qu’est l’Atelier</a></li>
+<li><a href="#start">Installer et lancer</a></li>
+<li><a href="#launcher">Le lanceur</a></li>
+<li><a href="#live">Le monde vivant : la fenêtre</a></li>
+<li><a href="#create">Choisir ou créer un monde</a></li>
+<li><a href="#settings">Tous les réglages du monde vivant</a></li>
+<li><a href="#locate">Localiser un endroit ou une espèce</a></li>
+<li><a href="#views">Ce que montre la couleur</a></li>
+<li><a href="#bench">La paillasse : les boîtes de Petri</a></li>
+<li><a href="#pipette">La pipette</a></li>
+<li><a href="#chambers">Les chambres : contaminer, stériliser, cristaux</a></li>
+<li><a href="#bases">Les autres bases, la base d’essai commune, le champignon</a></li>
+<li><a href="#example">La banque d’exemple</a></li>
+<li><a href="#voxel">L’atelier des voxels : construire un monde case par case</a></li>
+<li><a href="#look">Regarder et jouer, le jeu</a></li>
+<li><a href="#library">La bibliothèque des espèces</a></li>
+<li><a href="#situations">Situations</a></li>
+<li><a href="#models">Les modèles des autres chercheurs</a></li>
+<li><a href="#studies">Les études et les autres outils</a></li>
+<li><a href="#files">Fichiers, dossiers, sauvegardes</a></li>
+<li><a href="#words">Les mots de ce manuel</a></li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="about">1 · Ce qu’est l’Atelier</h2>
+<p>L’Atelier primordial est un laboratoire de vie artificielle en trois dimensions, écrit en Python. Un monde est un cube de cases. Chaque case contient de la matière (trois canaux) et porte une <b>règle</b> : les nombres qui disent comment sa matière regarde autour d’elle et où elle va. La matière s’écoule, se rassemble en corps, se divise, fusionne ; les règles se disputent les cases que leur matière atteint, elles mutent, et celles qui tiennent une part de la matière deviennent des <b>espèces</b>, nommées et suivies avec leur arbre de famille.</p>
+<p>Le moteur est <b>Rouxel Lenia+</b>, le modèle publié dans l’article cité en couverture : un modèle 3D de la famille Flow-Lenia, qui conserve la matière et où les paramètres sont portés par elle, avec nourriture, chaleur, terrain, lumière, règnes (plantes, champignons, mangeurs), CRISPR et gravité. À côté de lui, l’Atelier fait tourner les modèles d’autres chercheurs (Lenia, Lenia asymptotique, Flow-Lenia, MaCE, Gray-Scott) d’après leurs équations publiées, et permet de les faire tourner ensemble.</p>
+<div class="note"><b>Deux règles du laboratoire.</b> Rien ici n’est déclaré vivant : les mots « espèce », « corps », « plante » ou « champignon » nomment des motifs de nombres. Et rien n’est un résultat tant qu’une étude écrite et scellée à l’avance ne le dit pas : ce que vous voyez en jouant décrit, et ne prouve rien.</div>
+<h3>Ce que vous pouvez en faire</h3>
+<ul>
+<li>Regarder les mondes de l’article, ou en tirer de nouveaux, en 3D avec trois coupes liées.</li>
+<li>Changer n’importe quel réglage pendant qu’un monde tourne, et voir ce qui se passe.</li>
+<li>Trouver une espèce dans la vue 3D, emmener un corps dans une boîte de Petri, déplacer de la matière d’une boîte à l’autre avec la pipette.</li>
+<li>Construire un monde case par case dans l’atelier des voxels, avec un pinceau, une gomme et une pipette.</li>
+<li>Faire tourner les modèles d’autres chercheurs côte à côte, corriger leur code, les mélanger.</li>
+<li>Refaire les études de l’article, avec les mêmes graines, et vérifier le verdict.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="start">2 · Installer et lancer</h2>
+<h3>Ce qu’il faut</h3>
+<p>Python 3.12 ou plus récent, en 64 bits (NumPy 2.5 en a besoin), et quelques centaines de mégaoctets pour les bibliothèques. L’Atelier n’installe rien en dehors de son propre dossier, sauf Python lui-même si vous l’acceptez.</p>
+<h3>Sous Windows, en un clic</h3>
+<ol class="steps">
+<li>Décompressez le kit où vous voulez (par exemple dans <code>Documents</code>).</li>
+<li>Double-cliquez sur <code>Atelier primordial.cmd</code>, en haut du dossier du kit : c’est le lanceur. La première fois, il trouve Python (et propose de l’installer avec winget s’il manque) et prépare les bibliothèques (NumPy, PySide6) dans un dossier <code>.venv</code> à l’intérieur du kit, ce qui prend quelques minutes ; les fois suivantes il s’ouvre tout de suite, sans fenêtre de console.</li>
+<li>Pour un raccourci sur le bureau avec l’icône de l’Atelier : dans le lanceur, <b>Fichier → Raccourci sur le bureau</b>.</li>
+<li>Le dossier <code>raccourcis</code> contient des raccourcis qui ouvrent directement une fenêtre ou une tâche, avec la même préparation : <code>MONDE_VIVANT.cmd</code> (le monde vivant), <code>ATELIER.cmd</code> (l’atelier des voxels), <code>MODELES.cmd</code> (les modèles des autres chercheurs), <code>REGARDER.cmd</code> et <code>JOUER.cmd</code> (regarder et jouer, le jeu), <code>BIBLIOTHEQUE.cmd</code>, <code>SITUATIONS.cmd</code>, et les études (<code>ESSAI.cmd</code>, <code>ETUDE_6.cmd</code>, <code>RELANCE_6.cmd</code>, <code>ETUDE_8.cmd</code>…). Une étude écrit ses lignes dans sa propre fenêtre et attend une touche à la fin.</li>
+</ol>
+<h3>Sous macOS et Linux</h3>
+<p>Dans un terminal, dans le dossier du kit : <code>./atelier-primordial.sh</code> ouvre le lanceur (la première fois, il prépare Python dans <code>.venv</code>) ; <code>./atelier-primordial.sh vivant</code>, <code>… modeles</code>, <code>… atelier</code>, <code>… regarder</code>, <code>… bibliotheque</code>, <code>… situations</code> ouvrent une seule fenêtre. Sous Linux, <b>Fichier → Raccourci sur le bureau</b> dans le lanceur ajoute l’Atelier, avec son icône, au menu des applications et au bureau. Avec votre propre Python : <code>pip install -r requirements.txt</code>, puis <code>python -m primordial</code> et les mêmes noms.</p>
+<p>Options du monde vivant : <code>vivant --champignon</code> ouvre le monde du champignon, <code>vivant --essai</code> la base d’essai commune, <code>--cpu</code> dessine la vue 3D sans carte graphique. Bibliothèques facultatives : SciPy (plus rapide, mais pas pour les études scellées, dont les empreintes demandent la transformée de Fourier de NumPy) et PySide6_Addons (pour écrire des films mp4).</p>
+<h3>Le premier lancement</h3>
+<p>La première fois, une fenêtre de bienvenue demande votre langue et un nom (facultatif, utilisé seulement pour les scores du jeu). La langue se change ensuite dans le menu <b>Langue</b> ; l’Atelier parle français et anglais, et des variantes privées peuvent être ajoutées (voir <code>langs/</code>).</p>
+<figure class="small"><img src="img/welcome.png"><figcaption>La fenêtre de bienvenue du premier lancement, ici avant le choix de la langue.</figcaption></figure>
+<div class="note">Une carte graphique avec OpenGL 3.3 dessine les vues 3D. Sans elle, l’Atelier les dessine sur le processeur : c’est plus simple à l’œil, mais tout fonctionne.</div>
+
+<!-- ============================================================ -->
+<h2 id="launcher">3 · Le lanceur</h2>
+<p>Le lanceur est la porte de toutes les fenêtres. Chaque ligne est un bouton, suivi de ce qu’il fait. Les fenêtres s’ouvrent dans leur propre processus : le lanceur reste libre, et son journal (en bas) montre la commande que chaque bouton a lancée.</p>
+<figure><img src="img/launcher.png"><figcaption>Le lanceur. L’image de couverture, en haut à gauche, est tirée de l’un des mondes.</figcaption></figure>
+<table>
+<tr><th>Bouton</th><th>Ce qu’il ouvre ou lance</th></tr>
+<tr><td>Les modèles des chercheurs</td><td>Lenia, Flow-Lenia, MaCE… à côté de Rouxel Lenia+, en 1D, 2D et 3D (chapitre 17).</td></tr>
+<tr><td>Le monde vivant</td><td>Rouxel Lenia+ en 3D : le laboratoire principal (chapitres 4 à 12).</td></tr>
+<tr><td>Ouvrir l’atelier</td><td>L’atelier des voxels : construire un monde case par case (chapitre 13).</td></tr>
+<tr><td>Regarder et jouer</td><td>Les mondes de l’article à la souris seulement, et le jeu (chapitre 14).</td></tr>
+<tr><td>Bibliothèque des espèces</td><td>Toutes les espèces de tous les mondes enregistrés, en fiches avec leur arbre de famille (chapitre 15).</td></tr>
+<tr><td>Situations</td><td>Des situations tirées et jouées en série (chapitre 16).</td></tr>
+<tr><td>Banc de Petri, double aveugle</td><td>Le banc dans la console, en double aveugle.</td></tr>
+<tr><td>Étude 8, transit fongique (brouillon)</td><td>Un protocole ouvert aux commentaires, non scellé. Plusieurs heures.</td></tr>
+<tr><td>Vérifier le kit</td><td>L’étude 6 en miniature, quelques minutes : le moyen le plus rapide de voir que tout fonctionne.</td></tr>
+<tr><td>Étude 6 à l’identique</td><td>L’étude 6 de l’article avec les mêmes graines et la même clé, jusqu’au verdict. Environ 2 à 3 heures.</td></tr>
+<tr><td>Étude 6 sur de nouvelles graines</td><td>Le même protocole sur de nouvelles graines tirées de votre graine maîtresse ; exploratoire. Le petit bouton <b>⚙ Graines…</b> à côté ouvre ses réglages.</td></tr>
+<tr><td>Images pour un film, Images de l’article, Page web à héberger vous-même, Exporter une étude en CSV, Vérifier une partie</td><td>Des outils décrits au chapitre 18.</td></tr>
+</table>
+<div class="two">
+<figure><img src="img/launcher_seeds.png"><figcaption>⚙ Graines… : la graine maîtresse tire toutes les graines de la relance (le même nombre redonne les mêmes mondes), avec le nombre de graines par physique.</figcaption></figure>
+<figure><img src="img/launcher_settings.png"><figcaption>Réglages → Réglages… : l’aspect des images (fond, traits entre les couleurs, force des couleurs, ombrage des images gardées).</figcaption></figure>
+</div>
+<h3>Les menus</h3>
+<ul>
+<li><b>Fichier</b> : ouvrir le dossier des données (où tout est écrit), choisir un autre dossier des données, poser sur le bureau un raccourci avec l’icône de l’Atelier (Windows et Linux), quitter.</li>
+<li><b>Réglages</b> : l’aspect des images, et le <b>Mode nuit</b> (fenêtres sombres, plus reposantes pour les yeux).</li>
+<li><b>Langue</b> : toutes les langues et variantes trouvées. <b>Aide</b> : à propos du kit.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="live">4 · Le monde vivant : la fenêtre</h2>
+<p>Le monde vivant est le cœur du laboratoire : Rouxel Lenia+ qui tourne dans un cube, avec tout ce que l’article décrit. Il s’ouvre sur un monde retenu, à la taille que votre ordinateur fait tourner sans à-coups (il se mesure lui-même au départ), avec la fenêtre des réglages à côté.</p>
+<figure><img src="img/live_main.png"><figcaption>Le monde vivant. En haut à gauche : la vue 3D, qui tourne lentement. Les trois autres panneaux sont des coupes à travers le cube : plan X, plan Y, plan Z. Les traits pointillés de chaque coupe montrent où passent les deux autres ; les trois se croisent au <b>point des coupes</b>. Le texte en bas de la vue 3D donne le monde, le pas, la vitesse, le nombre de règles et d’espèces, les corps, les divisions, et la précision avec laquelle la matière est conservée.</figcaption></figure>
+<h3>La souris</h3>
+<ul>
+<li>Dans la vue 3D : faites glisser pour tourner, la molette pour vous approcher.</li>
+<li>Dans une coupe : un <b>clic</b> fait passer les trois coupes par cette case (le point des coupes) ; la <b>molette</b> fait glisser la coupe le long de son axe ; pour un rectangle incliné ou un cylindre, <kbd>Maj</kbd> + molette le fait tourner et <kbd>Ctrl</kbd> + molette l’incline.</li>
+<li>La liste en haut à droite de chaque coupe choisit son genre : plan X, Y ou Z, rectangle incliné, sphère dépliée ou cylindre déplié.</li>
+</ul>
+<h3>Le clavier</h3>
+<table>
+<tr><th>Touche</th><th>Ce qu’elle fait</th><th>Touche</th><th>Ce qu’elle fait</th></tr>
+<tr><td><kbd>Échap</kbd></td><td>quitter</td><td><kbd>F</kbd> / <kbd>F11</kbd></td><td>plein écran</td></tr>
+<tr><td><kbd>Espace</kbd></td><td>pause / reprise</td><td><kbd>P</kbd></td><td>montrer ou cacher la fenêtre des réglages</td></tr>
+<tr><td><kbd>N</kbd></td><td>un nouveau monde tiré au hasard</td><td><kbd>1</kbd> … <kbd>9</kbd></td><td>les mondes retenus (7 à 9 se divisent)</td></tr>
+<tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td>un cube plus grand / plus petit</td><td><kbd>+</kbd> / <kbd>−</kbd></td><td>matière plus ou moins opaque</td></tr>
+<tr><td><kbd>R</kbd></td><td>le cube tourne ou reste immobile</td><td><kbd>V</kbd></td><td>surfaces ou brouillard</td></tr>
+<tr><td><kbd>M</kbd></td><td>ce que montre la couleur (vue suivante)</td><td><kbd>L</kbd></td><td>coupes lissées ou pixels nets</td></tr>
+<tr><td><kbd>A</kbd></td><td>flèches du mouvement sur les coupes</td><td><kbd>T</kbd></td><td>flèches dans la vue 3D</td></tr>
+<tr><td><kbd>C</kbd></td><td>murs dans les vides (les corps restent entiers à l’écran)</td><td><kbd>G</kbd></td><td>montrer ou cacher les coupes</td></tr>
+<tr><td><kbd>D</kbd></td><td>disposition : automatique, grille, verticale</td><td><kbd>E</kbd></td><td>mettre en boîte de Petri le corps au point des coupes</td></tr>
+<tr><td><kbd>K</kbd></td><td>filmer la vue 3D (mp4)</td><td><kbd>S</kbd></td><td>une image tout de suite</td></tr>
+<tr><td><kbd>B</kbd></td><td>bibliothèque des espèces</td><td><kbd>O</kbd></td><td>banque de motifs</td></tr>
+<tr><td><kbd>H</kbd></td><td>cacher ou montrer l’aide</td><td></td><td></td></tr>
+</table>
+<figure><img src="img/live_layout_vertical.png"><figcaption>Disposition <kbd>D</kbd> → verticale : la vue 3D en haut, les coupes dessous (utile sur un écran haut).</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="create">5 · Choisir ou créer un monde</h2>
+<p>Tout commence dans le premier groupe de la fenêtre des réglages (<kbd>P</kbd>), <b>Le monde</b>.</p>
+<figure><img src="group:Le monde"><figcaption>Le monde : quel monde, sur quelle base, à quelle taille, avec quels murs.</figcaption></figure>
+<h3>Les mondes retenus</h3>
+<p><b>Monde retenu</b> liste les physiques de l’article : <i>Sphères, Mosaïque, Coulée, Bulles, Lagune, Braise</i> (calme, à motifs, coulante, bouillonnante…) et trois qui se divisent : <i>Essaim, Bourgeons, Scissions lentes</i>. Leurs noms disent l’allure qu’elles avaient quand elles ont été retenues ; ils ne décrivent rien d’autre. En dessous viennent la base d’essai commune, le champignon, les scénarios et les mondes que vous avez trouvés et enregistrés. Les touches <kbd>1</kbd> à <kbd>9</kbd> ouvrent directement les mondes retenus.</p>
+<h3>Créer un nouveau monde</h3>
+<ol class="steps">
+<li><b>Nouveau monde au hasard</b> (ou <kbd>N</kbd>) tire une nouvelle physique : de nouveaux noyaux, de nouvelles règles. Chaque tirage est gardé dans son dossier avec sa graine, pour pouvoir le revoir.</li>
+<li><b>Côté du cube</b> règle la taille. Chaque choix dit combien de temps prendra un pas sur cet ordinateur et combien de mémoire il lui faut : commencez petit (32 ou 40), agrandissez quand un monde vous plaît.</li>
+<li><b>Murs</b> : par défaut les murs sont « Pac-Man » (la matière qui sort par une face rentre par la face opposée). Fermez une direction pour un sol et un plafond, deux pour un couloir, trois pour une boîte fermée.</li>
+<li><b>Recommencer ce monde</b> relance le même monde depuis le pas 0 ; <b>Pause / reprise</b> l’arrête et le relance (<kbd>Espace</kbd>).</li>
+<li>Pour le faire vôtre : changez ses nombres en direct (chapitre 6), ses noyaux, son terrain, sa lumière et ses règnes, puis enregistrez-le (<b>Enregistrement</b>) ou gardez ses espèces dans la banque.</li>
+</ol>
+<h3>La base du monde</h3>
+<p><b>Base du monde</b> choisit la loi qui déplace et fait croître la matière, pendant que tout le reste de l’Atelier demeure : murs, terrain, nourriture, chaleur, lumière, CRISPR, règnes, mutations. Rouxel Lenia+ est la base par défaut et tourne exactement comme publié. Les autres bases (Lenia, Lenia asymptotique, MaCE, Gray-Scott, le modèle métaordial, les lois par endroit) sont décrites au chapitre 12.</p>
+<h3>Plusieurs cubes : piles et grilles</h3>
+<figure><img src="group:Pile de cubes (2 à 4) : élever des cellules, puis ouvrir les murs"><figcaption>Pile de cubes : deux à quatre pièces l’une sur l’autre, ou une grille de 16 cubes à plat.</figcaption></figure>
+<p>Chaque pièce a sa propre physique (pièce du haut, pièce du bas) et sa propre nourriture, sa chaleur et son terrain. La cloison entre deux pièces peut être <b>fermée</b> (rien ne passe, rien ne se sent), <b>perméable</b> (nourriture et chaleur passent, pas la matière), <b>sensible</b> (chaque côté sent l’autre, rien ne passe) ou <b>ouverte</b> (tout passe ; chaque côté garde sa physique). Elle peut être changée pendant que la pile tourne. <b>Commencer la pile</b> la lance ; <b>Disposition</b> arrange les vues.</p>
+
+<!-- ============================================================ -->
+<h2 id="settings">6 · Tous les réglages du monde vivant</h2>
+<p>La fenêtre des réglages (<kbd>P</kbd>) contient tous les nombres du monde, par groupes. Un nombre changé dans <b>Réglages en direct</b> agit tout de suite, pendant que le monde tourne ; sa matière reste. Survolez un réglage pour lire ce qu’il fait.</p>
+<figure><img src="group:Réglages en direct : le monde continue, sa matière reste"><figcaption>Réglages en direct.</figcaption></figure>
+<table>
+<tr><th>Réglage</th><th>Plage</th><th>Ce qu’il fait</th></tr>
+<tr><td>Diffusion θ</td><td>0,3 – 6</td><td>Au-dessus de cette quantité, la matière s’étale au lieu de se rassembler. Petit : des corps plus mous.</td></tr>
+<tr><td>Mutations par pas</td><td>0 – 0,5</td><td>Chance, à chaque pas, qu’un petit cube voie ses règles changées. 0 : aucune nouvelle règle.</td></tr>
+<tr><td>Côté d’une mutation</td><td>2 – 32</td><td>Taille du cube touché par une mutation, en cases.</td></tr>
+<tr><td>Force d’une mutation</td><td>0 – 1</td><td>De combien une mutation déplace les nombres d’une règle.</td></tr>
+<tr><td>Pression de négociation β</td><td>0 – 1000</td><td>Quand la matière de plusieurs règles arrive dans une case, quelle règle la prend. Grand : la règle la mieux adaptée à l’endroit gagne presque toujours. 0 : pur hasard.</td></tr>
+<tr><td>Pas de temps</td><td>0,02 – 0,6</td><td>Distance parcourue par la matière à chaque pas. Petit : plus lent et plus fin.</td></tr>
+<tr><td>Rayon des noyaux</td><td>2 – 20</td><td>Jusqu’où chaque case regarde autour d’elle, en cases. Change la taille des corps.</td></tr>
+</table>
+<h3>Les noyaux</h3>
+<figure><img src="group:Les noyaux : comment chaque case regarde autour d'elle"><figcaption>Les noyaux : une ligne par noyau, modifiable.</figcaption></figure>
+<table>
+<tr><th>Colonne</th><th>Sens</th></tr>
+<tr><td>de → vers</td><td>quelle matière (canal 0, 1 ou 2) est regardée, et quelle matière est poussée.</td></tr>
+<tr><td>r</td><td>taille du noyau, en part du rayon.</td></tr>
+<tr><td>m, s</td><td>la quantité de voisinage que le noyau préfère, et la tolérance autour d’elle.</td></tr>
+<tr><td>a1–a3, b1–b3, w1–w3</td><td>place, force et largeur des trois anneaux du noyau.</td></tr>
+</table>
+<p>Une règle est un jeu de poids sur ces noyaux : deux règles du même monde partagent les noyaux et diffèrent par leurs poids (gènes P) et leur défense (gènes Q).</p>
+<h3>Espèces présentes</h3>
+<figure><img src="group:Espèces présentes : une couleur, une règle"><figcaption>Espèces présentes : une couleur par règle, son nom et sa part de la matière ; en dessous, la liste <b>Localiser</b> (chapitre 7).</figcaption></figure>
+<p>Une espèce est une règle qui a tenu au moins 1 % de la matière. Son nom est tiré de sa couleur et de sa lignée (genre, espèce, et un numéro pour ses descendantes). La ligne du bas compte les règles en vie et toutes les espèces vues depuis le départ.</p>
+<h3>Échanges et terrain</h3>
+<figure><img src="group:Échanges et terrain"><figcaption>Nourriture, chaleur et terrain.</figcaption></figure>
+<table>
+<tr><th>Réglage</th><th>Ce qu’il fait</th></tr>
+<tr><td>Nourriture et chaleur (en direct)</td><td>Allume ou éteint les échanges pendant que le monde tourne.</td></tr>
+<tr><td>Manger la nourriture / Manger la chaleur</td><td>Là où une espèce prospère, la part de nourriture ou de chaleur qu’elle change en sa matière à chaque pas.</td></tr>
+<tr><td>Se défaire</td><td>Partout, la part de matière qui se défait lentement à chaque pas…</td></tr>
+<tr><td>Part qui devient chaleur</td><td>…et la part de celle-ci qui devient chaleur (le reste devient nourriture).</td></tr>
+<tr><td>Refroidir en nourriture</td><td>La part de chaleur qui refroidit en nourriture à chaque pas.</td></tr>
+<tr><td>Chaleur perdue</td><td>La part de chaleur qui quitte le monde à chaque pas (0 : un monde fermé).</td></tr>
+<tr><td>Diffusion</td><td>La vitesse à laquelle nourriture et chaleur se répandent.</td></tr>
+<tr><td>Terrain : murs, gisements de nourriture, sources de chaleur</td><td>Les coques et les plans deviennent des murs (roche), les masses des gisements de nourriture, les points chauds des sources de chaleur. Appliqué quand le monde recommence avec ce terrain.</td></tr>
+</table>
+<p>Rien ne se crée, rien ne se perd : le texte en bas de la vue 3D dit avec quelle précision le total (matière, nourriture, chaleur, réserves) est conservé.</p>
+<h3>Lumière, plantes et champignons ; forces ; chasse</h3>
+<figure class="tall"><img src="group:Lumière, plantes et champignons"><figcaption>Lumière, plantes et champignons ; forces ; modes de chasse.</figcaption></figure>
+<ul>
+<li>La <b>lumière</b> entre par une ou deux fenêtres sur une face (haut, bas, gauche, droite, devant, derrière), aussi grandes que la face entière (le soleil) ou plus petites ; la matière l’absorbe et fait de l’ombre. Sur une espèce plante, elle devient matière. <b>Lumière par case de fenêtre et par pas</b> et <b>Part de la chaleur des bords qui sort à chaque pas</b> règlent l’équilibre.</li>
+<li><b>Champignons</b> : les espèces champignons recyclent la matière qui se défait. <b>Voir les rôles</b> colore plantes et champignons (chapitre 8). Le règne d’une règle vient de ses propres nombres : plante, champignon, les deux, ou mangeur si ni l’un ni l’autre.</li>
+<li><b>Gravité</b> : une poussée vers le bas de la vue 3D, sans inertie (comme dans du miel) ; <b>Lourds et légers</b> donne son poids à chaque règle. <b>Ébullition</b> : au-dessus d’un seuil de chaleur, la matière est agitée. <b>Moteur à pale</b> : une pale qui tourne lentement au milieu, avec son sens, son axe et sa vitesse. Les <b>Témoins</b> comparent le modèle à des situations dont on connaît la réponse.</li>
+<li>Le <b>Mode de chasse</b> prépare un nouveau monde avec la physique en cours et les règnes choisis (champignons, amibes, plantes vertes, tous ensemble, ou séparés dans une pile de trois cubes). <b>Chercher des physiques où les corps avancent</b> lance une recherche guidée de planeurs.</li>
+</ul>
+<h3>CRISPR-Cas9 dans les cellules</h3>
+<figure><img src="group:CRISPR-Cas9 dans les cellules"><figcaption>CRISPR-Cas9.</figcaption></figure>
+<p>Chaque espèce a un gène, sa règle écrite avec les lettres A, C, G, T. Une espèce porteuse de Cas9 garde des guides de 20 lettres copiés dans les gènes des espèces qu’elle touche ; quand un guide correspond au gène d’une voisine, les cellules de la voisine peuvent être coupées puis réparées. Réglages : la part des espèces porteuses de Cas9 au départ, la chance de garder un espaceur par regard, la part des cellules touchées qui sont coupées, et la façon dont se font les réparations (perte, ajout, modèle). Tous sont des propositions du modèle.</p>
+<h3>Autres populations dans le même cube</h3>
+<figure><img src="group:Autres populations dans le même cube"><figcaption>Autres populations : la vie de Bays, les créatures de Chan, les acides aminés.</figcaption></figure>
+<p>Elles partagent le cube avec les espèces ; chacune sent l’autre, aucune matière ne passe. Des valeurs positives attirent les espèces là où sont les autres, des valeurs négatives les en éloignent.</p>
+<h3>Banque d’espèces, boîtes de Petri, film</h3>
+<div class="two">
+<figure><img src="group:Banque d'espèces : à planter dans ce monde, ou pour commencer un monde"><figcaption>Banque d’espèces : planter une espèce gardée au point des coupes, ou commencer un monde avec elle.</figcaption></figure>
+<figure><img src="group:Boîtes de Petri : un corps, sa boîte, son substrat, son milieu"><figcaption>Boîtes de Petri (chapitre 9).</figcaption></figure>
+</div>
+<figure><img src="group:Film : la vue 3D seule, en mp4"><figcaption>Film : une image par pas (ou tous les N pas), sans texte, jouée à vitesse fixe : fluide même quand un pas est lent.</figcaption></figure>
+<h3>Affichage</h3>
+<figure class="tall"><img src="group:Affichage"><figcaption>Affichage : la vue, la couleur, les coupes, et ce qui est mesuré sur les corps.</figcaption></figure>
+<ul>
+<li><b>Vue</b> : brouillard (on voit à travers la matière) ou surfaces (la matière dense, éclairée ; <b>Opacité de la matière</b> règle à partir de quelle quantité une surface se forme).</li>
+<li><b>La couleur montre</b> : chapitre 8. <b>Coupes lissées</b> ou pixels nets ; <b>flèches</b> sur les coupes (où va la matière).</li>
+<li><b>Qui poursuit qui</b> (entre les trois matières), <b>Couples de corps</b>, <b>Divisions suivies</b> (une division confirmée est « rejointe » ou « durable » après 200 pas de séparation), <b>Rotations et spirales</b>, <b>Motifs</b> (de petits groupes suivis à l’intérieur des corps ; la banque de motifs <kbd>O</kbd>).</li>
+<li><b>Coupes à côté de la vue 3D</b>, <b>Murs Pac-Man dans les vides</b>, <b>Le cube tourne</b>, <b>Texte en bas de l’écran</b>.</li>
+</ul>
+<h3>Enregistrement ; mémoire, chambres, cristaux</h3>
+<figure><img src="group:Enregistrement"><figcaption>Enregistrement : chaque monde dans son dossier, images, points de reprise.</figcaption></figure>
+<ul>
+<li><b>Enregistrer chaque monde dans un dossier à lui</b> (réglages, mesures, images) : une image à chacun des premiers pas, puis tous les N pas, jamais deux à moins de 15 secondes d’écart.</li>
+<li><b>Point de reprise</b> : l’état exact du monde (matière, règles, nourriture, chaleur, terrain, hasard, CRISPR). <b>Points de reprise réguliers</b> règle leur fréquence ; <b>Reprendre depuis un point de reprise…</b> relance un monde à ce pas, exactement comme il était.</li>
+</ul>
+<figure><img src="group:Mémoire, chambres, cristaux"><figcaption>Mémoire, chambres, cristaux (chapitre 11).</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="locate">7 · Localiser un endroit ou une espèce</h2>
+<h3>Un endroit : le point des coupes</h3>
+<p>Les trois coupes passent toujours par une même case, le <b>point des coupes</b> ; ses coordonnées sont écrites au-dessus de chaque coupe (X = …, Y = …, Z = …). Pour aller à un endroit :</p>
+<ol class="steps">
+<li>Cliquez dans n’importe quelle coupe : les deux autres sautent à cette case.</li>
+<li>Tournez la molette au-dessus d’une coupe pour la faire glisser, une case à la fois.</li>
+<li>Le point des coupes est l’endroit où la paillasse prend un corps (<kbd>E</kbd>), où la pipette dépose la matière, où une espèce de la banque est plantée, et où une région est copiée.</li>
+</ol>
+<h3>Une espèce, dans la vue 3D</h3>
+<figure><img src="img/live_locate.png"><figcaption>Une espèce localisée : dans la vue 3D elle seule ressort, le reste s’efface ; les coupes passent par sa case la plus dense.</figcaption></figure>
+<ol class="steps">
+<li>Ouvrez la fenêtre des réglages (<kbd>P</kbd>), groupe <b>Espèces présentes</b>.</li>
+<li>Dans <b>Localiser</b>, choisissez une espèce. La vue 3D efface toutes les autres règles ; les coupes vont à la case la plus dense de l’espèce.</li>
+<li>Avec <b>Suivre</b> coché, les coupes la suivent quand elle bouge. Décochez-le pour regarder autour pendant que l’espèce reste mise en valeur.</li>
+<li>La ligne du dessous dit combien de cases elle tient, combien de matière, et où elle est la plus dense. « Introuvable » veut dire qu’elle n’a plus de matière.</li>
+<li>Choisissez <b>(aucune)</b> pour revoir le monde entier.</li>
+</ol>
+<figure class="small"><img src="img/live_locate_box.png"><figcaption>La liste Localiser, la case Suivre et la ligne qui dit où elle a été trouvée.</figcaption></figure>
+<div class="note">Tant qu’une espèce est localisée dans le monde vivant, la pipette de la paillasse (avec <b>Monde vivant</b>) prélève cette espèce plutôt que la matière la plus dense. Dans une boîte de Petri, chaque boîte a sa propre liste <b>Localiser</b> (chapitre 9).</div>
+
+<!-- ============================================================ -->
+<h2 id="views">8 · Ce que montre la couleur</h2>
+<p><b>La couleur montre</b> (groupe Affichage, ou <kbd>M</kbd> pour passer à la suivante) change ce que peignent la vue 3D et les coupes. Le monde est le même ; seule l’image change.</p>
+<div class="two">
+<figure><img src="img/live_show_especes.png"><figcaption><b>Espèces</b> : une couleur par règle (le choix par défaut).</figcaption></figure>
+<figure><img src="img/live_show_canaux.png"><figcaption><b>Canaux</b> : les trois matières en rouge, vert, bleu.</figcaption></figure>
+<figure><img src="img/live_show_energie.png"><figcaption><b>Énergie</b> : orange, la matière y est attirée ; bleu, elle en est chassée.</figcaption></figure>
+<figure><img src="img/live_show_mouvement.png"><figcaption><b>Mouvement</b> : violet sombre, immobile ; jaune, le plus rapide.</figcaption></figure>
+<figure><img src="img/live_show_rotation.png"><figcaption><b>Rotation</b> : sombre, la matière ne tourne pas ; jaune, elle tourne vite.</figcaption></figure>
+<figure><img src="img/live_show_roles.png"><figcaption><b>Rôles</b> : vert, plante ; orange, champignon ; jaune, les deux ; gris, aucun.</figcaption></figure>
+<figure><img src="img/live_show_nourriture.png"><figcaption><b>Nourriture</b> : plus dense, plus opaque (les corps ne sont pas montrés). Ici dans la base d’essai commune, qui a de la nourriture ; un monde sans échanges ne montre rien.</figcaption></figure>
+<figure><img src="img/live_show_chaleur.png"><figcaption><b>Chaleur</b> : plus chaud, plus opaque (les corps ne sont pas montrés), dans la base d’essai commune.</figcaption></figure>
+</div>
+<p><b>Motifs</b> montre les petits groupes suivis (organites) dans leur couleur, le reste en gris pâle. <b>Lois</b> et <b>Milieu</b> appartiennent aux autres bases et au champignon (chapitre 12).</p>
+
+<!-- ============================================================ -->
+<h2 id="bench">9 · La paillasse : les boîtes de Petri</h2>
+<p>La paillasse porte jusqu’à 48 boîtes de Petri. Chaque boîte est un petit monde fermé avec un corps (ou quelques-uns), qui tourne tout seul à côté du monde vivant et qui est suivi pas à pas : tient-il, se divise-t-il, gonfle-t-il, se défait-il ?</p>
+<h3>Mettre un corps dans une boîte</h3>
+<ol class="steps">
+<li>Dans le monde vivant, placez le point des coupes sur un corps : cliquez-le dans une coupe (ou localisez son espèce, chapitre 7).</li>
+<li>Appuyez sur <kbd>E</kbd>, ou sur <b>Mettre en boîte le corps au point des coupes</b> (groupe Boîtes de Petri). Une copie du corps part dans une nouvelle boîte ; le monde continue.</li>
+<li>La paillasse s’ouvre (ou <b>Ouvrir la paillasse</b>). <b>Taille des prochaines boîtes</b> règle le côté des boîtes suivantes : jamais plus petit que ce qu’il faut au corps ; plus grand, il lui laisse la place de grandir (le chemin vers les bocaux, plus tard).</li>
+</ol>
+<figure><img src="img/bench.png"><figcaption>La paillasse : les boîtes en tuiles à gauche ; un clic sur une boîte montre ses commandes à droite.</figcaption></figure>
+<h3>Les commandes d’une boîte</h3>
+<table>
+<tr><th>Commande</th><th>Ce qu’elle fait</th></tr>
+<tr><td>Substrat</td><td>Nu (rien que la boîte), imprimé (ce que l’imprimante a posé), roches, gisements de nourriture, sources de chaleur, ou complet.</td></tr>
+<tr><td>Milieu</td><td>Sans milieu (la matière seule), pauvre (échanges, rien à manger au départ), riche (de la nourriture partout), chaud (de la chaleur partout).</td></tr>
+<tr><td>Température</td><td>En °C (affichée aussi en kelvins), changée pendant que la boîte tourne.</td></tr>
+<tr><td>Copie sans…</td><td>Une nouvelle boîte avec le même corps, moins l’une de ses espèces partenaires.</td></tr>
+<tr><td>Localiser</td><td>Trouver une espèce dans cette boîte (ci-dessous).</td></tr>
+<tr><td>Pause, Recommencer, Retirer, Dossier</td><td>Mettre la boîte en pause, la recommencer depuis son corps, la retirer de la paillasse, ouvrir son dossier.</td></tr>
+<tr><td>Comparer</td><td>Ses partenaires seuls, par deux, par trois, à plusieurs températures, avec le tableau des résultats.</td></tr>
+<tr><td>Vue 3D</td><td>La boîte en 3D dans sa propre fenêtre, que l’on tourne à la souris.</td></tr>
+<tr><td>Copier / Jumelle</td><td>Une nouvelle boîte qui part de celle-ci telle qu’elle est maintenant, avec un autre hasard (copie) ou le même hasard (jumelle : un témoin qui doit faire exactement pareil).</td></tr>
+<tr><td>Point de reprise</td><td>Écrit l’état exact de la boîte, maintenant.</td></tr>
+<tr><td>Contaminer… / Stériliser…</td><td>Chapitre 11.</td></tr>
+</table>
+<p>La ligne sous l’image donne le pas, la vitesse, la précision de la conservation de la matière, l’état de la boîte (tient, se divise…), ses corps et ses cases, et la part et la profondeur de chaque espèce.</p>
+<h3>Localiser une espèce dans une boîte</h3>
+<figure><img src="img/bench_locate.png"><figcaption>Une espèce localisée dans une boîte : la coupe passe par sa case la plus dense, les autres espèces s’effacent, un anneau blanc montre où elle est.</figcaption></figure>
+<figure class="small" style="float:right;width:46%;margin:0 0 6pt 10pt"><img src="img/bench_dish_3d.png"><figcaption>La vue 3D de la boîte avec une espèce localisée : elle seule est dessinée.</figcaption></figure>
+<ol class="steps">
+<li>Cliquez la boîte, puis choisissez une espèce dans sa liste <b>Localiser</b>.</li>
+<li>L’image de la boîte devient le plan qui passe par la case la plus dense de cette espèce, le reste effacé, avec un anneau autour. La ligne du dessous dit combien de cases et combien de matière elle tient.</li>
+<li>Sa <b>Vue 3D</b> ne montre alors que cette espèce. Sa pipette prélève cette espèce.</li>
+<li>Choisissez <b>(aucune : le plus dense)</b> pour revenir.</li>
+</ol>
+<div style="clear:both"></div>
+
+<!-- ============================================================ -->
+<h2 id="pipette">10 · La pipette</h2>
+<p>La pipette déplace à la main une petite boule de matière : d’une boîte à une autre, du monde vivant à une boîte, ou d’une boîte vers le monde vivant. Rien ne passe d’une boîte à l’autre par un autre chemin. Chaque geste est écrit dans le journal des deux boîtes, et la matière déplacée est comptée, si bien que la conservation reste exacte.</p>
+<figure><img src="img/bench_pipette.png"><figcaption>La pipette est active : la ligne d’état dit où cliquer ensuite.</figcaption></figure>
+<ol class="steps">
+<li>Appuyez sur <b>Pipette</b>, sur la paillasse.</li>
+<li>Cliquez la boîte où prélever (ou appuyez sur <b>Monde vivant</b> pour prélever dans le monde vivant). La pipette prend une boule de 2 cases de rayon là où la matière est la plus dense ou, si une espèce y est localisée, là où cette espèce est la plus dense.</li>
+<li>Cliquez la boîte où déposer (ou <b>Monde vivant</b> : le dépôt se fait au point des coupes). Dans une boîte, le prélèvement se pose à côté du corps s’il y a de la place, sinon au milieu ; ses règles deviennent de nouvelles règles de cette boîte, suivies à partir de là (« arrivées par pipette »).</li>
+<li>La ligne d’état dit combien de matière a été déplacée et d’où. Si la boîte d’arrivée a été retirée entre-temps, le prélèvement est perdu, et compté dans la boîte d’où il venait.</li>
+</ol>
+<div class="note"><b>Pour prélever une espèce précise</b> : localisez-la d’abord (dans le monde vivant, chapitre 7 ; dans la boîte, chapitre 9), puis servez-vous de la pipette. Sans espèce localisée, la pipette prend la matière la plus dense, quelle qu’elle soit.</div>
+<p>L’atelier des voxels a un autre outil appelé lui aussi pipette : là, il choisit une case pour lire ses valeurs (chapitre 13).</p>
+
+<!-- ============================================================ -->
+<h2 id="chambers">11 · Les chambres : contaminer, stériliser, cristaux, mémoire</h2>
+<div class="two">
+<figure><img src="img/chamber_contamination.png"><figcaption>Contamination : ce qui contamine (une espèce, un corps, un motif, un cristal, un monde entier), en quelle quantité, où, et dans quels mondes.</figcaption></figure>
+<figure><img src="img/chamber_sterilization.png"><figcaption>Stérilisation : le cœur des corps devient roche, le reste nourriture dure ; la structure est gardée comme cristal.</figcaption></figure>
+</div>
+<ul>
+<li><b>Contaminer…</b> met un échantillon dans un ou plusieurs mondes (le monde vivant ou des boîtes) : à côté de son corps, au milieu, au hasard, ou en un point. La matière ajoutée est comptée comme ajoutée, comme pour la pipette.</li>
+<li><b>Stériliser…</b> change les corps en terrain ; la structure est gardée comme <b>cristal</b>. <b>Terrain cristallisé des nouveaux mondes</b> place un cristal dans chaque nouveau monde comme premier terrain.</li>
+<li><b>Copier une région vers la paillasse</b> : le cube de cases autour du point des coupes devient une boîte.</li>
+<li><b>Mémoire</b> : l’Atelier garde en mémoire un état par minute, les six derniers. <b>Garder les 5 dernières minutes</b> écrit, pour le monde vivant et pour chaque boîte, l’état d’il y a environ cinq minutes et l’état de maintenant ; <b>Tout sauvegarder</b> écrit tout ce qui est gardé en mémoire. Les deux vont dans un nouveau dossier de <code>sauvegardes</code>, avec un manifeste et le SHA-256 de chaque fichier. <b>Rouvrir…</b>, sur la paillasse, y remet n’importe quel point de reprise.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="bases">12 · Les autres bases, la base d’essai commune, le champignon</h2>
+<h3>La base du monde</h3>
+<p><b>Base du monde</b> (groupe Le monde) fait tourner tout l’Atelier sur une autre loi. Le même monde, la même graine, depuis le pas 0 :</p>
+<table>
+<tr><th>Base</th><th>Ce qui déplace et fait croître la matière</th></tr>
+<tr><td>Rouxel Lenia+</td><td>Le moteur de l’Atelier, inchangé au dernier chiffre près (la base par défaut).</td></tr>
+<tr><td>Lenia, Lenia asymptotique, MaCE, Gray-Scott</td><td>La loi de ce modèle, d’après ses équations publiées, avec tout le reste de l’Atelier conservé.</td></tr>
+<tr><td>Métaordial</td><td>Les lois l’une après l’autre, dans un ordre fixe.</td></tr>
+<tr><td>Les lois par endroit</td><td>Chaque règle porte son propre mélange des cinq lois, et ses descendantes en héritent avec de petits changements. La vue de couleur <b>Lois</b> montre quelle loi tient quel endroit (bleu Lenia, orange asymptotique, vert Gray-Scott, bleu-vert Rouxel Lenia+, rose MaCE), mélangées comme elles le sont ; le texte du bas donne la part de chaque loi.</td></tr>
+</table>
+<h3>La base d’essai commune</h3>
+<figure><img src="img/live_test_base_laws.png"><figcaption>La base d’essai commune, dans la vue Lois.</figcaption></figure>
+<p><b>Base d’essai commune</b> ouvre un monde fixe, le même pour tous, à faire tourner d’abord tel quel : la physique du monde retenu « Lagune », les trois règnes sous la lumière, nourriture, chaleur, terrain, CRISPR, murs fermés, graine 2026, un cube de 48, les lois par endroit. Les cases de la fenêtre des réglages ne le changent pas. Rien de ce qu’on y voit n’est un résultat tant qu’une étude scellée ne le dit pas.</p>
+<h3>L’air, le sol mouillé et le champignon</h3>
+<figure><img src="img/live_mushroom.png"><figcaption>Le monde du champignon dans le monde vivant, vue Milieu : le sol en brun pâle, la colonie dans sa couleur, le champignon ferme, les spores en jaune.</figcaption></figure>
+<div class="two">
+<figure><img src="img/mushroom_film.png"><figcaption>De près (<code>outils/film_champignon.py</code>) : le premier champignon se dresse sur le sol au-dessus de sa colonie et lâche des spores ; le bocal entier est dans le coin.</figcaption></figure>
+<figure><img src="img/mushroom_film_late.png"><figcaption>Plus tard : le premier champignon a pourri en nourriture et la colonie fructifie de nouveau.</figcaption></figure>
+</div>
+<p><b>Un champignon</b> ouvre un bocal fermé de 48 : un sol mouillé et riche dans son tiers inférieur, de l’air au-dessus, une colonie de champignons dans le sol, pas de plantes, pas de lumière.</p>
+<ul>
+<li><b>L’air et le sol mouillé</b> : chaque case est pleine, d’air, ou de sol dont les pores retiennent l’eau. La matière doit se faire sa place : ce qui dépasse la place d’une case est poussé dans les cases voisines. Le sol mangé libère de la place.</li>
+<li><b>La boucle</b> : le mycélium mange le sol ; une colonie assez grande construit un pied, puis un chapeau ; le chapeau lâche des spores ; l’air, soufflé d’en haut, les disperse selon une loi normale ; elles se posent et peuvent fonder de nouvelles colonies ; le champignon pourrit et redevient nourriture. Rien ne se perd.</li>
+<li>Les <b>générations</b> se comptent par lignée : les spores d’un champignon mûr portent une copie de sa règle, si bien qu’une colonie ou un champignon né de spores est de génération 2, où qu’il se trouve. Le texte du bas donne les champignons, le mycélium et les spores.</li>
+</ul>
+<div class="warn">La forme du champignon (un pied de 8 cases, un chapeau de rayon 3) est un gabarit écrit à la main, pas une forme que les règles ont trouvée seules ; dans les longs essais faits jusqu’ici, aucune deuxième génération n’a fructifié. C’est un échafaudage auquel se comparer, pas un champignon naturel.</div>
+
+<!-- ============================================================ -->
+<h2 id="example">12b · La banque d’exemple : des espèces trouvées par l’auteur</h2>
+<p>Le kit est livré avec une <b>banque d’exemple</b> : un échantillon d’espèces trouvées par l’auteur dans ses propres mondes (décembre 2026), gardées comme le bouton « Garder cette espèce dans la banque » les garde : la règle de chacune, la physique du monde d’où elle vient, et le corps qu’elle avait à la fin de ce monde. Elles apparaissent dans la liste <b>Banque d’espèces</b> du monde vivant, marquées <b>Exemple ·</b>, à côté des espèces que vous avez gardées, et dans les sources de la paillasse (contamination, imprimante).</p>
+<ul>
+<li><b>Planter au point des coupes</b> : l’espèce entre dans le monde en cours. Dans un monde de la même physique (« même physique que ce monde »), elle retrouve sa façon d’être ; dans une autre physique, les mêmes nombres donnent autre chose.</li>
+<li><b>Nouveau monde avec la sélection</b> : un nouveau monde dans la physique propre de l’espèce, commencé avec les espèces sélectionnées.</li>
+<li>Son catalogue (<code>primordial/data/banque_exemple/catalogue.csv</code>) dit ce que chacune a fait seule, dans une boîte fermée de sa propre physique, nue, graine 1, pendant le même nombre de pas : elle <b>tient</b>, <b>se divise</b>, <b>se défait</b> ou <b>gonfle</b> ; combien de corps ; de combien son plus grand corps s’est déplacé ; si elle bat ; et son règne (plante, champignon, les deux ou mangeur), lu dans ses nombres.</li>
+</ul>
+__EXAMPLE_TABLE__
+<div class="note">Ce sont des règles qui fonctionnent ensemble dans leur monde, pas des organismes. Le comportement écrit ici est un seul essai dans une seule boîte avec une seule graine : il décrit, il ne prouve rien. Les fichiers sont vérifiés par leur SHA-256 (<code>EMPREINTES.txt</code> dans le dossier de la banque).</div>
+
+<!-- ============================================================ -->
+<h2 id="voxel">13 · L’atelier des voxels : construire un monde case par case</h2>
+<p><b>Ouvrir l’atelier</b> ouvre l’atelier des voxels : un monde que vous construisez et modifiez case par case (voxel par voxel), avec plusieurs moteurs, un plan de pas avant de lancer, une histoire de points de reprise, et des observations. Le monde se modifie quand il est à l’arrêt.</p>
+<figure><img src="img/lab_start.png"><figcaption>L’atelier des voxels. À gauche : nouveau monde, outils, calques visibles, coupe oblique. Au milieu : la vue 3D et les coupes. À droite : le voxel au curseur et les points observés. En bas : le plan, l’histoire et le journal.</figcaption></figure>
+<h3>Créer un monde en voxels, pas à pas</h3>
+<ol class="steps">
+<li><b>Nouveau monde</b> : choisissez le <b>côté</b> en voxels (8 à 128), le <b>moteur</b> (Bays 3D, un contrôle binaire ; Lenia 3D, continu ; Flow-Lenia adapté, avec réintégration ; transport par faces ; chimie A+2B→3B), et le <b>territoire</b> (marais chaud, terres de failles, mer nourricière, volume ouvert, structures). Pour Bays : sa règle, sa façon de traiter le terrain, et l’érosion. Cochez <b>Murs Pac-Man</b> pour que la matière sorte par une face et rentre par la face opposée.</li>
+<li>Appuyez sur <b>Créer ce monde</b>.</li>
+<li><b>Peupler</b> sème des planeurs et des soupes (combien de chaque, à côté du bouton), ou bien construisez à la main :</li>
+<li>Choisissez un outil dans <b>Outil</b> : le <b>Pinceau</b> peint le <b>calque</b> choisi (matière A, matière B, sous-produit W, gaz, eau, solide, chaleur) à la <b>valeur</b> choisie, dans un disque du <b>rayon</b> choisi, en glissant sur une coupe ; la <b>Gomme</b> l’efface ; la <b>Pipette</b> ne fait que choisir une case : le panneau <b>Voxel au curseur</b> montre tout ce qu’elle contient. Un clic droit choisit toujours.</li>
+<li><b>Injecter la graine au curseur</b> place une graine toute faite (un anneau, deux lobes ou une boule) à la case choisie.</li>
+<li><b>Annuler</b> et <b>Rétablir</b> (barre d’outils, <kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd>) reviennent sur n’importe quel geste.</li>
+<li>Dans <b>Le plan, avant de lancer</b>, réglez les <b>pas à calculer</b> et un <b>point de reprise tous les</b> tant de pas ; le texte à côté dit combien de temps cela prendra et combien cela écrira. Appuyez sur <b>▶ Lancer le plan</b>, <b>+1 pas</b> ou <b>⏸ Arrêter</b>.</li>
+<li><b>Histoire</b> : faites défiler les points de reprise gardés ; <b>Reprendre ici (nouvelle branche)</b> repart de l’un d’eux ; <b>Revenir à l’état courant</b>.</li>
+<li><b>Enregistrer…</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) garde tout le projet ; <b>Ouvrir…</b> (<kbd>Ctrl</kbd>+<kbd>O</kbd>) le fait revenir.</li>
+</ol>
+<figure><img src="img/lab_running.png"><figcaption>L’atelier des voxels après avoir peuplé le monde et lancé un plan.</figcaption></figure>
+<h3>Voir et mesurer</h3>
+<ul>
+<li><b>Calques visibles</b> : cochez les calques dessinés (chacun dans sa couleur). Pour Bays, <b>montrer le pas suivant sur les coupes</b> (vert naît, ambre reste, rouge s’éteint).</li>
+<li><b>Coupe oblique</b> : azimut, inclinaison, rotation et décalage d’une quatrième coupe, inclinée ; <b>Exporter cette coupe (CSV)…</b>.</li>
+<li><b>Observer</b> : trouve les points où un calque dépasse un seuil, les liste, et montre les nombres de chacun ; <b>Exporter les points (JSON)…</b>. <b>Exporter la trajectoire (CSV)…</b> écrit l’histoire de l’essai.</li>
+<li>Barre d’outils : <b>Référence Chan…</b> (le Lenia de Bert Chan comme référence), <b>Écosystème mixte…</b>, <b>Tesseract…</b> (un monde 4D vu en 3D).</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="look">14 · Regarder et jouer, le jeu</h2>
+<figure><img src="img/look_and_play.png"><figcaption>Regarder et jouer : un monde à la fois, à la souris seulement.</figcaption></figure>
+<p>Les mondes de l’article (les neuf physiques retenues, les départs de l’étude 6 et les mondes de la capture), chacun reconstruit à partir de ses réglages et de sa graine, si bien que tout le monde voit le même monde.</p>
+<table>
+<tr><th>Souris</th><th>Ce qu’elle fait</th></tr>
+<tr><td>Glisser à gauche ou à droite</td><td>tourner le monde d’un quart</td></tr>
+<tr><td>Molette</td><td>faire glisser le plan de coupe à travers lui</td></tr>
+<tr><td>Clic droit</td><td>changer ce que montrent les couleurs : règle, règne, CRISPR, matière</td></tr>
+<tr><td>Double-clic</td><td>pause ou reprise (en pause, l’image est dessinée finement)</td></tr>
+</table>
+<h3>Le jeu</h3>
+<p><b>Jouer</b> : le monde choisi depuis son départ, 600 pas, 30 clics. Cliquez pour <b>nourrir</b> (gauche) ou <b>détruire</b> (droit) une boule de matière ; <kbd>+</kbd> et <kbd>−</kbd> changent la taille de la boule. Le score est le nombre de règles qui se partagent vraiment le monde à la fin (le nombre effectif). Chaque partie est gardée avec ses clics et une empreinte SHA-256 ; les meilleurs scores sont listés, et chacun peut rejouer une partie pour vérifier son score (<b>Vérifier une partie</b> dans le lanceur).</p>
+<h3>Le carnet de recherche</h3>
+<p><b>Image</b> (l’image et sa fiche), <b>Note</b> (une note datée, liée au monde et au pas), <b>Garder la créature</b> (tout ce qu’il faut pour revoir ce monde, avec ses empreintes), <b>Ouvrir</b> (une créature que quelqu’un a partagée, reconstruite et jouée jusqu’à son pas), <b>Partager</b> (le carnet entier en un seul zip avec un manifeste). Rien n’est écrasé ; les heures sont en UTC.</p>
+
+<!-- ============================================================ -->
+<h2 id="library">15 · La bibliothèque des espèces</h2>
+<figure><img src="img/library.png"><figcaption>La bibliothèque des espèces (ici avant qu’un monde soit enregistré : elle se remplit à mesure que des mondes sont enregistrés).</figcaption></figure>
+<p>Toutes les espèces de tous les mondes enregistrés, en fiches à feuilleter : leurs portraits, leurs nombres, leur part au fil du temps et leur arbre de famille. Choisissez un monde en haut, ou cherchez un nom, un genre ou une couleur (viridis, rubr…). Lecture seule : rien n’est écrit. Une espèce peut être gardée dans la <b>banque</b>, pour la planter plus tard dans un monde (groupe Banque d’espèces du monde vivant).</p>
+
+<!-- ============================================================ -->
+<h2 id="situations">16 · Situations</h2>
+<figure><img src="img/situations.png"><figcaption>Situations : des mondes tirés avec des murs, des départs, de la nourriture, des vagues, du chaos et des événements, joués en série.</figcaption></figure>
+<p>Réglez le <b>nombre de mondes</b>, les <b>pas par monde</b>, le <b>côté du cube</b> et la <b>graine de la série</b> (la même graine refait les mêmes situations). Cochez ce qui peut apparaître : murs, barrières et trous ; l’endroit où commence la matière ; nourriture, chaleur, lumière ; vagues ; chaos (Lorenz, logistique) ; courbes et nappes de Bézier ; événements en cours de route (un trou s’ouvre, une barrière se lève, une vague de nourriture passe, la lumière s’éteint). <b>Aperçu d’une situation</b> montre trois plans par le milieu ; rien n’est écrit avant <b>Lancer la série</b>. <b>Chercher des planeurs…</b> cherche des corps qui se déplacent.</p>
+
+<!-- ============================================================ -->
+<h2 id="models">17 · Les modèles des autres chercheurs</h2>
+<p>Les modèles publiés, écrits d’après les équations de leurs articles (pas le code des auteurs, et sans relecture de leur part), tournent à côté de Rouxel Lenia+ à partir du même premier monde. Chaque fichier s’ouvre sur sa fiche : l’article, les équations qu’il met en œuvre, ce qu’il laisse de côté, là où il s’en écarte, et chaque réglage avec sa source.</p>
+<figure><img src="img/models_side_by_side.png"><figcaption>Tous côte à côte, à partir de la même graine.</figcaption></figure>
+<h3>Le côté gauche</h3>
+<ul>
+<li><b>Vues</b>, en haut à gauche : 1D, 2D, 3D, chacune <b>allumée</b> (la vue pour tous les modèles ; en coupe si le modèle tourne dans une dimension plus haute), <b>auto</b> (seulement là où le modèle tourne vraiment dans cette dimension) ou <b>éteinte</b>. Un clic passe à l’état suivant.</li>
+<li><b>Graine du départ</b> et <b>Votre monde</b> (quel monde retenu Rouxel Lenia+ fait tourner).</li>
+<li>La liste des modèles ; <b>Ouvrir ce modèle dans sa fenêtre</b> (autant d’exemplaires qu’on veut) ; <b>Ouvrir en plusieurs fenêtres</b> (une par modèle).</li>
+<li><b>Paillasse de Rouxel Lenia+</b> (vos boîtes 3D), <b>Boîtes de Petri de leurs modèles</b>, <b>Ouvrir le dossier des modèles</b>.</li>
+</ul>
+<h3>Les onglets</h3>
+<div class="two">
+<figure><img src="img/models_one.png"><figcaption><b>Un modèle</b> : son image, ses réglages à côté (changés en direct), ses composants (décochez-en un pour l’enlever), ses mathématiques et sa fiche, son code, le vérificateur, et <b>Corriger ce modèle sur GitHub</b>.</figcaption></figure>
+<figure><img src="img/models_shared.png"><figcaption><b>Un monde partagé</b> : plusieurs populations, chacune sur son modèle, une règle de rencontre, et la densité de règles.</figcaption></figure>
+<figure><img src="img/models_parameters.png"><figcaption><b>Paramètres de tous les modèles</b> : échelle, tailles, densité du départ, coupes ou ombres, l’anneau partagé et μ, σ, et les réglages de chaque modèle avec leur source.</figcaption></figure>
+<figure><img src="img/models_why.png"><figcaption><b>Pourquoi ils sont là</b> : la déclaration sur la permission, l’héritage du MIT et de la science ouverte, le but, et chaque auteur cité.</figcaption></figure>
+</div>
+<h3>Le modèle métaordial</h3>
+<p>Une seule règle qui contient les modèles publiés et Rouxel Lenia+ : allumez un opérateur et c’est ce modèle, nombre pour nombre, en 1D, 2D et 3D ; allumez-en plusieurs pour des mélanges que personne n’a publiés. Dans <b>Un modèle</b>, ses opérateurs sont des cases à cocher, et ses réglages ont des noms simples et des lignes d’aide.</p>
+<h3>Un monde partagé : des règles de rencontre à comparer</h3>
+<p>Cochez les populations, choisissez <b>Quand elles se rencontrent</b> (aveugles : elles ne se voient pas, c’est le témoin ; elles voient toute la matière, mais n’agissent que sur la leur ; elles se partagent la place : au-delà de 1 par case, la matière est poussée), et la <b>densité de règles</b> (en combien de morceaux le premier monde est découpé). La ligne du dessous donne la part de chaque population et le degré de mélange des cases. Aucune règle n’est choisie : elles sont là pour être comparées, puis scellées.</p>
+<h3>Boîtes de Petri de leurs modèles, créatures de Chan</h3>
+<figure><img src="img/models_dish_bench.png"><figcaption>Boîtes de Petri de leurs modèles : les créatures de Bert Chan, tirées de ses propres fichiers (MIT), dans son Lenia tel que publié ou dans un autre modèle.</figcaption></figure>
+<ol class="steps">
+<li>Choisissez 2D (548 créatures) ou 3D (36), cherchez un nom (Orbium, O2u…), choisissez le modèle <b>Dans</b> lequel elle grandit et la taille de la boîte, puis <b>Mettre dans une boîte</b>.</li>
+<li>Un <b>clic</b> sur une boîte la <b>nourrit</b> (de la matière ajoutée dans une boule), un <b>clic droit</b> <b>détruit</b> (la boule est vidée), comme dans le jeu ; <b>Rayon de la boule</b> est en haut. En 3D, l’image est faite de trois coupes par le milieu, côte à côte.</li>
+<li><b>Extraire un corps dans une boîte</b> (onglet Un modèle), puis cliquez un corps : un corps de leurs modèles vient ici ; un corps de Rouxel Lenia+ part sur sa propre paillasse.</li>
+</ol>
+<h3>Corriger un modèle, ajouter le vôtre</h3>
+<p><b>Corriger ce modèle sur GitHub</b> ouvre le fichier dans l’éditeur de GitHub ; le changement devient une demande de fusion (pull request), le vérificateur (<code>check_model.py</code>) tourne dessus, et un mainteneur le relit. Pour ajouter un modèle, écrivez-le avec le kit d’écriture (<code>modeles/README.md</code>) et posez le fichier dans le dossier des modèles : il apparaît dans la liste. Le site web a les mêmes modèles dans le navigateur, avec la même bascule 1D/2D/3D.</p>
+
+<!-- ============================================================ -->
+<h2 id="studies">18 · Les études et les autres outils</h2>
+<table>
+<tr><th>Bouton du lanceur</th><th>Ce qu’il fait</th></tr>
+<tr><td>Vérifier le kit</td><td>L’étude 6 en miniature, quelques minutes : la vérification la plus rapide que le kit fonctionne sur cet ordinateur.</td></tr>
+<tr><td>Étude 6 à l’identique</td><td>L’étude 6 scellée de l’article, avec ses graines et sa clé, jusqu’au verdict (2 à 3 heures). Les fichiers scellés sont vérifiés d’abord (<code>verifier.py</code>) : ce doivent être ceux avec lesquels l’étude a tourné.</td></tr>
+<tr><td>Étude 6 sur de nouvelles graines</td><td>Le même protocole sur des graines tirées de votre graine maîtresse (⚙ Graines…) : exploratoire, ce n’est pas une réplication.</td></tr>
+<tr><td>Étude 8, transit fongique (brouillon)</td><td>Un protocole ouvert aux commentaires, non scellé.</td></tr>
+<tr><td>Banc de Petri, double aveugle</td><td>Le banc dans la console, sans voir quel bras est lequel.</td></tr>
+<tr><td>Images pour un film</td><td>Des mondes qui bougent et les vues du bocal, en images (environ une heure).</td></tr>
+<tr><td>Images de l’article</td><td>La capture de l’article (quelques minutes).</td></tr>
+<tr><td>Page web à héberger vous-même</td><td>Transforme une capture de film en une page que tout hébergeur peut servir.</td></tr>
+<tr><td>Exporter une étude en CSV</td><td>Chaque nombre d’une étude finie, pour tout tableur.</td></tr>
+<tr><td>Vérifier une partie</td><td>Rejoue un fichier de partie et vérifie son score et son empreinte.</td></tr>
+</table>
+<p>Une étude écrit son avancement dans le journal du lanceur ; <b>Arrêter</b> y met fin. Chacune écrit dans son propre dossier neuf, dans le dossier des données ; rien n’est écrasé.</p>
+
+<!-- ============================================================ -->
+<h2 id="files">19 · Fichiers, dossiers, sauvegardes</h2>
+<p>Tout est écrit dans le dossier des données (Fichier → Ouvrir le dossier des données ; par défaut <code>Documents/Atelier primordial</code>) :</p>
+<table>
+<tr><th>Dossier</th><th>Ce qu’il contient</th></tr>
+<tr><td><code>mondes</code></td><td>Un dossier par monde vivant : ses réglages, ses mesures (CSV), ses images, ses points de reprise (<code>etats</code>), ses espèces.</td></tr>
+<tr><td><code>paillasse</code>, <code>boites</code></td><td>Les boîtes de la paillasse : le corps tel qu’il a été posé, une ligne par pas, des images, un résumé à la fin.</td></tr>
+<tr><td><code>sauvegardes</code></td><td>« Garder les 5 dernières minutes » et « Tout sauvegarder », chacun dans un nouveau dossier avec un manifeste et le SHA-256 de chaque fichier.</td></tr>
+<tr><td><code>banque</code>, <code>cristaux</code></td><td>Les espèces gardées ; les cristaux des stérilisations.</td></tr>
+<tr><td><code>carnet</code></td><td>Le carnet de recherche de Regarder et jouer ; les fichiers de partie.</td></tr>
+<tr><td><code>series</code></td><td>Les séries de situations.</td></tr>
+<tr><td>dossiers d’étude</td><td>Un par étude lancée, avec sa clé, ses nombres et son verdict.</td></tr>
+</table>
+<p>Le kit lui-même contient <code>EMPREINTES.txt</code>, le SHA-256 de chaque fichier, pour que chacun puisse vérifier qu’un kit est bien celui qui a été publié.</p>
+
+<!-- ============================================================ -->
+<h2 id="words">20 · Les mots de ce manuel</h2>
+<h3>Les mots du laboratoire</h3>
+<table>
+<tr><th>Mot</th><th>Sens ici</th></tr>
+<tr><td>Case, voxel</td><td>Un petit cube du monde ; « voxel » dans l’atelier des voxels.</td></tr>
+<tr><td>Matière, canaux</td><td>Ce que contient chaque case, en trois sortes (canaux 0, 1, 2).</td></tr>
+<tr><td>Noyau</td><td>La façon dont une case regarde autour d’elle : des anneaux à distance, pondérés.</td></tr>
+<tr><td>Règle</td><td>Les nombres que porte la matière d’une case : des poids sur les noyaux (gènes P) et une défense (gènes Q).</td></tr>
+<tr><td>Espèce</td><td>Une règle qui a tenu au moins 1 % de la matière ; nommée, avec sa lignée.</td></tr>
+<tr><td>Corps</td><td>Un amas de matière d’un seul tenant, suivi dans le temps (divisions, fusions).</td></tr>
+<tr><td>Règne</td><td>Plante, champignon, les deux ou mangeur, lu dans les nombres mêmes d’une règle.</td></tr>
+<tr><td>Point des coupes</td><td>La case où les trois coupes se croisent : là où la paillasse prend un corps et où la pipette dépose la matière.</td></tr>
+<tr><td>Localiser</td><td>Mettre une espèce en valeur et trouver sa case la plus dense.</td></tr>
+<tr><td>Boîte</td><td>Un petit monde fermé sur la paillasse, qui contient un corps pris dans un monde.</td></tr>
+<tr><td>Point de reprise</td><td>L’état exact d’un monde ou d’une boîte, d’où il peut repartir.</td></tr>
+<tr><td>Base</td><td>La loi qui déplace et fait croître la matière (Rouxel Lenia+ par défaut).</td></tr>
+<tr><td>Étude scellée</td><td>Une étude dont le protocole, les graines et la règle de décision ont été écrits et munis d’une empreinte avant qu’elle ne tourne.</td></tr>
+</table>
+<h3>Le glossaire du projet, et celui de Bert Chan</h3>
+<p>Le projet a son glossaire (<code>langs/glossaire.json</code>, et la page des mots du site web) : ses propres mots avec ses propres définitions. Là où il existe, le terme correspondant de l’<i>AI &amp; ALife Glossary</i> de Bert Wang-Chak Chan est donné à côté, avec ce qui le rapproche ou le sépare du nôtre. Son glossaire sert de référence pour les termes, tel qu’il le partage sur son site ; cela ne veut pas dire qu’il approuve le projet, et ses définitions ne sont pas copiées ici. Le fichier du kit donne aussi ses termes en chinois (simplifié et traditionnel), en japonais et en coréen.</p>
+<table>
+<tr><th>Mot</th><th>En anglais</th><th>Sens dans le projet</th><th>Terme du glossaire de Chan</th></tr>
+<tr><td>règle</td><td>rule</td><td>Ce qu’une case porte et suit : ses poids sur les noyaux de son monde. Plusieurs règles se partagent un monde.</td><td></td></tr>
+<tr><td>espèce</td><td>species</td><td>Une règle qui a porté au moins 1 % de la matière de son monde. Une étiquette pour compter, pas une affirmation sur la vie.</td><td></td></tr>
+<tr><td>corps</td><td>body</td><td>Un morceau de matière d’un seul tenant, au-dessus de deux fois la densité moyenne, suivi de regard en regard.</td><td></td></tr>
+<tr><td>noyau</td><td>kernel</td><td>Les anneaux par lesquels une case regarde son voisinage : ce qu’elle voit est une somme pondérée de la matière autour d’elle.</td><td></td></tr>
+<tr><td>poids</td><td>weight</td><td>Combien une règle compte chaque noyau : les nombres qui font qu’une règle diffère d’une autre.</td><td>Weight / Bias · le même mot, dans son sens en IA</td></tr>
+<tr><td>paramètre</td><td>parameter</td><td>Un nombre du monde que l’on peut régler (pas de temps, seuil d’encombrement, tailles).</td><td>Parameter / Hyperparameter · le même mot</td></tr>
+<tr><td>planeur</td><td>glider</td><td>Un corps qui avance en ligne droite en gardant sa forme et sa matière (critère A1). Aucun n’a été trouvé dans les mondes retenus.</td><td></td></tr>
+<tr><td>division</td><td>division</td><td>Un corps qui devient deux corps durables. Ce n’est pas présenté comme de l’autoréplication.</td><td>Self-Replication · apparenté, pas identique : une division ne copie aucune instruction</td></tr>
+<tr><td>mutation</td><td>mutation</td><td>Un changement des poids d’une règle, appliqué une fois à un petit cube de cases ; une nouvelle règle en naît.</td><td>Mutation · la même idée, sur des nombres</td></tr>
+<tr><td>sélection</td><td>selection</td><td>Ici, aucune aptitude n’est choisie : les règles se répandent ou disparaissent par la seule dynamique.</td><td>Selection · employé au sens large : rien ne sélectionne exprès</td></tr>
+<tr><td>automate cellulaire</td><td>cellular automaton</td><td>Une grille de cases mise à jour par une règle locale. Lenia, Flow-Lenia et l’Atelier en sont des versions continues.</td><td>Cellular Automaton · le même</td></tr>
+<tr><td>réaction-diffusion</td><td>reaction-diffusion</td><td>Des substances qui réagissent là où elles se rencontrent et qui se répandent (Gray-Scott, dans le kit de développement).</td><td>Reaction-Diffusion System · le même</td></tr>
+<tr><td>vie artificielle</td><td>artificial life</td><td>Le domaine auquel ce laboratoire appartient. Rien ici n’est déclaré vivant.</td><td>Artificial Life · le même</td></tr>
+<tr><td>chimie artificielle</td><td>artificial chemistry</td><td>Des réactions simulées : la soupe d’acides aminés, la réaction A+2B→3B.</td><td>Artificial Chemistry · le même</td></tr>
+<tr><td>créature</td><td>creature</td><td>L’un des motifs de Lenia de Bert Chan, utilisé tel que publié, dans la référence Chan.</td><td>Virtual Creature · ses créatures sont des créatures virtuelles</td></tr>
+<tr><td>auto-organisation</td><td>self-organization</td><td>Un ordre qui se forme à partir de règles locales seulement, comme des corps qui se forment dans une matière éparse.</td><td>Self-Organization · le même</td></tr>
+<tr><td>émergence</td><td>emergence</td><td>Un motif vu au niveau des corps et qu’aucune règle seule ne décrit. À employer avec soin : toujours avec une mesure.</td><td>Emergence · le même, avec une mesure</td></tr>
+<tr><td>évolution</td><td>evolution</td><td>Ici : des règles nées par mutation, qui se répandent ou disparaissent au fil du temps, mesurées par le nombre effectif de règles.</td><td>Evolutionary Dynamics · proche : une dynamique de règles, pas d’organismes</td></tr>
+<tr><td>système complexe</td><td>complex system</td><td>Beaucoup de parties simples dont les interactions donnent un comportement qu’aucune n’a seule.</td><td>Complex System · le même</td></tr>
+<tr><td>conservation de la matière</td><td>conservation of matter</td><td>La matière totale reste la même à chaque pas, aux arrondis près : rien n’est créé ni perdu.</td><td></td></tr>
+</table>
+<div class="note">Une erreur dans ce manuel ou dans le laboratoire ? Corrigez-la au grand jour : chaque fichier du kit peut être lu, relancé et modifié.</div>
+
+</body>
+</html>
