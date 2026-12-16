@@ -1,0 +1,506 @@
+[
+ {
+  "code": "Y015",
+  "name": "Thalia indigans",
+  "channels": 3,
+  "speed": 68.5,
+  "distance": 191.9,
+  "straightness": 1.0,
+  "cells": 618,
+  "replay": {
+   "distance": 191.9,
+   "exact": true,
+   "moving_per_step": 0.049,
+   "two_step_ratio": 1.94
+  },
+  "half_dt": {
+   "distance": 193.8,
+   "straightness": 0.99,
+   "travels": true
+  },
+  "finer_grid": {
+   "distance": 212.3,
+   "straightness": 0.99,
+   "travels": true
+  },
+  "pieces": {
+   "start": 1,
+   "end": 1,
+   "max": 1
+  },
+  "cube64": {
+   "distance": 186.6,
+   "straightness": 0.98
+  },
+  "open_space": {
+   "distance": 192.2,
+   "straightness": 1.0
+  },
+  "kind": "holds",
+  "slug": "thalia-indigans"
+ },
+ {
+  "code": "Y140",
+  "name": "Riliome thalassensis",
+  "channels": 3,
+  "speed": 51.7,
+  "distance": 144.8,
+  "straightness": 0.99,
+  "cells": 759,
+  "replay": {
+   "distance": 145.0,
+   "exact": true,
+   "moving_per_step": 0.109,
+   "two_step_ratio": 0.67
+  },
+  "half_dt": {
+   "distance": 0.2,
+   "straightness": 0.24,
+   "travels": false
+  },
+  "finer_grid": {
+   "distance": 180.5,
+   "straightness": 0.82,
+   "travels": true
+  },
+  "pieces": {
+   "start": 1,
+   "end": 1,
+   "max": 1
+  },
+  "cube64": {
+   "distance": 32.3,
+   "straightness": 0.9
+  },
+  "kind": "space+wrap",
+  "slug": "riliome-thalassensis"
+ },
+ {
+  "code": "Y077",
+  "name": "Thaloina viridalis",
+  "channels": 3,
+  "speed": 50.1,
+  "distance": 140.3,
+  "straightness": 0.87,
+  "cells": 444,
+  "replay": {
+   "distance": 140.3,
+   "exact": true,
+   "moving_per_step": 0.037,
+   "two_step_ratio": 1.29
+  },
+  "half_dt": {
+   "distance": 9.2,
+   "straightness": 0.54,
+   "travels": false
+  },
+  "finer_grid": {
+   "distance": 152.9,
+   "straightness": 0.87,
+   "travels": true
+  },
+  "pieces": {
+   "start": 2,
+   "end": 2,
+   "max": 2
+  },
+  "cube64": {
+   "distance": 90.2,
+   "straightness": 0.89
+  },
+  "kind": "space+wrap",
+  "slug": "thaloina-viridalis"
+ },
+ {
+  "code": "Y263",
+  "name": "Moriix roseina",
+  "channels": 3,
+  "speed": 27.8,
+  "distance": 77.8,
+  "straightness": 0.94,
+  "cells": 949,
+  "replay": {
+   "distance": 77.8,
+   "exact": true,
+   "moving_per_step": 0.034,
+   "two_step_ratio": 1.97
+  },
+  "half_dt": {
+   "distance": 0.4,
+   "straightness": 0.99,
+   "travels": false
+  },
+  "finer_grid": {
+   "distance": 131.8,
+   "straightness": 0.86,
+   "travels": true
+  },
+  "pieces": {
+   "start": 1,
+   "end": 1,
+   "max": 2
+  },
+  "cube64": {
+   "distance": 79.4,
+   "straightness": 0.98
+  },
+  "open_space": {
+   "distance": 79.5,
+   "straightness": 0.95
+  },
+  "kind": "space",
+  "slug": "moriix-roseina"
+ },
+ {
+  "code": "Y234",
+  "name": "Itheoma chlorula",
+  "channels": 3,
+  "speed": 26.1,
+  "distance": 72.9,
+  "straightness": 0.61,
+  "cells": 901,
+  "replay": {
+   "distance": 73.0,
+   "exact": true,
+   "moving_per_step": 0.119,
+   "two_step_ratio": 0.34
+  },
+  "half_dt": {
+   "distance": 74.1,
+   "straightness": 0.57,
+   "travels": true
+  },
+  "finer_grid": {
+   "distance": 111.1,
+   "straightness": 0.85,
+   "travels": true
+  },
+  "pieces": {
+   "start": 1,
+   "end": 1,
+   "max": 2
+  },
+  "cube64": {
+   "distance": 100.7,
+   "straightness": 0.98
+  },
+  "open_space": {
+   "distance": 97.1,
+   "straightness": 0.99
+  },
+  "kind": "holds",
+  "slug": "itheoma-chlorula"
+ },
+ {
+  "code": "Y173",
+  "name": "Ulaodon cyanescens",
+  "channels": 1,
+  "speed": 24.7,
+  "distance": 69.1,
+  "straightness": 1.0,
+  "cells": 1136,
+  "replay": {
+   "distance": 69.1,
+   "exact": true,
+   "moving_per_step": 0.925,
+   "two_step_ratio": 0.05
+  },
+  "half_dt": {
+   "distance": 0.0,
+   "straightness": 1.0,
+   "travels": false
+  },
+  "finer_grid": {
+   "distance": 1.3,
+   "straightness": 0.4,
+   "travels": false
+  },
+  "pieces": {
+   "start": 1,
+   "end": 1,
+   "max": 1
+  },
+  "cube64": {
+   "distance": 68.7,
+   "straightness": 1.0
+  },
+  "kind": "grid",
+  "slug": "ulaodon-cyanescens"
+ },
+ {
+  "code": "Y212",
+  "name": "Quoroome thalassula",
+  "channels": 3,
+  "speed": 21.6,
+  "distance": 60.5,
+  "straightness": 0.87,
+  "cells": 829,
+  "replay": {
+   "distance": 63.8,
+   "exact": false,
+   "moving_per_step": 0.162,
+   "two_step_ratio": 0.4
+  },
+  "half_dt": {
+   "distance": 0.1,
+   "straightness": 0.62,
+   "travels": false
+  },
+  "finer_grid": {
+   "distance": 115.5,
+   "straightness": 1.0,
+   "travels": true
+  },
+  "pieces": {
+   "start": 1,
+   "end": 1,
+   "max": 1
+  },
+  "cube64": {
+   "distance": 65.2,
+   "straightness": 0.98
+  },
+  "kind": "space",
+  "slug": "quoroome-thalassula"
+ },
+ {
+  "code": "Y071",
+  "name": "Pelaix chloroides",
+  "channels": 3,
+  "speed": 17.3,
+  "distance": 48.5,
+  "straightness": 0.62,
+  "cells": 262,
+  "replay": {
+   "distance": 62.2,
+   "exact": false,
+   "moving_per_step": 0.075,
+   "two_step_ratio": 0.37
+  },
+  "half_dt": {
+   "distance": 0.5,
+   "straightness": 0.57,
+   "travels": false
+  },
+  "finer_grid": {
+   "distance": 9.8,
+   "straightness": 0.12,
+   "travels": false
+  },
+  "pieces": {
+   "start": 1,
+   "end": 3,
+   "max": 4
+  },
+  "kind": "fragmenting",
+  "slug": "pelaix-chloroides"
+ },
+ {
+  "code": "Y062",
+  "name": "Verioma thalassescens",
+  "channels": 3,
+  "speed": 14.4,
+  "distance": 40.3,
+  "straightness": 0.98,
+  "cells": 1671,
+  "replay": {
+   "distance": 40.3,
+   "exact": true,
+   "moving_per_step": 0.044,
+   "two_step_ratio": 1.07
+  },
+  "half_dt": {
+   "distance": 0.0,
+   "straightness": 0.48,
+   "travels": false
+  },
+  "finer_grid": {
+   "distance": 52.2,
+   "straightness": 1.0,
+   "travels": true
+  },
+  "pieces": {
+   "start": 1,
+   "end": 1,
+   "max": 1
+  },
+  "cube64": {
+   "distance": 39.6,
+   "straightness": 1.0
+  },
+  "kind": "space",
+  "slug": "verioma-thalassescens"
+ },
+ {
+  "code": "Y116",
+  "name": "Heleites thalassula",
+  "channels": 3,
+  "speed": 14.1,
+  "distance": 39.4,
+  "straightness": 0.99,
+  "cells": 1884,
+  "replay": {
+   "distance": 39.4,
+   "exact": true,
+   "moving_per_step": 0.044,
+   "two_step_ratio": 0.56
+  },
+  "half_dt": {
+   "distance": 140.1,
+   "straightness": 1.0,
+   "travels": true
+  },
+  "finer_grid": {
+   "distance": 0.1,
+   "straightness": 0.23,
+   "travels": false
+  },
+  "pieces": {
+   "start": 1,
+   "end": 1,
+   "max": 1
+  },
+  "cube64": {
+   "distance": 33.6,
+   "straightness": 0.99
+  },
+  "kind": "time",
+  "slug": "heleites-thalassula"
+ },
+ {
+  "code": "Y168",
+  "name": "Veseoma violacata",
+  "channels": 3,
+  "speed": 13.7,
+  "distance": 38.4,
+  "straightness": 0.92,
+  "cells": 1397,
+  "replay": {
+   "distance": 49.5,
+   "exact": false,
+   "moving_per_step": 0.247,
+   "two_step_ratio": 0.4
+  },
+  "half_dt": {
+   "distance": 13.1,
+   "straightness": 0.66,
+   "travels": false
+  },
+  "finer_grid": {
+   "distance": 7.5,
+   "straightness": 0.12,
+   "travels": false
+  },
+  "pieces": {
+   "start": 1,
+   "end": 2,
+   "max": 3
+  },
+  "kind": "fragmenting",
+  "slug": "veseoma-violacata"
+ },
+ {
+  "code": "Y230",
+  "name": "Saboia chloroides",
+  "channels": 1,
+  "speed": 8.8,
+  "distance": 24.7,
+  "straightness": 0.54,
+  "cells": 52,
+  "replay": {
+   "distance": 31.2,
+   "exact": false,
+   "moving_per_step": 0.738,
+   "two_step_ratio": 0.09
+  },
+  "half_dt": {
+   "distance": 12.5,
+   "straightness": 0.34,
+   "travels": false
+  },
+  "finer_grid": {
+   "distance": 10.0,
+   "straightness": 0.53,
+   "travels": false
+  },
+  "pieces": {
+   "start": 32,
+   "end": 32,
+   "max": 34
+  },
+  "kind": "fragmenting",
+  "slug": "saboia-chloroides"
+ },
+ {
+  "code": "Y022",
+  "name": "Xanites cyanalis",
+  "channels": 3,
+  "speed": 7.1,
+  "distance": 19.8,
+  "straightness": 0.83,
+  "cells": 216,
+  "replay": {
+   "distance": 19.4,
+   "exact": true,
+   "moving_per_step": 0.158,
+   "two_step_ratio": 0.02
+  },
+  "half_dt": {
+   "distance": 16.3,
+   "straightness": 0.4,
+   "travels": false
+  },
+  "finer_grid": {
+   "distance": 47.9,
+   "straightness": 0.43,
+   "travels": false
+  },
+  "pieces": {
+   "start": 6,
+   "end": 12,
+   "max": 13
+  },
+  "kind": "fragmenting",
+  "slug": "xanites-cyanalis"
+ },
+ {
+  "code": "Y048",
+  "name": "Tarooma flavella",
+  "channels": 3,
+  "speed": 6.6,
+  "distance": 18.4,
+  "straightness": 0.99,
+  "cells": 1165,
+  "replay": {
+   "distance": 18.4,
+   "exact": true,
+   "moving_per_step": 0.171,
+   "two_step_ratio": 0.05
+  },
+  "half_dt": {
+   "distance": 0.7,
+   "straightness": 0.68,
+   "travels": false
+  },
+  "finer_grid": {
+   "distance": 17.4,
+   "straightness": 0.96,
+   "travels": true
+  },
+  "pieces": {
+   "start": 1,
+   "end": 1,
+   "max": 1
+  },
+  "cube64": {
+   "distance": 18.3,
+   "straightness": 0.99
+  },
+  "open_space": {
+   "distance": 18.4,
+   "straightness": 0.99
+  },
+  "kind": "space",
+  "slug": "tarooma-flavella"
+ }
+]
