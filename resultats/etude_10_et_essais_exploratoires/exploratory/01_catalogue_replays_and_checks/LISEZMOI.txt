@@ -1,0 +1,9 @@
+Study 10 - catalogue clips and exploratory checks (made after opening the key; they decide nothing)
+
+clips/                       one clip per catalogue traveller, replayed with the Atelier's 3D view (steps 0 to 3,000).
+                             Y071, Y168, Y212 and Y230 replay differently on another computer: their clips say so on screen.
+Study10_catalogue_sheet.jpg  the 14 travellers on one page
+checks/robust.py             replay, half time step, 1.5x finer grid, for each traveller (reads the opened key)
+checks/robust.jsonl          its results, one line per traveller and setting
+checks/check_A016.*          the same checks on the one-channel world A016 (14 December exploration)
+checks/check_Riliara.*       the same checks on Riliara chlorensis

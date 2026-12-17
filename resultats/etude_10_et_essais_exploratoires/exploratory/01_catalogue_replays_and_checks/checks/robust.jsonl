@@ -1,0 +1,42 @@
+{"code": "Y015", "mode": "replay", "distance": 191.91808560264195, "rectitude": 0.9965912587746691, "cases": 618.0, "perdu": false, "secs": 113, "ecart_max": 4.078515303262975e-12, "slosh": 0.04930245634183922, "d2_sur_d1": 1.9448197393394249}
+{"code": "Y140", "mode": "replay", "distance": 144.95021919410635, "rectitude": 0.9949164922105147, "cases": 766.0, "perdu": false, "secs": 114, "ecart_max": 2.006581862740532, "slosh": 0.10850580530899893, "d2_sur_d1": 0.6663347962714634}
+{"code": "Y077", "mode": "replay", "distance": 140.29673713332556, "rectitude": 0.8744296258694815, "cases": 444.0, "perdu": false, "secs": 114, "ecart_max": 3.822719918389339e-12, "slosh": 0.03713938091616721, "d2_sur_d1": 1.2944975893866302}
+{"code": "Y263", "mode": "replay", "distance": 77.8279726776572, "rectitude": 0.9417219397226463, "cases": 949.0, "perdu": false, "secs": 114, "ecart_max": 8.618883384770015e-11, "slosh": 0.03369611999879513, "d2_sur_d1": 1.96719035286515}
+{"code": "Y173", "mode": "replay", "distance": 69.10980436700794, "rectitude": 0.9979371053534772, "cases": 1136.0, "perdu": false, "secs": 202, "ecart_max": 2.5579538487363607e-13, "slosh": 0.9245092902522029, "d2_sur_d1": 0.053390791427768675}
+{"code": "Y234", "mode": "replay", "distance": 72.95445804689874, "rectitude": 0.6086761800546582, "cases": 889.0, "perdu": false, "secs": 203, "ecart_max": 0.05944768569124648, "slosh": 0.11911469904832558, "d2_sur_d1": 0.34116835751189345}
+{"code": "Y071", "mode": "replay", "distance": 62.201913285296605, "rectitude": 0.7790886221681512, "cases": 223.0, "perdu": false, "secs": 252, "ecart_max": 21.07041649557305, "slosh": 0.07495833991638842, "d2_sur_d1": 0.37323610572790306}
+{"code": "Y212", "mode": "replay", "distance": 63.839840268743636, "rectitude": 0.9394317246972181, "cases": 817.0, "perdu": false, "secs": 258, "ecart_max": 51.471039921145845, "slosh": 0.16240441578346457, "d2_sur_d1": 0.39964089185892326}
+{"code": "Y062", "mode": "replay", "distance": 40.32312855214752, "rectitude": 0.9816686223904892, "cases": 1671.0, "perdu": false, "secs": 257, "ecart_max": 4.192202140984591e-13, "slosh": 0.044393985885037915, "d2_sur_d1": 1.0700184028819244}
+{"code": "Y116", "mode": "replay", "distance": 39.36825751126732, "rectitude": 0.9935079489305974, "cases": 1884.0, "perdu": false, "secs": 257, "ecart_max": 0.0036498250902070595, "slosh": 0.044416752232619615, "d2_sur_d1": 0.5604977799590211}
+{"code": "Y168", "mode": "replay", "distance": 49.521265690000796, "rectitude": 0.9134963948105599, "cases": 1486.0, "perdu": false, "secs": 275, "ecart_max": 22.576290926806305, "slosh": 0.2474249714503828, "d2_sur_d1": 0.3981381174332961}
+{"code": "Y230", "mode": "replay", "distance": 31.17647890321221, "rectitude": 0.4301237874006602, "cases": 49.0, "perdu": false, "secs": 278, "ecart_max": 18.639705316371845, "slosh": 0.737949859277458, "d2_sur_d1": 0.09100773863412735}
+{"code": "Y022", "mode": "replay", "distance": 19.39181731787842, "rectitude": 0.8380458558443804, "cases": 208.0, "perdu": false, "secs": 252, "ecart_max": 0.4365193716196032, "slosh": 0.15797662104004498, "d2_sur_d1": 0.021376323047400992}
+{"code": "Y048", "mode": "replay", "distance": 18.43045571716692, "rectitude": 0.9942742044133286, "cases": 1165.0, "perdu": false, "secs": 254, "ecart_max": 1.2079226507921703e-13, "slosh": 0.17147316382826003, "d2_sur_d1": 0.047484453794383374}
+{"code": "Y015", "mode": "half", "distance": 193.8312120420884, "rectitude": 0.9893453460329522, "cases": 655.0, "perdu": false, "secs": 518}
+{"code": "Y140", "mode": "half", "distance": 0.22528389177625144, "rectitude": 0.23738907792829164, "cases": 545.0, "perdu": false, "secs": 516}
+{"code": "Y077", "mode": "half", "distance": 9.211284449567824, "rectitude": 0.5369872080393279, "cases": 764.0, "perdu": false, "secs": 524}
+{"code": "Y263", "mode": "half", "distance": 0.3958261590932836, "rectitude": 0.9890064871979665, "cases": 1644.0, "perdu": false, "secs": 523}
+{"code": "Y173", "mode": "half", "distance": 7.5148927008104725e-06, "rectitude": 0.9982382926934803, "cases": 853.0, "perdu": false, "secs": 436}
+{"code": "Y234", "mode": "half", "distance": 74.11587715154316, "rectitude": 0.574653988055088, "cases": 1042.0, "perdu": false, "secs": 506}
+{"code": "Y212", "mode": "half", "distance": 0.07719836903872201, "rectitude": 0.6185836376109546, "cases": 840.0, "perdu": false, "secs": 489}
+{"code": "Y071", "mode": "half", "distance": 0.47867028492519254, "rectitude": 0.5738264850656951, "cases": 999.0, "perdu": false, "secs": 484}
+{"code": "Y062", "mode": "half", "distance": 0.02533987363343575, "rectitude": 0.4803316975011004, "cases": 1825.0, "perdu": false, "secs": 498}
+{"code": "Y116", "mode": "half", "distance": 140.06654472682715, "rectitude": 0.999536649855986, "cases": 1942.0, "perdu": false, "secs": 497}
+{"code": "Y168", "mode": "half", "distance": 13.119272070370577, "rectitude": 0.6637506348732527, "cases": 1347.0, "perdu": false, "secs": 468}
+{"code": "Y230", "mode": "half", "distance": 12.506283297792198, "rectitude": 0.34411975383742344, "cases": 42.0, "perdu": false, "secs": 473}
+{"code": "Y022", "mode": "half", "distance": 16.336838627382974, "rectitude": 0.4038304993068761, "cases": 309.0, "perdu": false, "secs": 334}
+{"code": "Y048", "mode": "half", "distance": 0.7462161018816225, "rectitude": 0.6783335298806565, "cases": 1154.0, "perdu": false, "secs": 307}
+{"code": "Y015", "mode": "fine", "distance": 212.30728566918063, "rectitude": 0.99212355565922, "cases": 591.7037037037037, "perdu": false, "secs": 994}
+{"code": "Y140", "mode": "fine", "distance": 180.4890594884678, "rectitude": 0.8233720551647399, "cases": 359.4074074074074, "perdu": false, "secs": 1009}
+{"code": "Y077", "mode": "fine", "distance": 152.90214943401477, "rectitude": 0.8711775600231018, "cases": 447.4074074074074, "perdu": false, "secs": 998}
+{"code": "Y263", "mode": "fine", "distance": 131.82450782357395, "rectitude": 0.8612250133724887, "cases": 872.8888888888889, "perdu": false, "secs": 1007}
+{"code": "Y173", "mode": "fine", "distance": 1.346709944030365, "rectitude": 0.404473200043607, "cases": 821.3333333333334, "perdu": false, "secs": 901}
+{"code": "Y234", "mode": "fine", "distance": 111.1040666428285, "rectitude": 0.8455409658823494, "cases": 844.1481481481482, "perdu": false, "secs": 1035}
+{"code": "Y212", "mode": "fine", "distance": 115.51679425537041, "rectitude": 0.9993886720222365, "cases": 821.925925925926, "perdu": false, "secs": 1017}
+{"code": "Y071", "mode": "fine", "distance": 9.75511906682542, "rectitude": 0.11628505143398433, "cases": 365.3333333333333, "perdu": false, "secs": 1008}
+{"code": "Y062", "mode": "fine", "distance": 52.21472626217608, "rectitude": 0.9999275665949303, "cases": 1647.4074074074074, "perdu": false, "secs": 1031}
+{"code": "Y116", "mode": "fine", "distance": 0.10878342872456649, "rectitude": 0.23282675816884424, "cases": 1737.7777777777778, "perdu": false, "secs": 1044}
+{"code": "Y168", "mode": "fine", "distance": 7.472643866275141, "rectitude": 0.11588759428930542, "cases": 911.4074074074074, "perdu": false, "secs": 1043}
+{"code": "Y230", "mode": "fine", "distance": 9.955964611505642, "rectitude": 0.5276436627613901, "cases": 57.77777777777778, "perdu": false, "secs": 1042}
+{"code": "Y022", "mode": "fine", "distance": 47.86729604827454, "rectitude": 0.4286057926149447, "cases": 253.62962962962962, "perdu": false, "secs": 1047}
+{"code": "Y048", "mode": "fine", "distance": 17.37523678160559, "rectitude": 0.9604891723624248, "cases": 858.9629629629629, "perdu": false, "secs": 1039}
