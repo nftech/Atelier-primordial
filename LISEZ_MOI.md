@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.22.0)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.24.0 bêta)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -428,6 +428,36 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
   sous Windows ce sera celui du système (H.264 demandé) : **pas essayé**.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
+
+### 1.23.0 et 1.24.0 bêta — l'espace ouvert, les pistes, le tournoi (17-18 décembre 2026)
+
+Une bêta à essayer, pas encore archivée ; le moteur n'a pas changé (même empreinte qu'en 1.22.0).
+
+- **1.23 : des boîtes sans murs** (`primordial/espace_ouvert.py`). La boîte n'est calculée qu'autour du corps et le suit.
+  `raccourcis/ESPACE_OUVERT.cmd` ouvre la paillasse avec les quinze planeurs dont les réglages et les graines sont publics
+  (doi:10.5281/zenodo.25317469), ou tout monde de l'étude 10 par son code ; chacun part comme dans l'étude. Toutes les
+  boîtes ont le même côté : le même zoom. Avant que le corps ne quitte la zone du milieu, un point de reprise est écrit
+  (`reprises/`), puis la boîte se recentre ; « Rouvrir… » le reprend, toujours en espace ouvert.
+- **1.24 : les boîtes et la carte.** « En espace ouvert » sur n'importe quelle boîte ; « Une boîte par morceau » quand
+  un corps s'est séparé ; « Dessiner une boîte » sur l'image ; la « Carte des chemins », vue de dessus et de côté, avec
+  des anneaux ; chaque chemin est aussi gardé dans `chemin.csv`.
+- Vérifié : le départ de chaque planeur est la boule de l'étude 10, case pour case ; sur 3 000 pas, les distances sont
+  celles des essais archivés (Thalia 196,9 et 196,9, Itheoma 97,5 et 97,5) ; la matière est comptée à 1e-8 près. Recentrer
+  ne change rien à la physique, à l'arrondi près (1e-15) ; avec plusieurs espèces, le hasard qui choisit l'espèce d'une
+  case retombe autrement (même loi, autre tirage). `tests/test_espace_ouvert.py`.
+- Limites (PROPOSITIONS) : seules la matière et ses règles ; côté 48, zone de 6 cases, bord de 2 ; une seule physique
+  par boîte. Rien ici n'est déclaré vivant.
+- **Les pistes** (`pistes/`, 18 décembre 2026) : chaque planeur possible, comportement ou rencontre vu dans les essais
+  exploratoires depuis l'étude 10, avec ses réglages et graines (`reglages.json`), ses chiffres à chaque étape et sa
+  vidéo. Quatre étapes : 1 vue une fois, 2 tient en espace ouvert, 3 tient au raffinement, 4 nommée au catalogue. Le nom
+  vient de la règle par la recette fixe du kit (`especes.py`) ; celui qui l'a trouvée peut ajouter un nom de variété dans
+  `pistes/noms_var.json`.
+- **Le tournoi des planeurs** (`primordial/tournoi.py`, PROPOSITION) : une fiche d'environ 3 Ko par planeur (réglages du
+  monde, graine de la boule). `CHERCHER_DES_PLANEURS.cmd` tire de nouveaux mondes depuis votre propre graine maîtresse et
+  écrit une fiche pour chaque corps qui voyage. Les fiches s'envoient depuis le site (`tournoi.html`), en tickets GitHub ;
+  une fois par jour, l'ordinateur du labo les vérifie toutes de la même façon (`TOURNOI_DU_JOUR.cmd` : espace ouvert,
+  boîte de 48, 3 000 pas) et inscrit au registre (`planeurs/registre.json`) celles qui voyagent, avec le nom GitHub de
+  celui qui l'a trouvée et la date d'envoi. Classements : le plus loin, le plus gros, depuis le début et par semaine.
 
 ### 1.22.0 — un seul fichier pour commencer, une icône (10 décembre 2026)
 

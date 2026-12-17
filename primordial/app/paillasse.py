@@ -15,19 +15,31 @@ world. « Garder les 5 dernières minutes » writes, for every open world, its s
 state now; « Tout sauvegarder » writes everything kept in memory. Both in sauvegardes/, a new folder each time,
 with a manifest and the SHA-256 of each file. « Rouvrir… » puts any point de reprise back on the bench.
 PROPOSAL: 48 dishes; on a PC with 8 GB, many large dishes at once slow every one of them down.
+
+1.23.0, open space (espace_ouvert.py): a dish with no walls, computed only around its body. « Planeurs… » puts the
+gliders whose settings and seeds are public (or any Study 10 world) in such dishes, all at the same side, so all at the
+same zoom. The body moves inside its box; before it leaves the zone around the middle, a point de reprise is written
+(in the dish's folder, reprises/), then the box follows it. « En espace ouvert » opens any dish's body that way,
+« Une boîte par morceau » copies each piece of a body that has split into a box of its own, « Dessiner une boîte »
+copies what lies under a rectangle drawn on the picture. « Carte des chemins » draws the path of every open dish
+from one start point, at one scale, with rings every so many cells: the distances side by side. Each path is also kept
+as chemin.csv in the dish's folder (step, x, y, z in the endless world, every 10 steps).
 """
 import csv
+import html
 import time
 from pathlib import Path
 
 import numpy as np
 from PySide6.QtCore import QObject, Qt, QThread, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices, QImage, QPixmap
+from PySide6.QtCore import QPointF, QRect, QSize
+from PySide6.QtWidgets import QLineEdit, QListWidget, QListWidgetItem, QRubberBand, QSpinBox
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDoubleSpinBox, QFileDialog, QFormLayout, QFrame, QGridLayout, QHBoxLayout,
                                QLabel, QPushButton, QScrollArea, QSplitter, QStackedWidget, QTableWidget, QTableWidgetItem, QVBoxLayout,
                                QWidget)
 
-from .. import boite as B, chambres as CH, especes, etats, univers3d as U
+from .. import boite as B, chambres as CH, especes, espace_ouvert as EO, etats, univers3d as U
 from ..i18n import tr, label as label_tr
 
 MOST, PICTURE_EVERY, REST, TILE = 48, 25, .01, 150
@@ -86,6 +98,11 @@ class Runner(QThread):
             return dict(delta=added, arrivees=(rules, list(sample['noms'])),
                         note=f"pipette : {added:.2f} de matière déposée, venue de « {origin} » ({', '.join(sample['noms'])})")
         return self.ask(fn, 'pipette : dépôt')
+
+    def advance(self, u):
+        """One step. Returns the matter that came in by hand or went out (an open dish's edge): 0 for a closed dish."""
+        u.step()
+        return 0.
 
     # ---------- the dish
     def make(self):
@@ -194,7 +211,7 @@ class Runner(QThread):
                     kelvin = self.kelvin
                     B.set_temperature(u, kelvin)
                 t = time.perf_counter()
-                u.step()
+                moved += self.advance(u)                                 # u.step(), and for an open dish its edge and zone
                 given += B.bath(u, kelvin)
                 self.given = given
                 m = follow.add(u)
@@ -220,6 +237,61 @@ class Runner(QThread):
                     f.close()
             for job in self.jobs:                                        # nothing waits for ever on a stopped dish
                 job.error, job.done = job.error or 'la boîte est arrêtée', True
+
+
+class OpenRunner(Runner):
+    """A dish in open space (1.23.0, espace_ouvert.py). It always starts from a state that says where its box is in
+    the endless world (meta['espace']); every state it gives (point de reprise, copy, memory) says it too."""
+    LOOK_EVERY = 5                                       # the body and its pieces looked for every 5 steps (PROPOSAL)
+    PATH_EVERY = 10                                      # a point of the path every 10 steps (PROPOSAL)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.space, self.saved, self.space_text, self.pieces, self.path = None, 0, '', [], []
+
+    def make(self):
+        arrays, meta = self.start_state
+        u, _ = etats.restore_arrays(arrays, meta)
+        u.heat0, u.beta0 = 0., u.beta
+        if self.reseed:
+            u.rng = np.random.default_rng(int(self.seed))
+        self.space = EO.Espace.from_meta(u, meta.get('espace') or {})
+        self.path = [list(p) for p in (meta.get('espace') or {}).get('chemin') or []]
+        if self.space.leaving():                                         # a save point is written just before the box moves:
+            self.space.follow()                                          # reopened, it moves at once, not saved twice
+        self.pieces, self.space_text = list(self.space.pieces), self.space.text()
+        return u
+
+    def snapshot(self, u, why=''):
+        arrays, meta = super().snapshot(u, why)
+        if self.space is not None:
+            meta['espace'] = dict(self.space.meta(), chemin=[list(p) for p in self.path])
+        return arrays, meta
+
+    def advance(self, u):
+        u.step()
+        out = self.space.clear_edge()
+        if u.tick % self.LOOK_EVERY == 0 or self.space.leaving():
+            self.space.look()
+        if self.space.leaving():                                         # save first, then the box follows
+            if self.folder is not None:
+                etats.write(*self.snapshot(u, 'avant_de_quitter_la_zone'), etats.new_path(self.folder / 'reprises', u.tick, 'zone'))
+                self.saved += 1
+            self.space.follow()
+        if u.tick % self.PATH_EVERY == 0:
+            p = self.space.position()
+            if p is not None:
+                self.path.append([int(u.tick), float(p[2]), float(p[1]), float(p[0])])             # x, y, z
+                if self.folder is not None:
+                    f = self.folder / 'chemin.csv'
+                    new = not f.exists()
+                    with open(f, 'a', encoding='utf-8') as out:
+                        if new:
+                            out.write('pas,x,y,z\n')
+                        out.write('%d,%.3f,%.3f,%.3f\n' % tuple(self.path[-1]))
+        self.pieces = list(self.space.pieces)
+        self.space_text = self.space.text() + (tr('lab.espace.reprises_ecrites', ' · {n} points de reprise écrits').format(n=self.saved) if self.saved else '')
+        return -out
 
 
 class DishPanel(QFrame):
@@ -268,6 +340,7 @@ class DishPanel(QFrame):
                 box.addItem(tr('lab.paillasse.repris', '{key} (repris)').format(key=key), key)
                 k = box.count() - 1
             box.setCurrentIndex(k)
+        self.is_open = bool(start is not None and start[1].get('espace'))
         self.substrat.activated.connect(lambda _: self.restart())
         self.milieu.activated.connect(lambda _: self.restart())
         self.degrees = QDoubleSpinBox(decimals=1, minimum=-272., maximum=500., singleStep=5., suffix=' °C', keyboardTracking=False)
@@ -308,9 +381,30 @@ class DishPanel(QFrame):
             for wdg in (self.substrat, self.milieu, self.copy, cmp_):
                 wdg.setEnabled(False)
                 wdg.setToolTip(tr('lab.paillasse.reprise_d_un_etat_le_substrat_et_le_mili', 'Reprise d\'un état : le substrat et le milieu sont ceux de cet état. « Recommencer » repart de lui.'))
+        to_open = QPushButton(tr('lab.espace.en_espace_ouvert', 'En espace ouvert'))
+        to_open.setToolTip(tr('lab.espace.en_espace_ouvert_aide', 'Une nouvelle boîte sans murs, calculée seulement autour du plus grand corps de celle-ci, tel qu’il est maintenant (une copie : celle-ci continue).'))
+        to_open.clicked.connect(lambda: self.bench.open_from(self, 'corps'))
+        self.draw = QPushButton(tr('lab.espace.dessiner_une_boite', 'Dessiner une boîte'))
+        self.draw.setCheckable(True)
+        self.draw.setToolTip(tr('lab.espace.dessiner_aide', 'Trace un rectangle sur la grande image : ce qui est dessous, sur toute la profondeur, est copié dans une nouvelle boîte en espace ouvert.'))
+        self.split = QPushButton(tr('lab.espace.une_boite_par_morceau', 'Une boîte par morceau'))
+        self.split.setToolTip(tr('lab.espace.morceaux_aide', 'Quand le corps est en plusieurs morceaux : chaque morceau est copié dans une boîte à lui, en espace ouvert (celle-ci continue).'))
+        self.split.clicked.connect(lambda: self.bench.open_from(self, 'morceaux'))
+        self.split.setEnabled(False)
+        self.band, self._from_point = QRubberBand(QRubberBand.Shape.Rectangle, self.big), None
+        self.big.mousePressEvent = self._press
+        self.big.mouseMoveEvent = self._move
+        self.big.mouseReleaseEvent = self._release
         lay.addWidget(self.title)
         lay.addWidget(self.big, 1)
         lay.addWidget(self.facts)
+        if self.is_open:                                                 # no walls, no substrate, no medium: matter only
+            for wdg in (self.substrat, self.milieu, self.copy, cmp_, dirty, clean):
+                wdg.setVisible(False)
+            note = QLabel(tr('lab.espace.boite_ouverte', 'Espace ouvert : pas de murs, la boîte suit le corps. Avant qu’il ne quitte la zone du milieu, un point de reprise est écrit (dossier de la boîte, reprises), puis la boîte se recentre. Seuls la matière et ses règles y sont : ni roche, ni nourriture, ni chaleur, ni lumière.'))
+            note.setWordWrap(True)
+            note.setStyleSheet('font-size: 11px; color: #8a92a8;')
+            lay.addWidget(note)
         lay.addWidget(self.substrat)
         lay.addWidget(self.milieu)
         lay.addLayout(trow)
@@ -328,7 +422,7 @@ class DishPanel(QFrame):
         self.found_note.setStyleSheet('font-size: 11px; color: #8a92a8;')
         lay.addLayout(frow)
         lay.addWidget(self.found_note)
-        for row in ((self.pause, again, cmp_, folder, gone), (view, dup, twin, keep), (dirty, clean)):
+        for row in ((self.pause, again, cmp_, folder, gone), (view, dup, twin, keep), (dirty, clean), (to_open, self.draw, self.split)):
             h = QHBoxLayout()
             for b in row:
                 h.addWidget(b)
@@ -343,8 +437,9 @@ class DishPanel(QFrame):
         names = self.dish['noms']
         less = ''.join(f'_sans_{especes._safe(names[r])}' for r in self.without)
         folder = self.bench.new_folder(f"{especes._safe(self.dish['nom'])}_{s}_{m}{less}") if self.bench.record.isChecked() else None
-        self.runner = Runner(self.dish, s, m, self.without, folder, self.bench.next_seed(), self.degrees.value() + 273.15,
-                             self.start_state, self.reseed)
+        kind = OpenRunner if self.is_open else Runner
+        self.runner = kind(self.dish, s, m, self.without, folder, self.bench.next_seed(), self.degrees.value() + 273.15,
+                           self.start_state, self.reseed)
         self.runner.paused = self.pause.isChecked()
         self.runner.start()
         title = self.name()
@@ -407,6 +502,42 @@ class DishPanel(QFrame):
             w.writerows(list(self.runner.rows))
         return files + [path]
 
+    # ---------- a box drawn by hand on the large picture (1.23.0)
+    def _cell(self, point):
+        """(row, column) of the cell under a point of the large picture, or None outside it."""
+        pm = self.big.pixmap()
+        if pm is None or pm.isNull():
+            return None
+        x0, y0 = (self.big.width() - pm.width()) // 2, (self.big.height() - pm.height()) // 2
+        k = pm.width() / max(1, self.runner.side)
+        r, c = int((point.y() - y0) // k), int((point.x() - x0) // k)
+        n = self.runner.side
+        return (min(max(r, 0), n - 1), min(max(c, 0), n - 1)) if -k <= point.y() - y0 <= pm.height() + k and -k <= point.x() - x0 <= pm.width() + k else None
+
+    def _press(self, e):
+        if not self.draw.isChecked():
+            self.bench.clicked(self)
+            return
+        self._from_point = e.position().toPoint()
+        self.band.setGeometry(QRect(self._from_point, QSize()))
+        self.band.show()
+
+    def _move(self, e):
+        if self._from_point is not None:
+            self.band.setGeometry(QRect(self._from_point, e.position().toPoint()).normalized())
+
+    def _release(self, e):
+        if self._from_point is None:
+            return
+        a, b = self._cell(self._from_point), self._cell(e.position().toPoint())
+        self._from_point = None
+        self.band.hide()
+        self.draw.setChecked(False)
+        if a is None or b is None:
+            self.bench.say(tr('lab.espace.rectangle_hors_image', 'Le rectangle doit commencer et finir sur l’image.'))
+            return
+        self.bench.open_from(self, 'region', rows=sorted((a[0], b[0])), cols=sorted((a[1], b[1])))
+
     # ---------- the display
     def _pixmap(self, rgb, side):
         fine = max(1, rgb.shape[0] // self.runner.side)
@@ -451,7 +582,11 @@ class DishPanel(QFrame):
         speed = tr('lab.paillasse.pas_par_seconde', '{v:.1f} pas/s').format(v=1000 / r.ms) if r.ms else ''
         bath = tr('lab.paillasse.bain_de_chaleur', ' · bain {v:+.1f} de chaleur').format(v=r.given) if abs(r.given) > 1e-9 else ''
         self.brief.setText(tr('lab.paillasse.pas', 'pas {tick} · {v}').format(tick=r.tick, v=label_tr('etats', r.word, B.STATES.get(r.word, r.word)) if r.word else '…') + (tr('lab.paillasse.pause_t', ' · pause') if r.paused else ''))
+        pieces = len(getattr(r, 'pieces', []))
+        self.split.setEnabled(pieces > 1)
+        self.split.setText(tr('lab.espace.une_boite_par_morceau_n', 'Une boîte par morceau ({n})').format(n=pieces) if pieces > 1 else tr('lab.espace.une_boite_par_morceau', 'Une boîte par morceau'))
         self.facts.setText(tr('lab.paillasse.pas_conserve_a_pres', 'pas {tick} · {speed} · conservé à {drift:.0e} près{bath}').format(tick=r.tick, speed=speed, drift=r.drift, bath=bath) + ('' if r.folder else tr('lab.paillasse.non_enregistre', ' · non enregistré')) + '\n' + r.text
+                           + (('\n' + r.space_text) if getattr(r, 'space_text', '') else '')
                            + ''.join('\n' + n for n in r.notes[-2:]))
 
 
@@ -684,6 +819,14 @@ class Paillasse(QWidget):
             b.setToolTip(tip)
             b.clicked.connect(fn)
             buttons.append(b)
+        gl = QPushButton(tr('lab.espace.planeurs', 'Planeurs…'))
+        gl.setToolTip(tr('lab.espace.planeurs_aide', 'Les planeurs dont les réglages et les graines sont publics, ou tout monde de l’étude 10, chacun dans une boîte en espace ouvert, tous au même côté : au même zoom.'))
+        gl.clicked.connect(self.show_gliders)
+        buttons.insert(0, gl)
+        carte = QPushButton(tr('lab.espace.carte', 'Carte des chemins'))
+        carte.setToolTip(tr('lab.espace.carte_aide', 'Le chemin de chaque boîte en espace ouvert, toutes depuis un même point de départ, à la même échelle : les distances côte à côte.'))
+        carte.clicked.connect(self.show_map)
+        buttons.insert(1, carte)
         self.pause_all = QPushButton(tr('lab.paillasse.tout_en_pause', 'Tout en pause'))
         self.pause_all.setCheckable(True)
         self.pause_all.toggled.connect(self._pause_all)
@@ -701,6 +844,13 @@ class Paillasse(QWidget):
                                                                  'ce que le corps demande ; plus grand, il lui laisse de la place pour grandir.'))
         self.dish_side.activated.connect(lambda _=0: setattr(B, 'CHOSEN_SIDE', self.dish_side.currentData()))
         tools.addWidget(self.dish_side)
+        tools.addWidget(QLabel(tr('lab.espace.cote_espace_ouvert', 'Espace ouvert')))
+        self.open_side = QComboBox()                         # 1.23.0: one side for every open box made next: the same zoom
+        for n in EO.SIDES:
+            self.open_side.addItem(f'{n} × {n} × {n}', n)
+        self.open_side.setCurrentIndex(max(0, self.open_side.findData(EO.SIDE)))
+        self.open_side.setToolTip(tr('lab.espace.cote_aide', 'Le côté des boîtes en espace ouvert faites ensuite. Le même pour toutes : elles sont toutes au même zoom.'))
+        tools.addWidget(self.open_side)
         lay.addLayout(tools)
         split = QSplitter(Qt.Orientation.Horizontal)
         self.scroll = QScrollArea()
@@ -909,6 +1059,62 @@ class Paillasse(QWidget):
         self.status.setText(tr('lab.paillasse.rouvert_pas', 'Rouvert : {nom}, pas {pas}').format(nom=dish['nom'], pas=meta['pas']) if p else tr('lab.paillasse.la_paillasse_est_pleine_boites', 'La paillasse est pleine ({most} boîtes).').format(most=MOST))
         return p
 
+    # ---------- open space (1.23.0)
+    def open_from(self, panel, how, rows=None, cols=None):
+        """New open boxes from a dish as it is now: its body ('corps'), each of its pieces ('morceaux'), or what lies
+        under a rectangle drawn on its picture ('region'). Copies: the dish goes on."""
+        job = panel.ask_state('espace_ouvert')
+        side = int(self.open_side.currentData())
+
+        def then():
+            if not job.done or job.error:
+                self.say(tr('lab.espace.impossible', 'Espace ouvert impossible : {v}').format(v=job.error or 'pas de réponse'))
+                return
+            arrays, meta = job.result['etat']
+            base = panel.name()
+            try:
+                if how == 'corps':
+                    masks = [(EO.body_mask(arrays, meta), base)]
+                elif how == 'morceaux':
+                    parts = EO.piece_masks(arrays, meta)
+                    masks = [(m, tr('lab.espace.morceau', '{name} · morceau {i} sur {n}').format(name=base, i=i + 1, n=len(parts))) for i, m in enumerate(parts)]
+                else:
+                    masks = [(EO.region_mask(np.asarray(arrays['A']).shape[1:], 0, rows, cols), tr('lab.espace.region', '{name} · boîte dessinée').format(name=base))]
+                made = 0
+                for mask, name in masks:
+                    a2, m2 = EO.open_start(arrays, meta, mask, side, name=name)
+                    if self.add(CH.dish_of_state(a2, m2, name=name), 'espace ouvert', 'espace ouvert', (), float((meta.get('boite') or {}).get('kelvin', B.T_REF)),
+                                start=(a2, m2), reseed=False) is None:
+                        break
+                    made += 1
+                self.say(tr('lab.espace.ouvertes', '{n} boîte(s) en espace ouvert ({side}³) depuis {name}').format(n=made, side=side, name=base))
+            except ValueError as e:
+                self.say(tr('lab.espace.impossible', 'Espace ouvert impossible : {v}').format(v=e))
+        self.wait_for([job], then)
+        return job
+
+    def add_glider(self, code, side=None):
+        """A public glider, or any Study 10 world, in an open box (its study start, its own chance)."""
+        side = int(side or self.open_side.currentData())
+        try:
+            dish, start = EO.glider_start(code, side)
+        except ValueError as e:
+            self.say(str(e))
+            return None
+        return self.add(dish, 'espace ouvert', 'espace ouvert', (), B.T_REF, start=start, reseed=False)
+
+    def show_gliders(self):
+        d = Gliders(self)
+        self.dialogs.append(d)
+        d.show()
+        return d
+
+    def show_map(self):
+        d = PathMap(self)
+        self.dialogs.append(d)
+        d.show()
+        return d
+
     # ---------- the grid
     def add(self, dish, substrat='nu', milieu='sans', without=(), kelvin=B.T_REF, start=None, reseed=False):
         """A new dish on the bench. Returns its panel, or None when the bench is full."""
@@ -980,6 +1186,140 @@ class Paillasse(QWidget):
         for p in self.panels:
             p.runner.wait(20000)
         super().closeEvent(e)
+
+
+class PathMap(QDialog):
+    """The paths of the open dishes (1.23.0), all from one start point, at one scale: seen from above (x, y) and from
+    the side (x, z), with rings every so many cells. Each dish is its own world: the paths are put side by side, they
+    do not meet. The distance written is the straight line from the start, in three dimensions."""
+    COLOURS = ('#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647')   # fixed order; then grey
+
+    def __init__(self, bench):
+        super().__init__(bench)
+        self.bench = bench
+        self.setWindowTitle(tr('lab.espace.carte_titre', 'Carte des chemins (espace ouvert)'))
+        lay = QVBoxLayout(self)
+        self.picture, self.legend = QLabel(), QLabel()
+        self.picture.setMinimumSize(900, 470)
+        self.legend.setWordWrap(True)
+        self.legend.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        lay.addWidget(self.picture, 1)
+        lay.addWidget(self.legend)
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.draw)
+        self.timer.start(1000)
+        self.resize(980, 620)
+        self.draw()
+
+    def paths(self):
+        out = []
+        for p in self.bench.panels:
+            r = getattr(p, 'runner', None)
+            if isinstance(r, OpenRunner) and len(r.path) > 1:
+                P = np.array(r.path, float)
+                out.append((p.name(), P[:, 1:] - P[0, 1:], int(P[-1, 0])))
+        return out
+
+    def draw(self):
+        from PySide6.QtGui import QColor, QFont, QPainter, QPen, QPixmap
+        paths = self.paths()
+        W, H = max(900, self.picture.width()), max(470, self.picture.height())
+        pm = QPixmap(W, H)
+        pm.fill(QColor('#ffffff'))
+        qp = QPainter(pm)
+        qp.setRenderHint(QPainter.RenderHint.Antialiasing)
+        qp.setFont(QFont('', 9))
+        reach = max([20.] + [float(np.abs(P).max()) for _, P, _ in paths]) * 1.1
+        ring = next(v for v in (5, 10, 25, 50, 100, 250, 500, 1000, 1e9) if reach / v <= 5)
+        half = (W - 60) / 4
+        k = (min(half, (H - 60) / 2)) / reach
+        for i, (title, axes) in enumerate(((tr('lab.espace.vue_dessus', 'Vu de dessus (x, y)'), (0, 1)), (tr('lab.espace.vue_cote', 'Vu de côté (x, z)'), (0, 2)))):
+            cx, cy = 20 + half + i * (2 * half + 20), 30 + (H - 60) / 2
+            qp.setPen(QPen(QColor('#666666')))
+            qp.drawText(int(cx - half), 18, title)
+            qp.setPen(QPen(QColor('#e6e6e6'), 1))
+            qp.setBrush(Qt.BrushStyle.NoBrush)
+            v = ring
+            while v <= reach:
+                qp.drawEllipse(QPointF(cx, cy), v * k, v * k)
+                qp.drawText(QPointF(cx + v * k * .71 + 3, cy - v * k * .71 - 3), f'{v:g}')
+                v += ring
+            for j, (name, P, tick) in enumerate(paths):
+                col = QColor(self.COLOURS[j] if j < len(self.COLOURS) else '#9c9c9c')
+                qp.setPen(QPen(col, 2))
+                pts = [QPointF(cx + a * k, cy - b * k) for a, b in P[:, list(axes)]]
+                for a, b in zip(pts[:-1], pts[1:]):
+                    qp.drawLine(a, b)
+                qp.setBrush(col)
+                qp.drawEllipse(pts[-1], 3, 3)
+            qp.setBrush(QColor('#191919'))
+            qp.setPen(QPen(QColor('#191919')))
+            qp.drawEllipse(QPointF(cx, cy), 3, 3)
+        qp.end()
+        self.picture.setPixmap(pm)
+        if not paths:
+            self.legend.setText(tr('lab.espace.carte_vide', 'Aucune boîte en espace ouvert n’a encore de chemin : ouvrez des planeurs, ou « En espace ouvert » sur une boîte.'))
+            return
+        lines = []
+        for j, (name, P, tick) in enumerate(paths):
+            col = self.COLOURS[j] if j < len(self.COLOURS) else '#9c9c9c'
+            d = float(np.linalg.norm(P[-1]))
+            lines.append(f'<span style="color:{col}">■</span> ' + tr('lab.espace.carte_ligne', '{name} : {d:.1f} cases depuis le départ, au pas {tick}').format(name=html.escape(name), d=d, tick=tick))
+        self.legend.setText('<br>'.join(lines) + '<br><span style="color:#666666">' + tr('lab.espace.carte_note', 'Anneaux tous les {ring:g} cases. Chaque boîte est son propre monde : les chemins sont posés côte à côte, ils ne se croisent pas vraiment.').format(ring=ring) + '</span>')
+
+
+class Gliders(QDialog):
+    """Which gliders to put in open boxes (1.23.0): those whose settings and seeds are public, or a Study 10 world."""
+    def __init__(self, bench):
+        super().__init__(bench)
+        self.bench = bench
+        self.setWindowTitle(tr('lab.espace.planeurs_titre', 'Planeurs en espace ouvert'))
+        lay = QVBoxLayout(self)
+        note = QLabel(tr('lab.espace.planeurs_note', 'Chaque planeur part comme dans l’étude 10 : la boule de l’étude, de sa propre graine, et le hasard de son monde. Réglages et graines publics : {archive}. Plusieurs boîtes à la fois ralentissent chacune.').format(archive=EO.ARCHIVE))
+        note.setWordWrap(True)
+        note.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        lay.addWidget(note)
+        self.list = QListWidget()
+        for code, name in EO.gliders():
+            it = QListWidgetItem(f'{name} ({code})')
+            it.setData(Qt.ItemDataRole.UserRole, code)
+            it.setFlags(it.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+            it.setCheckState(Qt.CheckState.Checked if code in ('Y015', 'Y234') else Qt.CheckState.Unchecked)
+            self.list.addItem(it)
+        lay.addWidget(self.list, 1)
+        form = QFormLayout()
+        self.other = QLineEdit()
+        self.other.setPlaceholderText('Y042')
+        form.addRow(tr('lab.espace.autre_monde', 'Autre monde de l’étude 10 (code)'), self.other)
+        self.side = QComboBox()
+        for n in EO.SIDES:
+            self.side.addItem(f'{n} × {n} × {n}', n)
+        self.side.setCurrentIndex(max(0, self.side.findData(bench.open_side.currentData())))
+        form.addRow(tr('lab.espace.cote', 'Côté des boîtes (le même pour toutes : même zoom)'), self.side)
+        lay.addLayout(form)
+        row = QHBoxLayout()
+        go, close = QPushButton(tr('lab.espace.ouvrir', 'Ouvrir')), QPushButton(tr('lab.espace.fermer', 'Fermer'))
+        go.clicked.connect(self.go)
+        close.clicked.connect(self.close)
+        row.addStretch(1)
+        row.addWidget(go)
+        row.addWidget(close)
+        lay.addLayout(row)
+        self.resize(460, 520)
+
+    def chosen(self):
+        codes = [self.list.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.list.count())
+                 if self.list.item(i).checkState() == Qt.CheckState.Checked]
+        other = self.other.text().strip().upper()
+        return codes + ([other] if other and other not in codes else [])
+
+    def go(self):
+        side = int(self.side.currentData())
+        self.bench.open_side.setCurrentIndex(max(0, self.bench.open_side.findData(side)))
+        made = [c for c in self.chosen() if self.bench.add_glider(c, side) is not None]
+        self.bench.say(tr('lab.espace.planeurs_ouverts', '{n} planeur(s) en espace ouvert ({side}³) : {codes}').format(n=len(made), side=side, codes=', '.join(made)))
+        if made:
+            self.close()
 
 
 class Printer(QDialog):

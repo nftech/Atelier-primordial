@@ -1,4 +1,4 @@
-"""python -m primordial [command]           Atelier primordial 1.22.0: the lab and the open kit in one
+"""python -m primordial [command]           Atelier primordial 1.24.0 beta: the lab and the open kit in one
 
 The lab (windows):
   atelier            the lab's window: worlds, views, bench, chambers, situations, searches
@@ -6,6 +6,7 @@ The lab (windows):
   bibliotheque       the library of species alone
   modeles            the models of other researchers (Lenia, Flow-Lenia, MaCE...), to run, compare and correct
   situations         situations drawn and run in series
+  espace             the gliders in open space: Petri dishes with no walls, all at the same zoom (1.23.0)
 The kit (windows):
   accueil            the launcher: every command one click away, settings, language (the default)
   regarder           watch the worlds of the paper, the mouse only, and the game
@@ -20,6 +21,9 @@ In the console, no window:
   images             the pictures of the paper's capture run
   csv FOLDER         every number of a finished study as CSV files
   verifier_partie F  replay a game and check its score and its fingerprint
+  tournoi verifier F   check a glider entry: open space, box 48, 3,000 steps (1.24.0 beta)
+  tournoi fiche CODE   write the entry of a public glider or a Study 10 world, ready to send
+  tournoi chercher [N] [GRAINE]  draw N new worlds as Study 10 did, from your own master seed, and keep the travellers
   web DOSSIER        a film capture as a web page to host yourself (any static host)
   servir DOSSIER     serve that page on this computer
 Add --cpu to a window command to draw without the graphics card.
@@ -59,6 +63,14 @@ def _window(what):
     if what == 'modeles':
         from .app.modeles import Models
         w = Models()
+    elif what == 'espace':                              # the gliders in open space, on the Petri bench (1.23.0)
+        from .app.paillasse import Paillasse
+        from .app.vivant import default_folder
+        root = default_folder()
+        w = Paillasse(root.parent / 'boites', root.parent / 'banque', live=None, worlds=root)
+        w.show()
+        w.show_gliders()
+        return app.exec()
     elif what == 'bibliotheque':
         from .app.bibliotheque import Bibliotheque
         from .app.vivant import default_folder
@@ -95,7 +107,7 @@ def main():
     args = [a for a in sys.argv[1:] if a != '--cpu']
     what = args[0] if args else 'accueil'
     rest = args[1:]
-    if what in ('atelier', 'vivant', 'bibliotheque', 'situations', 'modeles'):
+    if what in ('atelier', 'vivant', 'bibliotheque', 'situations', 'modeles', 'espace'):
         return _window(what)
     if what in ('etude6', 'etude8', 'replication', 'banc'):
         from .app.vivant import default_folder
@@ -128,6 +140,9 @@ def main():
     elif what == 'csv':
         from .exporter import main as m
         m(rest)
+    elif what == 'tournoi':
+        from .tournoi import main as m
+        return m(rest)
     elif what == 'verifier_partie':
         from .jeu import check
         return 0 if check(rest[0]) else 1

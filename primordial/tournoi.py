@@ -1,0 +1,505 @@
+"""Glider tournaments (1.24.0 beta, PROPOSAL): share a glider as small data, check it the same way for everyone, and
+keep who found what, and when.
+
+An ENTRY (format 'planeur/1', a few kilobytes of JSON) holds what makes the glider again, and nothing else:
+  monde     the world's settings as the engine writes them (univers3d.to_json): R, r, m, s, a, b, w, c0, c1, theta,
+            P, Q, seed. Only worlds of the kind Study 10 draws are accepted: 9 kernels, one rule, every number in the
+            engine's drawing ranges (univers3d.RANGES, univers.THETA). The growth rate is set to 0.
+  depart    the start: Study 10's ball (900 cells, 700 of matter) from its own seed (graine), with 1 or 3 channels
+            (canaux), and perhaps one channel emptied at the start (canal_vide), its matter shared by the others.
+  var       a variety name the finder may give (optional, at most 40 characters: letters, spaces, hyphens).
+  note      one line from the finder (optional, at most 200 characters).
+  trouve_avec  how it was found (optional): the master seed and the world's number of a search, or any short words.
+The NAME comes from the rule, by the kit's fixed recipe (especes.py): the same rule always gets the same name, and
+nobody chooses it. The finder adds the variety: « Rilaus indigina var. ... ».
+The CHECK (`measure`) replays the entry in open space (espace_ouvert.py): a box of 48 that follows the body, 3,000
+steps. The body is the largest piece; it is looked at every 5 steps, and a jump of more than 4 cells between two
+looks is a hop to another piece, left out of the path. It gives:
+  distance        cells between where the body starts and where it ends, hops left out
+  rectitude       that distance over the length of the path
+  cases, matiere  the body's size (cells) and matter at the end
+  voyage          True when distance >= 15 and rectitude >= 0.5: Study 10's travel rule
+Only a glider that travels by that rule is ranked. Two rankings: the farthest (distance) and the biggest (cells at
+the end), over all time and over one week (ISO weeks, by the date the entry was sent).
+The FINGERPRINT (SHA-256 of the world and the start) tells the same glider from another: the first to send it keeps it.
+THE DAILY RUN (`day`, python -m primordial tournoi jour) is the only check that counts, so that everyone is measured
+the same way: once a day, on the lab's computer, with the same kit, it reads the entries sent since the last run (the
+open GitHub issues that hold an entry, read from GitHub's public pages with no account, or a folder of entries),
+checks each one, writes every check in planeurs/verifications.jsonl, adds the gliders that travel to
+planeurs/registre.json, and writes the day's summary (leaders, new entries) and one answer per issue in planeurs/jour/.
+The REGISTRY is written by that run, never by hand: one row per glider, with the finder's GitHub name, the date the
+entry was sent, the check (with the kit, the engine's fingerprint and the libraries that ran it) and the names.
+A SEARCH (`search`) draws new worlds as Study 10 drew its own, from a master seed of your own, runs each in the cube
+of 32 for 3,000 steps, and writes an entry for every world whose body travels, ready to check and send.
+PROPOSALS: every number above. Nothing here is declared alive.
+"""
+import datetime
+import hashlib
+import json
+import math
+import re
+import time
+from pathlib import Path
+
+import numpy as np
+
+from . import corps, especes, univers3d as U
+from .univers import THETA
+
+FORMAT = 'planeur/1'
+STEPS, SIDE, LOOK, HOP = 3000, 48, 5, 4.
+TRAVEL, STRAIGHT = 15., .5
+BALL = dict(n_rand=32, ball_cells=900, ball_matter=700.)
+KEYS = ('R', 'r', 'm', 's', 'a', 'b', 'w', 'c0', 'c1', 'theta', 'P', 'Q', 'seed')
+SHAPES = dict(R=(), r=(9,), m=(9,), s=(9,), a=(9, 3), b=(9, 3), w=(9, 3), c0=(9,), c1=(9,), theta=(), P=(1, 9), Q=(1, 9), seed=())
+MAX_BYTES = 16000
+VAR = re.compile(r"^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{0,39}$")
+
+
+class EntryError(ValueError):
+    """An entry that cannot be checked: the message says why, in plain words."""
+
+
+# ---------- entries
+def check(entry):
+    """The entry, cleaned (only the known fields kept), or EntryError. Reads data only: nothing in an entry is run."""
+    if isinstance(entry, (str, bytes)):
+        if len(entry) > MAX_BYTES:
+            raise EntryError(f'the entry is larger than {MAX_BYTES} bytes')
+        try:
+            entry = json.loads(entry)
+        except ValueError as e:
+            raise EntryError(f'not JSON: {e}') from None
+    if not isinstance(entry, dict) or entry.get('format') != FORMAT:
+        raise EntryError(f"not a glider entry: the field format must be '{FORMAT}'")
+    w, d = entry.get('monde'), entry.get('depart')
+    if not isinstance(w, dict) or not isinstance(d, dict):
+        raise EntryError('the fields monde and depart are needed')
+    extra = set(w) - set(KEYS) - {'rate'}
+    if extra:
+        raise EntryError('unknown settings: ' + ', '.join(sorted(extra)))
+    world = {}
+    for k in KEYS:
+        if k not in w:
+            raise EntryError(f'the setting {k} is missing')
+        v = np.asarray(w[k])
+        if v.shape != SHAPES[k] or v.dtype.kind not in 'if' or not np.all(np.isfinite(v)):
+            raise EntryError(f'the setting {k} must be {"a number" if not SHAPES[k] else "numbers, shape " + str(SHAPES[k])}')
+        world[k] = w[k]
+    ch = d.get('canaux')
+    if ch not in (1, 3):
+        raise EntryError('depart.canaux must be 1 or 3')
+    for k, (lo, hi) in U.RANGES.items():
+        v = np.asarray(world[k], float)
+        if v.min() < lo or v.max() > hi:
+            raise EntryError(f'the setting {k} is outside the range Study 10 draws from ({lo} to {hi})')
+    if not THETA[0] <= float(world['theta']) <= THETA[1]:
+        raise EntryError(f'theta is outside the range Study 10 draws from ({THETA[0]} to {THETA[1]})')
+    for k in ('P', 'Q'):
+        v = np.asarray(world[k], float)
+        if v.min() < 0 or v.max() > 1:
+            raise EntryError(f'{k} must be between 0 and 1')
+    for k in ('c0', 'c1'):
+        v = np.asarray(world[k])
+        if np.any(v != np.round(v)) or v.min() < 0 or v.max() >= ch:
+            raise EntryError(f'{k} must be whole numbers from 0 to {ch - 1}')
+        world[k] = [int(x) for x in v]
+    for k in ('seed',):
+        if int(world[k]) != world[k] or not 0 <= int(world[k]) < 2 ** 31:
+            raise EntryError('seed must be a whole number from 0 to 2^31 - 1')
+        world[k] = int(world[k])
+    g = d.get('graine')
+    if not isinstance(g, int) or isinstance(g, bool) or not 0 <= g < 2 ** 31:
+        raise EntryError('depart.graine must be a whole number from 0 to 2^31 - 1')
+    empty = d.get('canal_vide', -1)
+    if empty not in (-1, 0, 1, 2) or (empty >= 0 and ch != 3):
+        raise EntryError('depart.canal_vide must be -1 (none), or 0, 1 or 2 with 3 channels')
+    out = dict(format=FORMAT, monde=world, depart=dict(recette='etude10', graine=g, canaux=ch, canal_vide=empty))
+    var = entry.get('var')
+    if var not in (None, ''):
+        if not isinstance(var, str) or not VAR.match(var.strip()):
+            raise EntryError('var: at most 40 characters, letters, spaces, hyphens and apostrophes, starting with a letter')
+        out['var'] = var.strip()
+    for k, most in (('note', 200), ('trouve_avec', 200)):
+        v = entry.get(k)
+        if v not in (None, ''):
+            if isinstance(v, dict):
+                v = json.dumps(v, ensure_ascii=False, sort_keys=True)
+            if not isinstance(v, str) or len(v) > most:
+                raise EntryError(f'{k}: at most {most} characters')
+            out[k] = v
+    return out
+
+
+def fingerprint(entry):
+    """SHA-256 of the world and the start: the same glider gives the same fingerprint (names and notes aside)."""
+    e = check(entry)
+    core = dict(monde=e['monde'], depart=e['depart'])
+    return hashlib.sha256(json.dumps(core, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def auto_name(entry):
+    """The name the kit's fixed recipe gives the world's rule (especes.py)."""
+    P = np.asarray(check(entry)['monde']['P'], float).reshape(1, -1)
+    return especes.names(P, np.array([-1]), [0])[0][2]
+
+
+def full_name(entry):
+    e = check(entry)
+    return auto_name(e) + (f" var. {e['var']}" if e.get('var') else '')
+
+
+def entry_from(settings, seed, channels, emptied=-1, var=None, note=None, found_with=None):
+    """An entry from a world's settings (as univers3d.to_json writes them) and its ball."""
+    s = U.to_json(settings)
+    e = dict(format=FORMAT, monde={k: s[k] for k in KEYS}, depart=dict(recette='etude10', graine=int(seed), canaux=int(channels),
+                                                                       canal_vide=int(emptied)))
+    for k, v in (('var', var), ('note', note), ('trouve_avec', found_with)):
+        if v:
+            e[k] = v
+    return check(e)
+
+
+def entry_of(code, var=None, note=None):
+    """The entry of a public glider (data/planeurs_publics.json) or of a Study 10 world (data/etude10_cle.json)."""
+    from .espace_ouvert import _entry
+    settings, seed, channels, emptied, _, _ = _entry(code)
+    return entry_from(settings, seed, channels, emptied[0] if emptied else -1, var, note, f'Study 10, world {code}')
+
+
+# ---------- the check
+def start(entry, side=SIDE):
+    """The universe of an entry, its ball in the middle of an open box of `side`, and its open space."""
+    from .espace_ouvert import Espace, world_start
+    from .bases import universe
+    e = check(entry)
+    d = e['depart']
+    dish, (arrays, meta) = world_start(e['monde'], d['graine'], d['canaux'], (d['canal_vide'],) if d['canal_vide'] >= 0 else (),
+                                       auto_name(e), BALL, side)
+    s = U.from_json(dict(e['monde'], rate=0.))
+    s['murs'] = [0, 0, 0]
+    u = universe(s, n=int(side))
+    u.A[:] = arrays['A']
+    u.G[:] = 0
+    return u, Espace(u)
+
+
+def measure(entry, steps=STEPS, side=SIDE, progress=None):
+    """Replay an entry in open space and measure its body (see the module's text). progress(step, steps) is called
+    every 100 steps."""
+    e = check(entry)
+    t0 = time.time()
+    u, sp = start(e, side)
+    m0 = float(u.A.sum())
+    pos, prev, hops, path = np.zeros(3), sp.position(), 0, [[0, 0., 0., 0.]]
+    for t in range(1, steps + 1):
+        u.step()
+        sp.clear_edge()
+        if t % LOOK == 0 or t == steps:
+            sp.look()
+            p = sp.position()
+            if p is not None and prev is not None:
+                d = p - prev
+                if np.linalg.norm(d) > HOP:
+                    hops += 1
+                else:
+                    pos = pos + d
+            prev = p
+            if sp.leaving():
+                sp.follow()
+                prev = sp.position()
+            if t % 50 == 0 or t == steps:
+                path.append([t, *[round(float(v), 3) for v in pos]])
+        if progress and t % 100 == 0:
+            progress(t, steps)
+    P = np.array(path)[:, 1:]
+    seg = float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum())
+    dist = float(np.linalg.norm(P[-1]))
+    T = sp.density()
+    body = float((T * sp.mask).sum()) if sp.mask is not None else 0.
+    out = dict(distance=round(dist, 2), rectitude=round(dist / seg, 3) if seg > 0 else 0., chemin=round(seg, 2),
+               cases=int(sp.mask.sum()) if sp.mask is not None else 0, matiere=round(body, 2), matiere_depart=round(m0, 2),
+               sortie=round(float(sp.left.sum()), 2), sauts_suivi=hops, recentrages=int(sp.jumps), pas=steps, cote=int(side),
+               voyage=bool(dist >= TRAVEL and seg > 0 and dist / seg >= STRAIGHT), chemin_tous_50_pas=path,
+               moteur=_engine(), secondes=round(time.time() - t0))
+    return out
+
+
+def _engine():
+    from . import VERSION
+    eng = Path(U.__file__).read_bytes().replace(b'\r\n', b'\n')
+    return dict(kit=VERSION, univers3d_sha256=hashlib.sha256(eng).hexdigest(), fft=getattr(U._fft, '__name__', '?'),
+                numpy=np.__version__)
+
+
+# ---------- the registry and its rankings
+def row(entry, result, finder, sent, issue=None):
+    """One row of the registry: the entry, its names, its check, who sent it and when (ISO date, UTC)."""
+    e = check(entry)
+    day = datetime.date.fromisoformat(sent[:10])
+    year, week, _ = day.isocalendar()
+    return dict(empreinte=fingerprint(e), nom=full_name(e), nom_auto=auto_name(e), var=e.get('var'), par=finder,
+                envoye=sent, semaine=f'{year}-W{week:02d}', ticket=issue, entree=e,
+                verification={k: v for k, v in result.items() if k != 'chemin_tous_50_pas'}, chemin=result.get('chemin_tous_50_pas'))
+
+
+def rankings(rows, by='distance', week=None, top=50):
+    """The travelling rows, best first by 'distance' or 'cases', over all time or over one ISO week ('2026-W51')."""
+    ok = [r for r in rows if r['verification'].get('voyage') and (week is None or r['semaine'] == week)]
+    ok.sort(key=lambda r: (-float(r['verification'][by]), r['envoye']))
+    return ok[:top]
+
+
+def known_seeds(rows=()):
+    """World and ball seeds already tried: Study 10's (the opened key) and the registry's."""
+    from .espace_ouvert import KEY10
+    out = set()
+    if KEY10.exists():
+        key = json.loads(KEY10.read_text(encoding='utf-8'))
+        for r in key['cle'].values():
+            out.add(int(r['graine']))
+            if 'reglages' in r:
+                out.add(int(r['reglages']['seed']))
+    for r in rows:
+        out.add(int(r['entree']['depart']['graine']))
+        out.add(int(r['entree']['monde']['seed']))
+    return out
+
+
+# ---------- the daily run on the lab's computer
+REPO = 'nftech/Atelier-primordial'
+HOME = Path(__file__).resolve().parent.parent / 'planeurs'
+
+
+def block(text):
+    """The entry in an issue's text: exactly one fenced block ```atelier-planeur ... ```."""
+    m = re.findall(r'```atelier-planeur\s*\n(.*?)\n```', text, flags=re.S)
+    if len(m) != 1:
+        raise EntryError('the issue must hold exactly one ```atelier-planeur``` block')
+    return check(m[0])
+
+
+def fetch_issues(repo=REPO):
+    """The open issues that hold an entry (a ```atelier-planeur block), from GitHub's public API (no account needed).
+    The label 'planeur' is not needed: GitHub adds a form's label only if the repository has it."""
+    import urllib.request
+    out, page = [], 1
+    while True:
+        url = f'https://api.github.com/repos/{repo}/issues?state=open&per_page=100&page={page}'
+        req = urllib.request.Request(url, headers={'Accept': 'application/vnd.github+json', 'User-Agent': 'atelier-primordial'})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.loads(r.read())
+        out += [dict(ticket=i['number'], par=i['user']['login'], envoye=i['created_at'], texte=i.get('body') or '')
+                for i in data if 'pull_request' not in i and '```atelier-planeur' in (i.get('body') or '')]
+        if len(data) < 100:
+            return out
+        page += 1
+
+
+def from_folder(folder):
+    """Entries kept as files (*.json) in a folder, as if each had been sent now by 'local'."""
+    now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    return [dict(ticket=None, par='local', envoye=now, texte=f'```atelier-planeur\n{p.read_text(encoding="utf-8")}\n```', fichier=p.name)
+            for p in sorted(Path(folder).glob('*.json'))]
+
+
+def _read(home):
+    reg = json.loads((home / 'registre.json').read_text(encoding='utf-8')) if (home / 'registre.json').exists() \
+        else dict(format='registre-planeurs/1', lignes=[])
+    log = [json.loads(x) for x in (home / 'verifications.jsonl').read_text(encoding='utf-8').splitlines() if x.strip()] \
+        if (home / 'verifications.jsonl').exists() else []
+    return reg, log
+
+
+def day(items, home=HOME, today=None, say=print):
+    """Check the entries `items` ([dict(ticket, par, envoye, texte)]) as the daily run does. An entry already checked
+    is not run again. Writes the registry, the checks and the day's summary in `home`. Returns [(item, answer)]."""
+    home = Path(home)
+    (home / 'jour').mkdir(parents=True, exist_ok=True)
+    today = today or datetime.date.today().isoformat()
+    reg, log = _read(home)
+    done = {x['empreinte']: x for x in log}
+    answers, new = [], []
+    for it in items:
+        where = f"#{it['ticket']}" if it.get('ticket') else it.get('fichier', '?')
+        try:
+            e = block(it['texte'])
+        except EntryError as x:
+            answers.append((it, f'Not checked: {x}'))
+            say(f'{where}: not checked ({x})')
+            continue
+        fp = fingerprint(e)
+        if fp in done:
+            d = done[fp]
+            answers.append((it, f"Already checked on {d['jour']} ({d['nom']}, sent by {d['par']} on {d['envoye'][:10]}): "
+                                + ('registered.' if d['verification']['voyage'] else 'it does not travel by the rule.')))
+            say(f'{where}: already checked')
+            continue
+        say(f'{where}: {full_name(e)}, open space, box {SIDE}, {STEPS} steps...')
+        r = measure(e)
+        line = dict(empreinte=fp, jour=today, ticket=it.get('ticket'), par=it['par'], envoye=it['envoye'], nom=full_name(e),
+                    verification={k: v for k, v in r.items() if k != 'chemin_tous_50_pas'})
+        with open(home / 'verifications.jsonl', 'a', encoding='utf-8') as f:
+            f.write(json.dumps(line, ensure_ascii=False) + '\n')
+        done[fp] = line
+        if r['voyage']:
+            reg['lignes'].append(row(e, r, it['par'], it['envoye'], it.get('ticket')))
+            new.append(fp)
+        answers.append((it, _answer(e, r)))
+        say(f"   {r['distance']} cells, straightness {r['rectitude']}, {r['cases']} cells at the end: "
+            + ('travels' if r['voyage'] else 'does not travel'))
+    if new:
+        (home / 'registre.json').write_text(json.dumps(reg, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    _summary(home, today, reg['lignes'], new, answers)
+    return answers
+
+
+def _answer(e, v):
+    return '\n'.join([
+        f"**{full_name(e)}** · fingerprint `{fingerprint(e)[:16]}`", '',
+        '| | |', '|---|---|',
+        f"| from the start | {v['distance']} cells |", f"| straightness | {v['rectitude']} |",
+        f"| body at the end | {v['cases']} cells, {v['matiere']} of {v['matiere_depart']} matter |",
+        f"| matter that left the box | {v['sortie']} |", f"| tracker hops left out | {v['sauts_suivi']} |",
+        f"| travels (at least {TRAVEL:g} cells, straightness at least {STRAIGHT:g}) | {'yes: registered' if v['voyage'] else 'no: not ranked'} |",
+        f"| checked by | the daily run on the lab's computer: open space, box {v['cote']}, {v['pas']} steps, kit {v['moteur']['kit']}, "
+        f"engine `{v['moteur']['univers3d_sha256'][:12]}`, {v['moteur']['fft']}, numpy {v['moteur']['numpy']} |"])
+
+
+def _summary(home, today, rows, new, answers):
+    """planeurs/jour/DATE.md: what was checked, the leaders now, the new entries; DATE_reponses.md: one answer per issue."""
+    week = '%d-W%02d' % datetime.date.fromisoformat(today).isocalendar()[:2]
+    out = [f'# Glider tournament, daily run of {today}', '', f'{len(answers)} entries read, {len(new)} registered.', '']
+    for by, label in (('distance', 'The farthest (cells from the start)'), ('cases', 'The biggest (cells at the end)')):
+        for title, wk in (('all time', None), (f'week {week}', week)):
+            top = rankings(rows, by, wk, top=5)
+            out.append(f'## {label}, {title}')
+            out += [f"{i + 1}. {r['nom']} ({r['par']}, {r['envoye'][:10]}): {r['verification'][by]}"
+                    + ('  **new today**' if r['empreinte'] in new else '') for i, r in enumerate(top)] or ['none yet']
+            out.append('')
+    (home / 'jour' / f'{today}.md').write_text('\n'.join(out), encoding='utf-8')
+    rep = [(f"## #{it['ticket']}" if it.get('ticket') else f"## {it.get('fichier', '?')}") + f'\n\n{a}\n' for it, a in answers]
+    (home / 'jour' / f'{today}_reponses.md').write_text('\n'.join(rep) or 'Nothing to answer.\n', encoding='utf-8')
+
+
+# ---------- a search of your own
+def draw_worlds(master, count, avoid=()):
+    """`count` worlds drawn as Study 10 drew its own (9 kernels, 3 channels, one rule), from a master seed, with their
+    ball seeds; no seed already tried."""
+    rng = np.random.default_rng(int(master))
+    used = set(avoid)
+
+    def seed():
+        g = int(rng.integers(1, 2 ** 31))
+        while g in used:
+            g = int(rng.integers(1, 2 ** 31))
+        used.add(g)
+        return g
+    out = []
+    for i in range(count):
+        s = U.to_json(U.draw(rng, k=9, channels=3, genomes=1))
+        s['seed'] = seed()
+        out.append(dict(numero=i, reglages=s, graine=seed()))
+    return out
+
+
+def follow_in_cube(settings, seed, channels=3, steps=STEPS, progress=None):
+    """A world started as in Study 10 in its wrapped cube of 32, its body followed as the largest piece (hops left
+    out): (distance, rectitude, cells at the end, hops)."""
+    from .bases import universe
+    from .espace_ouvert import _ball
+    s = U.from_json(dict(settings, rate=0.))
+    s['murs'] = [0, 0, 0]
+    n = BALL['n_rand']
+    u = universe(s, n=n)
+    u.A[:] = _ball(BALL['ball_cells'], BALL['ball_matter'], channels, n, seed)
+    u.G[:] = 0
+    ang = 2 * np.pi * np.arange(n) / n
+    pos, prev, hops, seg, cells = np.zeros(3), None, 0, 0., 0
+    for t in range(steps + 1):
+        if t % LOOK == 0:
+            T = u.A.sum(0)
+            lab = corps.label(T > max(.05 * float(T.max()), 1e-12))
+            w = np.bincount(lab.ravel(), weights=T.ravel())
+            w[0] = 0
+            big = lab == int(w.argmax())
+            mT = np.where(big, T, 0.)
+            c = np.array([np.angle((mT.sum(axis=tuple(j for j in range(3) if j != ax)) * np.exp(1j * ang)).sum()) * n / (2 * np.pi)
+                          for ax in range(3)])
+            if prev is not None:
+                d = (c - prev + n / 2) % n - n / 2
+                if np.linalg.norm(d) > HOP:
+                    hops += 1
+                else:
+                    pos, seg = pos + d, seg + float(np.linalg.norm(d))
+            prev, cells = c, int(big.sum())
+        if progress and t % 100 == 0:
+            progress(t, steps)
+        if t < steps:
+            u.step()
+    dist = float(np.linalg.norm(pos))
+    return dist, (dist / seg if seg > 0 else 0.), cells, hops
+
+
+def search(master=None, count=10, folder=None, rows=(), say=print):
+    """Draw `count` new worlds from a master seed (your own, or one drawn now), run each in the cube of 32, and write
+    in `folder`: recherche.jsonl (one line per world) and, for each world whose body travels by the rule, an entry
+    ready to check (python -m primordial tournoi verifier FILE) and send. Returns the travellers' entries."""
+    if master is None:
+        master = int(np.random.SeedSequence().entropy % (2 ** 31))
+    folder = Path(folder or '.') / f'recherche_{master}'
+    folder.mkdir(parents=True, exist_ok=True)
+    found = []
+    for w in draw_worlds(master, count, known_seeds(rows)):
+        t0 = time.time()
+        d, st, cells, hops = follow_in_cube(w['reglages'], w['graine'])
+        travels = d >= TRAVEL and st >= STRAIGHT
+        line = dict(graine_maitresse=master, numero=w['numero'], graine=w['graine'], distance=round(d, 2), rectitude=round(st, 3),
+                    cases=cells, sauts_suivi=hops, voyage=travels, secondes=round(time.time() - t0), reglages=w['reglages'])
+        with open(folder / 'recherche.jsonl', 'a', encoding='utf-8') as f:
+            f.write(json.dumps(line) + '\n')
+        name = especes.names(np.asarray(w['reglages']['P'], float).reshape(1, -1), np.array([-1]), [0])[0][2]
+        say(f"{w['numero'] + 1}/{count}  {name}: {d:.1f} cases, rectitude {st:.2f}" + ('  -> voyage' if travels else ''))
+        if travels:
+            e = entry_from(w['reglages'], w['graine'], 3, found_with=f"search, master seed {master}, world {w['numero']}")
+            p = folder / f"planeur_{master}_{w['numero']:03d}.json"
+            if not p.exists():
+                p.write_text(json.dumps(e, indent=1), encoding='utf-8')
+            found.append(e)
+    return found
+
+
+# ---------- the command line: python -m primordial tournoi ...
+def main(args):
+    """tournoi verifier FICHIER | tournoi fiche CODE [VAR] | tournoi chercher [N] [GRAINE_MAITRESSE]
+    tournoi jour [DOSSIER]   the daily run: the open GitHub issues (or the entries in DOSSIER), checked here"""
+    what = args[0] if args else ''
+    if what == 'verifier' and len(args) > 1:
+        e = check(Path(args[1]).read_text(encoding='utf-8'))
+        print(f'{full_name(e)}  ({fingerprint(e)[:12]})  open space, box {SIDE}, {STEPS} steps...', flush=True)
+        r = measure(e, progress=lambda t, n: print(f'  {t}/{n}', end='\r', flush=True))
+        print(json.dumps({k: v for k, v in r.items() if k != 'chemin_tous_50_pas'}, indent=1))
+        return 0
+    if what == 'fiche' and len(args) > 1:
+        e = entry_of(args[1], var=' '.join(args[2:]) or None)
+        p = Path(f'planeur_{args[1]}.json')
+        if p.exists():
+            raise SystemExit(f'{p} exists already: nothing is written over')
+        p.write_text(json.dumps(e, indent=1), encoding='utf-8')
+        print(f'{full_name(e)}: {p}')
+        return 0
+    if what == 'jour':
+        items = from_folder(args[1]) if len(args) > 1 else fetch_issues()
+        print(f'{len(items)} entries to read.', flush=True)
+        day(items)
+        print(f'Done. Registry, checks and the answers to post: {HOME}')
+        return 0
+    if what == 'chercher':
+        from .app.vivant import default_folder
+        n = int(args[1]) if len(args) > 1 else 10
+        master = int(args[2]) if len(args) > 2 else None
+        found = search(master, n, default_folder().parent / 'tournoi')
+        print(f'{len(found)} world(s) out of {n} with a body that travels.')
+        return 0
+    print(main.__doc__)
+    return 1

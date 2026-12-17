@@ -1,0 +1,453 @@
+{
+ "format": "pistes/1",
+ "mise_a_jour": "2026-12-17",
+ "etapes": {
+  "1": [
+   "piste",
+   "lead"
+  ],
+  "2": [
+   "espace ouvert",
+   "open space"
+  ],
+  "3": [
+   "raffinement",
+   "refinement"
+  ],
+  "4": [
+   "catalogue",
+   "catalogue"
+  ]
+ },
+ "pistes": [
+  {
+   "id": "P001",
+   "titre": "Un corps qui tourne en rond",
+   "title": "A body that circles",
+   "monde": "Y064",
+   "graine_boule": 35798034,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "étude 10, tri des comportements (17 déc. 2026)",
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "cube de 32, 3 000 pas (étude 10)",
+     "chiffres": {
+      "chemin": 134.2,
+      "net": 1.6,
+      "virage_par_100_pas": 155.3
+     }
+    },
+    {
+     "etape": 2,
+     "quoi": "espace ouvert, boîte de 48, 3 000 pas",
+     "chiffres": {
+      "net": 8.36,
+      "chemin": 138.2,
+      "periode_pas": 228,
+      "ecarts_plan": [
+       7.7,
+       6.7,
+       1.0
+      ]
+     }
+    }
+   ],
+   "prochaine": "raffinement : dt / 2 et grille 1,5 fois plus fine",
+   "nom_auto": "Quoraodon chlorans",
+   "nom": "Quoraodon chlorans",
+   "statut": "en cours",
+   "source_en": "Study 10, behaviour sort (17 Dec 2026)",
+   "next": "refinement: dt / 2 and a grid 1.5 times finer",
+   "etape": 2,
+   "medias": [
+    "P001/video.mp4"
+   ]
+  },
+  {
+   "id": "P002",
+   "titre": "Un corps qui avance en bourgeonnant",
+   "title": "A body that travels while budding",
+   "monde": "Y018",
+   "graine_boule": 1212970409,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "étude 10, tri des comportements (17 déc. 2026)",
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "cube de 32, 3 000 pas (étude 10) ; le suivi sautait entre ses morceaux",
+     "chiffres": {
+      "chemin_sans_sauts": 106.1,
+      "net": 102.7,
+      "morceaux_max": 5,
+      "bourgeons": 24
+     }
+    },
+    {
+     "etape": 2,
+     "quoi": "espace ouvert, boîte de 48, 3 000 pas",
+     "chiffres": {
+      "net": 228.7,
+      "rectitude": 0.993,
+      "matiere_du_corps_a_la_fin": 260.9,
+      "matiere_sortie": 431.2
+     }
+    }
+   ],
+   "prochaine": "raffinement",
+   "nom_auto": "Rilaus indigina",
+   "nom": "Rilaus indigina",
+   "statut": "en cours",
+   "source_en": "Study 10, behaviour sort (17 Dec 2026)",
+   "next": "refinement",
+   "etape": 2,
+   "medias": [
+    "P002/video.mp4"
+   ]
+  },
+  {
+   "id": "P003",
+   "titre": "Un corps qui tourne net et perd de la matière",
+   "title": "A body that turns sharply and sheds matter",
+   "monde": "Y080",
+   "graine_boule": 1403851940,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "étude 10, tri des comportements (17 déc. 2026)",
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "cube de 32, 3 000 pas (étude 10)",
+     "chiffres": {
+      "chemin_sans_sauts": 133.4,
+      "net": 48.2,
+      "taille_debut": 404.0,
+      "taille_fin": 106.0
+     }
+    },
+    {
+     "etape": 2,
+     "quoi": "espace ouvert, boîte de 48, 3 000 pas",
+     "chiffres": {
+      "net": 28.46,
+      "rectitude": 0.542,
+      "matiere_du_corps_a_la_fin": 81.7,
+      "matiere_sortie": 613.3
+     }
+    }
+   ],
+   "prochaine": "raffinement",
+   "nom_auto": "Ithella thalassescens",
+   "nom": "Ithella thalassescens",
+   "statut": "en cours",
+   "source_en": "Study 10, behaviour sort (17 Dec 2026)",
+   "next": "refinement",
+   "etape": 2,
+   "medias": []
+  },
+  {
+   "id": "P004",
+   "titre": "Un planeur à deux canaux",
+   "title": "A two-channel glider",
+   "monde": "Y027",
+   "graine_boule": 1066878256,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "canal_vide_au_depart": 0,
+   "source": "lot à deux canaux (17 déc. 2026) : rouge vidé au départ, sa matière partagée entre vert et bleu",
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "cube de 32, 3 000 pas",
+     "chiffres": {
+      "net": 24.3,
+      "rectitude": 0.997
+     }
+    },
+    {
+     "etape": 2,
+     "quoi": "espace ouvert, boîte de 48, 3 000 pas",
+     "chiffres": {
+      "net": 23.37,
+      "rectitude": 0.904
+     }
+    }
+   ],
+   "prochaine": "raffinement",
+   "nom_auto": "Pyroix thalassoides",
+   "nom": "Pyroix thalassoides",
+   "statut": "en cours",
+   "source_en": "two-channel batch (17 Dec 2026): red emptied at the start, its matter shared by green and blue",
+   "next": "refinement",
+   "etape": 2,
+   "medias": [
+    "P004/video.mp4"
+   ]
+  },
+  {
+   "id": "P005",
+   "titre": "Presque un planeur à deux canaux",
+   "title": "Almost a two-channel glider",
+   "monde": "Y062",
+   "graine_boule": 76511850,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "canal_vide_au_depart": 0,
+   "source": "lot à deux canaux (17 déc. 2026) : rouge vidé au départ",
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "cube de 32, 3 000 pas",
+     "chiffres": {
+      "net": 34.02,
+      "rectitude": 0.481
+     },
+     "note": "rectitude juste sous 0,5 : hors de la règle de voyage",
+     "note_en": "straightness just under 0.5: outside the travel rule"
+    }
+   ],
+   "prochaine": "espace ouvert",
+   "nom_auto": "Verioma thalassescens",
+   "nom": "Verioma thalassescens",
+   "statut": "en cours",
+   "source_en": "two-channel batch (17 Dec 2026): red emptied at the start",
+   "next": "open space",
+   "etape": 1,
+   "medias": []
+  },
+  {
+   "id": "P006",
+   "titre": "Un voyageur dans un monde neuf : tout droit sur une diagonale du cube",
+   "title": "A traveller in a new world: straight along a diagonal of the cube",
+   "monde": "N002",
+   "graine_boule": 1062766067,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "recherche sur de nouveaux mondes (graine maîtresse 20261218, tirés comme ceux de l’étude 10)",
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "cube de 32, 3 000 pas",
+     "chiffres": {
+      "net": 689.75,
+      "rectitude": 1.0,
+      "cases": 875,
+      "cases_par_pas": 0.246
+     },
+     "note": "il suit exactement une direction de la grille : à vérifier en priorité au raffinement",
+     "note_en": "it follows a direction of the grid exactly: to check first under refinement"
+    }
+   ],
+   "prochaine": "espace ouvert",
+   "nom_auto": "Taroina flavella",
+   "nom": "Taroina flavella",
+   "statut": "en cours",
+   "source_en": "search on new worlds (master seed 20261218, drawn as Study 10 drew its own)",
+   "next": "open space",
+   "etape": 1,
+   "medias": []
+  },
+  {
+   "id": "P007",
+   "titre": "Un voyageur dans un monde neuf",
+   "title": "A traveller in a new world",
+   "monde": "N012",
+   "graine_boule": 761786085,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "recherche sur de nouveaux mondes (graine maîtresse 20261218, tirés comme ceux de l’étude 10)",
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "cube de 32, 3 000 pas",
+     "chiffres": {
+      "net": 70.58,
+      "rectitude": 0.962,
+      "cases": 872,
+      "cases_par_pas": 0.025
+     }
+    }
+   ],
+   "prochaine": "espace ouvert",
+   "nom_auto": "Quoriara indigensis",
+   "nom": "Quoriara indigensis",
+   "statut": "en cours",
+   "source_en": "search on new worlds (master seed 20261218, drawn as Study 10 drew its own)",
+   "next": "open space",
+   "etape": 1,
+   "medias": []
+  },
+  {
+   "id": "P008",
+   "titre": "Rencontre de deux copies de Y015 (180°)",
+   "title": "Two copies of Y015 meet (180°)",
+   "monde": "Y015",
+   "graine_boule": 15351145,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "rencontres dans un même monde (17-18 déc. 2026) : la seconde copie tournée par une symétrie du cube",
+   "rencontre": {
+    "angle": 180.0,
+    "decalage": 0.0,
+    "symetrie": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ],
+    "placees": [
+     [
+      41.929198010854904,
+      42.46752631980472,
+      22.8297734461263
+     ],
+     [
+      22.070801989145096,
+      21.53247368019528,
+      41.170226553873704
+     ]
+    ]
+   },
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "boîte de 64 sans murs, 900 pas",
+     "chiffres": {
+      "corps_au_debut": 2,
+      "corps_a_la_fin": 2,
+      "sortie_de_la_boite": 7.716,
+      "corps_fin": [
+       {
+        "matiere": 457.45,
+        "cases": 613
+       },
+       {
+        "matiere": 450.56,
+        "cases": 601
+       }
+      ],
+      "pas_en_un_seul_corps": 380,
+      "angle_de_sortie": [
+       75.1,
+       74.8
+      ],
+      "vitesse_de_sortie": [
+       0.0682,
+       0.0679
+      ]
+     },
+     "note": "les deux corps n’en font qu’un pendant 380 pas, puis se séparent en 2 corps qui repartent à 75° de leur ligne d’arrivée",
+     "note_en": "the two bodies are one for 380 steps, then split into 2 bodies that leave at 75° from the line they came on"
+    }
+   ],
+   "prochaine": "la refaire en espace ouvert, avec d’autres décalages",
+   "nom_auto": "Thalia indigans",
+   "nom": "Thalia indigans",
+   "statut": "en cours",
+   "source_en": "meetings in one world (17-18 Dec 2026): the second copy turned by a symmetry of the cube",
+   "next": "run it again in open space, with other offsets",
+   "etape": 1,
+   "medias": [
+    "P008/video.mp4"
+   ]
+  },
+  {
+   "id": "P009",
+   "titre": "Rencontre de deux copies de Y015 (180°, décalées de 6 cases)",
+   "title": "Two copies of Y015 meet (180°, 6 cells apart)",
+   "monde": "Y015",
+   "graine_boule": 15351145,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "rencontres dans un même monde (17-18 déc. 2026) : la seconde copie tournée par une symétrie du cube",
+   "rencontre": {
+    "angle": 180.0,
+    "decalage": 6.0,
+    "symetrie": [
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0
+     ],
+     [
+      0,
+      0,
+      -1
+     ]
+    ],
+    "placees": [
+     [
+      41.929198010854904,
+      42.46752631980472,
+      22.8297734461263
+     ],
+     [
+      17.717701679524243,
+      25.661700931676947,
+      41.170226553873704
+     ]
+    ]
+   },
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "boîte de 64 sans murs, 900 pas",
+     "chiffres": {
+      "corps_au_debut": 2,
+      "corps_a_la_fin": 2,
+      "sortie_de_la_boite": 220.05,
+      "corps_fin": [
+       {
+        "matiere": 379.65,
+        "cases": 509
+       },
+       {
+        "matiere": 316.89,
+        "cases": 469
+       }
+      ],
+      "pas_en_un_seul_corps": 300,
+      "angle_de_sortie": [
+       64.3,
+       38.4
+      ],
+      "vitesse_de_sortie": [
+       0.0606,
+       0.0287
+      ]
+     },
+     "note": "les deux corps n’en font qu’un pendant 300 pas, puis se séparent en 2 corps qui repartent à 64° de leur ligne d’arrivée",
+     "note_en": "the two bodies are one for 300 steps, then split into 2 bodies that leave at 64° from the line they came on"
+    }
+   ],
+   "prochaine": "la refaire en espace ouvert, avec d’autres décalages",
+   "nom_auto": "Thalia indigans",
+   "nom": "Thalia indigans",
+   "statut": "en cours",
+   "source_en": "meetings in one world (17-18 Dec 2026): the second copy turned by a symmetry of the cube",
+   "next": "run it again in open space, with other offsets",
+   "etape": 1,
+   "medias": [
+    "P009/video.mp4"
+   ]
+  }
+ ]
+}

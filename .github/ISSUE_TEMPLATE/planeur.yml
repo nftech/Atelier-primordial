@@ -1,0 +1,18 @@
+name: Send a glider (tournament, beta)
+description: A glider you found, as its entry. Easiest from the tournament page (tournoi.html), which fills this in.
+title: "Glider: "
+labels: [planeur]
+body:
+  - type: markdown
+    attributes:
+      value: "The tournament page fills this in for you. By hand: paste the entry the kit wrote (python -m primordial tournoi fiche or chercher) inside the block. Entries are checked once a day on the lab's computer, the same machine and kit for everyone; the answer comes here."
+  - type: textarea
+    id: block
+    attributes:
+      label: Entry
+      value: |
+        ```atelier-planeur
+        {"format": "planeur/1", "monde": {}, "depart": {}}
+        ```
+    validations:
+      required: true

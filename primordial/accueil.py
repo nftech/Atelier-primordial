@@ -145,6 +145,7 @@ class Launcher(QMainWindow):
         rows = [
             (tr('lab.accueil.modeles', 'Les modèles des chercheurs'), tr('lab.accueil.modeles_quoi2', 'Lenia, Flow-Lenia, MaCE… à côté de Rouxel Lenia+ : les lancer, les comparer, les corriger.'), lambda: self.window('modeles')),
             (tr('lab.accueil.monde_vivant', 'Le monde vivant'), tr('lab.accueil.monde_vivant_quoi', 'Rouxel Lenia+ en 3D : choisir ou créer un monde, le regarder, la paillasse et la pipette, localiser une espèce, les champignons.'), lambda: self.window('vivant')),
+            (tr('lab.accueil.espace', 'Les planeurs en espace ouvert'), tr('lab.accueil.espace_quoi', 'Les planeurs publics, ou tout monde de l’étude 10, dans des boîtes de Petri sans murs, au même zoom : la boîte suit le corps et écrit des points de reprise.'), lambda: self.window('espace')),
             (t('Open the lab'), tr('lab.accueil.atelier_quoi', 'Le laboratoire des voxels : créer un monde case par case, le pinceau, la gomme, la pipette, les coupes, le plan.'), lambda: self.window('atelier')),
             (t('Look and play'), t('The worlds of the paper, the mouse only, and the game.'), self.look),
             (t('Library of species'), t('Every species of every saved world, as cards with their family tree.'), lambda: self.window('bibliotheque')),

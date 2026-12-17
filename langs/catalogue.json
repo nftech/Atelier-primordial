@@ -821,6 +821,20 @@
    "function": "Launcher.__init__",
    "kind": "lab"
   },
+  "lab.accueil.espace": {
+   "source": "Les planeurs en espace ouvert",
+   "source_lang": "fr",
+   "module": "primordial/accueil.py",
+   "function": "Launcher.__init__",
+   "kind": "lab"
+  },
+  "lab.accueil.espace_quoi": {
+   "source": "Les planeurs publics, ou tout monde de l’étude 10, dans des boîtes de Petri sans murs, au même zoom : la boîte suit le corps et écrit des points de reprise.",
+   "source_lang": "fr",
+   "module": "primordial/accueil.py",
+   "function": "Launcher.__init__",
+   "kind": "lab"
+  },
   "lab.accueil.graines_aide": {
    "source": "La graine maîtresse tire toutes les graines de la relance ; le même nombre redonne les mêmes mondes.",
    "source_lang": "fr",
@@ -2303,6 +2317,265 @@
    "source_lang": "fr",
    "module": "primordial/app/ecosystem.py",
    "function": "Ecosystem.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.autre_monde": {
+   "source": "Autre monde de l’étude 10 (code)",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.boite_ouverte": {
+   "source": "Espace ouvert : pas de murs, la boîte suit le corps. Avant qu’il ne quitte la zone du milieu, un point de reprise est écrit (dossier de la boîte, reprises), puis la boîte se recentre. Seuls la matière et ses règles y sont : ni roche, ni nourriture, ni chaleur, ni lumière.",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "DishPanel.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.carte": {
+   "source": "Carte des chemins",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Paillasse.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.carte_aide": {
+   "source": "Le chemin de chaque boîte en espace ouvert, toutes depuis un même point de départ, à la même échelle : les distances côte à côte.",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Paillasse.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.carte_ligne": {
+   "source": "{name} : {d:.1f} cases depuis le départ, au pas {tick}",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "PathMap.draw",
+   "kind": "lab"
+  },
+  "lab.espace.carte_note": {
+   "source": "Anneaux tous les {ring:g} cases. Chaque boîte est son propre monde : les chemins sont posés côte à côte, ils ne se croisent pas vraiment.",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "PathMap.draw",
+   "kind": "lab"
+  },
+  "lab.espace.carte_titre": {
+   "source": "Carte des chemins (espace ouvert)",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "PathMap.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.carte_vide": {
+   "source": "Aucune boîte en espace ouvert n’a encore de chemin : ouvrez des planeurs, ou « En espace ouvert » sur une boîte.",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "PathMap.draw",
+   "kind": "lab"
+  },
+  "lab.espace.corps_perdu": {
+   "source": "corps perdu",
+   "source_lang": "fr",
+   "module": "primordial/espace_ouvert.py",
+   "function": "Espace.text",
+   "kind": "lab"
+  },
+  "lab.espace.cote": {
+   "source": "Côté des boîtes (le même pour toutes : même zoom)",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.cote_aide": {
+   "source": "Le côté des boîtes en espace ouvert faites ensuite. Le même pour toutes : elles sont toutes au même zoom.",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Paillasse.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.cote_espace_ouvert": {
+   "source": "Espace ouvert",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Paillasse.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.dessiner_aide": {
+   "source": "Trace un rectangle sur la grande image : ce qui est dessous, sur toute la profondeur, est copié dans une nouvelle boîte en espace ouvert.",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "DishPanel.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.dessiner_une_boite": {
+   "source": "Dessiner une boîte",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "DishPanel.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.en_espace_ouvert": {
+   "source": "En espace ouvert",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "DishPanel.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.en_espace_ouvert_aide": {
+   "source": "Une nouvelle boîte sans murs, calculée seulement autour du plus grand corps de celle-ci, tel qu’il est maintenant (une copie : celle-ci continue).",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "DishPanel.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.fermer": {
+   "source": "Fermer",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.impossible": {
+   "source": "Espace ouvert impossible : {v}",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Paillasse.open_from.then",
+   "kind": "lab"
+  },
+  "lab.espace.morceau": {
+   "source": "{name} · morceau {i} sur {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Paillasse.open_from.then",
+   "kind": "lab"
+  },
+  "lab.espace.morceaux_aide": {
+   "source": "Quand le corps est en plusieurs morceaux : chaque morceau est copié dans une boîte à lui, en espace ouvert (celle-ci continue).",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "DishPanel.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.morceaux_n": {
+   "source": " · {n} morceaux",
+   "source_lang": "fr",
+   "module": "primordial/espace_ouvert.py",
+   "function": "Espace.text",
+   "kind": "lab"
+  },
+  "lab.espace.ouvertes": {
+   "source": "{n} boîte(s) en espace ouvert ({side}³) depuis {name}",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Paillasse.open_from.then",
+   "kind": "lab"
+  },
+  "lab.espace.ouvrir": {
+   "source": "Ouvrir",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.planeurs": {
+   "source": "Planeurs…",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Paillasse.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.planeurs_aide": {
+   "source": "Les planeurs dont les réglages et les graines sont publics, ou tout monde de l’étude 10, chacun dans une boîte en espace ouvert, tous au même côté : au même zoom.",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Paillasse.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.planeurs_note": {
+   "source": "Chaque planeur part comme dans l’étude 10 : la boule de l’étude, de sa propre graine, et le hasard de son monde. Réglages et graines publics : {archive}. Plusieurs boîtes à la fois ralentissent chacune.",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.planeurs_ouverts": {
+   "source": "{n} planeur(s) en espace ouvert ({side}³) : {codes}",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Gliders.go",
+   "kind": "lab"
+  },
+  "lab.espace.planeurs_titre": {
+   "source": "Planeurs en espace ouvert",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.rectangle_hors_image": {
+   "source": "Le rectangle doit commencer et finir sur l’image.",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "DishPanel._release",
+   "kind": "lab"
+  },
+  "lab.espace.region": {
+   "source": "{name} · boîte dessinée",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Paillasse.open_from.then",
+   "kind": "lab"
+  },
+  "lab.espace.reprises_ecrites": {
+   "source": " · {n} points de reprise écrits",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "OpenRunner.advance",
+   "kind": "lab"
+  },
+  "lab.espace.texte": {
+   "source": "espace ouvert {side}³ · {d:.1f} cases parcourues · au point {where} (x, y, z) · {jumps} recentrages · place autour du corps {room} (au plus juste {least:.0f}) · sortie de la boîte {left:.3f}",
+   "source_lang": "fr",
+   "module": "primordial/espace_ouvert.py",
+   "function": "Espace.text",
+   "kind": "lab"
+  },
+  "lab.espace.trop_pres": {
+   "source": " · TROP PRÈS : le corps peut se sentir à travers la boîte",
+   "source_lang": "fr",
+   "module": "primordial/espace_ouvert.py",
+   "function": "Espace.text",
+   "kind": "lab"
+  },
+  "lab.espace.une_boite_par_morceau": {
+   "source": "Une boîte par morceau",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "DishPanel.__init__",
+   "kind": "lab"
+  },
+  "lab.espace.une_boite_par_morceau_n": {
+   "source": "Une boîte par morceau ({n})",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "DishPanel.refresh",
+   "kind": "lab"
+  },
+  "lab.espace.vue_cote": {
+   "source": "Vu de côté (x, z)",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "PathMap.draw",
+   "kind": "lab"
+  },
+  "lab.espace.vue_dessus": {
+   "source": "Vu de dessus (x, y)",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "PathMap.draw",
    "kind": "lab"
   },
   "lab.hypercube.1_pas": {

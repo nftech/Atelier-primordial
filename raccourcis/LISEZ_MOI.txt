@@ -11,6 +11,9 @@ MONDE_VIVANT.cmd  the live world, full screen
 MODELES.cmd       the models of other researchers (Lenia, Flow-Lenia, MaCE...)
 BIBLIOTHEQUE.cmd  the library of species
 SITUATIONS.cmd    situations drawn and run in series
+ESPACE_OUVERT.cmd the gliders in open space: Petri dishes with no walls, at the same zoom (1.23.0)
+CHERCHER_DES_PLANEURS.cmd  10 new worlds drawn as Study 10 did, from your own master seed (1.24.0 beta)
+TOURNOI_DU_JOUR.cmd        the glider tournament's daily run, on the lab's computer (1.24.0 beta)
 REGARDER.cmd      look at the worlds of the paper; JOUER.cmd the same window, for the game
 ESSAI.cmd         Study 6 in miniature, a few minutes
 ETUDE_6.cmd       Study 6 again, exactly (2 to 3 hours)

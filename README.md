@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.22.0: the lab and the open kit in one
+# Atelier primordial 1.24.0 beta: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046241.svg)](https://doi.org/10.5281/zenodo.25046241)
 
@@ -98,6 +98,43 @@ spot (`primordial/bases.py`).
   Generations are counted by lineage: a mature mushroom's spores carry a copy of its rule, recorded as its child, so
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
+
+## New in 1.24.0 beta: open space, leads and the glider tournament (18 December 2026)
+
+A beta to test: not archived yet. The engine (`primordial/univers3d.py`) is unchanged: the same SHA-256 as in 1.22.0.
+The version that can be cited is still 1.22.0 (`CITATION.cff`, doi:10.5281/zenodo.25046241).
+
+- **1.23: dishes with no walls** (`primordial/espace_ouvert.py`). A dish in open space is computed only around its
+  body: the box follows it, so it can travel for ever, and a box of 48 costs about a quarter of a cube of 64.
+  `raccourcis/ESPACE_OUVERT.cmd` (or « Les planeurs en espace ouvert » in the launcher, or `python -m primordial espace`)
+  opens the Petri bench with the gliders whose settings and seeds are public (doi:10.5281/zenodo.25317469), or any
+  Study 10 world by its code, each starting as in the study. All the boxes have the same side: the same zoom. Before a
+  body leaves the zone around the middle of its box, a save point is written (`reprises/`), then the box re-centres;
+  « Rouvrir… » takes a save point back to the bench, still in open space.
+- **1.24: boxes and maps.** « En espace ouvert » copies any dish's body into a box with no walls; « Une boîte par
+  morceau » copies each piece of a body that has split into a box of its own; « Dessiner une boîte » copies what lies
+  under a rectangle drawn on the picture. « Carte des chemins » draws the path of every open dish from one start point,
+  at one scale, with rings, seen from above and from the side; each path is also kept as `chemin.csv`.
+- Checked: each glider starts from its Study 10 ball, cell for cell; over 3,000 steps the distances are those of the
+  archived open-space runs (Thalia 196.9 and 196.9, Itheoma 97.5 and 97.5); matter is accounted for to 1e-8. A box
+  that re-centres changes nothing in the physics to rounding (1e-15); with several species, the chance that decides
+  which species takes a cell falls differently after a shift (the same law, another draw). `tests/test_espace_ouvert.py`.
+- Limits (PROPOSALS): open space carries matter and its rules only (no rock, food, heat or light); side 48, zone 6
+  cells, edge 2 cells; one physics per box, so two gliders from different worlds cannot meet as themselves.
+- **The leads register** (`pistes/`): every possible glider, behaviour and meeting seen in the exploratory runs since
+  Study 10, with its settings and seeds (`reglages.json`), its numbers at each stage and its video. A lead goes through
+  four stages: 1 seen once, 2 holds in open space, 3 holds under refinement (half the time step, a grid 1.5 times
+  finer), 4 named in the catalogue. Names come from the rule by the kit's fixed recipe (`especes.py`); the finder may
+  add a variety name in `pistes/noms_var.json`. The glider page of the website shows the register.
+- **The glider tournament** (`primordial/tournoi.py`, PROPOSAL). A glider is shared as an entry of about 3 KB: its
+  world's settings and its ball's seed (`python -m primordial tournoi fiche CODE`). `CHERCHER_DES_PLANEURS.cmd` (or
+  `tournoi chercher N`) draws N new worlds as Study 10 did, from a master seed of your own, skips every seed already
+  tried, and writes an entry for each world whose body travels. Entries are sent from the website (`tournoi.html`) as
+  GitHub issues. Once a day the lab's computer checks every new one the same way (`TOURNOI_DU_JOUR.cmd`, or
+  `tournoi jour`): open space, box 48, 3,000 steps; a glider that travels by Study 10's rule is registered
+  (`planeurs/registre.json`) with its finder's GitHub name and the date it was sent; every check is kept in
+  `planeurs/verifications.jsonl`, with the kit version and the engine's fingerprint. Rankings: the farthest and the
+  biggest, all time and by week. `tests/test_tournoi.py`.
 
 ## New in 1.22.0: the whole lab
 
@@ -272,9 +309,21 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.22.0 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.24.0 bêta : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent le lanceur, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.24.0 bêta : l'espace ouvert, les pistes et le tournoi des planeurs (18 décembre 2026).** Une bêta à essayer, pas encore archivée ; le moteur n'a
+pas changé. **1.23 :** des boîtes sans murs, calculées seulement autour du corps : la boîte le suit. `raccourcis/ESPACE_OUVERT.cmd`
+ouvre la paillasse avec les planeurs dont les réglages et les graines sont publics (doi:10.5281/zenodo.25317469), ou tout
+monde de l'étude 10, tous au même zoom ; avant que le corps ne quitte la zone du milieu, un point de reprise est écrit,
+puis la boîte se recentre. **1.24 :** « En espace ouvert » sur n'importe quelle boîte, « Une boîte par morceau »,
+« Dessiner une boîte », et la « Carte des chemins » : le chemin de chaque boîte depuis un même départ, à la même échelle.
+**Les pistes** (`pistes/`) : chaque planeur possible, comportement ou rencontre vu depuis l'étude 10, avec ses réglages, ses
+graines, ses étapes (piste, espace ouvert, raffinement, catalogue) et sa vidéo. **Le tournoi des planeurs** : une fiche de
+3 Ko par planeur ; `CHERCHER_DES_PLANEURS.cmd` cherche dans des mondes neufs, depuis votre propre graine maîtresse ; les
+fiches s'envoient depuis le site (`tournoi.html`) et l'ordinateur du labo les vérifie toutes de la même façon, une fois par
+jour (`TOURNOI_DU_JOUR.cmd`). La version à citer reste 1.22.0. Détails en anglais plus haut.
 
 **Nouveau en 1.22.0 : tout l'atelier.** La fenêtre de l'atelier (`ATELIER.cmd`), le monde vivant (`MONDE_VIVANT.cmd`),
 la bibliothèque des espèces (`BIBLIOTHEQUE.cmd`), les situations (`SITUATIONS.cmd`), le banc de Petri en double aveugle

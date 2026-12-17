@@ -58,7 +58,7 @@ rem La partie video de PySide6 (films mp4) : ajoutee une seule fois si elle manq
 rem 1.22.0 : sans argument, le lanceur. Les fenetres s'ouvrent sans console ; les etudes et les autres taches
 rem (essai, etude6, relance6, etude8, replication, banc, film, images, csv, web...) ecrivent leurs lignes ici.
 if "%~1"=="" goto fenetre
-for %%W in (accueil atelier vivant bibliotheque situations modeles regarder) do if /i "%~1"=="%%W" goto fenetre
+for %%W in (accueil atelier vivant bibliotheque situations modeles regarder espace) do if /i "%~1"=="%%W" goto fenetre
 goto lancer_console
 
 :fenetre
