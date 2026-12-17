@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glider tournament (beta) · Atelier primordial</title>
+<meta name="description" content="Glider tournament of the Atelier primordial (beta): find a 3D glider in a world nobody has tried, send it as a few kilobytes, see it ranked. Every entry is checked the same way.">
+<style>
+:root{--bg:#0b0d14;--panel:#12151f;--ink:#e9ecf4;--soft:#a3abbe;--line:#252a3a;--teal:#4fd1c0;--amber:#f2b441;--coral:#ef7a63}
+@media (prefers-color-scheme:light){:root{--bg:#f7f7f4;--panel:#fff;--ink:#1b1e27;--soft:#565d70;--line:#dcdfe6;--teal:#0f7f72;--amber:#9a6400;--coral:#b8432c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:1.5rem 0 .5rem;text-wrap:balance}
+h2{font-size:1.5rem;margin:3rem 0 .75rem;padding-top:1rem;border-top:1px solid var(--line)}
+h3{font-size:1.08rem;margin:1.5rem 0 .4rem}
+a{color:var(--teal)}
+p,li{max-width:65ch}
+.lead{font-size:1.2rem;color:var(--soft)}
+.by{color:var(--soft);font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.95rem;margin:1rem 0}
+figure{margin:1.5rem 0}
+figure img{width:100%;height:auto;border-radius:12px;display:block}
+figcaption,.note{color:var(--soft);font-size:.9rem;margin-top:.5rem}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.card h3{margin-top:0}
+.btn{display:inline-block;background:var(--teal);color:var(--bg);font-weight:650;text-decoration:none;padding:.5rem .9rem;border-radius:8px;margin:.3rem .4rem .3rem 0}
+.btn.ghost{background:none;color:var(--teal);border:1px solid var(--teal)}
+.big{font-size:2.6rem;font-weight:800;color:var(--teal);line-height:1}
+.charts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+svg{width:100%;height:auto}
+.grid{stroke:var(--line)}.tick,.lab{fill:var(--soft);font-size:11px}.lab{fill:var(--ink);font-size:12px}
+.pair line{stroke-width:2}.pair.up line{stroke:var(--teal)}.pair.up circle{fill:var(--teal)}
+.pair.down line{stroke:var(--soft);stroke-dasharray:4 3}.pair.down circle{fill:var(--soft)}
+.pair:hover line{stroke-width:4}
+table{border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+td,th{padding:.2rem .8rem;border-bottom:1px solid var(--line);text-align:right}
+details{margin:.75rem 0}summary{cursor:pointer;color:var(--teal)}
+.video{position:relative;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:.5rem 0}
+.video.tall{aspect-ratio:9/16;max-width:20rem}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);text-align:center;padding:1rem}
+.vids{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));align-items:start}
+.limit{border-left:4px solid var(--coral);padding:.2rem 0 .2rem 1rem;margin:1rem 0}
+footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.langbar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.25rem 0 1rem}
+.langbar a{font-size:.95rem;text-decoration:none;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:.2rem .75rem}
+.langbar a[aria-current=true]{color:var(--bg);background:var(--teal);border-color:var(--teal);font-weight:650}
+.L{display:none}.L.en{display:block}
+body[data-l=en] .L{display:none}body[data-l=en] .L.en{display:block}body[data-l=fr] .L{display:none}body[data-l=fr] .L.fr{display:block}body[data-l=de] .L{display:none}body[data-l=de] .L.de{display:block}body[data-l=es] .L{display:none}body[data-l=es] .L.es{display:block}body[data-l=ja] .L{display:none}body[data-l=ja] .L.ja{display:block}body[data-l=zh] .L{display:none}body[data-l=zh] .L.zh{display:block}
+table.gloss{width:100%;font-variant-numeric:normal}
+table.gloss th,table.gloss td{text-align:left;vertical-align:top;padding:.45rem .8rem .45rem 0}
+table.gloss th{width:34%;font-weight:650}
+table.gloss .en{color:var(--soft);font-weight:400;font-size:.85em}
+table.gloss .field{color:var(--teal);font-size:.9em}
+ol li{margin:.5rem 0}
+main{max-width:52rem}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.box label{display:block;margin:.6rem 0 .2rem;font-size:.95rem;color:var(--soft)}
+.box textarea,.box input:not([type=file]){width:100%;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.5rem}
+.box .var{display:flex;align-items:center;gap:.4rem;color:var(--ink)}.box .var input{font:inherit}
+.status{font-size:.92rem;min-height:1.4em;margin:.3rem 0}
+.btn[disabled]{opacity:.45;cursor:not-allowed}button.btn{border:0;font:inherit;font-weight:650;cursor:pointer}
+.tabs button{font:inherit;font-size:.9rem;background:none;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:.2rem .8rem;margin:0 .3rem .3rem 0;cursor:pointer}
+.tabs button.on{background:var(--teal);color:var(--bg);border-color:transparent}.tabs .sep{display:inline-block;width:1rem}
+table.over{width:100%;font-size:.9rem}table.over .l{text-align:left}
+code{font-size:.85rem}
+</style>
+<link rel="canonical" href="https://nftech.github.io/Atelier-primordial/tournoi.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atelier primordial">
+<meta property="og:title" content="Glider tournament (beta) · Atelier primordial">
+<meta property="og:description" content="Find a 3D glider in a world nobody has tried, send it, see it ranked.">
+<meta property="og:url" content="https://nftech.github.io/Atelier-primordial/tournoi.html">
+<meta property="og:image" content="https://nftech.github.io/Atelier-primordial/gliders/thalia-indigans/open-space.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+<div class="langbar" role="navigation" aria-label="Language"><a href="?lang=en" data-set="en" lang="en">English</a><a href="?lang=fr" data-set="fr" lang="fr">Français</a></div>
+<div class="L en" lang="en">
+<p class="by"><a href="./">Atelier primordial</a> · Sébastien Rouxel · 18 December 2026 · beta</p>
+<h1>Glider tournament</h1>
+<p class="lead">Find a glider in a world nobody has tried, send it as a few kilobytes of data, and see it ranked. Every entry is checked the same way, on the same computer.</p>
+<nav><a href="gliders.html">The glider page</a><a href="#how-en">How it works</a><a href="#send-en">Send a glider</a><a href="#rank-en">Rankings</a></nav>
+<h2 id="how-en">How it works</h2>
+<ol>
+<li><strong>Find one.</strong> With <a href="gliders.html#beta">the beta kit 1.24.0</a>, the search draws new worlds as Study 10 drew its own, from a master seed of your own, and skips every seed already tried. On Windows: <code>raccourcis\CHERCHER_DES_PLANEURS.cmd</code>; anywhere: <code>python -m primordial tournoi chercher 10</code>. About 5 minutes per world. Each world whose body travels gets an <em>entry</em>: a JSON file of about 3 KB, its world's settings and its starting seed, nothing else.</li>
+<li><strong>Send it</strong> with the form below. It opens an issue on GitHub (you need an account): your GitHub name and the date it was opened are how the registry keeps who found what, and when.</li>
+<li><strong>Once a day, the lab's computer checks every new entry</strong> the same way: open space (a box of 48 cells that follows the body, so no wrapped world can help it), 3,000 steps, one kit for everyone. Only this run counts: that keeps the rankings fair. The answer comes as a comment on your issue.</li>
+<li><strong>A glider that travels</strong> by Study 10's rule (at least 15 cells from where it started, straightness at least 0.5) is registered and ranked. The same glider sent twice keeps its first finder.</li>
+</ol>
+<h3>Names</h3>
+<p>Every glider gets an automatic name from its world's rule, by the kit's fixed recipe: the genus comes from the rule's numbers, the epithet from its colour. The same rule always gets the same name, and nobody chooses it; Thalia indigans got hers that way. The finder may add a variety name: <em>Thalia indigans var. cyanescens</em>.</p>
+<h2 id="send-en">Send a glider</h2>
+<div class="box">
+<label>Its entry: open the file the kit wrote, or paste it<br><input type="file" accept=".json,application/json" id="file-en"></label>
+<textarea id="entry-en" rows="5" spellcheck="false" placeholder='{"format": "planeur/1", "monde": {…}, "depart": {…}}'></textarea>
+<p class="status" id="status-en" aria-live="polite"></p>
+<label>Variety name (optional)<br><span class="var">var. <input id="var-en" maxlength="40" autocomplete="off"></span></label>
+<label>A line about it (optional)<br><input id="note-en" maxlength="200" autocomplete="off"></label>
+<p><button class="btn" id="send-btn-en" disabled>Open the issue on GitHub</button></p>
+<p class="note" id="long-en" hidden>This entry is too long for a link. Copy the block below, open a <a href='https://github.com/nftech/Atelier-primordial/issues/new?template=planeur.yml'>new glider issue</a> and paste it in place of the example.<textarea id="block-en" rows="4" readonly></textarea></p>
+</div>
+<h2 id="rank-en">Rankings</h2>
+<p class="tabs"><button data-by="distance" class="on">The farthest</button><button data-by="cases">The biggest</button>
+<span class="sep"></span><button data-week="all" class="on">All time</button><button data-week="now">This week</button></p>
+<div id="table-en" class="ranks"><p class="note">Loading the registry…</p></div>
+<p class="note"><em>The farthest</em>: cells between where the body starts and where it is after 3,000 steps. <em>The biggest</em>: the body's cells at the end, among the gliders that travel. A week runs Monday to Sunday (UTC), by the date the entry was sent. Seeds already tried: the 526 of Study 10, plus every entry in the registry; the search skips them all.</p>
+<p class="note">A beta: the rules (the box, the steps, the travel rule) are proposals and may change before the release; each check keeps the kit version and the engine fingerprint that made it. The engine is Rouxel Lenia+, built on Lenia (Bert Chan) and Flow-Lenia (Plantec and colleagues). Nothing here is declared alive.</p>
+<footer>Atelier primordial · Sébastien Rouxel, independent researcher, France. The rankings are read from the project's repository on GitHub when this page opens, and sending a glider opens GitHub. This page sets no cookie: visits are counted anonymously with GoatCounter.</footer>
+</div>
+<div class="L fr" lang="fr">
+<p class="by"><a href="./">Atelier primordial</a> · Sébastien Rouxel · 18 décembre 2026 · bêta</p>
+<h1>Tournoi des planeurs</h1>
+<p class="lead">Trouvez un planeur dans un monde que personne n’a essayé, envoyez-le en quelques kilo-octets, et voyez-le classé. Chaque fiche est vérifiée de la même façon, sur le même ordinateur.</p>
+<nav><a href="gliders.html?lang=fr">La page des planeurs</a><a href="#how-fr">Comment ça marche</a><a href="#send-fr">Envoyer un planeur</a><a href="#rank-fr">Classements</a></nav>
+<h2 id="how-fr">Comment ça marche</h2>
+<ol>
+<li><strong>Trouvez-en un.</strong> Avec <a href="gliders.html?lang=fr#beta-fr">le kit bêta 1.24.0</a>, la recherche tire de nouveaux mondes comme l’étude 10 a tiré les siens, depuis une graine maîtresse à vous, et saute toute graine déjà essayée. Sous Windows : <code>raccourcis\CHERCHER_DES_PLANEURS.cmd</code> ; partout : <code>python -m primordial tournoi chercher 10</code>. Environ 5 minutes par monde. Chaque monde dont le corps voyage reçoit une <em>fiche</em> : un fichier JSON d’environ 3 Ko, les réglages de son monde et sa graine de départ, rien d’autre.</li>
+<li><strong>Envoyez-la</strong> avec le formulaire ci-dessous. Il ouvre un ticket sur GitHub (il faut un compte) : votre nom GitHub et la date d’ouverture sont ce qui garde, dans le registre, qui a trouvé quoi, et quand.</li>
+<li><strong>Une fois par jour, l’ordinateur du labo vérifie chaque nouvelle fiche</strong> de la même façon : espace ouvert (une boîte de 48 cases qui suit le corps, pour qu’aucun monde refermé ne puisse l’aider), 3 000 pas, un seul kit pour tous. Seul ce passage compte : c’est ce qui garde les classements justes. La réponse arrive en commentaire sur votre ticket.</li>
+<li><strong>Un planeur qui voyage</strong> selon la règle de l’étude 10 (au moins 15 cases depuis son départ, rectitude au moins 0,5) est inscrit et classé. Le même planeur envoyé deux fois garde celui qui l’a envoyé le premier.</li>
+</ol>
+<h3>Les noms</h3>
+<p>Chaque planeur reçoit un nom automatique tiré de la règle de son monde, par la recette fixe du kit : le genre vient des nombres de la règle, l’épithète de sa couleur. La même règle reçoit toujours le même nom, et personne ne le choisit ; Thalia indigans a reçu le sien ainsi. Celui qui l’a trouvé peut ajouter un nom de variété : <em>Thalia indigans var. cyanescens</em>.</p>
+<h2 id="send-fr">Envoyer un planeur</h2>
+<div class="box">
+<label>Sa fiche : ouvrez le fichier écrit par le kit, ou collez-la<br><input type="file" accept=".json,application/json" id="file-fr"></label>
+<textarea id="entry-fr" rows="5" spellcheck="false" placeholder='{"format": "planeur/1", "monde": {…}, "depart": {…}}'></textarea>
+<p class="status" id="status-fr" aria-live="polite"></p>
+<label>Nom de variété (facultatif)<br><span class="var">var. <input id="var-fr" maxlength="40" autocomplete="off"></span></label>
+<label>Une ligne à son sujet (facultatif)<br><input id="note-fr" maxlength="200" autocomplete="off"></label>
+<p><button class="btn" id="send-btn-fr" disabled>Ouvrir le ticket sur GitHub</button></p>
+<p class="note" id="long-fr" hidden>Cette fiche est trop longue pour un lien. Copiez le bloc ci-dessous, ouvrez un <a href='https://github.com/nftech/Atelier-primordial/issues/new?template=planeur.yml'>nouveau ticket planeur</a> et collez-le à la place de l’exemple.<textarea id="block-fr" rows="4" readonly></textarea></p>
+</div>
+<h2 id="rank-fr">Classements</h2>
+<p class="tabs"><button data-by="distance" class="on">Le plus loin</button><button data-by="cases">Le plus gros</button>
+<span class="sep"></span><button data-week="all" class="on">Depuis le début</button><button data-week="now">Cette semaine</button></p>
+<div id="table-fr" class="ranks"><p class="note">Chargement du registre…</p></div>
+<p class="note"><em>Le plus loin</em> : les cases entre l’endroit où le corps part et celui où il est après 3 000 pas. <em>Le plus gros</em> : les cases du corps à la fin, parmi les planeurs qui voyagent. Une semaine va du lundi au dimanche (UTC), selon la date d’envoi de la fiche. Graines déjà essayées : les 526 de l’étude 10, plus chaque fiche du registre ; la recherche les saute toutes.</p>
+<p class="note">Une bêta : les règles (la boîte, les pas, la règle de voyage) sont des propositions et peuvent changer avant la sortie ; chaque vérification garde la version du kit et l’empreinte du moteur qui l’ont faite. Le moteur est Rouxel Lenia+, construit sur Lenia (Bert Chan) et Flow-Lenia (Plantec et ses collègues). Rien ici n’est déclaré vivant.</p>
+<footer>Atelier primordial · Sébastien Rouxel, chercheur indépendant, France. Les classements sont lus dans le dépôt du projet sur GitHub à l’ouverture de cette page, et envoyer un planeur ouvre GitHub. Cette page ne pose aucun cookie : les visites sont comptées anonymement avec GoatCounter.</footer>
+</div>
+</main>
+<script>
+// The kit's fixed naming recipe (primordial/especes.py and univers.colours), for one rule: the same rule, the same name.
+const AN = (function () {
+  const C = {"ONSETS": ["Bal", "Dor", "Fen", "Gal", "Hel", "Lum", "Mor", "Nar", "Ost", "Pel", "Quor", "Ril", "Sel", "Tar", "Ul", "Ver", "Xan", "Zel", "Cor", "Ith", "Pyr", "Sab", "Thal", "Ves"], "LINKS": ["", "a", "i", "o", "e"], "GENUS_ENDS": ["ome", "ia", "ella", "ix", "us", "oma", "ites", "ara", "ina", "odon"], "HUES": [[0, "rubr"], [25, "aurant"], [50, "flav"], [75, "chlor"], [110, "virid"], [150, "thalass"], [185, "cyan"], [215, "caerul"], [245, "indig"], [275, "violac"], [305, "purpur"], [335, "rose"]], "ENDINGS": ["ensis", "ata", "ina", "ella", "oides", "ula", "alis", "ans", "escens", "ifera"], "PROJ": [[-0.571420627136363, 0.24904335758636395, -0.4828480038898895], [-1.201197835560238, -0.26141222320840873, -0.6096382836742228], [1.3928811006373667, 2.1988115889029003, 0.9506154254264672], [-0.07122321928634433, 0.23898122646498926, 0.02389528109796544], [-0.04674628166777644, 0.8329111712946519, -0.4185969680989094], [-0.7521714380273707, -2.246959066737513, 0.39085942113519795], [-1.1823336569358431, 0.5659206055199072, -0.28460625689282915], [-0.4415675596782016, 0.6715813997661298, -0.439481576960569], [-0.7623839468974136, -0.25125777172396524, -0.45154768096743747]]};
+  async function digest(row) {
+    const a = new Float64Array(row.map(x => Math.round(x * 1e6) / 1e6));
+    return new Uint8Array(await crypto.subtle.digest('SHA-1', a.buffer));
+  }
+  function hueOf(row) {
+    const v = [0, 0, 0];
+    for (let i = 0; i < row.length; i++) for (let j = 0; j < 3; j++) v[j] += (row[i] - .5) * C.PROJ[i][j];
+    for (let j = 0; j < 3; j++) v[j] *= 1.6;
+    const hue = ((Math.atan2(v[1], v[0]) / (2 * Math.PI)) % 1 + 1) % 1;
+    const sat = .55 + .45 / (1 + Math.exp(-v[2]));
+    const rgb = [5, 3, 1].map(o => { const k = (o + hue * 6) % 6; return 1 - sat * Math.min(Math.max(Math.min(k, 4 - k), 0), 1); });
+    const [r, g, b] = rgb, mx = Math.max(r, g, b), mn = Math.min(r, g, b);      // colorsys.rgb_to_hsv, hue only
+    if (mx === mn) return 0;
+    const rc = (mx - r) / (mx - mn), gc = (mx - g) / (mx - mn), bc = (mx - b) / (mx - mn);
+    let h = r === mx ? bc - gc : g === mx ? 2 + rc - bc : 4 + gc - rc;
+    h = ((h / 6) % 1 + 1) % 1;
+    return h * 360;
+  }
+  async function name(row) {
+    const d = await digest(row);
+    const genus = C.ONSETS[d[0] % C.ONSETS.length] + C.LINKS[d[1] % C.LINKS.length] + C.GENUS_ENDS[d[2] % C.GENUS_ENDS.length];
+    const hue = hueOf(row);
+    let best = null, bd = 1e9;
+    for (const [h, root] of C.HUES) { const dd = Math.min(Math.abs(hue - h), 360 - Math.abs(hue - h)); if (dd < bd) { bd = dd; best = root; } }
+    return genus + ' ' + best + C.ENDINGS[d[3] % C.ENDINGS.length];
+  }
+  return { name };
+})();
+if (typeof module !== 'undefined') module.exports = AN;
+
+(function () {
+  var GH = 'https://github.com/nftech/Atelier-primordial';
+  var RAW = 'https://raw.githubusercontent.com/nftech/Atelier-primordial/main/planeurs/registre.json';
+  var VAR = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{0,39}$/;
+  var W = {en: {bad: 'Not an entry: ', ok: 'Entry read · automatic name: ', size: ' · bytes: ', badvar: 'Variety name: letters, spaces, hyphens, apostrophes; 40 at most.',
+                none: 'No glider registered yet. The first ones come with the first daily run.', fail: 'The registry could not be read just now.',
+                head: ['', 'Name', 'Found by', 'Sent', 'From the start', 'Straightness', 'Body (cells)'], cells: ' cells'},
+           fr: {bad: 'Pas une fiche : ', ok: 'Fiche lue · nom automatique : ', size: ' · octets : ', badvar: 'Nom de variété : lettres, espaces, traits d’union, apostrophes ; 40 au plus.',
+                none: 'Aucun planeur inscrit pour l’instant. Les premiers arrivent avec le premier passage du jour.', fail: 'Le registre n’a pas pu être lu pour l’instant.',
+                head: ['', 'Nom', 'Trouvé par', 'Envoyé', 'Depuis le départ', 'Rectitude', 'Corps (cases)'], cells: ' cases'}};
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+  function read(text) {
+    if (text.length > 16000) throw new Error('larger than 16000 bytes');
+    var e = JSON.parse(text);
+    if (!e || e.format !== 'planeur/1') throw new Error("the field format must be 'planeur/1'");
+    if (!e.monde || !e.depart || !Array.isArray(e.monde.P) || !Array.isArray(e.monde.P[0]) || e.monde.P[0].length !== 9) throw new Error('the fields monde and depart are needed');
+    return e;
+  }
+  function form(L) {
+    var w = W[L], entry = null, name = '';
+    function update() {
+      var t = $('entry-' + L).value.trim(), v = $('var-' + L).value.trim();
+      entry = null; $('send-btn-' + L).disabled = true; $('long-' + L).hidden = true;
+      if (!t) { $('status-' + L).textContent = ''; return; }
+      try { entry = read(t); } catch (err) { $('status-' + L).textContent = w.bad + err.message; return; }
+      if (v && !VAR.test(v)) { $('status-' + L).textContent = w.badvar; entry = null; return; }
+      AN.name(entry.monde.P[0]).then(function (n) {
+        name = n; $('status-' + L).textContent = w.ok + n + (v ? ' var. ' + v : '') + w.size + t.length; $('send-btn-' + L).disabled = false;
+      });
+    }
+    ['entry-', 'var-'].forEach(function (k) { $(k + L).addEventListener('input', update); });
+    $('file-' + L).addEventListener('change', function (ev) {
+      var f = ev.target.files[0]; if (!f) return;
+      f.text().then(function (t) { $('entry-' + L).value = t; update(); });
+    });
+    $('send-btn-' + L).addEventListener('click', function () {
+      if (!entry) return;
+      var e = JSON.parse(JSON.stringify(entry)), v = $('var-' + L).value.trim(), note = $('note-' + L).value.trim();
+      delete e.var; delete e.note;
+      if (v) e.var = v; if (note) e.note = note;
+      var block = '```atelier-planeur\n' + JSON.stringify(e) + '\n```';
+      var title = 'Glider: ' + name + (v ? ' var. ' + v : '');
+      var url = GH + '/issues/new?template=planeur.yml&title=' + encodeURIComponent(title) + '&block=' + encodeURIComponent(block);
+      if (url.length > 7800) { $('block-' + L).value = block; $('long-' + L).hidden = false; return; }
+      window.open(url, '_blank', 'noopener');
+    });
+  }
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+    var day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day);
+    var y = t.getUTCFullYear(), w = Math.ceil(((t - Date.UTC(y, 0, 1)) / 86400000 + 1) / 7);
+    return y + '-W' + (w < 10 ? '0' : '') + w;
+  }
+  var rows = null, state = {by: 'distance', week: 'all'};
+  function table(L) {
+    var w = W[L], box = $('table-' + L);
+    if (rows === null) return;
+    if (rows === false) { box.innerHTML = '<p class="note">' + w.fail + '</p>'; return; }
+    var wk = isoWeek(new Date());
+    var ok = rows.filter(function (r) { return r.verification && r.verification.voyage && (state.week === 'all' || r.semaine === wk); });
+    ok.sort(function (a, b) { return (b.verification[state.by] - a.verification[state.by]) || (a.envoye < b.envoye ? -1 : 1); });
+    if (!ok.length) { box.innerHTML = '<p class="note">' + w.none + '</p>'; return; }
+    var h = '<table class="over"><thead><tr>' + w.head.map(function (x, i) { return '<th' + (i < 4 ? ' class="l"' : '') + '>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+    ok.slice(0, 50).forEach(function (r, i) {
+      var v = r.verification, nm = r.ticket ? '<a href="' + GH + '/issues/' + (+r.ticket) + '">' + esc(r.nom) + '</a>' : esc(r.nom);
+      h += '<tr><td class="l">' + (i + 1) + '</td><td class="l">' + nm + '</td><td class="l"><a href="https://github.com/' + encodeURIComponent(r.par) + '">' + esc(r.par) + '</a></td><td class="l">' + esc(String(r.envoye).slice(0, 10)) +
+           '</td><td>' + esc(v.distance) + w.cells + '</td><td>' + esc(v.rectitude) + '</td><td>' + esc(v.cases) + '</td></tr>';
+    });
+    box.innerHTML = h + '</tbody></table>';
+  }
+  function tables() { table('en'); table('fr'); }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest ? ev.target.closest('.tabs button') : null; if (!b) return;
+    if (b.dataset.by) state.by = b.dataset.by; if (b.dataset.week) state.week = b.dataset.week;
+    document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x.dataset.by ? x.dataset.by === state.by : x.dataset.week === state.week); });
+    tables();
+  });
+  form('en'); form('fr');
+  fetch(RAW, {cache: 'no-store'}).then(function (r) { if (r.status === 404) return {lignes: []}; if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { rows = d.lignes || []; tables(); }).catch(function () { rows = false; tables(); });
+})();
+</script>
+<script>
+(function(){
+  var all=['en', 'fr', 'de', 'es', 'ja', 'zh'], full=['en', 'fr'];
+  function pick(){
+    var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+    if(all.indexOf(q)>=0) return q;
+    try{var s=localStorage.getItem('lang'); if(all.indexOf(s)>=0) return s;}catch(e){}
+    var n=(navigator.language||'en').slice(0,2).toLowerCase();
+    return all.indexOf(n)>=0?n:'en';
+  }
+  function set(l,keep){
+    if(full.indexOf(l)<0) l='en';
+    document.body.setAttribute('data-l',l); document.documentElement.lang=l;
+    var a=document.querySelectorAll('.langbar a');
+    for(var i=0;i<a.length;i++) a[i].setAttribute('aria-current', a[i].getAttribute('data-set')===l?'true':'false');
+    if(keep){try{localStorage.setItem('lang',l);}catch(e){}}
+  }
+  var first=pick(); set(first,false);
+  try{localStorage.getItem('lang')||0;}catch(e){}
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest?ev.target.closest('[data-set]'):null; if(!t) return;
+    ev.preventDefault(); var l=t.getAttribute('data-set'); set(l,true);
+    try{history.replaceState(null,'','?lang='+l+location.hash);}catch(e){}
+    window.scrollTo(0,0);
+  });
+})();
+</script>
+<script data-goatcounter="https://3pyxrage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
