@@ -1067,6 +1067,52 @@
    "next": "none: kept here, with the reason",
    "etape": 1,
    "medias": []
+  },
+  {
+   "id": "P020",
+   "titre": "Un planeur trouvé par la recherche collective",
+   "title": "A glider found by the crowd search",
+   "monde": "J2026-12-18-202",
+   "graine_boule": 1908768087,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "tournoi : monde 202 de l’univers 1 du 2026-12-18, miné dans un navigateur par nftech",
+   "source_en": "tournament: world 202 of universe 1 of 2026-12-18, mined in a browser by nftech",
+   "etapes": [
+    {
+     "etape": 2,
+     "quoi": "espace ouvert, boîte de 48, 3 000 pas",
+     "chiffres": {
+      "net": 64.12,
+      "rectitude": 0.988,
+      "cases": 620,
+      "matiere_du_corps_a_la_fin": 458.69,
+      "matiere_sortie": 233.13
+     }
+    },
+    {
+     "etape": 3,
+     "quoi": "cube de 32 ; dt / 2 ; grille 1,5 fois plus fine, même temps physique",
+     "verdict": "tient",
+     "note": "sur la grille plus fine, il va 3.2 fois plus loin : il tient, mais sa vitesse dépend de la résolution",
+     "note_en": "on the finer grid it goes 3.2 times as far: it holds, but its speed depends on the resolution",
+     "chiffres": {
+      "distance_ref": 63.87,
+      "distance_half": 48.37,
+      "distance_fine": 206.26,
+      "rectitude_ref": 0.978,
+      "rectitude_half": 0.972,
+      "rectitude_fine": 0.99
+     }
+    }
+   ],
+   "prochaine": "nommer (catalogue)",
+   "nom_auto": "Heloara aurantalis",
+   "nom": "Heloara aurantalis",
+   "statut": "en cours",
+   "next": "name it (catalogue)",
+   "etape": 3,
+   "medias": []
   }
  ]
 }
