@@ -60,7 +60,7 @@ table.gloss .field{color:var(--teal);font-size:.9em}
 ol li{margin:.5rem 0}
 .hero{margin:.5rem 0 1rem}.hero .brand{display:flex;align-items:center;gap:.8rem;margin-top:1rem}.hero .brand img{width:56px;height:56px;border-radius:12px;flex:none}.hero .kicker{margin:0;color:var(--soft);font-weight:600;font-size:.95rem}.hero h1{margin-top:.6rem}.hero-btns{margin:1rem 0 .5rem}.wide{width:min(72rem,calc(100vw - 2.5rem));margin-left:50%;transform:translateX(-50%)}.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:.5rem}.shots figure{margin:0}.shots img{aspect-ratio:5/3;object-fit:cover}figcaption{font-size:.88rem;color:var(--soft);margin-top:.35rem}@media (max-width:760px){.shots{grid-template-columns:1fr}}h2.story{font-size:clamp(1.5rem,4vw,2rem);border-top:1px solid var(--line);margin-top:2.5rem}
 .callout{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;margin:1rem 0 .2rem;padding:.75rem 1rem;border:1px solid var(--teal);border-radius:12px;background:color-mix(in srgb,var(--teal) 12%,var(--panel));color:var(--ink);text-decoration:none}
-.callout:hover{background:color-mix(in srgb,var(--teal) 20%,var(--panel))}.callout .cbtn{background:var(--teal);color:var(--bg);font-weight:650;border-radius:8px;padding:.35rem .8rem;white-space:nowrap}
+.callout .cbtns{display:flex;gap:.5rem;flex-wrap:wrap}.callout a.cbtn{text-decoration:none}.callout a.cbtn:hover{filter:brightness(1.1)}.callout .cbtn.ghost{background:none;color:var(--teal);border:1px solid var(--teal)}.callout .cbtn{background:var(--teal);color:var(--bg);font-weight:650;border-radius:8px;padding:.35rem .8rem;white-space:nowrap}
 .doors{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));margin:1rem 0}
 .door{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;display:flex;flex-direction:column}
 .door:first-child{border-color:var(--teal)}
@@ -96,7 +96,7 @@ details.fold[open]{padding-bottom:1.2rem}details.fold[open]>summary h2{font-size
 <div class="langbar" role="navigation" aria-label="Language"><a href="?lang=en" data-set="en" lang="en">English</a><a href="?lang=fr" data-set="fr" lang="fr">Français</a><a href="?lang=de" data-set="de" lang="de">Deutsch</a><a href="?lang=es" data-set="es" lang="es">Español</a><a href="?lang=ja" data-set="ja" lang="ja">日本語</a><a href="?lang=zh" data-set="zh" lang="zh">中文</a></div>
 <div class="L en" lang="en">
 <section class="hero">
-<a class="callout" href="miner.html" data-goatcounter-click="callout-find-glider"><span><strong>New:</strong> find your own 3D glider. Mine a world nobody has tried, right in your browser, and see it ranked.</span><span class="cbtn">Find a glider →</span></a>
+<div class="callout"><span><strong>New: kit 1.25 pre-release</strong> (the 18:00 France time update). One window with every tool in a tab, glider films for Discord, HD or 4K, and clouds for huge worlds: made for bigger machines to push.</span><span class="cbtns"><a class="cbtn" href="prerelease.html" data-goatcounter-click="callout-prerelease">Get the pre-release →</a><a class="cbtn ghost" href="https://discord.gg/6xhWtqsrdd" data-goatcounter-click="callout-discord">Join the Discord</a></span></div>
 <div class="brand"><img src="apple-touch-icon.png" alt="" width="64" height="64"><p class="kicker">Atelier primordial 1.22.0 · free software (MIT)</p></div>
 <h1>A 3D artificial-life lab, with the models of other researchers side by side</h1>
 <p class="lead">Lenia, asymptotic Lenia, Flow-Lenia, MaCE and Gray-Scott run from the same seed, in 1D, 2D and 3D, next to my own model, Rouxel Lenia+. Combine them into one rule, let them meet in a shared world, grow species in Petri dishes and find them again in 3D. In your browser or on your PC.</p>
@@ -293,7 +293,7 @@ details.fold[open]{padding-bottom:1.2rem}details.fold[open]>summary h2{font-size
 
 <div class="L fr" lang="fr">
 <section class="hero">
-<a class="callout" href="miner.html?lang=fr" data-goatcounter-click="callout-find-glider"><span><strong>Nouveau :</strong> trouvez votre propre planeur 3D. Minez un monde que personne n’a essayé, directement dans votre navigateur, et voyez-le classé.</span><span class="cbtn">Trouver un planeur →</span></a>
+<div class="callout"><span><strong>Nouveau : kit 1.25, pré-version</strong> (mise à jour de 18 h, heure de France). Une fenêtre avec chaque outil dans un onglet, des films de planeurs pour Discord, en HD ou en 4K, et des nuages pour des mondes immenses : fait pour que les grosses machines le poussent.</span><span class="cbtns"><a class="cbtn" href="prerelease.html?lang=fr" data-goatcounter-click="callout-prerelease">La pré-version →</a><a class="cbtn ghost" href="https://discord.gg/6xhWtqsrdd" data-goatcounter-click="callout-discord">Rejoindre le Discord</a></span></div>
 <div class="brand"><img src="apple-touch-icon.png" alt="" width="64" height="64"><p class="kicker">Atelier primordial 1.22.0 · logiciel libre (MIT)</p></div>
 <h1>Un laboratoire de vie artificielle en 3D, avec les modèles des autres chercheurs côte à côte</h1>
 <p class="lead">Lenia, Lenia asymptotique, Flow-Lenia, MaCE et Gray-Scott tournent depuis la même graine, en 1D, 2D et 3D, à côté de mon propre modèle, Rouxel Lenia+. Combinez-les en une seule règle, faites-les se rencontrer dans un monde partagé, faites pousser des espèces dans des boîtes de Petri et retrouvez-les en 3D. Dans le navigateur ou sur votre PC.</p>
@@ -476,7 +476,7 @@ details.fold[open]{padding-bottom:1.2rem}details.fold[open]>summary h2{font-size
 
 <div class="L de" lang="de">
 <section class="hero">
-<a class="callout" href="miner.html?lang=de" data-goatcounter-click="callout-find-glider"><span><strong>Neu:</strong> Finden Sie Ihren eigenen 3D-Gleiter. Erkunden Sie direkt im Browser eine Welt, die noch niemand ausprobiert hat, und sehen Sie sie in der Rangliste.</span><span class="cbtn">Einen Gleiter finden →</span></a>
+<div class="callout"><span><strong>Neu: Kit 1.25 als Vorabversion</strong> (das Update von 18 Uhr, französische Zeit). Ein Fenster mit jedem Werkzeug als Tab, Gleiter-Filme für Discord, HD oder 4K, und Wolken für riesige Welten: gemacht für leistungsstarke Rechner.</span><span class="cbtns"><a class="cbtn" href="prerelease.html" data-goatcounter-click="callout-prerelease">Zur Vorabversion →</a><a class="cbtn ghost" href="https://discord.gg/6xhWtqsrdd" data-goatcounter-click="callout-discord">Zum Discord</a></span></div>
 <div class="brand"><img src="apple-touch-icon.png" alt="" width="64" height="64"><p class="kicker">Atelier primordial 1.22.0 · freie Software (MIT)</p></div>
 <h1>Ein 3D-Labor für künstliches Leben, mit den Modellen anderer Forschender nebeneinander</h1>
 <p class="lead">Lenia, asymptotisches Lenia, Flow-Lenia, MaCE und Gray-Scott laufen aus demselben Startwert in 1D, 2D und 3D, neben meinem eigenen Modell, Rouxel Lenia+. Kombinieren Sie sie zu einer Regel, lassen Sie sie in einer gemeinsamen Welt aufeinandertreffen, ziehen Sie Arten in Petrischalen und finden Sie sie in 3D wieder. Im Browser oder auf Ihrem PC.</p>
@@ -508,7 +508,7 @@ details.fold[open]{padding-bottom:1.2rem}details.fold[open]>summary h2{font-size
 
 <div class="L es" lang="es">
 <section class="hero">
-<a class="callout" href="miner.html?lang=es" data-goatcounter-click="callout-find-glider"><span><strong>Nuevo:</strong> encuentre su propio planeador 3D. Explore en el navegador un mundo que nadie ha probado y véalo en la clasificación.</span><span class="cbtn">Encontrar un planeador →</span></a>
+<div class="callout"><span><strong>Nuevo: kit 1.25 en versión previa</strong> (la actualización de las 18:00, hora de Francia). Una ventana con cada herramienta en una pestaña, películas de planeadores para Discord, HD o 4K, y nubes para mundos enormes: pensada para máquinas potentes.</span><span class="cbtns"><a class="cbtn" href="prerelease.html" data-goatcounter-click="callout-prerelease">La versión previa →</a><a class="cbtn ghost" href="https://discord.gg/6xhWtqsrdd" data-goatcounter-click="callout-discord">Unirse al Discord</a></span></div>
 <div class="brand"><img src="apple-touch-icon.png" alt="" width="64" height="64"><p class="kicker">Atelier primordial 1.22.0 · software libre (MIT)</p></div>
 <h1>Un laboratorio de vida artificial en 3D, con los modelos de otros investigadores lado a lado</h1>
 <p class="lead">Lenia, Lenia asintótico, Flow-Lenia, MaCE y Gray-Scott se ejecutan desde la misma semilla, en 1D, 2D y 3D, junto a mi propio modelo, Rouxel Lenia+. Combínalos en una sola regla, haz que se encuentren en un mundo compartido, cultiva especies en placas de Petri y vuelve a encontrarlas en 3D. En el navegador o en tu PC.</p>
@@ -540,7 +540,7 @@ details.fold[open]{padding-bottom:1.2rem}details.fold[open]>summary h2{font-size
 
 <div class="L ja" lang="ja">
 <section class="hero">
-<a class="callout" href="miner.html?lang=ja" data-goatcounter-click="callout-find-glider"><span><strong>新着：</strong>自分だけの 3D グライダーを見つけよう。まだ誰も試していない世界をブラウザで探索し、ランキングで確かめられます。</span><span class="cbtn">グライダーを探す →</span></a>
+<div class="callout"><span><strong>新着：キット 1.25 プレリリース</strong>（フランス時間 18 時の更新）。すべてのツールをタブにまとめた一つのウィンドウ、Discord・HD・4K 向けのグライダー動画、巨大な世界のための「雲」。高性能なマシンで試してください。</span><span class="cbtns"><a class="cbtn" href="prerelease.html" data-goatcounter-click="callout-prerelease">プレリリースへ →</a><a class="cbtn ghost" href="https://discord.gg/6xhWtqsrdd" data-goatcounter-click="callout-discord">Discord に参加</a></span></div>
 <div class="brand"><img src="apple-touch-icon.png" alt="" width="64" height="64"><p class="kicker">Atelier primordial 1.22.0 · フリーソフトウェア（MIT）</p></div>
 <h1>他の研究者のモデルを並べて動かせる 3D 人工生命の研究室</h1>
 <p class="lead">Lenia、漸近 Lenia、Flow-Lenia、MaCE、Gray-Scott を、同じシードから 1D・2D・3D で、私自身のモデル Rouxel Lenia+ と並べて動かせます。一つのルールに組み合わせたり、共有の世界で出会わせたり、ペトリ皿で種を育てて 3D で見つけ直したりできます。ブラウザでも PC でも。</p>
@@ -572,7 +572,7 @@ details.fold[open]{padding-bottom:1.2rem}details.fold[open]>summary h2{font-size
 
 <div class="L zh" lang="zh">
 <section class="hero">
-<a class="callout" href="miner.html?lang=zh" data-goatcounter-click="callout-find-glider"><span><strong>新功能：</strong>寻找属于你的三维滑翔体。直接在浏览器中探索一个还没有人试过的世界，并在排行榜上看到它。</span><span class="cbtn">寻找滑翔体 →</span></a>
+<div class="callout"><span><strong>新：1.25 预发布版</strong>（法国时间 18 点更新）。所有工具都在一个窗口的标签页中，可为 Discord、高清或 4K 生成滑翔体视频，还有用于巨大世界的“云”：为高性能电脑准备。</span><span class="cbtns"><a class="cbtn" href="prerelease.html" data-goatcounter-click="callout-prerelease">获取预发布版 →</a><a class="cbtn ghost" href="https://discord.gg/6xhWtqsrdd" data-goatcounter-click="callout-discord">加入 Discord</a></span></div>
 <div class="brand"><img src="apple-touch-icon.png" alt="" width="64" height="64"><p class="kicker">Atelier primordial 1.22.0 · 自由软件（MIT）</p></div>
 <h1>一个三维人工生命实验室，其他研究者的模型并排运行</h1>
 <p class="lead">Lenia、渐近 Lenia、Flow-Lenia、MaCE 和 Gray-Scott 从同一个种子出发，在一维、二维和三维中运行，与我自己的模型 Rouxel Lenia+ 并排。可以把它们组合成一条规则，让它们在共享世界中相遇，在培养皿中培育物种，并在三维中重新找到它们。在浏览器或你的电脑上都可以。</p>
