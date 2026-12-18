@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The bodies · Atelier primordial</title>
+<meta name="description" content="Every body of the Atelier primordial has its page: its seeds, what it did, its checks, and the notes people add when they run it.">
+<style>
+:root{--bg:#0b0d14;--panel:#12151f;--ink:#e9ecf4;--soft:#a3abbe;--line:#252a3a;--teal:#4fd1c0;--amber:#f2b441;--coral:#ef7a63}
+@media (prefers-color-scheme:light){:root{--bg:#f7f7f4;--panel:#fff;--ink:#1b1e27;--soft:#565d70;--line:#dcdfe6;--teal:#0f7f72;--amber:#9a6400;--coral:#b8432c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:1.5rem 0 .5rem;text-wrap:balance}
+h2{font-size:1.5rem;margin:3rem 0 .75rem;padding-top:1rem;border-top:1px solid var(--line)}
+h3{font-size:1.08rem;margin:1.5rem 0 .4rem}
+a{color:var(--teal)}
+p,li{max-width:65ch}
+.lead{font-size:1.2rem;color:var(--soft)}
+.by{color:var(--soft);font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.95rem;margin:1rem 0}
+figure{margin:1.5rem 0}
+figure img{width:100%;height:auto;border-radius:12px;display:block}
+figcaption,.note{color:var(--soft);font-size:.9rem;margin-top:.5rem}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.card h3{margin-top:0}
+.btn{display:inline-block;background:var(--teal);color:var(--bg);font-weight:650;text-decoration:none;padding:.5rem .9rem;border-radius:8px;margin:.3rem .4rem .3rem 0}
+.btn.ghost{background:none;color:var(--teal);border:1px solid var(--teal)}
+.big{font-size:2.6rem;font-weight:800;color:var(--teal);line-height:1}
+.charts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+svg{width:100%;height:auto}
+.grid{stroke:var(--line)}.tick,.lab{fill:var(--soft);font-size:11px}.lab{fill:var(--ink);font-size:12px}
+.pair line{stroke-width:2}.pair.up line{stroke:var(--teal)}.pair.up circle{fill:var(--teal)}
+.pair.down line{stroke:var(--soft);stroke-dasharray:4 3}.pair.down circle{fill:var(--soft)}
+.pair:hover line{stroke-width:4}
+table{border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+td,th{padding:.2rem .8rem;border-bottom:1px solid var(--line);text-align:right}
+details{margin:.75rem 0}summary{cursor:pointer;color:var(--teal)}
+.video{position:relative;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:.5rem 0}
+.video.tall{aspect-ratio:9/16;max-width:20rem}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);text-align:center;padding:1rem}
+.vids{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));align-items:start}
+.limit{border-left:4px solid var(--coral);padding:.2rem 0 .2rem 1rem;margin:1rem 0}
+footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.langbar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.25rem 0 1rem}
+.langbar a{font-size:.95rem;text-decoration:none;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:.2rem .75rem}
+.langbar a[aria-current=true]{color:var(--bg);background:var(--teal);border-color:var(--teal);font-weight:650}
+.L{display:none}.L.en{display:block}
+body[data-l=en] .L{display:none}body[data-l=en] .L.en{display:block}body[data-l=fr] .L{display:none}body[data-l=fr] .L.fr{display:block}body[data-l=de] .L{display:none}body[data-l=de] .L.de{display:block}body[data-l=es] .L{display:none}body[data-l=es] .L.es{display:block}body[data-l=ja] .L{display:none}body[data-l=ja] .L.ja{display:block}body[data-l=zh] .L{display:none}body[data-l=zh] .L.zh{display:block}
+table.gloss{width:100%;font-variant-numeric:normal}
+table.gloss th,table.gloss td{text-align:left;vertical-align:top;padding:.45rem .8rem .45rem 0}
+table.gloss th{width:34%;font-weight:650}
+table.gloss .en{color:var(--soft);font-weight:400;font-size:.85em}
+table.gloss .field{color:var(--teal);font-size:.9em}
+ol li{margin:.5rem 0}
+main{max-width:52rem}
+h1.bn{display:flex;align-items:center;gap:.6rem}.bit{flex:none;width:auto!important;height:auto!important;max-width:none;color:var(--ink);vertical-align:middle}
+.meta{color:var(--soft);font-size:.92rem}
+#find{width:100%;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem}
+ul.bodies{list-style:none;padding:0;margin:0}ul.bodies li{padding:.35rem 0;border-bottom:1px solid var(--line)}ul.bodies a{text-decoration:none}
+video,img.poster{width:100%;max-width:44rem;border-radius:10px;background:#000;display:block;margin:.6rem 0}
+.noteb{border-left:3px solid var(--teal);padding:.1rem .9rem;margin:.6rem 0}.noteb p{margin:.3rem 0;white-space:pre-wrap}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.box textarea,.box input{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.5rem}
+.box label{display:block;margin:.6rem 0 .2rem;font-size:.92rem;color:var(--soft)}.box input{max-width:12rem}
+button.btn{border:0;font:inherit;font-weight:650;cursor:pointer}.btn[disabled]{opacity:.45;cursor:not-allowed}
+code{font-size:.85rem}
+</style>
+<link rel="canonical" href="https://nftech.github.io/Atelier-primordial/corps.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atelier primordial">
+<meta property="og:title" content="The bodies · Atelier primordial">
+<meta property="og:description" content="Every body has its page: seeds, checks, and the notes of those who ran it.">
+<meta property="og:url" content="https://nftech.github.io/Atelier-primordial/corps.html">
+<meta property="og:image" content="https://nftech.github.io/Atelier-primordial/world.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+<div class="langbar" role="navigation" aria-label="Language"><a href="?lang=en" data-set="en" lang="en">English</a><a href="?lang=fr" data-set="fr" lang="fr">Français</a></div>
+<div id="app"></div>
+</main>
+<script>
+(function(){
+  var all=['en', 'fr', 'de', 'es', 'ja', 'zh'], full=['en', 'fr'];
+  function pick(){
+    var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+    if(all.indexOf(q)>=0) return q;
+    try{var s=localStorage.getItem('lang'); if(all.indexOf(s)>=0) return s;}catch(e){}
+    var n=(navigator.language||'en').slice(0,2).toLowerCase();
+    return all.indexOf(n)>=0?n:'en';
+  }
+  function set(l,keep){
+    if(full.indexOf(l)<0) l='en';
+    document.body.setAttribute('data-l',l); document.documentElement.lang=l;
+    var a=document.querySelectorAll('.langbar a');
+    for(var i=0;i<a.length;i++) a[i].setAttribute('aria-current', a[i].getAttribute('data-set')===l?'true':'false');
+    if(keep){try{localStorage.setItem('lang',l);}catch(e){}}
+  }
+  var first=pick(); set(first,false);
+  try{localStorage.getItem('lang')||0;}catch(e){}
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest?ev.target.closest('[data-set]'):null; if(!t) return;
+    ev.preventDefault(); var l=t.getAttribute('data-set'); set(l,true);
+    try{history.replaceState(null,'','?lang='+l+location.hash);}catch(e){}
+    window.scrollTo(0,0);
+  });
+})();
+</script>
+<script data-goatcounter="https://3pyxrage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+// The kit's fixed naming recipe (primordial/especes.py and univers.colours), for one rule: the same rule, the same name.
+const AN = (function () {
+  const C = {"ONSETS": ["Bal", "Dor", "Fen", "Gal", "Hel", "Lum", "Mor", "Nar", "Ost", "Pel", "Quor", "Ril", "Sel", "Tar", "Ul", "Ver", "Xan", "Zel", "Cor", "Ith", "Pyr", "Sab", "Thal", "Ves"], "LINKS": ["", "a", "i", "o", "e"], "GENUS_ENDS": ["ome", "ia", "ella", "ix", "us", "oma", "ites", "ara", "ina", "odon"], "HUES": [[0, "rubr"], [25, "aurant"], [50, "flav"], [75, "chlor"], [110, "virid"], [150, "thalass"], [185, "cyan"], [215, "caerul"], [245, "indig"], [275, "violac"], [305, "purpur"], [335, "rose"]], "ENDINGS": ["ensis", "ata", "ina", "ella", "oides", "ula", "alis", "ans", "escens", "ifera"], "PROJ": [[-0.571420627136363, 0.24904335758636395, -0.4828480038898895], [-1.201197835560238, -0.26141222320840873, -0.6096382836742228], [1.3928811006373667, 2.1988115889029003, 0.9506154254264672], [-0.07122321928634433, 0.23898122646498926, 0.02389528109796544], [-0.04674628166777644, 0.8329111712946519, -0.4185969680989094], [-0.7521714380273707, -2.246959066737513, 0.39085942113519795], [-1.1823336569358431, 0.5659206055199072, -0.28460625689282915], [-0.4415675596782016, 0.6715813997661298, -0.439481576960569], [-0.7623839468974136, -0.25125777172396524, -0.45154768096743747]]};
+  async function digest(row) {
+    const a = new Float64Array(row.map(x => Math.round(x * 1e6) / 1e6));
+    return new Uint8Array(await crypto.subtle.digest('SHA-1', a.buffer));
+  }
+  function rgbOf(row) {
+    const v = [0, 0, 0];
+    for (let i = 0; i < row.length; i++) for (let j = 0; j < 3; j++) v[j] += (row[i] - .5) * C.PROJ[i][j];
+    for (let j = 0; j < 3; j++) v[j] *= 1.6;
+    const hue = ((Math.atan2(v[1], v[0]) / (2 * Math.PI)) % 1 + 1) % 1;
+    const sat = .55 + .45 / (1 + Math.exp(-v[2]));
+    return [5, 3, 1].map(o => { const k = (o + hue * 6) % 6; return 1 - sat * Math.min(Math.max(Math.min(k, 4 - k), 0), 1); });
+  }
+  function colour(row) { return '#' + rgbOf(row).map(x => ('0' + Math.round(255 * x).toString(16)).slice(-2)).join(''); }
+  function hueOf(row) {
+    const v = [0, 0, 0];
+    for (let i = 0; i < row.length; i++) for (let j = 0; j < 3; j++) v[j] += (row[i] - .5) * C.PROJ[i][j];
+    for (let j = 0; j < 3; j++) v[j] *= 1.6;
+    const hue = ((Math.atan2(v[1], v[0]) / (2 * Math.PI)) % 1 + 1) % 1;
+    const sat = .55 + .45 / (1 + Math.exp(-v[2]));
+    const rgb = [5, 3, 1].map(o => { const k = (o + hue * 6) % 6; return 1 - sat * Math.min(Math.max(Math.min(k, 4 - k), 0), 1); });
+    const [r, g, b] = rgb, mx = Math.max(r, g, b), mn = Math.min(r, g, b);      // colorsys.rgb_to_hsv, hue only
+    if (mx === mn) return 0;
+    const rc = (mx - r) / (mx - mn), gc = (mx - g) / (mx - mn), bc = (mx - b) / (mx - mn);
+    let h = r === mx ? bc - gc : g === mx ? 2 + rc - bc : 4 + gc - rc;
+    h = ((h / 6) % 1 + 1) % 1;
+    return h * 360;
+  }
+  async function name(row) {
+    const d = await digest(row);
+    const genus = C.ONSETS[d[0] % C.ONSETS.length] + C.LINKS[d[1] % C.LINKS.length] + C.GENUS_ENDS[d[2] % C.GENUS_ENDS.length];
+    const hue = hueOf(row);
+    let best = null, bd = 1e9;
+    for (const [h, root] of C.HUES) { const dd = Math.min(Math.abs(hue - h), 360 - Math.abs(hue - h)); if (dd < bd) { bd = dd; best = root; } }
+    return genus + ' ' + best + C.ENDINGS[d[3] % C.ENDINGS.length];
+  }
+  return { name, colour };
+})();
+if (typeof module !== 'undefined') module.exports = AN;
+
+(function () {
+  var GH = 'https://github.com/nftech/Atelier-primordial', RAW = 'https://raw.githubusercontent.com/nftech/Atelier-primordial/main/planeurs/';
+  var T = {en: {title: 'The bodies', lead: 'Every body has its page: its seeds, what it did, its checks, and the notes people add when they run it.', find: 'Find a body by name, world or fingerprint', none: 'No body has this fingerprint yet. A glider sent to the tournament gets its page with the next daily run.',
+                all: 'All the bodies', fp: 'fingerprint', ws: 'World seed', bs: 'Ball seed', ch: 'channels', vide: ['', 'red emptied at the start', 'green emptied at the start', 'blue emptied at the start'],
+                src: {study: 'Study 10, world', 'new': 'New search (master seed 20261218), world', tour: 'Tournament'}, day: 'seed space of', world: 'world', did: 'What it did', d: 'cells from the start', st: 'straightness',
+                kind: {holds: 'travels, and holds when time and space are refined', space: 'travels; holds when space is refined, not time', 'space+wrap': 'travels; holds when space is refined, only in the small wrapped world', time: 'travels; holds when time is refined, not space', grid: 'travels; a grid artefact', fragmenting: 'travels, in pieces'},
+                tag: {still: 'stays still', 'in pieces': 'breaks into pieces', budding: 'buds', lost: 'thins out and is lost', traveller: 'travels', curving: 'travels on a curve', wanderer: 'wanders', drifting: 'drifts', hopping: 'hops between pieces', growing: 'grows', shrinking: 'shrinks', pulsing: 'pulses'},
+                travels: 'travels', notr: 'does not travel', leadw: 'Lead', setaside: 'set aside', inprog: 'in progress', card: 'Its card on the glider page, with every check and video', check: 'The lab’s check', checkd: 'open space, box', steps: 'steps', kit: 'kit', engine: 'engine', by: 'Sent by', on: 'on', body: 'body at the end', cells: 'cells',
+                notes: 'Notes from people who ran it', nonotes: 'No note yet.', add: 'Add a note', addp: 'What you saw when you ran it (600 characters at most)', dist: 'cells from the start in your run (optional)', send: 'Open the note on GitHub', sendn: 'It opens an issue on GitHub (you need an account). The lab’s computer keeps notes once a day, with your GitHub name and the date.', back: 'All the bodies', run: 'run'},
+           fr: {title: 'Les corps', lead: 'Chaque corps a sa page : ses graines, ce qu’il a fait, ses vérifications, et les notes de ceux qui l’ont fait tourner.', find: 'Trouver un corps par son nom, son monde ou son empreinte', none: 'Aucun corps n’a cette empreinte pour l’instant. Un planeur envoyé au tournoi reçoit sa page au prochain passage du jour.',
+                all: 'Tous les corps', fp: 'empreinte', ws: 'Graine du monde', bs: 'Graine de la boule', ch: 'canaux', vide: ['', 'rouge vidé au départ', 'vert vidé au départ', 'bleu vidé au départ'],
+                src: {study: 'Étude 10, monde', 'new': 'Nouvelle recherche (graine maîtresse 20261218), monde', tour: 'Tournoi'}, day: 'espace de graines du', world: 'monde', did: 'Ce qu’il a fait', d: 'cases depuis le départ', st: 'rectitude',
+                kind: {holds: 'voyage, et tient quand le temps et l’espace sont affinés', space: 'voyage ; tient quand l’espace est affiné, pas le temps', 'space+wrap': 'voyage ; tient quand l’espace est affiné, seulement dans le petit monde refermé', time: 'voyage ; tient quand le temps est affiné, pas l’espace', grid: 'voyage ; un artefact de la grille', fragmenting: 'voyage, en morceaux'},
+                tag: {still: 'reste sur place', 'in pieces': 'se brise en morceaux', budding: 'bourgeonne', lost: 's’amincit et se perd', traveller: 'voyage', curving: 'voyage en courbe', wanderer: 'erre', drifting: 'dérive', hopping: 'saute entre ses morceaux', growing: 'grandit', shrinking: 'rapetisse', pulsing: 'pulse'},
+                travels: 'voyage', notr: 'ne voyage pas', leadw: 'Piste', setaside: 'écartée', inprog: 'en cours', card: 'Sa fiche sur la page des planeurs, avec chaque vérification et chaque vidéo', check: 'La vérification du labo', checkd: 'espace ouvert, boîte de', steps: 'pas', kit: 'kit', engine: 'moteur', by: 'Envoyé par', on: 'le', body: 'corps à la fin', cells: 'cases',
+                notes: 'Notes de ceux qui l’ont fait tourner', nonotes: 'Pas encore de note.', add: 'Ajouter une note', addp: 'Ce que vous avez vu en le faisant tourner (600 caractères au plus)', dist: 'cases depuis le départ dans votre essai (facultatif)', send: 'Ouvrir la note sur GitHub', sendn: 'Cela ouvre un ticket sur GitHub (il faut un compte). L’ordinateur du labo garde les notes une fois par jour, avec votre nom GitHub et la date.', back: 'Tous les corps', run: 'essai'}};
+  var bodies = null, notes = [], box = document.getElementById('app');
+  function L() { return document.body.getAttribute('data-l') === 'fr' ? 'fr' : 'en'; }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
+  function num(x) { return L() === 'fr' ? String(x).replace('.', ',') : String(x); }
+  function big(x) { return Number(x).toLocaleString(L() === 'fr' ? 'fr-FR' : 'en-US'); }
+  function q() { return L() === 'fr' ? '?lang=fr' : ''; }
+  function dot(b, px) { return '<svg class="bit" width="' + px + '" height="' + px + '" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle cx="11" cy="11" r="7" fill="' + esc(b.col) + '"/></svg>'; }
+  function what(b) {
+    var t = T[L()], s = b.k ? t.kind[b.k] : b.tr ? t.travels : (b.tag ? (t.tag[b.tag] || b.tag) : t.notr);
+    if (b.d != null) s += ' · ' + num(b.d) + ' ' + t.d + (b.st != null ? ' · ' + t.st + ' ' + num(b.st) : '');
+    return s;
+  }
+  function index() {
+    var t = T[L()], h = '<h1>' + t.title + '</h1><p class="lead">' + t.lead + '</p><p><input id="find" type="search" placeholder="' + esc(t.find) + '" autocomplete="off"></p><div id="list"></div>';
+    box.innerHTML = h;
+    function fill() {
+      var f = document.getElementById('find').value.trim().toLowerCase();
+      var ls = bodies.filter(function (b) { return !f || (b.n + ' ' + (b.c || '') + ' ' + b.id + ' ' + (b.lead || '')).toLowerCase().indexOf(f) >= 0; });
+      ls.sort(function (a, b) { return (b.tr ? 1 : 0) - (a.tr ? 1 : 0) || (b.d || 0) - (a.d || 0); });
+      document.getElementById('list').innerHTML = '<ul class="bodies">' + ls.slice(0, 400).map(function (b) {
+        return '<li><a href="#' + b.id + '">' + dot(b, 18) + ' <b>' + esc(b.n) + '</b></a> <span class="meta">' + esc(b.c || '') + ' · ' + esc(what(b)) + '</span></li>'; }).join('') + '</ul>';
+    }
+    document.getElementById('find').addEventListener('input', fill); fill();
+  }
+  function page(id) {
+    var t = T[L()], b = bodies.filter(function (x) { return x.id === id; })[0];
+    if (!b) { box.innerHTML = '<p class="by"><a href="#">' + t.back + '</a></p><h1>' + esc(id) + '</h1><p>' + t.none + '</p>'; return; }
+    var from = b.src === 'tour' ? t.src.tour + (b.jour ? ' · ' + t.day + ' ' + esc(b.jour) + ', ' + t.world + ' ' + esc(b.numero) : '') : t.src[b.src] + ' ' + esc(b.c);
+    var h = '<p class="by"><a href="#">' + t.back + '</a> · <a href="tournoi.html' + q() + '">' + (L() === 'fr' ? 'Tournoi' : 'Tournament') + '</a> · <a href="graines.html' + q() + '">' + (L() === 'fr' ? 'Graines' : 'Seeds') + '</a></p>' +
+      '<h1 class="bn">' + dot(b, 44) + ' ' + esc(b.n) + '</h1><p class="meta">' + from + ' · ' + t.fp + ' <code>' + b.id + '</code></p>' +
+      '<p>' + t.ws + ' <code>' + big(b.ws) + '</code> · ' + t.bs + ' <code>' + big(b.bs) + '</code> · ' + b.ch + ' ' + t.ch + (b.vide >= 0 ? ' · ' + t.vide[b.vide + 1] : '') + '</p>' +
+      '<h2>' + t.did + '</h2><p>' + esc(what(b)) + (b.what_en ? '<br>' + esc(L() === 'fr' ? b.what_fr : b.what_en) : '') +
+      (b.lead ? '<br>' + t.leadw + ' ' + b.lead + ' : ' + (b.ls === 'out' ? t.setaside + (b.why ? ' (' + esc(b.why) + ')' : '') : t.inprog) : '') + '</p>';
+    if (b.video) h += '<video controls preload="none" playsinline' + (b.poster ? ' poster="' + esc(b.poster) + '"' : '') + ' src="' + esc(b.video) + '"></video>';
+    else if (b.poster) h += '<img class="poster" loading="lazy" alt="" src="' + esc(b.poster) + '">';
+    if (b.a) h += '<p><a href="' + b.a.replace('gliders.html', 'gliders.html' + q()) + (L() === 'fr' ? '-fr' : '') + '">' + t.card + '</a></p>';
+    if (b.v) h += '<h2>' + t.check + '</h2><p>' + num(b.v.distance) + ' ' + t.d + ' · ' + t.st + ' ' + num(b.v.rectitude) + ' · ' + t.body + ' ' + big(b.v.cases) + ' ' + t.cells + '<br><span class="meta">' + t.checkd + ' ' + b.v.cote + ', ' + big(b.v.pas) + ' ' + t.steps +
+      (b.v.moteur ? ' · ' + t.kit + ' ' + esc(b.v.moteur.kit) + ' · ' + t.engine + ' <code>' + esc(String(b.v.moteur.univers3d_sha256).slice(0, 12)) + '</code>' : '') + '<br>' + t.by + ' <a href="https://github.com/' + encodeURIComponent(b.par) + '">' + esc(b.par) + '</a> ' + t.on + ' ' + esc(b.envoye) + '</span></p>';
+    var ns = notes.filter(function (n) { return n.corps === b.id; });
+    h += '<h2>' + t.notes + '</h2>' + (ns.length ? ns.map(function (n) {
+      return '<div class="noteb"><p>' + esc(n.texte) + '</p><p class="meta">' + (n.essai && n.essai.distance != null ? t.run + ': ' + num(n.essai.distance) + ' ' + t.d + ' · ' : '') + '<a href="https://github.com/' + encodeURIComponent(n.par) + '">' + esc(n.par) + '</a> · ' + esc(String(n.envoye).slice(0, 10)) + '</p></div>'; }).join('') : '<p class="meta">' + t.nonotes + '</p>');
+    h += '<h2>' + t.add + '</h2><div class="box"><textarea id="nt" rows="4" maxlength="600" placeholder="' + esc(t.addp) + '"></textarea><label>' + t.dist + '<br><input id="nd" type="number" step="0.1" min="0"></label><p><button class="btn" id="ns" disabled>' + t.send + '</button></p><p class="note">' + t.sendn + '</p></div>';
+    box.innerHTML = h;
+    var ta = document.getElementById('nt'), bt = document.getElementById('ns');
+    ta.addEventListener('input', function () { bt.disabled = !ta.value.trim(); });
+    bt.addEventListener('click', function () {
+      var n = {format: 'note/1', corps: b.id, texte: ta.value.trim()}, d = parseFloat(document.getElementById('nd').value);
+      if (isFinite(d)) n.essai = {distance: d};
+      window.open(GH + '/issues/new?template=note.yml&title=' + encodeURIComponent('Note: ' + b.n) + '&block=' + encodeURIComponent('```atelier-note\n' + JSON.stringify(n) + '\n```'), '_blank', 'noopener');
+    });
+  }
+  function render() { if (!bodies) return; var id = (location.hash || '').replace('#', '').toLowerCase(); if (/^[0-9a-f]{12}$/.test(id)) page(id); else index(); document.title = T[L()].title + ' · Atelier primordial'; }
+  window.addEventListener('hashchange', function () { render(); window.scrollTo(0, 0); });
+  document.addEventListener('click', function (ev) { if (ev.target.closest && ev.target.closest('[data-set]')) setTimeout(render, 0); });
+  function get(u, kind) { return fetch(u, {cache: 'no-store'}).then(function (r) { if (!r.ok) return kind === 'text' ? '' : null; return kind === 'text' ? r.text() : r.json(); }).catch(function () { return kind === 'text' ? '' : null; }); }
+  Promise.all([get('corps.json'), get(RAW + 'registre.json'), get(RAW + 'notes.jsonl', 'text')]).then(function (r) {
+    bodies = (r[0] && r[0].corps) || [];
+    notes = String(r[2] || '').split('\n').filter(Boolean).map(function (x) { try { return JSON.parse(x); } catch (e) { return null; } }).filter(Boolean);
+    var rows = ((r[1] && r[1].lignes) || []).filter(function (x) { return x.entree && x.entree.monde && x.empreinte; });
+    return Promise.all(rows.map(function (x) {
+      var id = String(x.empreinte).slice(0, 12), P = x.entree.monde.P[0], old = bodies.filter(function (b) { return b.id === id; })[0];
+      var extra = {v: x.verification, par: x.par, envoye: String(x.envoye).slice(0, 10), tr: true, d: x.verification.distance, st: x.verification.rectitude, jour: x.jour, numero: x.entree.jour && x.entree.jour.numero};
+      if (old) { for (var k in extra) if (extra[k] != null) old[k] = extra[k]; if (x.nom) old.n = x.nom; return null; }
+      var nb = {id: id, n: x.nom || '', col: AN.colour(P), c: '#' + (x.ticket || ''), src: 'tour', ws: x.entree.monde.seed, bs: x.entree.depart.graine, ch: x.entree.depart.canaux, vide: x.entree.depart.canal_vide};
+      for (var k2 in extra) if (extra[k2] != null) nb[k2] = extra[k2];
+      bodies.push(nb); return null;
+    }));
+  }).then(render);
+})();
+</script>
+</body>
+</html>

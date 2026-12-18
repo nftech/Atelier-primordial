@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mine the seed space of the day · Atelier primordial</title>
+<meta name="description" content="Mine a new world in your browser: the Atelier primordial's own engine runs on your computer, in the seed space of the day, and shows the body in 3D, channel by channel.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="canonical" href="https://nftech.github.io/Atelier-primordial/miner.html">
+<style>
+:root{--bg:#0b0d14;--panel:#12151f;--ink:#e9ecf4;--soft:#a3abbe;--line:#252a3a;--teal:#4fd1c0;--amber:#f2b441;--coral:#ef7a63;--stage:#07080d}
+:root[data-theme=light]{--bg:#f7f7f4;--panel:#fff;--ink:#1b1e27;--soft:#565d70;--line:#dcdfe6;--teal:#0f7f72;--amber:#9a6400;--coral:#b8432c;--stage:#fbfbf9}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;min-height:100dvh}
+a{color:var(--teal)}
+button{font:inherit;color:inherit}
+.bar{display:flex;align-items:center;gap:.6rem;padding:.5rem .8rem;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar h1{font-size:1rem;margin:0;font-weight:650;white-space:nowrap}
+.bar .sp{flex:1}
+.chip{font-size:.78rem;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:.12rem .6rem;white-space:nowrap}
+.chip b{color:var(--ink);font-weight:600}
+.ib{background:none;border:1px solid var(--line);border-radius:8px;padding:.25rem .55rem;cursor:pointer;font-size:.85rem;color:var(--soft)}
+.ib:hover{color:var(--ink);border-color:var(--soft)}
+.ib[aria-pressed=true]{color:var(--bg);background:var(--teal);border-color:transparent}
+.go{background:var(--teal);color:var(--bg);border:0;border-radius:10px;padding:.5rem 1.1rem;font-weight:650;cursor:pointer}
+.go[disabled]{opacity:.45;cursor:default}
+.go.stop{background:var(--coral)}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;min-height:0}
+.stage{position:relative;background:var(--stage);min-height:300px;display:flex;flex-direction:column;min-width:0}
+#view{flex:1;width:100%;min-height:240px;display:block;touch-action:none;cursor:grab}
+.hud{position:absolute;left:.9rem;top:.7rem;right:.9rem;display:flex;justify-content:space-between;gap:1rem;pointer-events:none}
+.hud .name{font-size:1.15rem;font-weight:650}
+.hud .sub{font-size:.82rem;color:var(--soft)}
+.hud .r{text-align:right}
+.hud .big{font-size:1.5rem;font-weight:650;font-variant-numeric:tabular-nums}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.strip{display:flex;gap:.35rem;padding:.5rem .8rem;overflow-x:auto;border-top:1px solid var(--line);min-height:74px;align-items:center}
+.strip button{background:none;border:0;padding:0;cursor:pointer;text-align:center;font-size:.68rem;color:var(--soft);flex:none}
+.strip canvas{display:block;border-radius:50%;border:2px solid var(--line)}
+.strip button.on canvas{border-color:var(--teal)}
+.side{border-left:1px solid var(--line);background:var(--panel);padding:.7rem .8rem;overflow-y:auto;min-height:0}
+.side h2{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);margin:.9rem 0 .35rem;font-weight:600}
+.side h2:first-child{margin-top:0}
+.chan{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.chan figure{margin:0;text-align:center;font-size:.7rem;color:var(--soft)}
+.chan canvas,#path{width:100%;aspect-ratio:1;border-radius:8px;background:var(--stage);border:1px solid var(--line);display:block}
+#path{aspect-ratio:1.5}
+.space{display:grid;grid-template-columns:repeat(40,1fr);gap:1px}
+.space button{aspect-ratio:1;border:0;padding:0;background:var(--line);border-radius:1px;cursor:pointer}
+.space button.me{background:var(--soft)}.space button.tr{background:var(--amber)}.space button.now{background:var(--teal)}.space button.next{outline:1px solid var(--ink)}
+.res{font-size:.9rem;margin:.4rem 0}
+.res b{font-variant-numeric:tabular-nums}
+.acts{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
+.acts a,.acts button{font-size:.82rem;border:1px solid var(--line);border-radius:8px;padding:.3rem .6rem;background:none;cursor:pointer;text-decoration:none;color:var(--ink)}
+.acts .pri{background:var(--teal);color:var(--bg);border-color:transparent;font-weight:600}
+.note{font-size:.78rem;color:var(--soft);margin:.4rem 0}
+.runs{list-style:none;margin:0;padding:0;font-size:.82rem}
+.runs li{display:flex;align-items:center;gap:.4rem;padding:.2rem 0;border-bottom:1px solid var(--line);cursor:pointer}
+.runs li canvas{border-radius:50%;flex:none}
+.runs li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.runs li em{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums}
+.runs li.tr em{color:var(--amber);font-weight:600}
+@media (max-width:820px){main{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line)}#view{min-height:52vh}.bar h1{font-size:.92rem}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1><a href="tournoi.html" id="back" style="text-decoration:none">←</a> <span data-i="title"></span></h1>
+  <span class="chip hide-s"><span data-i="day"></span> <b id="c-date">–</b></span>
+  <span class="chip hide-s"><span data-i="gen"></span> <b id="c-gen">–</b></span>
+  <span class="chip hide-s"><span data-i="master"></span> <b id="c-master">–</b></span>
+  <span class="sp"></span>
+  <button class="go" id="go" disabled data-i="load"></button>
+  <button class="ib" id="lang" title="Language">FR</button>
+  <button class="ib" id="theme" data-i="theme"></button>
+  <button class="ib" id="full" data-i="full"></button>
+</div>
+<div class="prog"><i id="bar"></i></div>
+<main>
+  <section class="stage" id="stage">
+    <canvas id="view"></canvas>
+    <div class="hud">
+      <div><div class="name" id="h-name"></div><div class="sub" id="h-sub"></div></div>
+      <div class="r"><div class="big" id="h-dist"></div><div class="sub" id="h-step"></div></div>
+    </div>
+    <div class="strip" id="strip"></div>
+  </section>
+  <aside class="side">
+    <h2 data-i="result"></h2>
+    <div class="res" id="res"></div>
+    <div class="acts" id="acts"></div>
+    <h2 data-i="channels"></h2>
+    <div class="chan">
+      <figure><canvas id="ch0" width="96" height="96"></canvas><span data-i="red"></span></figure>
+      <figure><canvas id="ch1" width="96" height="96"></canvas><span data-i="green"></span></figure>
+      <figure><canvas id="ch2" width="96" height="96"></canvas><span data-i="blue"></span></figure>
+    </div>
+    <h2 data-i="path"></h2>
+    <canvas id="path" width="560" height="372"></canvas>
+    <h2 data-i="space"></h2>
+    <div class="space" id="space"></div>
+    <p class="note" data-i="spacenote"></p>
+    <h2 data-i="runs"></h2>
+    <ul class="runs" id="runs"></ul>
+    <p class="note" data-i="about"></p>
+  </aside>
+</main>
+<script>
+(function () {
+  'use strict';
+  var GH = 'https://github.com/nftech/Atelier-primordial', N = 32, N3 = N * N * N, STEPS = 3000, WORLDS = 1000;
+  var T = {
+    en: {title: 'Mine the seed space of the day', day: 'day (UTC)', gen: 'generation', master: 'master seed', load: 'Loading the engine…', mine: 'Mine', stop: 'Stop', theme: 'Light', themeD: 'Dark', full: 'Full screen',
+         result: 'This world', channels: 'Its three channels, seen from above', red: 'red', green: 'green', blue: 'blue', path: 'Its path in 3D', space: 'The 1,000 worlds of the day',
+         spacenote: 'Grey: tried in this browser. Amber: its body travels. Tap a square to choose the next world.', runs: 'Tried here today',
+         about: 'The Atelier primordial’s own engine (Rouxel Lenia+, the sealed engine, unchanged) runs here, on your computer: nothing is sent anywhere. A run is the cube of 32 cells for 3,000 steps. A body that travels here is a find to send: the lab’s computer then checks it in open space, the same way for everyone, and only that check counts. Built on Lenia (Bert Chan) and Flow-Lenia (Plantec and colleagues). Nothing here is declared alive.',
+         ready: 'Ready. Press Mine: a world nobody has tried is drawn from the day’s seed space.', world: 'world', of: 'of', seeds: 'world seed', ball: 'ball seed', step: 'step', cells: 'cells from the start',
+         running: 'Running…', travels: 'Its body travels', nottr: 'Its body does not travel', straight: 'straightness', body: 'body', bc: 'cells', hops: 'tracker hops left out',
+         send: 'Send it to the tournament', page: 'Its page', pic: 'Save the picture', left: 'left', err: 'The engine stopped: ', min: 'min', start: 'start', rule: 'travel rule: 15 cells, straightness 0.5',
+         wm: 'Atelier primordial · Rouxel Lenia+ · mined in a browser, to be checked by the lab'},
+    fr: {title: 'Miner l’espace de graines du jour', day: 'jour (UTC)', gen: 'génération', master: 'graine maîtresse', load: 'Chargement du moteur…', mine: 'Miner', stop: 'Arrêter', theme: 'Clair', themeD: 'Sombre', full: 'Plein écran',
+         result: 'Ce monde', channels: 'Ses trois canaux, vus de dessus', red: 'rouge', green: 'vert', blue: 'bleu', path: 'Son chemin en 3D', space: 'Les 1 000 mondes du jour',
+         spacenote: 'Gris : essayé dans ce navigateur. Ambre : son corps voyage. Touchez un carré pour choisir le prochain monde.', runs: 'Essayés ici aujourd’hui',
+         about: 'Le moteur de l’Atelier primordial (Rouxel Lenia+, le moteur scellé, inchangé) tourne ici, sur votre ordinateur : rien n’est envoyé nulle part. Un essai, c’est le cube de 32 cases pendant 3 000 pas. Un corps qui voyage ici est une trouvaille à envoyer : l’ordinateur du labo la vérifie ensuite en espace ouvert, de la même façon pour tous, et seule cette vérification compte. Construit sur Lenia (Bert Chan) et Flow-Lenia (Plantec et ses collègues). Rien ici n’est déclaré vivant.',
+         ready: 'Prêt. Appuyez sur Miner : un monde que personne n’a essayé est tiré de l’espace de graines du jour.', world: 'monde', of: 'du', seeds: 'graine du monde', ball: 'graine de la boule', step: 'pas', cells: 'cases depuis le départ',
+         running: 'En cours…', travels: 'Son corps voyage', nottr: 'Son corps ne voyage pas', straight: 'rectitude', body: 'corps', bc: 'cases', hops: 'sauts du suivi exclus',
+         send: 'L’envoyer au tournoi', page: 'Sa page', pic: 'Enregistrer l’image', left: 'restantes', err: 'Le moteur s’est arrêté : ', min: 'min', start: 'départ', rule: 'règle de voyage : 15 cases, rectitude 0,5',
+         wm: 'Atelier primordial · Rouxel Lenia+ · miné dans un navigateur, à vérifier par le labo'}
+  };
+  function $(id) { return document.getElementById(id); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
+  var L = q === 'fr' || q === 'en' ? q : (store('lang') === 'fr' ? 'fr' : store('lang') === 'en' ? 'en' : ((navigator.language || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en'));
+  var theme = store('miner-theme') || (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+  function t(k) { return T[L][k]; }
+  function num(x) { return L === 'fr' ? String(x).replace('.', ',') : String(x); }
+  function big(x) { return x.toLocaleString(L === 'fr' ? 'fr-FR' : 'en-US'); }
+  var date = new Date().toISOString().slice(0, 10);
+  var state = 'loading', worker = null, mining = false, params = null, next = null;
+  var runs = [], cur = null, shown = null, yaw = .7, pitch = .45, spin = true;
+  var tried = {};
+  try { tried = JSON.parse(store('miner-' + date) || '{}') || {}; } catch (e) { tried = {}; }
+
+  function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  function rgbOf(hex) { hex = hex.replace('#', ''); if (hex.length === 3) hex = hex.replace(/./g, '$&$&'); return [0, 2, 4].map(function (i) { return parseInt(hex.substr(i, 2), 16); }); }
+
+  // ---- a frame's pictures, computed once
+  function derive(f) {
+    var d = f.data, top = new Uint8Array(N * N * 3), pts = [], x, y, z, c, i;
+    for (x = 0; x < N; x++) for (y = 0; y < N; y++) {
+      var m = [0, 0, 0];
+      for (z = 0; z < N; z++) {
+        i = x * N * N + y * N + z;
+        var r = d[i], g = d[N3 + i], b = d[2 * N3 + i];
+        if (r > m[0]) m[0] = r; if (g > m[1]) m[1] = g; if (b > m[2]) m[2] = b;
+        if (r + g + b > 60) pts.push([x, y, z, r, g, b]);
+      }
+      top[(y * N + x) * 3] = m[0]; top[(y * N + x) * 3 + 1] = m[1]; top[(y * N + x) * 3 + 2] = m[2];
+    }
+    if (pts.length > 7000) { pts.sort(function (a, b) { return (b[3] + b[4] + b[5]) - (a[3] + a[4] + a[5]); }); pts.length = 7000; }
+    f.top = top; f.pts = pts; f.data = null;
+  }
+  // matter as colour over the theme's background: alpha = brightness, colour at full strength
+  function paint(ctx, top, size, only) {
+    var bg = rgbOf(css('--stage')), im = ctx.createImageData(N, N), k, p, a, col;
+    var pure = [[255, 84, 84], [52, 210, 120], [78, 140, 255]];
+    for (k = 0; k < N * N; k++) {
+      var r = top[k * 3], g = top[k * 3 + 1], b = top[k * 3 + 2];
+      if (only != null) { a = Math.min(1, [r, g, b][only] / 200); col = pure[only]; }
+      else { var mx = Math.max(r, g, b, 1); a = Math.min(1, mx / 200); col = [r / mx * 255, g / mx * 255, b / mx * 255]; }
+      for (p = 0; p < 3; p++) im.data[k * 4 + p] = bg[p] * (1 - a) + col[p] * a;
+      im.data[k * 4 + 3] = 255;
+    }
+    var off = paint.off || (paint.off = document.createElement('canvas')); off.width = off.height = N;
+    off.getContext('2d').putImageData(im, 0, 0);
+    ctx.imageSmoothingEnabled = true; ctx.drawImage(off, 0, 0, size, size);
+  }
+  function dish(canvas, top, px) {
+    var dpr = Math.min(2, window.devicePixelRatio || 1); canvas.width = canvas.height = px * dpr; canvas.style.width = canvas.style.height = px + 'px';
+    var c = canvas.getContext('2d'); c.save(); c.beginPath(); c.arc(px * dpr / 2, px * dpr / 2, px * dpr / 2, 0, 7); c.clip();
+    if (top) paint(c, top, px * dpr); else { c.fillStyle = css('--stage'); c.fillRect(0, 0, px * dpr, px * dpr); }
+    c.restore();
+  }
+  function rot(p, cx) {
+    var x = p[0] - cx[0], y = p[1] - cx[1], z = p[2] - cx[2];
+    var x1 = x * Math.cos(yaw) - y * Math.sin(yaw), y1 = x * Math.sin(yaw) + y * Math.cos(yaw);
+    var y2 = y1 * Math.cos(pitch) - z * Math.sin(pitch), z2 = y1 * Math.sin(pitch) + z * Math.cos(pitch);
+    return [x1, z2, y2];   // screen x, screen up, depth
+  }
+  function draw3d(canvas, f, w, h) {
+    var c = canvas.getContext('2d'); c.fillStyle = css('--stage'); c.fillRect(0, 0, w, h);
+    var s = Math.min(w, h) / (N * 1.9), ox = w / 2, oy = h / 2 + 8, mid = [(N - 1) / 2, (N - 1) / 2, (N - 1) / 2], D = N * 3.2;
+    function P(p) { var r = rot(p, mid), k = D / (D + r[2]); return [ox + r[0] * s * k, oy - r[1] * s * k, r[2], k]; }
+    c.strokeStyle = css('--line'); c.lineWidth = 1;
+    var e = [0, N - 1], i, j, cs = [];
+    for (i = 0; i < 8; i++) cs.push(P([e[i & 1], e[(i >> 1) & 1], e[(i >> 2) & 1]]));
+    for (i = 0; i < 8; i++) for (j = i + 1; j < 8; j++) { var x = i ^ j; if (x === 1 || x === 2 || x === 4) { c.beginPath(); c.moveTo(cs[i][0], cs[i][1]); c.lineTo(cs[j][0], cs[j][1]); c.stroke(); } }
+    if (!f || !f.pts) return;
+    var pr = f.pts.map(function (p) { var q = P(p); return [q[0], q[1], q[2], q[3], p[3], p[4], p[5]]; });
+    pr.sort(function (a, b) { return b[2] - a[2]; });
+    var light = theme === 'light';
+    for (i = 0; i < pr.length; i++) {
+      var p = pr[i], mx = Math.max(p[4], p[5], p[6], 1), a = Math.min(1, mx / 255) * (light ? .5 : .55), k = light ? 215 : 255;
+      c.fillStyle = 'rgba(' + Math.round(p[4] / mx * k) + ',' + Math.round(p[5] / mx * k) + ',' + Math.round(p[6] / mx * k) + ',' + a.toFixed(3) + ')';
+      var r = s * p[3] * .62; c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.fill();
+    }
+  }
+  function drawPath(run) {
+    var cv = $('path'), c = cv.getContext('2d'), w = cv.width, h = cv.height;
+    c.fillStyle = css('--stage'); c.fillRect(0, 0, w, h);
+    if (!run || run.path.length < 2) return;
+    var mid = [0, 0, 0], k, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+    run.path.forEach(function (p) { for (k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); } });
+    for (k = 0; k < 3; k++) mid[k] = (lo[k] + hi[k]) / 2;
+    var span = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], 6), s = Math.min(w, h) / (span * 1.45);
+    function P(p) { var r = rot(p, mid); return [w / 2 + r[0] * s, h / 2 - r[1] * s]; }
+    // the floor's shadow of the path, then the path
+    c.lineWidth = 2; c.strokeStyle = css('--line'); c.beginPath();
+    run.path.forEach(function (p, i) { var q = P([p[0], p[1], lo[2]]); if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); c.stroke();
+    c.lineWidth = 3; c.strokeStyle = run.col; c.lineJoin = 'round'; c.beginPath();
+    run.path.forEach(function (p, i) { var q = P(p); if (i) c.lineTo(q[0], q[1]); else c.moveTo(q[0], q[1]); }); c.stroke();
+    var a = P(run.path[0]), b = P(run.path[run.path.length - 1]);
+    c.fillStyle = css('--soft'); c.beginPath(); c.arc(a[0], a[1], 5, 0, 7); c.fill();
+    c.fillStyle = run.col; c.beginPath(); c.arc(b[0], b[1], 7, 0, 7); c.fill();
+    c.fillStyle = css('--soft'); c.font = '22px system-ui,sans-serif'; c.fillText(t('start'), a[0] + 9, a[1] - 8);
+    var last = run.path[run.path.length - 1], d = Math.sqrt(last[0] * last[0] + last[1] * last[1] + last[2] * last[2]);
+    c.fillStyle = css('--ink'); c.font = '600 26px system-ui,sans-serif'; c.fillText(num(d.toFixed(1)) + ' ' + t('cells'), 14, h - 16);
+  }
+
+  // ---- the screen
+  function size() {
+    var cv = $('view'), r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(r.width * dpr) || cv.height !== Math.round(r.height * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
+    return [cv.width, cv.height];
+  }
+  function frameShown() { var run = shown || cur; if (!run || !run.frames.length) return null; return run.frames[run.sel == null ? run.frames.length - 1 : run.sel]; }
+  function redraw() {
+    var s = size(), f = frameShown(), run = shown || cur;
+    draw3d($('view'), f, s[0], s[1]);
+    for (var k = 0; k < 3; k++) { var c = $('ch' + k).getContext('2d'); if (f) paint(c, f.top, 96, k); else { c.fillStyle = css('--stage'); c.fillRect(0, 0, 96, 96); } }
+    drawPath(run);
+  }
+  function hud() {
+    var run = shown || cur;
+    if (!run) { $('h-name').textContent = ''; $('h-sub').textContent = state === 'ready' ? t('ready') : ''; $('h-dist').textContent = ''; $('h-step').textContent = ''; $('res').textContent = ''; $('acts').innerHTML = ''; return; }
+    $('h-name').textContent = run.name;
+    $('h-sub').textContent = t('world') + ' ' + run.numero + ' ' + t('of') + ' ' + date + ' · ' + t('seeds') + ' ' + big(run.ws) + ' · ' + t('ball') + ' ' + big(run.bs);
+    var last = run.path[run.path.length - 1] || [0, 0, 0], d = Math.sqrt(last[0] * last[0] + last[1] * last[1] + last[2] * last[2]);
+    $('h-dist').textContent = num((run.done ? run.done.distance : d).toFixed(1)) + ' ' + t('cells');
+    var f = frameShown();
+    $('h-step').textContent = run.done && run.sel == null ? t('step') + ' ' + big(STEPS) : (f ? t('step') + ' ' + big(f.t) : '') + (!run.done && run.eta ? ' · ~' + run.eta + ' ' + t('min') + ' ' + t('left') : '');
+    var R = $('res'), A = $('acts'); A.innerHTML = '';
+    if (!run.done) { R.textContent = t('running') + ' ' + t('step') + ' ' + big(run.t || 0) + ' / ' + big(STEPS); return; }
+    var dn = run.done;
+    R.innerHTML = '<b style="color:' + (dn.voyage ? 'var(--amber)' : 'var(--soft)') + '">' + (dn.voyage ? t('travels') : t('nottr')) + '</b><br>' + num(dn.distance) + ' ' + t('cells') + ' · ' + t('straight') + ' ' + num(dn.rectitude) +
+      '<br>' + t('body') + ' ' + big(dn.cases) + ' ' + t('bc') + (dn.sauts ? ' · ' + dn.sauts + ' ' + t('hops') : '') + '<br><span class="note">' + t('rule') + '</span>';
+    if (dn.voyage) {
+      var block = '```atelier-planeur\n' + JSON.stringify({format: 'planeur/1', jour: {date: date, numero: run.numero}}) + '\n```';
+      var a = document.createElement('a'); a.className = 'pri'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t('send');
+      a.href = GH + '/issues/new?template=planeur.yml&title=' + encodeURIComponent('Glider: ' + run.name + ' (' + date + ', world ' + run.numero + ')') + '&block=' + encodeURIComponent(block);
+      A.appendChild(a);
+    }
+    var b = document.createElement('button'); b.textContent = t('pic'); b.onclick = function () { picture(run); }; A.appendChild(b);
+  }
+  function strip() {
+    var run = shown || cur, box = $('strip'); box.innerHTML = '';
+    if (!run) return;
+    run.frames.forEach(function (f, i) {
+      var b = document.createElement('button'), cv = document.createElement('canvas');
+      dish(cv, f.top, 44); b.appendChild(cv); b.appendChild(document.createTextNode(big(f.t)));
+      if ((run.sel == null ? run.frames.length - 1 : run.sel) === i) b.className = 'on';
+      b.onclick = function () { run.sel = (i === run.frames.length - 1) ? null : i; strip(); hud(); redraw(); };
+      box.appendChild(b);
+    });
+    box.scrollLeft = 1e6;
+  }
+  function space() {
+    var box = $('space'), h = '';
+    for (var i = 0; i < WORLDS; i++) {
+      var c = tried[i] ? (tried[i].v ? 'tr' : 'me') : '';
+      if (cur && !cur.done && cur.numero === i) c = 'now';
+      if (next === i) c += ' next';
+      h += '<button class="' + c + '" data-n="' + i + '" title="' + i + '" aria-label="' + t('world') + ' ' + i + '"></button>';
+    }
+    box.innerHTML = h;
+  }
+  function list() {
+    var ul = $('runs'); ul.innerHTML = '';
+    runs.slice().reverse().forEach(function (run) {
+      var li = document.createElement('li'), cv = document.createElement('canvas'), last = run.frames[run.frames.length - 1];
+      dish(cv, last ? last.top : null, 22); li.appendChild(cv);
+      var s = document.createElement('span'); s.textContent = run.numero + ' · ' + run.name; li.appendChild(s);
+      var e = document.createElement('em'); e.textContent = run.done ? num(run.done.distance) : '…'; li.appendChild(e);
+      if (run.done && run.done.voyage) li.className = 'tr';
+      li.onclick = function () { shown = run; all(); };
+      ul.appendChild(li);
+    });
+  }
+  function texts() {
+    document.documentElement.lang = L; document.title = t('title') + ' · Atelier primordial';
+    document.querySelectorAll('[data-i]').forEach(function (e) { e.textContent = t(e.getAttribute('data-i')); });
+    $('lang').textContent = L === 'fr' ? 'EN' : 'FR'; $('theme').textContent = theme === 'light' ? t('themeD') : t('theme');
+    $('back').href = 'tournoi.html' + (L === 'fr' ? '?lang=fr' : '');
+    var g = $('go'); g.disabled = state === 'loading'; g.textContent = state === 'loading' ? t('load') : mining ? t('stop') : t('mine'); g.className = 'go' + (mining ? ' stop' : '');
+  }
+  function all() { texts(); hud(); strip(); space(); list(); redraw(); }
+
+  // ---- a picture to keep
+  function picture(run) {
+    var W = 1600, H = 900, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var c = cv.getContext('2d'); c.fillStyle = css('--stage'); c.fillRect(0, 0, W, H);
+    var v = document.createElement('canvas'); v.width = 900; v.height = 640; var f = run.frames[run.sel == null ? run.frames.length - 1 : run.sel];
+    draw3d(v, f, 900, 640); c.drawImage(v, 40, 110);
+    for (var k = 0; k < 3; k++) { var o = document.createElement('canvas'); o.width = o.height = 200; paint(o.getContext('2d'), f.top, 200, k); c.drawImage(o, 980 + k * 200, 110, 190, 190); }
+    c.drawImage($('path'), 980, 320, 590, 392);
+    run.frames.forEach(function (fr, i) { var d = document.createElement('canvas'); dish(d, fr.top, 54); c.drawImage(d, 40 + i * 62, 770, 54, 54); });
+    c.fillStyle = css('--ink'); c.font = '650 40px system-ui,sans-serif'; c.fillText(run.name, 40, 62);
+    c.fillStyle = css('--soft'); c.font = '22px system-ui,sans-serif';
+    c.fillText(t('world') + ' ' + run.numero + ' ' + t('of') + ' ' + date + ' · ' + t('seeds') + ' ' + big(run.ws) + ' · ' + t('ball') + ' ' + big(run.bs), 40, 94);
+    if (run.done) { c.fillStyle = css('--ink'); c.font = '650 34px system-ui,sans-serif'; c.textAlign = 'right'; c.fillText(num(run.done.distance) + ' ' + t('cells'), W - 40, 62); c.textAlign = 'left'; }
+    c.fillStyle = css('--soft'); c.font = '20px system-ui,sans-serif'; c.fillText(t('wm') + ' · nftech.github.io/Atelier-primordial', 40, H - 26);
+    cv.toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = run.name.replace(/ /g, '_') + '_' + date + '_' + run.numero + '.png'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); });
+  }
+
+  // ---- the engine
+  function pickNext() {
+    if (next != null) { var n = next; next = null; return n; }
+    var free = []; for (var i = 0; i < WORLDS; i++) if (!tried[i]) free.push(i);
+    if (!free.length) return null;
+    return free[Math.floor(Math.random() * free.length)];
+  }
+  function launch() {
+    var n = pickNext(); if (n == null) { mining = false; all(); return; }
+    cur = {numero: n, name: t('world') + ' ' + n, col: css('--teal'), frames: [], path: [[0, 0, 0]], t0: Date.now(), ws: 0, bs: 0, sel: null}; shown = null;
+    runs.push(cur); if (runs.length > 12) { runs[runs.length - 13].frames.splice(0, runs[runs.length - 13].frames.length - 1); }
+    worker.postMessage({type: 'run', date: date, numero: n}); all();
+  }
+  function boot() {
+    state = 'loading'; texts();
+    worker = new Worker('miner/worker.mjs', {type: 'module'});
+    worker.onmessage = function (ev) {
+      var m = ev.data;
+      if (m.type === 'ready') {
+        params = m.params; state = 'ready'; STEPS = params.verification.pas; WORLDS = params.mondes;
+        $('c-date').textContent = params.date; $('c-gen').textContent = params.generation; $('c-master').textContent = big(params.graine_maitresse);
+        all(); if (mining) launch();
+      } else if (m.type === 'start') {
+        cur.name = m.name; cur.ws = m.ws; cur.bs = m.bs; cur.fp = m.fp; cur.col = colourOf(m.P); hud(); list();
+      } else if (m.type === 'progress') {
+        cur.t = m.t; $('bar').style.width = (100 * m.t / m.n) + '%';
+        if (m.t > 0) cur.eta = Math.max(1, Math.round((Date.now() - cur.t0) / m.t * (m.n - m.t) / 60000));
+        if (!shown) hud();
+      } else if (m.type === 'pos' || m.type === 'frame') {
+        cur.path.push(m.pos);
+        if (m.type === 'frame') { var f = {t: m.t, data: m.data}; derive(f); cur.frames.push(f); if (!shown) strip(); list(); }
+        if (!shown) { hud(); drawPath(cur); }
+      } else if (m.type === 'done') {
+        cur.done = m; tried[m.numero] = {d: m.distance, v: m.voyage ? 1 : 0}; store('miner-' + date, JSON.stringify(tried));
+        $('bar').style.width = '0'; all();
+        if (mining) { if (m.voyage) { mining = false; all(); } else launch(); }
+      } else if (m.type === 'error') {
+        mining = false; state = 'ready'; $('h-sub').textContent = t('err') + m.message; texts();
+      }
+    };
+    worker.onerror = function (e) { mining = false; $('h-sub').textContent = t('err') + (e.message || ''); };
+    worker.postMessage({type: 'init', date: date});
+  }
+  // the kit's fixed colour of a rule (univers.colours), for the path and the list
+  var PROJ = [[-0.571420627136363, 0.24904335758636395, -0.4828480038898895], [-1.201197835560238, -0.26141222320840873, -0.6096382836742228], [1.3928811006373667, 2.1988115889029003, 0.9506154254264672], [-0.07122321928634433, 0.23898122646498926, 0.02389528109796544], [-0.04674628166777644, 0.8329111712946519, -0.4185969680989094], [-0.7521714380273707, -2.246959066737513, 0.39085942113519795], [-1.1823336569358431, 0.5659206055199072, -0.28460625689282915], [-0.4415675596782016, 0.6715813997661298, -0.439481576960569], [-0.7623839468974136, -0.25125777172396524, -0.45154768096743747]];
+  function colourOf(row) {
+    var v = [0, 0, 0], i, j; for (i = 0; i < row.length; i++) for (j = 0; j < 3; j++) v[j] += (row[i] - .5) * PROJ[i][j] * 1.6;
+    var hue = ((Math.atan2(v[1], v[0]) / (2 * Math.PI)) % 1 + 1) % 1, sat = .55 + .45 / (1 + Math.exp(-v[2]));
+    return 'rgb(' + [5, 3, 1].map(function (o) { var k = (o + hue * 6) % 6; return Math.round(255 * (1 - sat * Math.min(Math.max(Math.min(k, 4 - k), 0), 1))); }).join(',') + ')';
+  }
+
+  $('go').onclick = function () {
+    if (state === 'loading') return;
+    if (mining) { mining = false; worker.terminate(); if (cur && !cur.done) { runs.pop(); cur = null; } $('bar').style.width = '0'; boot(); all(); return; }
+    mining = true; launch();
+  };
+  $('lang').onclick = function () { L = L === 'fr' ? 'en' : 'fr'; store('lang', L); try { history.replaceState(null, '', '?lang=' + L); } catch (e) {} all(); };
+  $('theme').onclick = function () { theme = theme === 'light' ? 'dark' : 'light'; store('miner-theme', theme); document.documentElement.setAttribute('data-theme', theme); (runs).forEach(function () {}); all(); };
+  $('full').onclick = function () { var d = document; if (d.fullscreenElement) d.exitFullscreen(); else if (d.documentElement.requestFullscreen) d.documentElement.requestFullscreen().catch(function () {}); };
+  $('space').onclick = function (ev) { var b = ev.target.closest('button'); if (!b) return; var n = +b.dataset.n; next = next === n ? null : n; space(); };
+  var drag = null, cv = $('view');
+  cv.addEventListener('pointerdown', function (e) { drag = [e.clientX, e.clientY]; spin = false; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function (e) { if (!drag) return; yaw += (e.clientX - drag[0]) * .01; pitch = Math.max(-1.4, Math.min(1.4, pitch + (e.clientY - drag[1]) * .01)); drag = [e.clientX, e.clientY]; redraw(); });
+  cv.addEventListener('pointerup', function () { drag = null; });
+  window.addEventListener('resize', redraw);
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, lastSpin = 0;
+  function tick(ts) { if (spin && !reduce && !document.hidden && frameShown() && ts - lastSpin > 66) { lastSpin = ts; yaw += .006; redraw(); } requestAnimationFrame(tick); }
+  document.documentElement.setAttribute('data-theme', theme);
+  window.__miner = {state: function () { return {state: state, mining: mining, cur: cur && {t: cur.t, done: cur.done, frames: cur.frames.length, name: cur.name, t0: cur.t0}}; }};
+  boot(); all(); requestAnimationFrame(tick);
+})();
+</script>
+<script data-goatcounter="https://3pyxrage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

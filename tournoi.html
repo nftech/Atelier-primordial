@@ -67,6 +67,7 @@ main{max-width:52rem}
 .tabs button{font:inherit;font-size:.9rem;background:none;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:.2rem .8rem;margin:0 .3rem .3rem 0;cursor:pointer}
 .tabs button.on{background:var(--teal);color:var(--bg);border-color:transparent}.tabs .sep{display:inline-block;width:1rem}
 table.over{width:100%;font-size:.9rem}table.over .l{text-align:left}
+table.params th{font-weight:500;color:var(--soft);white-space:nowrap;padding-right:1rem;vertical-align:top}
 code{font-size:.85rem}
 </style>
 <link rel="canonical" href="https://nftech.github.io/Atelier-primordial/tournoi.html">
@@ -85,14 +86,26 @@ code{font-size:.85rem}
 <p class="by"><a href="./">Atelier primordial</a> · Sébastien Rouxel · 18 December 2026 · beta</p>
 <h1>Glider tournament</h1>
 <p class="lead">Find a glider in a world nobody has tried, send it as a few kilobytes of data, and see it ranked. Every entry is checked the same way, on the same computer.</p>
-<nav><a href="gliders.html">The glider page</a><a href="#how-en">How it works</a><a href="#send-en">Send a glider</a><a href="#rank-en">Rankings</a></nav>
+<nav><a href="miner.html"><strong>Mine in your browser</strong></a><a href="gliders.html">The glider page</a><a href="corps.html">The bodies</a><a href="#how-en">How it works</a><a href="#send-en">Send a glider</a><a href="#rank-en">Rankings</a><a href="graines.html">The seeds already tried</a></nav>
 <h2 id="how-en">How it works</h2>
 <ol>
-<li><strong>Find one.</strong> With <a href="gliders.html#beta">the beta kit 1.24.0</a>, the search draws new worlds as Study 10 drew its own, from a master seed of your own, and skips every seed already tried. On Windows: <code>raccourcis\CHERCHER_DES_PLANEURS.cmd</code>; anywhere: <code>python -m primordial tournoi chercher 10</code>. About 5 minutes per world. Each world whose body travels gets an <em>entry</em>: a JSON file of about 3 KB, its world's settings and its starting seed, nothing else.</li>
+<li><strong>Find one.</strong> Each day has its own seed space: 1,000 worlds that the code draws from the date, the same for everyone. <a href='miner.html'>Mine it in your browser</a>: the Atelier's own engine runs on your computer, nothing to install, about 3 to 10 minutes per world, and you watch the body in 3D, channel by channel. Or with <a href="gliders.html#beta">the beta kit 1.24.0</a>: <code>raccourcis\CHERCHER_DES_PLANEURS.cmd</code>, or <code>python -m primordial tournoi chercher 10</code>. A find is tiny: the date and the world's number. (<a href='graines.html'>The seeds already tried</a>.)</li>
 <li><strong>Send it</strong> with the form below. It opens an issue on GitHub (you need an account): your GitHub name and the date it was opened are how the registry keeps who found what, and when.</li>
 <li><strong>Once a day, the lab's computer checks every new entry</strong> the same way: open space (a box of 48 cells that follows the body, so no wrapped world can help it), 3,000 steps, one kit for everyone. Only this run counts: that keeps the rankings fair. The answer comes as a comment on your issue.</li>
-<li><strong>A glider that travels</strong> by Study 10's rule (at least 15 cells from where it started, straightness at least 0.5) is registered and ranked. The same glider sent twice keeps its first finder.</li>
+<li><strong>A glider that travels</strong> by Study 10's rule (at least 15 cells from where it started, straightness at least 0.5) is registered and ranked. The same glider sent twice keeps its first finder, and a world the lab has already published stays credited where it was published.</li>
 </ol>
+<h3>The parameters of the day: code is law</h3>
+<p>Each UTC day has one set of global parameters, and only they decide that day's ranking. Nobody chooses them: the code computes them from the date and from the model's generation, and anyone can compute them again (<code>python -m primordial tournoi parametres</code>). Each generation of the Rouxel Lenia models has its own engine, so its own seed spaces and its own rankings.</p>
+<table class="over params"><tbody>
+<tr><th class="l">Day (UTC)</th><td class="l" data-p="date">–</td></tr>
+<tr><th class="l">Generation</th><td class="l">1 · Rouxel Lenia+, the sealed engine of Study 10 <code>286c84e6f444</code></td></tr>
+<tr><th class="l">Master seed of the day</th><td class="l" data-p="master">–</td></tr>
+<tr><th class="l">Seed space</th><td class="l">worlds 0 to 999, drawn as Study 10 drew its own (9 kernels, 3 channels, one rule)</td></tr>
+<tr><th class="l">Start</th><td class="l">Study 10's ball: 900 cells, 700 of matter, from the world's ball seed</td></tr>
+<tr><th class="l">Check</th><td class="l">open space, box of 48, 3,000 steps; the body looked at every 5 steps</td></tr>
+<tr><th class="l">Travel rule</th><td class="l">at least 15 cells from the start, straightness at least 0.5</td></tr>
+<tr><th class="l">Ranked</th><td class="l">the farthest (cells from the start), the biggest (cells of the body at the end)</td></tr>
+</tbody></table>
 <h3>Names</h3>
 <p>Every glider gets an automatic name from its world's rule, by the kit's fixed recipe: the genus comes from the rule's numbers, the epithet from its colour. The same rule always gets the same name, and nobody chooses it; Thalia indigans got hers that way. The finder may add a variety name: <em>Thalia indigans var. cyanescens</em>.</p>
 <h2 id="send-en">Send a glider</h2>
@@ -107,9 +120,9 @@ code{font-size:.85rem}
 </div>
 <h2 id="rank-en">Rankings</h2>
 <p class="tabs"><button data-by="distance" class="on">The farthest</button><button data-by="cases">The biggest</button>
-<span class="sep"></span><button data-week="all" class="on">All time</button><button data-week="now">This week</button></p>
+<span class="sep"></span><button data-week="day" class="on">Today's seed space</button><button data-week="now">This week</button><button data-week="all">All time</button></p>
 <div id="table-en" class="ranks"><p class="note">Loading the registry…</p></div>
-<p class="note"><em>The farthest</em>: cells between where the body starts and where it is after 3,000 steps. <em>The biggest</em>: the body's cells at the end, among the gliders that travel. A week runs Monday to Sunday (UTC), by the date the entry was sent. Seeds already tried: the 526 of Study 10, plus every entry in the registry; the search skips them all.</p>
+<p class="note"><em>The farthest</em>: cells between where the body starts and where it is after 3,000 steps. <em>The biggest</em>: the body's cells at the end, among the gliders that travel. <em>Today's seed space</em> counts only the gliders mined in the day's 1,000 worlds. A week runs Monday to Sunday (UTC), by the date the entry was sent. Seeds already tried: the 526 of Study 10, plus every entry in the registry; the search skips them all.</p>
 <p class="note">A beta: the rules (the box, the steps, the travel rule) are proposals and may change before the release; each check keeps the kit version and the engine fingerprint that made it. The engine is Rouxel Lenia+, built on Lenia (Bert Chan) and Flow-Lenia (Plantec and colleagues). Nothing here is declared alive.</p>
 <footer>Atelier primordial · Sébastien Rouxel, independent researcher, France. The rankings are read from the project's repository on GitHub when this page opens, and sending a glider opens GitHub. This page sets no cookie: visits are counted anonymously with GoatCounter.</footer>
 </div>
@@ -117,14 +130,26 @@ code{font-size:.85rem}
 <p class="by"><a href="./">Atelier primordial</a> · Sébastien Rouxel · 18 décembre 2026 · bêta</p>
 <h1>Tournoi des planeurs</h1>
 <p class="lead">Trouvez un planeur dans un monde que personne n’a essayé, envoyez-le en quelques kilo-octets, et voyez-le classé. Chaque fiche est vérifiée de la même façon, sur le même ordinateur.</p>
-<nav><a href="gliders.html?lang=fr">La page des planeurs</a><a href="#how-fr">Comment ça marche</a><a href="#send-fr">Envoyer un planeur</a><a href="#rank-fr">Classements</a></nav>
+<nav><a href="miner.html?lang=fr"><strong>Miner dans votre navigateur</strong></a><a href="gliders.html?lang=fr">La page des planeurs</a><a href="corps.html?lang=fr">Les corps</a><a href="#how-fr">Comment ça marche</a><a href="#send-fr">Envoyer un planeur</a><a href="#rank-fr">Classements</a><a href="graines.html?lang=fr">Les graines déjà essayées</a></nav>
 <h2 id="how-fr">Comment ça marche</h2>
 <ol>
-<li><strong>Trouvez-en un.</strong> Avec <a href="gliders.html?lang=fr#beta-fr">le kit bêta 1.24.0</a>, la recherche tire de nouveaux mondes comme l’étude 10 a tiré les siens, depuis une graine maîtresse à vous, et saute toute graine déjà essayée. Sous Windows : <code>raccourcis\CHERCHER_DES_PLANEURS.cmd</code> ; partout : <code>python -m primordial tournoi chercher 10</code>. Environ 5 minutes par monde. Chaque monde dont le corps voyage reçoit une <em>fiche</em> : un fichier JSON d’environ 3 Ko, les réglages de son monde et sa graine de départ, rien d’autre.</li>
+<li><strong>Trouvez-en un.</strong> Chaque jour a son propre espace de graines : 1 000 mondes que le code tire de la date, les mêmes pour tous. <a href='miner.html?lang=fr'>Minez-le dans votre navigateur</a> : le moteur de l’Atelier tourne sur votre ordinateur, rien à installer, environ 3 à 10 minutes par monde, et vous regardez le corps en 3D, canal par canal. Ou avec <a href="gliders.html?lang=fr#beta-fr">le kit bêta 1.24.0</a> : <code>raccourcis\CHERCHER_DES_PLANEURS.cmd</code>, ou <code>python -m primordial tournoi chercher 10</code>. Une trouvaille est minuscule : la date et le numéro du monde. (<a href='graines.html?lang=fr'>Les graines déjà essayées</a>.)</li>
 <li><strong>Envoyez-la</strong> avec le formulaire ci-dessous. Il ouvre un ticket sur GitHub (il faut un compte) : votre nom GitHub et la date d’ouverture sont ce qui garde, dans le registre, qui a trouvé quoi, et quand.</li>
 <li><strong>Une fois par jour, l’ordinateur du labo vérifie chaque nouvelle fiche</strong> de la même façon : espace ouvert (une boîte de 48 cases qui suit le corps, pour qu’aucun monde refermé ne puisse l’aider), 3 000 pas, un seul kit pour tous. Seul ce passage compte : c’est ce qui garde les classements justes. La réponse arrive en commentaire sur votre ticket.</li>
-<li><strong>Un planeur qui voyage</strong> selon la règle de l’étude 10 (au moins 15 cases depuis son départ, rectitude au moins 0,5) est inscrit et classé. Le même planeur envoyé deux fois garde celui qui l’a envoyé le premier.</li>
+<li><strong>Un planeur qui voyage</strong> selon la règle de l’étude 10 (au moins 15 cases depuis son départ, rectitude au moins 0,5) est inscrit et classé. Le même planeur envoyé deux fois garde celui qui l’a envoyé le premier, et un monde déjà publié par le labo reste attribué là où il a été publié.</li>
 </ol>
+<h3>Les paramètres du jour : le code fait loi</h3>
+<p>Chaque jour UTC a un seul jeu de paramètres globaux, et eux seuls décident du classement de ce jour. Personne ne les choisit : le code les calcule à partir de la date et de la génération du modèle, et chacun peut les recalculer (<code>python -m primordial tournoi parametres</code>). Chaque génération des modèles Rouxel Lenia a son propre moteur, donc ses propres espaces de graines et ses propres classements.</p>
+<table class="over params"><tbody>
+<tr><th class="l">Jour (UTC)</th><td class="l" data-p="date">–</td></tr>
+<tr><th class="l">Génération</th><td class="l">1 · Rouxel Lenia+, le moteur scellé de l’étude 10 <code>286c84e6f444</code></td></tr>
+<tr><th class="l">Graine maîtresse du jour</th><td class="l" data-p="master">–</td></tr>
+<tr><th class="l">Espace de graines</th><td class="l">mondes 0 à 999, tirés comme l’étude 10 a tiré les siens (9 noyaux, 3 canaux, une règle)</td></tr>
+<tr><th class="l">Départ</th><td class="l">la boule de l’étude 10 : 900 cases, 700 de matière, depuis la graine de boule du monde</td></tr>
+<tr><th class="l">Vérification</th><td class="l">espace ouvert, boîte de 48, 3 000 pas ; le corps regardé tous les 5 pas</td></tr>
+<tr><th class="l">Règle de voyage</th><td class="l">au moins 15 cases depuis le départ, rectitude au moins 0,5</td></tr>
+<tr><th class="l">Classé</th><td class="l">le plus loin (cases depuis le départ), le plus gros (cases du corps à la fin)</td></tr>
+</tbody></table>
 <h3>Les noms</h3>
 <p>Chaque planeur reçoit un nom automatique tiré de la règle de son monde, par la recette fixe du kit : le genre vient des nombres de la règle, l’épithète de sa couleur. La même règle reçoit toujours le même nom, et personne ne le choisit ; Thalia indigans a reçu le sien ainsi. Celui qui l’a trouvé peut ajouter un nom de variété : <em>Thalia indigans var. cyanescens</em>.</p>
 <h2 id="send-fr">Envoyer un planeur</h2>
@@ -139,9 +164,9 @@ code{font-size:.85rem}
 </div>
 <h2 id="rank-fr">Classements</h2>
 <p class="tabs"><button data-by="distance" class="on">Le plus loin</button><button data-by="cases">Le plus gros</button>
-<span class="sep"></span><button data-week="all" class="on">Depuis le début</button><button data-week="now">Cette semaine</button></p>
+<span class="sep"></span><button data-week="day" class="on">L’espace de graines du jour</button><button data-week="now">Cette semaine</button><button data-week="all">Depuis le début</button></p>
 <div id="table-fr" class="ranks"><p class="note">Chargement du registre…</p></div>
-<p class="note"><em>Le plus loin</em> : les cases entre l’endroit où le corps part et celui où il est après 3 000 pas. <em>Le plus gros</em> : les cases du corps à la fin, parmi les planeurs qui voyagent. Une semaine va du lundi au dimanche (UTC), selon la date d’envoi de la fiche. Graines déjà essayées : les 526 de l’étude 10, plus chaque fiche du registre ; la recherche les saute toutes.</p>
+<p class="note"><em>Le plus loin</em> : les cases entre l’endroit où le corps part et celui où il est après 3 000 pas. <em>Le plus gros</em> : les cases du corps à la fin, parmi les planeurs qui voyagent. <em>L’espace de graines du jour</em> ne compte que les planeurs minés dans les 1 000 mondes du jour. Une semaine va du lundi au dimanche (UTC), selon la date d’envoi de la fiche. Graines déjà essayées : les 526 de l’étude 10, plus chaque fiche du registre ; la recherche les saute toutes.</p>
 <p class="note">Une bêta : les règles (la boîte, les pas, la règle de voyage) sont des propositions et peuvent changer avant la sortie ; chaque vérification garde la version du kit et l’empreinte du moteur qui l’ont faite. Le moteur est Rouxel Lenia+, construit sur Lenia (Bert Chan) et Flow-Lenia (Plantec et ses collègues). Rien ici n’est déclaré vivant.</p>
 <footer>Atelier primordial · Sébastien Rouxel, chercheur indépendant, France. Les classements sont lus dans le dépôt du projet sur GitHub à l’ouverture de cette page, et envoyer un planeur ouvre GitHub. Cette page ne pose aucun cookie : les visites sont comptées anonymement avec GoatCounter.</footer>
 </div>
@@ -154,6 +179,15 @@ const AN = (function () {
     const a = new Float64Array(row.map(x => Math.round(x * 1e6) / 1e6));
     return new Uint8Array(await crypto.subtle.digest('SHA-1', a.buffer));
   }
+  function rgbOf(row) {
+    const v = [0, 0, 0];
+    for (let i = 0; i < row.length; i++) for (let j = 0; j < 3; j++) v[j] += (row[i] - .5) * C.PROJ[i][j];
+    for (let j = 0; j < 3; j++) v[j] *= 1.6;
+    const hue = ((Math.atan2(v[1], v[0]) / (2 * Math.PI)) % 1 + 1) % 1;
+    const sat = .55 + .45 / (1 + Math.exp(-v[2]));
+    return [5, 3, 1].map(o => { const k = (o + hue * 6) % 6; return 1 - sat * Math.min(Math.max(Math.min(k, 4 - k), 0), 1); });
+  }
+  function colour(row) { return '#' + rgbOf(row).map(x => ('0' + Math.round(255 * x).toString(16)).slice(-2)).join(''); }
   function hueOf(row) {
     const v = [0, 0, 0];
     for (let i = 0; i < row.length; i++) for (let j = 0; j < 3; j++) v[j] += (row[i] - .5) * C.PROJ[i][j];
@@ -176,7 +210,7 @@ const AN = (function () {
     for (const [h, root] of C.HUES) { const dd = Math.min(Math.abs(hue - h), 360 - Math.abs(hue - h)); if (dd < bd) { bd = dd; best = root; } }
     return genus + ' ' + best + C.ENDINGS[d[3] % C.ENDINGS.length];
   }
-  return { name };
+  return { name, colour };
 })();
 if (typeof module !== 'undefined') module.exports = AN;
 
@@ -185,10 +219,10 @@ if (typeof module !== 'undefined') module.exports = AN;
   var RAW = 'https://raw.githubusercontent.com/nftech/Atelier-primordial/main/planeurs/registre.json';
   var VAR = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{0,39}$/;
   var W = {en: {bad: 'Not an entry: ', ok: 'Entry read · automatic name: ', size: ' · bytes: ', badvar: 'Variety name: letters, spaces, hyphens, apostrophes; 40 at most.',
-                none: 'No glider registered yet. The first ones come with the first daily run.', fail: 'The registry could not be read just now.',
+                none: 'No glider here yet. Mine one: the first ones come with the next daily run.', fail: 'The registry could not be read just now.',
                 head: ['', 'Name', 'Found by', 'Sent', 'From the start', 'Straightness', 'Body (cells)'], cells: ' cells'},
            fr: {bad: 'Pas une fiche : ', ok: 'Fiche lue · nom automatique : ', size: ' · octets : ', badvar: 'Nom de variété : lettres, espaces, traits d’union, apostrophes ; 40 au plus.',
-                none: 'Aucun planeur inscrit pour l’instant. Les premiers arrivent avec le premier passage du jour.', fail: 'Le registre n’a pas pu être lu pour l’instant.',
+                none: 'Aucun planeur ici pour l’instant. Minez-en un : les premiers arrivent au prochain passage du jour.', fail: 'Le registre n’a pas pu être lu pour l’instant.',
                 head: ['', 'Nom', 'Trouvé par', 'Envoyé', 'Depuis le départ', 'Rectitude', 'Corps (cases)'], cells: ' cases'}};
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
@@ -234,18 +268,24 @@ if (typeof module !== 'undefined') module.exports = AN;
     var y = t.getUTCFullYear(), w = Math.ceil(((t - Date.UTC(y, 0, 1)) / 86400000 + 1) / 7);
     return y + '-W' + (w < 10 ? '0' : '') + w;
   }
-  var rows = null, state = {by: 'distance', week: 'all'};
+  var rows = null, state = {by: 'distance', week: 'day'}, today = new Date().toISOString().slice(0, 10);
+  var ENGINE = '286c84e6f444d9f42d0dd2628f9b40ebafc67df948b32caf10704f0a6475cd67';
+  crypto.subtle.digest('SHA-256', new TextEncoder().encode('atelier-primordial/jour/1|' + today + '|1|' + ENGINE)).then(function (buf) {
+    var b = new Uint8Array(buf), x = ((b[0] * 16777216) + (b[1] << 16) + (b[2] << 8) + b[3]) % 2147483647 + 1;
+    document.querySelectorAll('[data-p=date]').forEach(function (e) { e.textContent = today; });
+    document.querySelectorAll('[data-p=master]').forEach(function (e) { e.textContent = x.toLocaleString(document.body.getAttribute('data-l') === 'fr' ? 'fr-FR' : 'en-US'); e.setAttribute('data-v', x); });
+  });
   function table(L) {
     var w = W[L], box = $('table-' + L);
     if (rows === null) return;
     if (rows === false) { box.innerHTML = '<p class="note">' + w.fail + '</p>'; return; }
     var wk = isoWeek(new Date());
-    var ok = rows.filter(function (r) { return r.verification && r.verification.voyage && (state.week === 'all' || r.semaine === wk); });
+    var ok = rows.filter(function (r) { return r.verification && r.verification.voyage && (state.week === 'all' || (state.week === 'day' ? r.jour === today : r.semaine === wk)); });
     ok.sort(function (a, b) { return (b.verification[state.by] - a.verification[state.by]) || (a.envoye < b.envoye ? -1 : 1); });
     if (!ok.length) { box.innerHTML = '<p class="note">' + w.none + '</p>'; return; }
     var h = '<table class="over"><thead><tr>' + w.head.map(function (x, i) { return '<th' + (i < 4 ? ' class="l"' : '') + '>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
     ok.slice(0, 50).forEach(function (r, i) {
-      var v = r.verification, nm = r.ticket ? '<a href="' + GH + '/issues/' + (+r.ticket) + '">' + esc(r.nom) + '</a>' : esc(r.nom);
+      var v = r.verification, nm = '<a href="corps.html#' + esc(String(r.empreinte).slice(0, 12)) + '">' + esc(r.nom) + '</a>';
       h += '<tr><td class="l">' + (i + 1) + '</td><td class="l">' + nm + '</td><td class="l"><a href="https://github.com/' + encodeURIComponent(r.par) + '">' + esc(r.par) + '</a></td><td class="l">' + esc(String(r.envoye).slice(0, 10)) +
            '</td><td>' + esc(v.distance) + w.cells + '</td><td>' + esc(v.rectitude) + '</td><td>' + esc(v.cases) + '</td></tr>';
     });

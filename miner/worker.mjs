@@ -1,0 +1,48 @@
+// The miner's worker: the kit's own Python (the sealed engine, unchanged) in the browser, with Pyodide.
+import { loadPyodide } from './pyodide/pyodide.mjs';
+const PY = `
+import json
+import numpy as np
+from primordial import tournoi as T
+
+def params(date):
+    return json.dumps(T.day_params(date))
+
+def run(date, numero, emit):
+    w = T.day_world(date, numero)
+    e = T.day_entry(date, numero)
+    emit(json.dumps(dict(type='start', numero=numero, name=T.auto_name(e), P=w['reglages']['P'][0], ws=w['reglages']['seed'],
+                         bs=w['graine'], fp=T.fingerprint(e)[:12])), None)
+    scale = [None]
+    def watch(t, A, pos):
+        data = None
+        if t % 250 == 0:
+            if scale[0] is None:
+                scale[0] = float(np.percentile(A.sum(0), 99.9)) or 1.
+            data = np.clip(A / scale[0] * 255, 0, 255).astype(np.uint8).tobytes()
+        emit(json.dumps(dict(type='frame' if data else 'pos', t=t, pos=[round(float(x), 2) for x in pos])), data)
+    d, st, cells, hops = T.follow_in_cube(w['reglages'], w['graine'], progress=lambda t, n: emit(json.dumps(dict(type='progress', t=t, n=n)), None),
+                                          watch=watch, watch_every=50)
+    emit(json.dumps(dict(type='done', numero=numero, distance=round(d, 2), rectitude=round(st, 3), cases=cells, sauts=hops,
+                         voyage=bool(d >= T.TRAVEL and st >= T.STRAIGHT))), None)
+`;
+let py = null;
+function emit(msg, bytes) {
+  const m = JSON.parse(msg);
+  if (bytes) { m.data = bytes.toJs(); bytes.destroy(); postMessage(m, [m.data.buffer]); } else postMessage(m);
+}
+onmessage = async (ev) => {
+  const m = ev.data;
+  try {
+    if (m.type === 'init') {
+      py = await loadPyodide({ indexURL: new URL('./pyodide/', import.meta.url).href });
+      await py.loadPackage('numpy');
+      const zip = await (await fetch(new URL('./primordial_core.zip', import.meta.url))).arrayBuffer();
+      py.unpackArchive(zip, 'zip');
+      py.runPython(PY);
+      postMessage({ type: 'ready', params: JSON.parse(py.globals.get('params')(m.date)) });
+    } else if (m.type === 'run') {
+      py.globals.get('run')(m.date, m.numero, emit);
+    }
+  } catch (e) { postMessage({ type: 'error', message: String(e && e.message || e).slice(-600) }); }
+};

@@ -1,0 +1,1 @@
+Pyodide 314.0.8 (https://pyodide.org, MPL-2.0) and its numpy 2.4.6 build, unchanged, from the official release.
