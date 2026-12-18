@@ -52,14 +52,29 @@
        1.0
       ]
      }
+    },
+    {
+     "etape": 0,
+     "quoi": "cube de 32 ; dt / 2 ; grille 1,5 fois plus fine, même temps physique",
+     "verdict": "la boucle ne tient pas",
+     "chiffres": {
+      "distance_ref": 7.76,
+      "distance_half": 181.05,
+      "distance_fine": 0.58,
+      "chemin_ref": 142.05,
+      "chemin_half": 183.31,
+      "chemin_fine": 4.78
+     },
+     "note": "à pas de temps divisé par deux, la boucle s’ouvre et le corps file tout droit sur une diagonale du cube ; sur la grille plus fine, il ne bouge presque plus",
+     "note_en": "at half the time step the loop opens and the body runs straight along a diagonal of the cube; on the finer grid it hardly moves"
     }
    ],
-   "prochaine": "raffinement : dt / 2 et grille 1,5 fois plus fine",
+   "prochaine": "aucune : gardée ici, avec la raison",
+   "statut": "écartée : la boucle ne tient pas",
    "nom_auto": "Quoraodon chlorans",
    "nom": "Quoraodon chlorans",
-   "statut": "en cours",
    "source_en": "Study 10, behaviour sort (17 Dec 2026)",
-   "next": "refinement: dt / 2 and a grid 1.5 times finer",
+   "next": "none: kept here, with the reason",
    "etape": 2,
    "medias": [
     "P001/video.mp4"
@@ -94,14 +109,27 @@
       "matiere_du_corps_a_la_fin": 260.9,
       "matiere_sortie": 431.2
      }
+    },
+    {
+     "etape": 0,
+     "quoi": "cube de 32 ; dt / 2 ; grille 1,5 fois plus fine, même temps physique",
+     "verdict": "artefact de la grille",
+     "chiffres": {
+      "distance_ref": 379.91,
+      "distance_half": 111.06,
+      "distance_fine": 0.34,
+      "rectitude_ref": 0.924,
+      "rectitude_half": 0.422,
+      "rectitude_fine": 0.022
+     }
     }
    ],
-   "prochaine": "raffinement",
+   "prochaine": "aucune : gardée ici, avec la raison",
+   "statut": "écartée : artefact de la grille",
    "nom_auto": "Rilaus indigina",
    "nom": "Rilaus indigina",
-   "statut": "en cours",
    "source_en": "Study 10, behaviour sort (17 Dec 2026)",
-   "next": "refinement",
+   "next": "none: kept here, with the reason",
    "etape": 2,
    "medias": [
     "P002/video.mp4"
@@ -238,14 +266,27 @@
      },
      "note": "il suit exactement une direction de la grille : à vérifier en priorité au raffinement",
      "note_en": "it follows a direction of the grid exactly: to check first under refinement"
+    },
+    {
+     "etape": 0,
+     "quoi": "cube de 32 ; dt / 2 ; grille 1,5 fois plus fine, même temps physique",
+     "verdict": "temps seulement",
+     "chiffres": {
+      "distance_ref": 728.86,
+      "distance_half": 648.81,
+      "distance_fine": 0.09,
+      "rectitude_ref": 1.0,
+      "rectitude_half": 1.0,
+      "rectitude_fine": 0.231
+     }
     }
    ],
-   "prochaine": "espace ouvert",
+   "prochaine": "aucune : gardée ici, avec la raison",
+   "statut": "écartée : temps seulement",
    "nom_auto": "Taroina flavella",
    "nom": "Taroina flavella",
-   "statut": "en cours",
    "source_en": "search on new worlds (master seed 20261218, drawn as Study 10 drew its own)",
-   "next": "open space",
+   "next": "none: kept here, with the reason",
    "etape": 1,
    "medias": []
   },
@@ -268,14 +309,27 @@
       "cases": 872,
       "cases_par_pas": 0.025
      }
+    },
+    {
+     "etape": 0,
+     "quoi": "cube de 32 ; dt / 2 ; grille 1,5 fois plus fine, même temps physique",
+     "verdict": "artefact de la grille",
+     "chiffres": {
+      "distance_ref": 71.48,
+      "distance_half": 0.05,
+      "distance_fine": 0.05,
+      "rectitude_ref": 0.958,
+      "rectitude_half": 0.163,
+      "rectitude_fine": 0.533
+     }
     }
    ],
-   "prochaine": "espace ouvert",
+   "prochaine": "aucune : gardée ici, avec la raison",
+   "statut": "écartée : artefact de la grille",
    "nom_auto": "Quoriara indigensis",
    "nom": "Quoriara indigensis",
-   "statut": "en cours",
    "source_en": "search on new worlds (master seed 20261218, drawn as Study 10 drew its own)",
-   "next": "open space",
+   "next": "none: kept here, with the reason",
    "etape": 1,
    "medias": []
   },
@@ -289,6 +343,7 @@
    "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
    "source": "rencontres dans un même monde (17-18 déc. 2026) : la seconde copie tournée par une symétrie du cube",
    "rencontre": {
+    "nom": "headon",
     "angle": 180.0,
     "decalage": 0.0,
     "symetrie": [
@@ -374,6 +429,7 @@
    "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
    "source": "rencontres dans un même monde (17-18 déc. 2026) : la seconde copie tournée par une symétrie du cube",
    "rencontre": {
+    "nom": "headon_glance",
     "angle": 180.0,
     "decalage": 6.0,
     "symetrie": [
@@ -448,6 +504,569 @@
    "medias": [
     "P009/video.mp4"
    ]
+  },
+  {
+   "id": "P010",
+   "titre": "Un voyageur dans un monde neuf : tout droit sur une diagonale du cube",
+   "title": "A traveller in a new world: straight along a diagonal of the cube",
+   "monde": "N024",
+   "graine_boule": 1432884847,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "recherche sur de nouveaux mondes (graine maîtresse 20261218, tirés comme ceux de l’étude 10)",
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "cube de 32, 3 000 pas",
+     "chiffres": {
+      "net": 259.67,
+      "rectitude": 1.0,
+      "cases": 970,
+      "cases_par_pas": 0.093
+     },
+     "note": "il suit exactement une direction de la grille : à vérifier en priorité au raffinement",
+     "note_en": "it follows a direction of the grid exactly: to check first under refinement"
+    },
+    {
+     "etape": 0,
+     "quoi": "cube de 32 ; dt / 2 ; grille 1,5 fois plus fine, même temps physique",
+     "verdict": "temps seulement",
+     "chiffres": {
+      "distance_ref": 273.35,
+      "distance_half": 239.79,
+      "distance_fine": 0.59,
+      "rectitude_ref": 0.996,
+      "rectitude_half": 0.991,
+      "rectitude_fine": 0.804
+     }
+    }
+   ],
+   "prochaine": "aucune : gardée ici, avec la raison",
+   "statut": "écartée : temps seulement",
+   "nom_auto": "Xaneix cyanifera",
+   "nom": "Xaneix cyanifera",
+   "source_en": "search on new worlds (master seed 20261218, drawn as Study 10 drew its own)",
+   "next": "none: kept here, with the reason",
+   "etape": 1,
+   "medias": []
+  },
+  {
+   "id": "P011",
+   "titre": "Un voyageur dans un monde neuf",
+   "title": "A traveller in a new world",
+   "monde": "N027",
+   "graine_boule": 1404979258,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "recherche sur de nouveaux mondes (graine maîtresse 20261218, tirés comme ceux de l’étude 10)",
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "cube de 32, 3 000 pas",
+     "chiffres": {
+      "net": 22.75,
+      "rectitude": 0.642,
+      "cases": 1227,
+      "cases_par_pas": 0.008
+     }
+    },
+    {
+     "etape": 0,
+     "quoi": "cube de 32 ; dt / 2 ; grille 1,5 fois plus fine, même temps physique",
+     "verdict": "temps seulement",
+     "chiffres": {
+      "distance_ref": 22.62,
+      "distance_half": 84.57,
+      "distance_fine": 6.17,
+      "rectitude_ref": 0.574,
+      "rectitude_half": 0.955,
+      "rectitude_fine": 0.541
+     }
+    }
+   ],
+   "prochaine": "aucune : gardée ici, avec la raison",
+   "statut": "écartée : temps seulement",
+   "nom_auto": "Sabia indigina",
+   "nom": "Sabia indigina",
+   "source_en": "search on new worlds (master seed 20261218, drawn as Study 10 drew its own)",
+   "next": "none: kept here, with the reason",
+   "etape": 1,
+   "medias": []
+  },
+  {
+   "id": "P012",
+   "titre": "Rencontre de deux copies de Y015 (110°)",
+   "title": "Two copies of Y015 meet (110°)",
+   "monde": "Y015",
+   "graine_boule": 15351145,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "rencontres dans un même monde (17-18 déc. 2026) : la seconde copie tournée par une symétrie du cube",
+   "rencontre": {
+    "nom": "angle110",
+    "angle": 109.8,
+    "decalage": 0.0,
+    "symetrie": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0
+     ]
+    ],
+    "placees": [
+     [
+      41.929198010854904,
+      42.46752631980472,
+      22.8297734461263
+     ],
+     [
+      22.8297734461263,
+      22.070801989145096,
+      21.53247368019528
+     ]
+    ]
+   },
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "boîte de 64 sans murs, 900 pas",
+     "chiffres": {
+      "corps_au_debut": 2,
+      "corps_a_la_fin": 2,
+      "sortie_de_la_boite": 268.53,
+      "corps_fin": [
+       {
+        "matiere": 377.82,
+        "cases": 502
+       },
+       {
+        "matiere": 271.34,
+        "cases": 437
+       }
+      ],
+      "pas_en_un_seul_corps": 320,
+      "angle_de_sortie": [
+       73.5,
+       73.1
+      ],
+      "vitesse_de_sortie": [
+       0.0612,
+       0.0352
+      ]
+     },
+     "note": "les deux corps n’en font qu’un pendant 320 pas, puis se séparent en 2 corps qui repartent à 74° de leur ligne d’arrivée",
+     "note_en": "the two bodies are one for 320 steps, then split into 2 bodies that leave at 74° from the line they came on"
+    }
+   ],
+   "prochaine": "la refaire en espace ouvert, avec d’autres décalages",
+   "nom_auto": "Thalia indigans",
+   "nom": "Thalia indigans",
+   "statut": "en cours",
+   "source_en": "meetings in one world (17-18 Dec 2026): the second copy turned by a symmetry of the cube",
+   "next": "run it again in open space, with other offsets",
+   "etape": 1,
+   "medias": [
+    "P012/video.mp4"
+   ]
+  },
+  {
+   "id": "P013",
+   "titre": "Rencontre de deux copies de Y015 (70°)",
+   "title": "Two copies of Y015 meet (70°)",
+   "monde": "Y015",
+   "graine_boule": 15351145,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "rencontres dans un même monde (17-18 déc. 2026) : la seconde copie tournée par une symétrie du cube",
+   "rencontre": {
+    "nom": "angle70",
+    "angle": 70.2,
+    "decalage": 0.0,
+    "symetrie": [
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      -1,
+      0,
+      0
+     ]
+    ],
+    "placees": [
+     [
+      41.929198010854904,
+      42.46752631980472,
+      22.8297734461263
+     ],
+     [
+      42.46752631980472,
+      22.8297734461263,
+      22.070801989145096
+     ]
+    ]
+   },
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "boîte de 64 sans murs, 900 pas",
+     "chiffres": {
+      "corps_au_debut": 2,
+      "corps_a_la_fin": 2,
+      "sortie_de_la_boite": 384.777,
+      "corps_fin": [
+       {
+        "matiere": 270.67,
+        "cases": 473
+       },
+       {
+        "matiere": 262.48,
+        "cases": 458
+       }
+      ],
+      "pas_en_un_seul_corps": 320,
+      "angle_de_sortie": [
+       41.4,
+       74.7
+      ],
+      "vitesse_de_sortie": [
+       0.0211,
+       0.0251
+      ]
+     },
+     "note": "les deux corps n’en font qu’un pendant 320 pas, puis se séparent en 2 corps qui repartent à 41° de leur ligne d’arrivée",
+     "note_en": "the two bodies are one for 320 steps, then split into 2 bodies that leave at 41° from the line they came on"
+    }
+   ],
+   "prochaine": "la refaire en espace ouvert, avec d’autres décalages",
+   "nom_auto": "Thalia indigans",
+   "nom": "Thalia indigans",
+   "statut": "en cours",
+   "source_en": "meetings in one world (17-18 Dec 2026): the second copy turned by a symmetry of the cube",
+   "next": "run it again in open space, with other offsets",
+   "etape": 1,
+   "medias": [
+    "P013/video.mp4"
+   ]
+  },
+  {
+   "id": "P014",
+   "titre": "Rencontre de deux copies de Y015 (110°, décalées de 6 cases)",
+   "title": "Two copies of Y015 meet (110°, 6 cells apart)",
+   "monde": "Y015",
+   "graine_boule": 15351145,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "rencontres dans un même monde (17-18 déc. 2026) : la seconde copie tournée par une symétrie du cube",
+   "rencontre": {
+    "nom": "angle110_glance",
+    "angle": 109.8,
+    "decalage": 6.0,
+    "symetrie": [
+     [
+      0,
+      0,
+      1
+     ],
+     [
+      -1,
+      0,
+      0
+     ],
+     [
+      0,
+      -1,
+      0
+     ]
+    ],
+    "placees": [
+     [
+      41.929198010854904,
+      42.46752631980472,
+      22.8297734461263
+     ],
+     [
+      18.452135890475247,
+      26.1736147243477,
+      21.47575427246907
+     ]
+    ]
+   },
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "boîte de 64 sans murs, 900 pas",
+     "chiffres": {
+      "corps_au_debut": 2,
+      "corps_a_la_fin": 2,
+      "sortie_de_la_boite": 284.524,
+      "corps_fin": [
+       {
+        "matiere": 369.88,
+        "cases": 500
+       },
+       {
+        "matiere": 261.59,
+        "cases": 428
+       }
+      ],
+      "pas_en_un_seul_corps": 290,
+      "angle_de_sortie": [
+       87.4,
+       34.9
+      ],
+      "vitesse_de_sortie": [
+       0.0566,
+       0.0177
+      ]
+     },
+     "note": "les deux corps n’en font qu’un pendant 290 pas, puis se séparent en 2 corps qui repartent à 87° de leur ligne d’arrivée",
+     "note_en": "the two bodies are one for 290 steps, then split into 2 bodies that leave at 87° from the line they came on"
+    }
+   ],
+   "prochaine": "la refaire en espace ouvert, avec d’autres décalages",
+   "nom_auto": "Thalia indigans",
+   "nom": "Thalia indigans",
+   "statut": "en cours",
+   "source_en": "meetings in one world (17-18 Dec 2026): the second copy turned by a symmetry of the cube",
+   "next": "run it again in open space, with other offsets",
+   "etape": 1,
+   "medias": [
+    "P014/video.mp4"
+   ]
+  },
+  {
+   "id": "P015",
+   "titre": "Un voyageur dans un monde neuf",
+   "title": "A traveller in a new world",
+   "monde": "N032",
+   "graine_boule": 1992526103,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "recherche sur de nouveaux mondes (graine maîtresse 20261218, tirés comme ceux de l’étude 10)",
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "cube de 32, 3 000 pas",
+     "chiffres": {
+      "net": 22.14,
+      "rectitude": 0.886,
+      "cases": 711,
+      "cases_par_pas": 0.008
+     }
+    },
+    {
+     "etape": 0,
+     "quoi": "cube de 32 ; dt / 2 ; grille 1,5 fois plus fine, même temps physique",
+     "verdict": "artefact de la grille",
+     "chiffres": {
+      "distance_ref": 21.97,
+      "distance_half": 2.65,
+      "distance_fine": 2.11,
+      "rectitude_ref": 0.682,
+      "rectitude_half": 0.04,
+      "rectitude_fine": 0.184
+     }
+    }
+   ],
+   "prochaine": "aucune : gardée ici, avec la raison",
+   "statut": "écartée : artefact de la grille",
+   "nom_auto": "Coroia indigella",
+   "nom": "Coroia indigella",
+   "source_en": "search on new worlds (master seed 20261218, drawn as Study 10 drew its own)",
+   "next": "none: kept here, with the reason",
+   "etape": 1,
+   "medias": []
+  },
+  {
+   "id": "P016",
+   "titre": "Un voyageur dans un monde neuf",
+   "title": "A traveller in a new world",
+   "monde": "N034",
+   "graine_boule": 620117867,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "recherche sur de nouveaux mondes (graine maîtresse 20261218, tirés comme ceux de l’étude 10)",
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "cube de 32, 3 000 pas",
+     "chiffres": {
+      "net": 41.47,
+      "rectitude": 1.0,
+      "cases": 581,
+      "cases_par_pas": 0.015
+     }
+    },
+    {
+     "etape": 0,
+     "quoi": "cube de 32 ; dt / 2 ; grille 1,5 fois plus fine, même temps physique",
+     "verdict": "artefact de la grille",
+     "chiffres": {
+      "distance_ref": 41.65,
+      "distance_half": 0.04,
+      "distance_fine": 0.01,
+      "rectitude_ref": 0.996,
+      "rectitude_half": 0.086,
+      "rectitude_fine": 0.036
+     }
+    }
+   ],
+   "prochaine": "aucune : gardée ici, avec la raison",
+   "statut": "écartée : artefact de la grille",
+   "nom_auto": "Corella chlorula",
+   "nom": "Corella chlorula",
+   "source_en": "search on new worlds (master seed 20261218, drawn as Study 10 drew its own)",
+   "next": "none: kept here, with the reason",
+   "etape": 1,
+   "medias": []
+  },
+  {
+   "id": "P017",
+   "titre": "Un voyageur dans un monde neuf",
+   "title": "A traveller in a new world",
+   "monde": "N035",
+   "graine_boule": 512918727,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "recherche sur de nouveaux mondes (graine maîtresse 20261218, tirés comme ceux de l’étude 10)",
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "cube de 32, 3 000 pas",
+     "chiffres": {
+      "net": 176.23,
+      "rectitude": 0.998,
+      "cases": 675,
+      "cases_par_pas": 0.063
+     }
+    },
+    {
+     "etape": 0,
+     "quoi": "cube de 32 ; dt / 2 ; grille 1,5 fois plus fine, même temps physique",
+     "verdict": "temps seulement",
+     "chiffres": {
+      "distance_ref": 176.25,
+      "distance_half": 126.47,
+      "distance_fine": 0.01,
+      "rectitude_ref": 0.992,
+      "rectitude_half": 0.993,
+      "rectitude_fine": 0.009
+     }
+    }
+   ],
+   "prochaine": "aucune : gardée ici, avec la raison",
+   "statut": "écartée : temps seulement",
+   "nom_auto": "Zeliina cyanensis",
+   "nom": "Zeliina cyanensis",
+   "source_en": "search on new worlds (master seed 20261218, drawn as Study 10 drew its own)",
+   "next": "none: kept here, with the reason",
+   "etape": 1,
+   "medias": []
+  },
+  {
+   "id": "P018",
+   "titre": "Un voyageur dans un monde neuf : tout droit sur une diagonale du cube",
+   "title": "A traveller in a new world: straight along a diagonal of the cube",
+   "monde": "N037",
+   "graine_boule": 2016426676,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "recherche sur de nouveaux mondes (graine maîtresse 20261218, tirés comme ceux de l’étude 10)",
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "cube de 32, 3 000 pas",
+     "chiffres": {
+      "net": 46.51,
+      "rectitude": 0.922,
+      "cases": 780,
+      "cases_par_pas": 0.017
+     },
+     "note": "il suit exactement une direction de la grille : à vérifier en priorité au raffinement",
+     "note_en": "it follows a direction of the grid exactly: to check first under refinement"
+    },
+    {
+     "etape": 0,
+     "quoi": "cube de 32 ; dt / 2 ; grille 1,5 fois plus fine, même temps physique",
+     "verdict": "temps seulement",
+     "chiffres": {
+      "distance_ref": 47.41,
+      "distance_half": 81.05,
+      "distance_fine": 0.55,
+      "rectitude_ref": 0.849,
+      "rectitude_half": 0.939,
+      "rectitude_fine": 0.03
+     }
+    }
+   ],
+   "prochaine": "aucune : gardée ici, avec la raison",
+   "statut": "écartée : temps seulement",
+   "nom_auto": "Veroara chlorina",
+   "nom": "Veroara chlorina",
+   "source_en": "search on new worlds (master seed 20261218, drawn as Study 10 drew its own)",
+   "next": "none: kept here, with the reason",
+   "etape": 1,
+   "medias": []
+  },
+  {
+   "id": "P019",
+   "titre": "Un voyageur dans un monde neuf",
+   "title": "A traveller in a new world",
+   "monde": "N039",
+   "graine_boule": 2012381939,
+   "canaux": 3,
+   "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
+   "source": "recherche sur de nouveaux mondes (graine maîtresse 20261218, tirés comme ceux de l’étude 10)",
+   "etapes": [
+    {
+     "etape": 1,
+     "quoi": "cube de 32, 3 000 pas",
+     "chiffres": {
+      "net": 144.88,
+      "rectitude": 0.787,
+      "cases": 576,
+      "cases_par_pas": 0.052
+     }
+    },
+    {
+     "etape": 0,
+     "quoi": "cube de 32 ; dt / 2 ; grille 1,5 fois plus fine, même temps physique",
+     "verdict": "temps seulement",
+     "chiffres": {
+      "distance_ref": 149.37,
+      "distance_half": 501.77,
+      "distance_fine": 0.55,
+      "rectitude_ref": 0.811,
+      "rectitude_half": 0.983,
+      "rectitude_fine": 0.524
+     }
+    }
+   ],
+   "prochaine": "aucune : gardée ici, avec la raison",
+   "statut": "écartée : temps seulement",
+   "nom_auto": "Zeleia violacifera",
+   "nom": "Zeleia violacifera",
+   "source_en": "search on new worlds (master seed 20261218, drawn as Study 10 drew its own)",
+   "next": "none: kept here, with the reason",
+   "etape": 1,
+   "medias": []
   }
  ]
 }

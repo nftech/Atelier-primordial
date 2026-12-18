@@ -233,6 +233,7 @@
  "canaux": 3,
  "depart": "la boule de l'étude 10 (900 cases, 700 de matière, de sa graine), taux de mutation 0",
  "rencontre": {
+  "nom": "headon",
   "angle": 180.0,
   "decalage": 0.0,
   "symetrie": [

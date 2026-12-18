@@ -1,0 +1,21 @@
+{
+ "Y064": "P001",
+ "Y018": "P002",
+ "Y080": "P003",
+ "Y027 canal_vide 0": "P004",
+ "Y062 canal_vide 0": "P005",
+ "N002": "P006",
+ "N012": "P007",
+ "rencontre Y015 headon": "P008",
+ "rencontre Y015 headon_glance": "P009",
+ "N024": "P010",
+ "N027": "P011",
+ "rencontre Y015 angle110": "P012",
+ "rencontre Y015 angle70": "P013",
+ "rencontre Y015 angle110_glance": "P014",
+ "N032": "P015",
+ "N034": "P016",
+ "N035": "P017",
+ "N037": "P018",
+ "N039": "P019"
+}
