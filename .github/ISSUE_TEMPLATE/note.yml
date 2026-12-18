@@ -1,0 +1,18 @@
+name: Add a note to a body's page (beta)
+description: A few lines about a body you ran. Easiest from the body's page (corps.html), which fills this in.
+title: "Note: "
+labels: [note]
+body:
+  - type: markdown
+    attributes:
+      value: "The body's page fills this in for you. Notes are kept once a day by the lab's computer, with your GitHub name and the date; the answer comes here."
+  - type: textarea
+    id: block
+    attributes:
+      label: Note
+      value: |
+        ```atelier-note
+        {"format": "note/1", "corps": "", "texte": ""}
+        ```
+    validations:
+      required: true

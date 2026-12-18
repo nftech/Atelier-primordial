@@ -53,7 +53,7 @@ class DailyRun(unittest.TestCase):
             d = fake[T.fingerprint(e)]
             return dict(distance=d, rectitude=.99, chemin=d, cases=600, matiere=500., matiere_depart=700., sortie=1., sauts_suivi=0,
                         recentrages=3, pas=3000, cote=48, voyage=d >= 15, chemin_tous_50_pas=[], moteur=T._engine(), secondes=1)
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(T, 'measure', measure):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(T, 'measure', measure), mock.patch.object(T, 'lab_worlds', dict):
             home, src = Path(tmp) / 'planeurs', Path(tmp) / 'in'
             src.mkdir()
             (src / 'a.json').write_text(json.dumps(T.entry_of('Y015', var='cyanescens')), encoding='utf-8')
@@ -69,6 +69,70 @@ class DailyRun(unittest.TestCase):
             self.assertTrue(again[0][1].startswith('Already checked'))
             self.assertEqual(len(json.loads((home / 'registre.json').read_text(encoding='utf-8'))['lignes']), 1)
             self.assertIn('Thalia indigans', (home / 'jour' / '2026-12-18.md').read_text(encoding='utf-8'))
+
+
+    def test_a_published_world_is_not_a_new_find(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / 'in'
+            src.mkdir()
+            (src / 'a.json').write_text(json.dumps(T.entry_of('Y015')), encoding='utf-8')
+            out = T.day(T.from_folder(src), Path(tmp) / 'planeurs', '2026-12-18', say=lambda *a: None)
+            self.assertIn('Study 10, world Y015', out[0][1])
+            self.assertFalse((Path(tmp) / 'planeurs' / 'registre.json').exists())
+        self.assertIn('lead P006 (N002)', T.lab_worlds().values())
+
+
+class ParametersOfTheDay(unittest.TestCase):
+    def test_the_day_is_a_pure_function_of_the_date(self):
+        a, b = T.day_params('2026-12-18'), T.day_params('2026-12-19')
+        self.assertEqual(a, T.day_params('2026-12-18'))
+        self.assertEqual(a['graine_maitresse'], 52850833)
+        self.assertNotEqual(a['graine_maitresse'], b['graine_maitresse'])
+        self.assertEqual(a['generation'], 1)
+        self.assertEqual(a['univers3d_sha256'], T._engine()['univers3d_sha256'])
+
+    def test_an_entry_of_the_day_is_its_date_and_number(self):
+        e = T.check({'format': 'planeur/1', 'jour': {'date': '2026-12-18', 'numero': 17}})
+        self.assertEqual(e, T.day_entry('2026-12-18', 17))
+        self.assertEqual(e['jour'], {'date': '2026-12-18', 'numero': 17, 'generation': 1})
+        self.assertEqual(T.check(json.dumps(e)), e)
+        for bad in (dict(e, monde=dict(e['monde'], R=e['monde']['R'] + .01)), {'format': 'planeur/1', 'jour': {'date': '2026-12-01', 'numero': 1}},
+                    {'format': 'planeur/1', 'jour': {'date': '2026-12-18', 'numero': 1000}}, {'format': 'planeur/1', 'jour': {'date': 'x', 'numero': 1}}):
+            with self.assertRaises(T.EntryError):
+                T.check(bad)
+
+    def test_the_day_ranking_counts_only_that_day_s_space(self):
+        v = dict(distance=50., cases=400, voyage=True)
+        rows = [T.row(T.day_entry('2026-12-18', 3), v, 'a', '2026-12-18T10:00:00Z'), T.row(T.day_entry('2026-12-19', 3), v, 'b', '2026-12-19T10:00:00Z'),
+                T.row(T.entry_of('Y015'), dict(v, distance=190.), 'c', '2026-12-18T11:00:00Z')]
+        self.assertEqual([r['par'] for r in T.rankings(rows, day='2026-12-18')], ['a'])
+        self.assertEqual(len(T.rankings(rows)), 3)
+        self.assertEqual(len(T.rankings(rows, generation=1)), 3)
+
+
+class Notes(unittest.TestCase):
+    def test_a_note_is_kept_once_on_a_known_body(self):
+        import tempfile
+        from pathlib import Path
+        fp = T.fingerprint(T.entry_of('Y015'))
+        self.assertIn(fp, T.lab_bodies())
+        note = json.dumps({'format': 'note/1', 'corps': fp, 'texte': ' it splits at step 900 ', 'essai': {'distance': 190.2, 'x': [1]}})
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            items = [dict(ticket=7, par='someone', envoye='2026-12-18T10:00:00Z', texte=f'```atelier-note\n{note}\n```'),
+                     dict(ticket=8, par='someone', envoye='2026-12-18T10:00:00Z', texte='```atelier-note\n{"format": "note/1", "corps": "000000000000", "texte": "x"}\n```')]
+            out = T.day(items, home, '2026-12-18', say=lambda *a: None)
+            self.assertIn('Note kept', out[0][1])
+            self.assertIn('Note not kept', out[1][1])
+            T.day(items[:1], home, '2026-12-19', say=lambda *a: None)
+            kept = [json.loads(x) for x in (home / 'notes.jsonl').read_text(encoding='utf-8').splitlines()]
+            self.assertEqual(len(kept), 1)
+            self.assertEqual((kept[0]['corps'], kept[0]['texte'], kept[0]['par'], kept[0]['essai']), (fp[:12], 'it splits at step 900', 'someone', {'distance': 190.2}))
+        for bad in ({'format': 'note/1', 'corps': fp, 'texte': 'x' * 601}, {'format': 'note/1', 'corps': 'zz', 'texte': 'x'}, {'format': 'note/1', 'corps': fp, 'texte': ' '}):
+            with self.assertRaises(T.EntryError):
+                T.check_note(bad)
 
 
 if __name__ == '__main__':

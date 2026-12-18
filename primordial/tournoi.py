@@ -22,6 +22,8 @@ looks is a hop to another piece, left out of the path. It gives:
 Only a glider that travels by that rule is ranked. Two rankings: the farthest (distance) and the biggest (cells at
 the end), over all time and over one week (ISO weeks, by the date the entry was sent).
 The FINGERPRINT (SHA-256 of the world and the start) tells the same glider from another: the first to send it keeps it.
+A world the lab has already published (Study 10's key, the leads in pistes/) is not a new find: the daily run does not
+register it for anyone else, it stays credited where it was published.
 THE DAILY RUN (`day`, python -m primordial tournoi jour) is the only check that counts, so that everyone is measured
 the same way: once a day, on the lab's computer, with the same kit, it reads the entries sent since the last run (the
 open GitHub issues that hold an entry, read from GitHub's public pages with no account, or a folder of entries),
@@ -31,6 +33,17 @@ The REGISTRY is written by that run, never by hand: one row per glider, with the
 entry was sent, the check (with the kit, the engine's fingerprint and the libraries that ran it) and the names.
 A SEARCH (`search`) draws new worlds as Study 10 drew its own, from a master seed of your own, runs each in the cube
 of 32 for 3,000 steps, and writes an entry for every world whose body travels, ready to check and send.
+THE PARAMETERS OF THE DAY (`day_params`): code is law. Each UTC day has one set of global parameters, a pure function
+of the date and of the model's generation: the generation and its engine's fingerprint, the day's master seed (SHA-256
+of the date, the generation and the engine), its seed space (worlds 0 to 999, drawn from that master seed as Study 10
+drew its own), and the check's numbers. Nobody chooses them and anyone can compute them again. An entry mined in a
+day's space says so (jour: date and world number) and may hold nothing else: the code draws the world again. Only
+those entries count in that day's ranking. Each generation of the Rouxel Lenia models has its own engine, hence its
+own seed spaces and rankings; generation 1 is the sealed engine of Study 10.
+EVERY BODY HAS ITS PAGE (corps.html on the website), named by the first 12 characters of its fingerprint: its names,
+seeds, checks and videos, and the NOTES people add when they run it: a note is a few lines of plain text (format
+'note/1', at most 600 characters) and perhaps the numbers of the run, sent like an entry (a GitHub issue with one
+```atelier-note block). The daily run keeps each note in planeurs/notes.jsonl with its author's GitHub name and date.
 PROPOSALS: every number above. Nothing here is declared alive.
 """
 import datetime
@@ -53,6 +66,10 @@ BALL = dict(n_rand=32, ball_cells=900, ball_matter=700.)
 KEYS = ('R', 'r', 'm', 's', 'a', 'b', 'w', 'c0', 'c1', 'theta', 'P', 'Q', 'seed')
 SHAPES = dict(R=(), r=(9,), m=(9,), s=(9,), a=(9, 3), b=(9, 3), w=(9, 3), c0=(9,), c1=(9,), theta=(), P=(1, 9), Q=(1, 9), seed=())
 MAX_BYTES = 16000
+DAY_FORMAT, DAY_WORLDS = 'jour/1', 1000
+# the generations of the model: each has its own engine, hence its own seed spaces and rankings
+GENERATIONS = {1: dict(nom='Rouxel Lenia+, the sealed engine of Study 10', depuis='2026-12-18',
+                       univers3d_sha256='286c84e6f444d9f42d0dd2628f9b40ebafc67df948b32caf10704f0a6475cd67')}
 VAR = re.compile(r"^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{0,39}$")
 
 
@@ -72,6 +89,20 @@ def check(entry):
             raise EntryError(f'not JSON: {e}') from None
     if not isinstance(entry, dict) or entry.get('format') != FORMAT:
         raise EntryError(f"not a glider entry: the field format must be '{FORMAT}'")
+    day_of = None
+    if entry.get('jour') is not None:
+        j = entry['jour']
+        if not isinstance(j, dict) or not isinstance(j.get('date'), str) or not isinstance(j.get('numero'), int) or isinstance(j.get('numero'), bool):
+            raise EntryError('jour must hold a date (YYYY-MM-DD) and a world number (numero)')
+        try:
+            world_of_day = day_world(j['date'], j['numero'])
+        except ValueError as x:
+            raise EntryError(f'jour: {x}') from None
+        canon = dict(monde={k: world_of_day['reglages'][k] for k in KEYS},
+                     depart=dict(recette='etude10', graine=world_of_day['graine'], canaux=3, canal_vide=-1))
+        if entry.get('monde') is None and entry.get('depart') is None:
+            entry = dict(entry, **canon)
+        day_of = (dict(date=j['date'], numero=j['numero'], generation=generation_of(j['date'])), canon)
     w, d = entry.get('monde'), entry.get('depart')
     if not isinstance(w, dict) or not isinstance(d, dict):
         raise EntryError('the fields monde and depart are needed')
@@ -115,6 +146,13 @@ def check(entry):
     if empty not in (-1, 0, 1, 2) or (empty >= 0 and ch != 3):
         raise EntryError('depart.canal_vide must be -1 (none), or 0, 1 or 2 with 3 channels')
     out = dict(format=FORMAT, monde=world, depart=dict(recette='etude10', graine=g, canaux=ch, canal_vide=empty))
+    if day_of:
+        canon = day_of[1]
+        same = out['depart'] == canon['depart'] and all(
+            np.allclose(np.asarray(world[k], float), np.asarray(canon['monde'][k], float), rtol=1e-9, atol=1e-12) for k in KEYS)
+        if not same:
+            raise EntryError(f"this is not world {day_of[0]['numero']} of {day_of[0]['date']}: the code draws another one")
+        out['monde'], out['jour'] = canon['monde'], day_of[0]      # the code's own numbers, to the last digit
     var = entry.get('var')
     if var not in (None, ''):
         if not isinstance(var, str) or not VAR.match(var.strip()):
@@ -232,6 +270,64 @@ def _engine():
                 numpy=np.__version__)
 
 
+# ---------- the parameters of the day: code is law
+def today():
+    """The day, in UTC, as YYYY-MM-DD."""
+    return datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+
+
+def generation_of(date):
+    """The model's generation in force on a day: the latest one whose start date is not after it."""
+    datetime.date.fromisoformat(date)
+    if date < min(g['depuis'] for g in GENERATIONS.values()):
+        raise ValueError(f'no seed space before {min(g["depuis"] for g in GENERATIONS.values())}')
+    return max(n for n, g in GENERATIONS.items() if g['depuis'] <= date)
+
+
+def day_master(date, generation=None):
+    """The day's master seed: the first 31 bits of SHA-256('atelier-primordial/jour/1|DATE|GENERATION|ENGINE'), plus 1."""
+    generation = generation or generation_of(date)
+    text = f"atelier-primordial/{DAY_FORMAT}|{date}|{generation}|{GENERATIONS[generation]['univers3d_sha256']}"
+    return int(hashlib.sha256(text.encode()).hexdigest()[:8], 16) % (2 ** 31 - 1) + 1
+
+
+def day_params(date=None):
+    """The global parameters of a day (today, in UTC, by default): everything that day's ranking depends on."""
+    date = date or today()
+    g = generation_of(date)
+    return dict(format=DAY_FORMAT, date=date, generation=g, modele=GENERATIONS[g]['nom'],
+                univers3d_sha256=GENERATIONS[g]['univers3d_sha256'], graine_maitresse=day_master(date, g), mondes=DAY_WORLDS,
+                tirage='univers3d.draw(k=9, channels=3, genomes=1), then the world seed, then the ball seed, world after world',
+                depart=dict(recette='etude10', canaux=3, **BALL),
+                verification=dict(espace='ouvert', cote=SIDE, pas=STEPS, regard_tous_les=LOOK, saut_ecarte=HOP),
+                voyage=dict(distance=TRAVEL, rectitude=STRAIGHT), classements=['distance', 'cases'])
+
+
+_DAY_CACHE = {}
+
+
+def day_world(date, numero):
+    """World `numero` (0 to 999) of a day's seed space: dict(numero, reglages, graine)."""
+    g = generation_of(date)
+    if _engine()['univers3d_sha256'] != GENERATIONS[g]['univers3d_sha256']:
+        raise ValueError(f'this kit does not hold the engine of generation {g}')
+    if not 0 <= numero < DAY_WORLDS:
+        raise ValueError(f'world numbers go from 0 to {DAY_WORLDS - 1}')
+    if date not in _DAY_CACHE:
+        _DAY_CACHE.clear()
+        _DAY_CACHE[date] = draw_worlds(day_master(date, g), DAY_WORLDS)
+    return _DAY_CACHE[date][numero]
+
+
+def day_entry(date, numero, var=None, note=None):
+    """The entry of a world of a day's space, checked."""
+    e = dict(format=FORMAT, jour=dict(date=date, numero=int(numero)))
+    for k, v in (('var', var), ('note', note)):
+        if v:
+            e[k] = v
+    return check(e)
+
+
 # ---------- the registry and its rankings
 def row(entry, result, finder, sent, issue=None):
     """One row of the registry: the entry, its names, its check, who sent it and when (ISO date, UTC)."""
@@ -239,13 +335,16 @@ def row(entry, result, finder, sent, issue=None):
     day = datetime.date.fromisoformat(sent[:10])
     year, week, _ = day.isocalendar()
     return dict(empreinte=fingerprint(e), nom=full_name(e), nom_auto=auto_name(e), var=e.get('var'), par=finder,
-                envoye=sent, semaine=f'{year}-W{week:02d}', ticket=issue, entree=e,
+                envoye=sent, semaine=f'{year}-W{week:02d}', jour=(e.get('jour') or {}).get('date'),
+                generation=(e.get('jour') or {}).get('generation', 1), ticket=issue, entree=e,
                 verification={k: v for k, v in result.items() if k != 'chemin_tous_50_pas'}, chemin=result.get('chemin_tous_50_pas'))
 
 
-def rankings(rows, by='distance', week=None, top=50):
-    """The travelling rows, best first by 'distance' or 'cases', over all time or over one ISO week ('2026-W51')."""
-    ok = [r for r in rows if r['verification'].get('voyage') and (week is None or r['semaine'] == week)]
+def rankings(rows, by='distance', week=None, top=50, day=None, generation=None):
+    """The travelling rows, best first by 'distance' or 'cases': over all time, over one ISO week ('2026-W51'), or for
+    one day ('2026-12-18': only the entries mined in that day's seed space); for one generation of the model if given."""
+    ok = [r for r in rows if r['verification'].get('voyage') and (week is None or r['semaine'] == week)
+          and (day is None or r.get('jour') == day) and (generation is None or r.get('generation', 1) == generation)]
     ok.sort(key=lambda r: (-float(r['verification'][by]), r['envoye']))
     return ok[:top]
 
@@ -266,8 +365,101 @@ def known_seeds(rows=()):
     return out
 
 
+def lab_worlds():
+    """(world seed, ball seed) of every world the lab has published: Study 10 (the opened key) and the leads
+    (pistes/). An entry of one of them is not a new find: it is credited where it was published."""
+    from .espace_ouvert import KEY10
+    out = {}
+    if KEY10.exists():
+        for code, r in json.loads(KEY10.read_text(encoding='utf-8'))['cle'].items():
+            if 'reglages' in r:
+                out[(int(r['reglages']['seed']), int(r['graine']))] = f'Study 10, world {code}'
+    leads = Path(__file__).resolve().parent.parent / 'pistes'
+    for f in sorted(leads.glob('P*/reglages.json')):
+        r = json.loads(f.read_text(encoding='utf-8'))
+        out.setdefault((int(r['reglages']['seed']), int(r['graine_boule'])), f"lead {r['id']} ({r['monde']})")
+    return out
+
+
+def lab_bodies():
+    """{fingerprint: where it was published} for every body the lab has published: Study 10's worlds, the public
+    gliders and the leads. With the registry's, these are the bodies that have a page."""
+    from .espace_ouvert import KEY10, gliders
+    out = {}
+    if KEY10.exists():
+        for code, r in json.loads(KEY10.read_text(encoding='utf-8'))['cle'].items():
+            if 'reglages' in r:
+                out[fingerprint(entry_from(r['reglages'], r['graine'], r['voies']))] = f'Study 10, world {code}'
+    for g in gliders():
+        out.setdefault(fingerprint(entry_of(g[0])), f'Study 10, world {g[0]}')
+    leads = Path(__file__).resolve().parent.parent / 'pistes'
+    for f in sorted(leads.glob('P*/reglages.json')):
+        r = json.loads(f.read_text(encoding='utf-8'))
+        if 'rencontre' not in r:
+            e = entry_from(r['reglages'], r['graine_boule'], r['canaux'], r.get('canal_vide_au_depart', -1))
+            out.setdefault(fingerprint(e), f"lead {r['id']} ({r['monde']})")
+    return out
+
+
+NOTE_FORMAT, NOTE_MAX = 'note/1', 600
+
+
+def check_note(note):
+    """A note on a body, cleaned, or EntryError: dict(format, corps, texte[, essai])."""
+    if isinstance(note, (str, bytes)):
+        if len(note) > 4000:
+            raise EntryError('the note is larger than 4000 bytes')
+        try:
+            note = json.loads(note)
+        except ValueError as e:
+            raise EntryError(f'not JSON: {e}') from None
+    if not isinstance(note, dict) or note.get('format') != NOTE_FORMAT:
+        raise EntryError(f"not a note: the field format must be '{NOTE_FORMAT}'")
+    body, text = note.get('corps'), note.get('texte')
+    if not isinstance(body, str) or not re.fullmatch(r'[0-9a-f]{12,64}', body):
+        raise EntryError("corps: the body's fingerprint, at least its first 12 characters")
+    if not isinstance(text, str) or not text.strip() or len(text.strip()) > NOTE_MAX:
+        raise EntryError(f'texte: 1 to {NOTE_MAX} characters')
+    out = dict(format=NOTE_FORMAT, corps=body[:12], texte=text.strip())
+    run = note.get('essai')
+    if run is not None:
+        if not isinstance(run, dict) or len(json.dumps(run)) > 600:
+            raise EntryError('essai: a small set of numbers')
+        keep = {}
+        for k in ('distance', 'rectitude', 'cases', 'pas', 'cote'):
+            v = run.get(k)
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v):
+                keep[k] = v
+        for k in ('ou', 'kit'):
+            if isinstance(run.get(k), str) and len(run[k]) <= 40:
+                keep[k] = run[k]
+        if keep:
+            out['essai'] = keep
+    return out
+
+
+def _note(it, home, known, say, where):
+    """Keep the note of an issue, once. Returns the answer."""
+    m = re.findall(r'```atelier-note\s*\n(.*?)\n```', it['texte'], flags=re.S)
+    if len(m) != 1:
+        raise EntryError('the issue must hold exactly one ```atelier-note``` block')
+    n = check_note(m[0])
+    if n['corps'] not in known:
+        raise EntryError(f"no body has the fingerprint {n['corps']}")
+    f = home / 'notes.jsonl'
+    old = [json.loads(x) for x in f.read_text(encoding='utf-8').splitlines() if x.strip()] if f.exists() else []
+    if it.get('ticket') is not None and any(o.get('ticket') == it['ticket'] for o in old):
+        say(f'{where}: note already kept')
+        return 'This note is on the body\'s page already.'
+    with open(f, 'a', encoding='utf-8') as out:
+        out.write(json.dumps(dict(n, par=it['par'], envoye=it['envoye'], ticket=it.get('ticket')), ensure_ascii=False) + '\n')
+    say(f"{where}: note kept for {n['corps']} ({known[n['corps']]})")
+    return f"Note kept on the page of {known[n['corps']]} (corps.html#{n['corps']})."
+
+
 # ---------- the daily run on the lab's computer
 REPO = 'nftech/Atelier-primordial'
+OWNER = 'nftech'
 HOME = Path(__file__).resolve().parent.parent / 'planeurs'
 
 
@@ -290,7 +482,7 @@ def fetch_issues(repo=REPO):
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.loads(r.read())
         out += [dict(ticket=i['number'], par=i['user']['login'], envoye=i['created_at'], texte=i.get('body') or '')
-                for i in data if 'pull_request' not in i and '```atelier-planeur' in (i.get('body') or '')]
+                for i in data if 'pull_request' not in i and ('```atelier-planeur' in (i.get('body') or '') or '```atelier-note' in (i.get('body') or ''))]
         if len(data) < 100:
             return out
         page += 1
@@ -299,8 +491,12 @@ def fetch_issues(repo=REPO):
 def from_folder(folder):
     """Entries kept as files (*.json) in a folder, as if each had been sent now by 'local'."""
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-    return [dict(ticket=None, par='local', envoye=now, texte=f'```atelier-planeur\n{p.read_text(encoding="utf-8")}\n```', fichier=p.name)
-            for p in sorted(Path(folder).glob('*.json'))]
+    out = []
+    for p in sorted(Path(folder).glob('*.json')):
+        t = p.read_text(encoding='utf-8')
+        kind = 'atelier-note' if '"note/1"' in t else 'atelier-planeur'
+        out.append(dict(ticket=None, par='local', envoye=now, texte=f'```{kind}\n{t}\n```', fichier=p.name))
+    return out
 
 
 def _read(home):
@@ -319,9 +515,20 @@ def day(items, home=HOME, today=None, say=print):
     today = today or datetime.date.today().isoformat()
     reg, log = _read(home)
     done = {x['empreinte']: x for x in log}
+    lab = lab_worlds()
     answers, new = [], []
-    for it in items:
+    notes = [it for it in items if '```atelier-note' in it['texte']]
+    for it in [x for x in items if x not in notes] + notes:      # the entries first: a note may be about a body sent today
         where = f"#{it['ticket']}" if it.get('ticket') else it.get('fichier', '?')
+        if it in notes:
+            try:
+                known = {fp[:12]: w for fp, w in lab_bodies().items()}
+                known.update({r['empreinte'][:12]: r['nom'] for r in reg['lignes']})
+                answers.append((it, _note(it, home, known, say, where)))
+            except EntryError as x:
+                answers.append((it, f'Note not kept: {x}'))
+                say(f'{where}: note not kept ({x})')
+            continue
         try:
             e = block(it['texte'])
         except EntryError as x:
@@ -329,6 +536,11 @@ def day(items, home=HOME, today=None, say=print):
             say(f'{where}: not checked ({x})')
             continue
         fp = fingerprint(e)
+        where_from = lab.get((e['monde']['seed'], e['depart']['graine']))
+        if where_from and it['par'] != OWNER:
+            answers.append((it, f'Not registered: this glider was published already ({where_from}), so it is not a new find.'))
+            say(f'{where}: already published ({where_from})')
+            continue
         if fp in done:
             d = done[fp]
             answers.append((it, f"Already checked on {d['jour']} ({d['nom']}, sent by {d['par']} on {d['envoye'][:10]}): "
@@ -371,8 +583,8 @@ def _summary(home, today, rows, new, answers):
     week = '%d-W%02d' % datetime.date.fromisoformat(today).isocalendar()[:2]
     out = [f'# Glider tournament, daily run of {today}', '', f'{len(answers)} entries read, {len(new)} registered.', '']
     for by, label in (('distance', 'The farthest (cells from the start)'), ('cases', 'The biggest (cells at the end)')):
-        for title, wk in (('all time', None), (f'week {week}', week)):
-            top = rankings(rows, by, wk, top=5)
+        for title, wk, dy in ((f"the day's seed space ({today})", None, today), (f'week {week}', week, None), ('all time', None, None)):
+            top = rankings(rows, by, wk, top=5, day=dy)
             out.append(f'## {label}, {title}')
             out += [f"{i + 1}. {r['nom']} ({r['par']}, {r['envoye'][:10]}): {r['verification'][by]}"
                     + ('  **new today**' if r['empreinte'] in new else '') for i, r in enumerate(top)] or ['none yet']
@@ -403,7 +615,7 @@ def draw_worlds(master, count, avoid=()):
     return out
 
 
-def follow_in_cube(settings, seed, channels=3, steps=STEPS, progress=None):
+def follow_in_cube(settings, seed, channels=3, steps=STEPS, progress=None, watch=None, watch_every=250):
     """A world started as in Study 10 in its wrapped cube of 32, its body followed as the largest piece (hops left
     out): (distance, rectitude, cells at the end, hops)."""
     from .bases import universe
@@ -435,6 +647,8 @@ def follow_in_cube(settings, seed, channels=3, steps=STEPS, progress=None):
             prev, cells = c, int(big.sum())
         if progress and t % 100 == 0:
             progress(t, steps)
+        if watch and t % watch_every == 0:
+            watch(t, u.A, pos.copy())
         if t < steps:
             u.step()
     dist = float(np.linalg.norm(pos))
@@ -469,10 +683,39 @@ def search(master=None, count=10, folder=None, rows=(), say=print):
     return found
 
 
+def search_day(count=10, folder=None, date=None, numbers=None, say=print):
+    """Mine the day's seed space: run `count` of its worlds (drawn at random among the 1,000, or the given numbers) in
+    the cube of 32, and write an entry for each world whose body travels. Those entries count in the day's ranking."""
+    date = date or today()
+    if numbers is None:
+        numbers = sorted(int(x) for x in np.random.default_rng().choice(DAY_WORLDS, size=min(count, DAY_WORLDS), replace=False))
+    folder = Path(folder or '.') / f'jour_{date}'
+    folder.mkdir(parents=True, exist_ok=True)
+    found = []
+    for i, k in enumerate(numbers):
+        w = day_world(date, k)
+        t0 = time.time()
+        d, st, cells, hops = follow_in_cube(w['reglages'], w['graine'])
+        travels = d >= TRAVEL and st >= STRAIGHT
+        with open(folder / 'recherche.jsonl', 'a', encoding='utf-8') as f:
+            f.write(json.dumps(dict(date=date, numero=k, distance=round(d, 2), rectitude=round(st, 3), cases=cells, sauts_suivi=hops,
+                                    voyage=travels, secondes=round(time.time() - t0))) + '\n')
+        e = day_entry(date, k)
+        say(f"{i + 1}/{len(numbers)}  world {k} of {date}, {auto_name(e)}: {d:.1f} cases, rectitude {st:.2f}" + ('  -> voyage' if travels else ''))
+        if travels:
+            p = folder / f'planeur_{date}_{k:03d}.json'
+            if not p.exists():
+                p.write_text(json.dumps(dict(format=FORMAT, jour=dict(date=date, numero=k)), indent=1), encoding='utf-8')
+            found.append(e)
+    return found
+
+
 # ---------- the command line: python -m primordial tournoi ...
 def main(args):
     """tournoi verifier FICHIER | tournoi fiche CODE [VAR] | tournoi chercher [N] [GRAINE_MAITRESSE]
-    tournoi jour [DOSSIER]   the daily run: the open GitHub issues (or the entries in DOSSIER), checked here"""
+    tournoi jour [DOSSIER]   the daily run: the open GitHub issues (or the entries in DOSSIER), checked here
+    tournoi parametres [DATE]   the global parameters of a day (today, UTC, by default)
+    chercher with no master seed mines the seed space of the day; with one, a space of your own (all-time ranking only)"""
     what = args[0] if args else ''
     if what == 'verifier' and len(args) > 1:
         e = check(Path(args[1]).read_text(encoding='utf-8'))
@@ -494,11 +737,14 @@ def main(args):
         day(items)
         print(f'Done. Registry, checks and the answers to post: {HOME}')
         return 0
+    if what == 'parametres':
+        print(json.dumps(day_params(args[1] if len(args) > 1 else None), indent=1, ensure_ascii=False))
+        return 0
     if what == 'chercher':
         from .app.vivant import default_folder
         n = int(args[1]) if len(args) > 1 else 10
-        master = int(args[2]) if len(args) > 2 else None
-        found = search(master, n, default_folder().parent / 'tournoi')
+        where = default_folder().parent / 'tournoi'
+        found = search(int(args[2]), n, where) if len(args) > 2 else search_day(n, where)
         print(f'{len(found)} world(s) out of {n} with a body that travels.')
         return 0
     print(main.__doc__)

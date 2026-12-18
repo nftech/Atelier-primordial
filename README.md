@@ -135,6 +135,18 @@ The version that can be cited is still 1.22.0 (`CITATION.cff`, doi:10.5281/zenod
   (`planeurs/registre.json`) with its finder's GitHub name and the date it was sent; every check is kept in
   `planeurs/verifications.jsonl`, with the kit version and the engine's fingerprint. Rankings: the farthest and the
   biggest, all time and by week. `tests/test_tournoi.py`.
+- **The parameters of the day: code is law.** Each UTC day has one set of global parameters, computed by the code from
+  the date and the model's generation (`python -m primordial tournoi parametres`): the generation and its engine's
+  fingerprint, the day's master seed (SHA-256 of the date, the generation and the engine), its seed space (worlds 0
+  to 999) and the check's numbers. `tournoi chercher` mines the day's space; an entry of the day is just its date and
+  world number, and only those entries count in that day's ranking. Each generation of the Rouxel Lenia models has
+  its own engine, hence its own seed spaces and rankings; generation 1 is the sealed engine of Study 10.
+- **In the browser** (`miner.html` on the website): the same Python, the sealed engine unchanged, runs on the visitor's
+  computer with Pyodide and mines the day's space, showing the body in 3D, channel by channel, with its path. A
+  browser run is a preview: the lab's daily run is the only check that counts.
+- **Every body has its page** (`corps.html`), named by the first 12 characters of its fingerprint, with its seeds,
+  checks, videos and the notes people add when they run it (`.github/ISSUE_TEMPLATE/note.yml`; kept by the daily run
+  in `planeurs/notes.jsonl`). A world the lab has already published is not registered for anyone else.
 
 ## New in 1.22.0: the whole lab
 
@@ -323,7 +335,11 @@ puis la boîte se recentre. **1.24 :** « En espace ouvert » sur n'importe quel
 graines, ses étapes (piste, espace ouvert, raffinement, catalogue) et sa vidéo. **Le tournoi des planeurs** : une fiche de
 3 Ko par planeur ; `CHERCHER_DES_PLANEURS.cmd` cherche dans des mondes neufs, depuis votre propre graine maîtresse ; les
 fiches s'envoient depuis le site (`tournoi.html`) et l'ordinateur du labo les vérifie toutes de la même façon, une fois par
-jour (`TOURNOI_DU_JOUR.cmd`). La version à citer reste 1.22.0. Détails en anglais plus haut.
+jour (`TOURNOI_DU_JOUR.cmd`). **Le code fait loi** : chaque jour UTC a ses paramètres globaux, calculés par le code à
+partir de la date et de la génération du modèle (graine maîtresse du jour, 1 000 mondes, nombres de la vérification) ;
+seules les fiches minées dans l'espace de graines du jour comptent au classement du jour. On peut miner dans le
+navigateur (`miner.html`, le même moteur, inchangé) et chaque corps a sa page (`corps.html`), où chacun peut ajouter
+une note quand il le fait tourner. La version à citer reste 1.22.0. Détails en anglais plus haut.
 
 **Nouveau en 1.22.0 : tout l'atelier.** La fenêtre de l'atelier (`ATELIER.cmd`), le monde vivant (`MONDE_VIVANT.cmd`),
 la bibliothèque des espèces (`BIBLIOTHEQUE.cmd`), les situations (`SITUATIONS.cmd`), le banc de Petri en double aveugle

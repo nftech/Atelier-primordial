@@ -458,6 +458,15 @@ Une bêta à essayer, pas encore archivée ; le moteur n'a pas changé (même em
   une fois par jour, l'ordinateur du labo les vérifie toutes de la même façon (`TOURNOI_DU_JOUR.cmd` : espace ouvert,
   boîte de 48, 3 000 pas) et inscrit au registre (`planeurs/registre.json`) celles qui voyagent, avec le nom GitHub de
   celui qui l'a trouvée et la date d'envoi. Classements : le plus loin, le plus gros, depuis le début et par semaine.
+- **Les paramètres du jour : le code fait loi.** Chaque jour UTC a un seul jeu de paramètres globaux, calculé par le code
+  à partir de la date et de la génération du modèle (`python -m primordial tournoi parametres`) : graine maîtresse du jour,
+  espace de graines (mondes 0 à 999), nombres de la vérification. Une fiche du jour n'est que sa date et son numéro de
+  monde ; seules ces fiches comptent au classement du jour. Chaque génération des modèles Rouxel Lenia a son moteur, donc
+  ses espaces de graines et ses classements ; la génération 1 est le moteur scellé de l'étude 10.
+- **Dans le navigateur** (`miner.html`) : le même Python, moteur scellé inchangé, tourne chez le visiteur (Pyodide) et mine
+  l'espace du jour, avec le corps en 3D, canal par canal, et son chemin. C'est un aperçu : seul le passage du jour compte.
+- **Chaque corps a sa page** (`corps.html`), nommée par les 12 premiers caractères de son empreinte, avec les notes de
+  ceux qui l'ont fait tourner (`planeurs/notes.jsonl`). Un monde déjà publié par le labo n'est inscrit pour personne d'autre.
 
 ### 1.22.0 — un seul fichier pour commencer, une icône (10 décembre 2026)
 
