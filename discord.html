@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Join the Atelier primordial Discord</title>
-<meta http-equiv="refresh" content="0; url=https://discord.gg/6xhWtqsrdd">
+<meta http-equiv="refresh" content="2; url=https://discord.gg/6xhWtqsrdd">
 <link rel="canonical" href="https://discord.gg/6xhWtqsrdd">
 <style>body{font:17px/1.6 system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1.25rem;color:#1b1e27;background:#f7f7f4}a{color:#0f7f72}</style>
 </head>
@@ -12,5 +12,16 @@
 <p>Opening the Discord of the Atelier primordial…</p>
 <p>If nothing happens, use this link: <a href="https://discord.gg/6xhWtqsrdd">discord.gg/6xhWtqsrdd</a></p>
 <p><a href="index.html">Back to the lab's page</a></p>
+<script>
+// count the visit (GoatCounter: no cookie, nothing about you), then open the Discord; the refresh above is the fallback
+window.goatcounter = {no_onload: true};
+function go() { location.replace('https://discord.gg/6xhWtqsrdd'); }
+var t = setTimeout(go, 1200);
+var sc = document.createElement('script');
+sc.async = true; sc.src = 'https://gc.zgo.at/count.js'; sc.dataset.goatcounter = 'https://3pyxrage.goatcounter.com/count';
+sc.onload = function () { try { window.goatcounter.count({path: '/discord.html'}); } catch (e) {} clearTimeout(t); setTimeout(go, 250); };
+sc.onerror = go;
+document.head.appendChild(sc);
+</script>
 </body>
 </html>
