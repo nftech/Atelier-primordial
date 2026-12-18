@@ -135,5 +135,39 @@ class Notes(unittest.TestCase):
                 T.check_note(bad)
 
 
+class EveryonesResults(unittest.TestCase):
+    def test_results_are_kept_travellers_checked_and_scores_written(self):
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+
+        def measure(e, **k):
+            far = e['jour']['numero'] == 5
+            return dict(distance=60. if far else 2., rectitude=.9, chemin=1., cases=500, matiere=500., matiere_depart=700., sortie=1., sauts_suivi=0,
+                        recentrages=0, pas=3000, cote=48, voyage=far, chemin_tous_50_pas=[], moteur=T._engine(), secondes=1)
+
+        def sending(pseudo, rows):
+            return '```atelier-essais\n' + json.dumps({'format': 'essais/1', 'jour': '2026-12-18', 'pseudo': pseudo, 'essais': rows}) + '\n```'
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(T, 'measure', measure):
+            home = Path(tmp)
+            items = [dict(ticket=1, par='alice', envoye='2026-12-18T10:00:00Z', texte=sending('Ali', [[5, 30., .8, 400, 1], [6, 1., .1, 300, 0], [7, 20., .9, 300, 1]])),
+                     dict(ticket=2, par='bob', envoye='2026-12-18T11:00:00Z', texte=sending('Ali', [[5, 31., .8, 400, 1], [8, 0., 0., 900, 0]]))]
+            out = T.day(items, home, '2026-12-18', say=lambda *a: None)
+            self.assertIn('3 result(s) kept', out[0][1])
+            self.assertIn('checked already', out[1][1])
+            kept = [json.loads(x) for x in (home / 'essais' / '2026-12-18.jsonl').read_text(encoding='utf-8').splitlines()]
+            self.assertEqual([(k['numero'], k['pseudo']) for k in kept], [(5, 'Ali'), (6, 'Ali'), (7, 'Ali'), (5, 'bob'), (8, 'bob')])   # the nickname stays alice's
+            reg = json.loads((home / 'registre.json').read_text(encoding='utf-8'))['lignes']
+            self.assertEqual([(r['par'], r['pseudo'], r['jour']) for r in reg], [('alice', 'Ali', '2026-12-18')])     # world 7 did not pass the lab's check
+            sc = json.loads((home / 'scores.json').read_text(encoding='utf-8'))['joueurs']
+            self.assertEqual([(q['pseudo'], q['mondes'], q['planeurs'], q['points']) for q in sc], [('Ali', 3, 1, 28), ('bob', 1, 0, 1)])
+            T.day(items, home, '2026-12-19', say=lambda *a: None)
+            self.assertEqual(len((home / 'essais' / '2026-12-18.jsonl').read_text(encoding='utf-8').splitlines()), 5)
+        for bad in ({'format': 'essais/1', 'jour': '2026-12-18', 'essais': [[1000, 1, 1, 1, 0]]}, {'format': 'essais/1', 'jour': '2026-12-18', 'essais': []},
+                    {'format': 'essais/1', 'jour': '2026-12-18', 'pseudo': '<b>', 'essais': [[1, 1, 1, 1, 0]]}, {'format': 'essais/1', 'jour': '2026-11-01', 'essais': [[1, 1, 1, 1, 0]]}):
+            with self.assertRaises(T.EntryError):
+                T.check_results(bad)
+
+
 if __name__ == '__main__':
     unittest.main()

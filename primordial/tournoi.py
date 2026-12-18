@@ -44,6 +44,15 @@ EVERY BODY HAS ITS PAGE (corps.html on the website), named by the first 12 chara
 seeds, checks and videos, and the NOTES people add when they run it: a note is a few lines of plain text (format
 'note/1', at most 600 characters) and perhaps the numbers of the run, sent like an entry (a GitHub issue with one
 ```atelier-note block). The daily run keeps each note in planeurs/notes.jsonl with its author's GitHub name and date.
+EVERYONE'S RESULTS ARE KEPT (crowd-sourced research). A player picks a NICKNAME (pseudo: 2 to 24 letters, digits,
+spaces, dots, hyphens or underscores) and sends the worlds they ran in a day's space, travellers or not, as one
+```atelier-essais block (format 'essais/1': the day, and one row [world, distance, straightness, cells, travels] per
+world). The daily run keeps every row in planeurs/essais/DATE.jsonl with the sender's GitHub name and nickname, as
+REPORTED results; it checks itself the travellers reported (at most 20 per sending), and only its check registers a
+glider. A nickname belongs to the first GitHub account that uses it (planeurs/pseudos.json).
+THE GLOBAL SCORES (planeurs/scores.json, written by the daily run): for each player, the worlds explored (the first
+to report a world of a day's space gets it), the gliders found (checked by the lab), the farthest and the biggest,
+and points: 1 per world explored, 25 per glider found.
 PROPOSALS: every number above. Nothing here is declared alive.
 """
 import datetime
@@ -158,6 +167,8 @@ def check(entry):
         if not isinstance(var, str) or not VAR.match(var.strip()):
             raise EntryError('var: at most 40 characters, letters, spaces, hyphens and apostrophes, starting with a letter')
         out['var'] = var.strip()
+    if entry.get('pseudo') not in (None, ''):
+        out['pseudo'] = check_pseudo(entry['pseudo'])
     for k, most in (('note', 200), ('trouve_avec', 200)):
         v = entry.get(k)
         if v not in (None, ''):
@@ -329,12 +340,12 @@ def day_entry(date, numero, var=None, note=None):
 
 
 # ---------- the registry and its rankings
-def row(entry, result, finder, sent, issue=None):
+def row(entry, result, finder, sent, issue=None, pseudo=None):
     """One row of the registry: the entry, its names, its check, who sent it and when (ISO date, UTC)."""
     e = check(entry)
     day = datetime.date.fromisoformat(sent[:10])
     year, week, _ = day.isocalendar()
-    return dict(empreinte=fingerprint(e), nom=full_name(e), nom_auto=auto_name(e), var=e.get('var'), par=finder,
+    return dict(empreinte=fingerprint(e), nom=full_name(e), nom_auto=auto_name(e), var=e.get('var'), par=finder, pseudo=pseudo or finder,
                 envoye=sent, semaine=f'{year}-W{week:02d}', jour=(e.get('jour') or {}).get('date'),
                 generation=(e.get('jour') or {}).get('generation', 1), ticket=issue, entree=e,
                 verification={k: v for k, v in result.items() if k != 'chemin_tous_50_pas'}, chemin=result.get('chemin_tous_50_pas'))
@@ -402,6 +413,98 @@ def lab_bodies():
 
 
 NOTE_FORMAT, NOTE_MAX = 'note/1', 600
+RESULTS_FORMAT, CHECKS_PER_SENDING = 'essais/1', 20
+POINTS = dict(monde=1, planeur=25)
+PSEUDO = re.compile(r"^[A-Za-z0-9À-ÖØ-öø-ÿ][A-Za-z0-9À-ÖØ-öø-ÿ _.'-]{1,23}$")
+
+
+def check_pseudo(p):
+    """A nickname, cleaned, or None when there is none; EntryError when it cannot be one."""
+    if p in (None, ''):
+        return None
+    if not isinstance(p, str) or not PSEUDO.match(p.strip()):
+        raise EntryError('pseudo: 2 to 24 letters, digits, spaces, dots, hyphens or underscores, starting with a letter or a digit')
+    return ' '.join(p.split())
+
+
+def check_results(res):
+    """A sending of results, cleaned, or EntryError: dict(format, jour, pseudo, essais=[[world, distance, straightness,
+    cells, travels], ...]), one row per world, the last one sent kept."""
+    if isinstance(res, (str, bytes)):
+        if len(res) > 60000:
+            raise EntryError('the sending is larger than 60000 bytes')
+        try:
+            res = json.loads(res)
+        except ValueError as e:
+            raise EntryError(f'not JSON: {e}') from None
+    if not isinstance(res, dict) or res.get('format') != RESULTS_FORMAT:
+        raise EntryError(f"not results: the field format must be '{RESULTS_FORMAT}'")
+    date = res.get('jour')
+    try:
+        generation_of(date)
+    except (ValueError, TypeError) as x:
+        raise EntryError(f'jour: {x}') from None
+    rows = res.get('essais')
+    if not isinstance(rows, list) or not rows or len(rows) > DAY_WORLDS:
+        raise EntryError(f'essais: 1 to {DAY_WORLDS} rows')
+    out = {}
+    for r in rows:
+        ok = (isinstance(r, list) and len(r) == 5 and all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in r)
+              and r[0] == int(r[0]) and 0 <= r[0] < DAY_WORLDS and 0 <= r[1] < 1e5 and 0 <= r[2] <= 1.001 and r[3] == int(r[3]) and 0 <= r[3] <= 32 ** 3
+              and r[4] in (0, 1))
+        if not ok:
+            raise EntryError('each row is [world 0-999, distance, straightness 0-1, cells, travels 0 or 1]')
+        out[int(r[0])] = [int(r[0]), round(float(r[1]), 2), round(float(r[2]), 3), int(r[3]), int(r[4])]
+    return dict(format=RESULTS_FORMAT, jour=date, pseudo=check_pseudo(res.get('pseudo')), essais=[out[k] for k in sorted(out)])
+
+
+def _pseudo(home, pseudo, login):
+    """The nickname a GitHub account plays under: its own, if nobody else took it first; else its GitHub name."""
+    f = home / 'pseudos.json'
+    table = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
+    if not pseudo:
+        return next((v['pseudo'] for v in table.values() if v['par'] == login), login)
+    key = pseudo.casefold()
+    if key not in table:
+        table[key] = dict(pseudo=pseudo, par=login)
+        f.write_text(json.dumps(table, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return pseudo if table[key]['par'] == login else login
+
+
+def scores(home=None, rows=None):
+    """The global scores, best first: one dict per player (GitHub account), from the results kept and the registry."""
+    home = Path(home or HOME)
+    if rows is None:
+        rows = _read(home)[0]['lignes']
+    P, first = {}, {}
+
+    def player(login, pseudo):
+        q = P.setdefault(login, dict(par=login, pseudo=pseudo or login, mondes=0, planeurs=0, plus_loin=0., plus_gros=0, jours=set()))
+        if pseudo:
+            q['pseudo'] = pseudo
+        return q
+    for f in sorted((home / 'essais').glob('*.jsonl')) if (home / 'essais').exists() else []:
+        for x in map(json.loads, filter(None, f.read_text(encoding='utf-8').splitlines())):
+            k = (x['jour'], x['numero'])
+            q = player(x['par'], x.get('pseudo'))
+            q['jours'].add(x['jour'])
+            if k not in first or x['envoye'] < first[k][0]:
+                first[k] = (x['envoye'], x['par'])
+    for _, login in first.values():
+        P[login]['mondes'] += 1
+    for r in rows:
+        if r['verification'].get('voyage'):
+            q = player(r['par'], r.get('pseudo'))
+            q['planeurs'] += 1
+            q['plus_loin'] = max(q['plus_loin'], float(r['verification']['distance']))
+            q['plus_gros'] = max(q['plus_gros'], int(r['verification']['cases']))
+    out = []
+    for q in P.values():
+        q['jours'] = len(q['jours'])
+        q['points'] = POINTS['monde'] * q['mondes'] + POINTS['planeur'] * q['planeurs']
+        out.append(q)
+    out.sort(key=lambda q: (-q['points'], -q['plus_loin'], q['pseudo'].casefold()))
+    return out
 
 
 def check_note(note):
@@ -482,7 +585,7 @@ def fetch_issues(repo=REPO):
         with urllib.request.urlopen(req, timeout=30) as r:
             data = json.loads(r.read())
         out += [dict(ticket=i['number'], par=i['user']['login'], envoye=i['created_at'], texte=i.get('body') or '')
-                for i in data if 'pull_request' not in i and ('```atelier-planeur' in (i.get('body') or '') or '```atelier-note' in (i.get('body') or ''))]
+                for i in data if 'pull_request' not in i and ('```atelier-planeur' in (i.get('body') or '') or '```atelier-note' in (i.get('body') or '') or '```atelier-essais' in (i.get('body') or ''))]
         if len(data) < 100:
             return out
         page += 1
@@ -494,7 +597,7 @@ def from_folder(folder):
     out = []
     for p in sorted(Path(folder).glob('*.json')):
         t = p.read_text(encoding='utf-8')
-        kind = 'atelier-note' if '"note/1"' in t else 'atelier-planeur'
+        kind = 'atelier-note' if '"note/1"' in t else 'atelier-essais' if '"essais/1"' in t else 'atelier-planeur'
         out.append(dict(ticket=None, par='local', envoye=now, texte=f'```{kind}\n{t}\n```', fichier=p.name))
     return out
 
@@ -518,8 +621,62 @@ def day(items, home=HOME, today=None, say=print):
     lab = lab_worlds()
     answers, new = [], []
     notes = [it for it in items if '```atelier-note' in it['texte']]
-    for it in [x for x in items if x not in notes] + notes:      # the entries first: a note may be about a body sent today
+    results = [it for it in items if '```atelier-essais' in it['texte'] and it not in notes]
+
+    def verify(e, it, where, pseudo):
+        fp = fingerprint(e)
+        say(f'{where}: {full_name(e)}, open space, box {SIDE}, {STEPS} steps...')
+        r = measure(e)
+        line = dict(empreinte=fp, jour=today, ticket=it.get('ticket'), par=it['par'], pseudo=pseudo, envoye=it['envoye'], nom=full_name(e),
+                    verification={k: v for k, v in r.items() if k != 'chemin_tous_50_pas'})
+        with open(home / 'verifications.jsonl', 'a', encoding='utf-8') as f:
+            f.write(json.dumps(line, ensure_ascii=False) + '\n')
+        done[fp] = line
+        if r['voyage']:
+            reg['lignes'].append(row(e, r, it['par'], it['envoye'], it.get('ticket'), pseudo))
+            new.append(fp)
+        say(f"   {r['distance']} cells, straightness {r['rectitude']}, {r['cases']} cells at the end: "
+            + ('travels' if r['voyage'] else 'does not travel'))
+        return r
+    # the entries first, then everyone's results, then the notes (a note may be about a body sent today)
+    for it in [x for x in items if x not in notes and x not in results] + results + notes:
         where = f"#{it['ticket']}" if it.get('ticket') else it.get('fichier', '?')
+        if it in results:
+            try:
+                m = re.findall(r'```atelier-essais\s*\n(.*?)\n```', it['texte'], flags=re.S)
+                if len(m) != 1:
+                    raise EntryError('the issue must hold exactly one ```atelier-essais``` block')
+                res = check_results(m[0])
+            except EntryError as x:
+                answers.append((it, f'Results not kept: {x}'))
+                say(f'{where}: results not kept ({x})')
+                continue
+            pseudo = _pseudo(home, res['pseudo'], it['par'])
+            (home / 'essais').mkdir(exist_ok=True)
+            f = home / 'essais' / f"{res['jour']}.jsonl"
+            old = [json.loads(x) for x in f.read_text(encoding='utf-8').splitlines() if x.strip()] if f.exists() else []
+            had = {(o['numero'], o['par']) for o in old}
+            fresh = [r for r in res['essais'] if (r[0], it['par']) not in had]
+            with open(f, 'a', encoding='utf-8') as out:
+                for r in fresh:
+                    out.write(json.dumps(dict(jour=res['jour'], numero=r[0], distance=r[1], rectitude=r[2], cases=r[3], voyage=bool(r[4]),
+                                              par=it['par'], pseudo=pseudo, envoye=it['envoye'], ticket=it.get('ticket')), ensure_ascii=False) + '\n')
+            text = [f"{len(fresh)} result(s) kept for {res['jour']}, as {pseudo}" + (f" ({len(res['essais']) - len(fresh)} were here already)." if len(fresh) < len(res['essais']) else '.')]
+            claims = [r for r in res['essais'] if r[4]]
+            for r in claims[:CHECKS_PER_SENDING]:
+                e = day_entry(res['jour'], r[0])
+                fp = fingerprint(e)
+                if fp in done:
+                    d = done[fp]
+                    text.append(f"World {r[0]} ({d['nom']}): checked already on {d['jour']}, sent by {d.get('pseudo') or d['par']}.")
+                    continue
+                v = verify(e, it, f'{where}, world {r[0]}', pseudo)
+                text.append(f"World {r[0]}, checked by the lab:\n\n" + _answer(e, v))
+            if len(claims) > CHECKS_PER_SENDING:
+                text.append(f'{len(claims) - CHECKS_PER_SENDING} more reported travellers were not checked: at most {CHECKS_PER_SENDING} per sending.')
+            answers.append((it, '\n\n'.join(text)))
+            say(f"{where}: {len(fresh)} results kept for {res['jour']} ({pseudo})")
+            continue
         if it in notes:
             try:
                 known = {fp[:12]: w for fp, w in lab_bodies().items()}
@@ -547,21 +704,13 @@ def day(items, home=HOME, today=None, say=print):
                                 + ('registered.' if d['verification']['voyage'] else 'it does not travel by the rule.')))
             say(f'{where}: already checked')
             continue
-        say(f'{where}: {full_name(e)}, open space, box {SIDE}, {STEPS} steps...')
-        r = measure(e)
-        line = dict(empreinte=fp, jour=today, ticket=it.get('ticket'), par=it['par'], envoye=it['envoye'], nom=full_name(e),
-                    verification={k: v for k, v in r.items() if k != 'chemin_tous_50_pas'})
-        with open(home / 'verifications.jsonl', 'a', encoding='utf-8') as f:
-            f.write(json.dumps(line, ensure_ascii=False) + '\n')
-        done[fp] = line
-        if r['voyage']:
-            reg['lignes'].append(row(e, r, it['par'], it['envoye'], it.get('ticket')))
-            new.append(fp)
+        r = verify(e, it, where, _pseudo(home, e.get('pseudo'), it['par']))
         answers.append((it, _answer(e, r)))
-        say(f"   {r['distance']} cells, straightness {r['rectitude']}, {r['cases']} cells at the end: "
-            + ('travels' if r['voyage'] else 'does not travel'))
     if new:
         (home / 'registre.json').write_text(json.dumps(reg, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    table = scores(home, reg['lignes'])
+    (home / 'scores.json').write_text(json.dumps(dict(format='scores/1', points=POINTS, mise_a_jour=today, joueurs=table), ensure_ascii=False, indent=1) + '\n',
+                                      encoding='utf-8')
     _summary(home, today, reg['lignes'], new, answers)
     return answers
 
@@ -586,7 +735,7 @@ def _summary(home, today, rows, new, answers):
         for title, wk, dy in ((f"the day's seed space ({today})", None, today), (f'week {week}', week, None), ('all time', None, None)):
             top = rankings(rows, by, wk, top=5, day=dy)
             out.append(f'## {label}, {title}')
-            out += [f"{i + 1}. {r['nom']} ({r['par']}, {r['envoye'][:10]}): {r['verification'][by]}"
+            out += [f"{i + 1}. {r['nom']} ({r.get('pseudo') or r['par']}, {r['envoye'][:10]}): {r['verification'][by]}"
                     + ('  **new today**' if r['empreinte'] in new else '') for i, r in enumerate(top)] or ['none yet']
             out.append('')
     (home / 'jour' / f'{today}.md').write_text('\n'.join(out), encoding='utf-8')
