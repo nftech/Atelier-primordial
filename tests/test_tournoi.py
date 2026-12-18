@@ -169,5 +169,27 @@ class EveryonesResults(unittest.TestCase):
                 T.check_results(bad)
 
 
+class Universes(unittest.TestCase):
+    def test_universe_1_is_the_day_s_first_space_and_the_others_differ(self):
+        self.assertEqual(T.universe_master('2026-12-18', 1), T.day_master('2026-12-18'))
+        self.assertEqual(T.day_entry('2026-12-18', 202), T.check({'format': 'planeur/1', 'jour': {'date': '2026-12-18', 'numero': 202, 'univers': 1}}))
+        masters = {T.universe_master('2026-12-18', u) for u in range(1, 101)}
+        self.assertEqual(len(masters), 100)
+        self.assertEqual(T.day_params('2026-12-18')['graines_maitresses'][37], T.universe_master('2026-12-18', 37))
+
+    def test_two_channel_universes(self):
+        self.assertEqual(T.TWO_CHANNEL, {11: 0, 22: 1, 33: 2, 44: 0, 55: 1, 66: 2, 77: 0, 88: 1, 99: 2})
+        e = T.day_entry('2026-12-18', 5, univers=22)
+        self.assertEqual((e['depart']['canal_vide'], e['jour']['univers']), (1, 22))
+        self.assertEqual(T.day_entry('2026-12-18', 5, univers=23)['depart']['canal_vide'], -1)
+        self.assertNotEqual(T.fingerprint(e), T.fingerprint(T.day_entry('2026-12-18', 5)))
+        with self.assertRaises(T.EntryError):
+            T.check({'format': 'planeur/1', 'jour': {'date': '2026-12-18', 'numero': 5, 'univers': 101}})
+
+    def test_results_carry_their_universe(self):
+        r = T.check_results({'format': 'essais/1', 'jour': '2026-12-18', 'essais': [[5, 1, .1, 10, 0], [5, 2, .2, 20, 0, 37]]})
+        self.assertEqual(r['essais'], [[5, 1.0, 0.1, 10, 0, 1], [5, 2.0, 0.2, 20, 0, 37]])
+
+
 if __name__ == '__main__':
     unittest.main()

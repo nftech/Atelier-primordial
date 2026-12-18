@@ -141,6 +141,9 @@ The version that can be cited is still 1.22.0 (`CITATION.cff`, doi:10.5281/zenod
   to 999) and the check's numbers. `tournoi chercher` mines the day's space; an entry of the day is just its date and
   world number, and only those entries count in that day's ranking. Each generation of the Rouxel Lenia models has
   its own engine, hence its own seed spaces and rankings; generation 1 is the sealed engine of Study 10.
+- **100 universes a day** (from 18 December 2026): each day's space holds 100 universes of 1,000 worlds. Universe 1
+  is the day's first space, unchanged; universes 11, 22, 33 ... 99 are two-channel universes (one channel of the ball
+  emptied at the start: red, green, blue in turn). `tournoi chercher 10 u37` mines universe 37; the miner has a menu.
 - **In the browser** (`miner.html` on the website): the same Python, the sealed engine unchanged, runs on the visitor's
   computer with Pyodide and mines the day's space, showing the body in 3D, channel by channel, with its path. A
   browser run is a preview: the lab's daily run is the only check that counts.

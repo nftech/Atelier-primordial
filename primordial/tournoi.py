@@ -40,6 +40,12 @@ drew its own), and the check's numbers. Nobody chooses them and anyone can compu
 day's space says so (jour: date and world number) and may hold nothing else: the code draws the world again. Only
 those entries count in that day's ranking. Each generation of the Rouxel Lenia models has its own engine, hence its
 own seed spaces and rankings; generation 1 is the sealed engine of Study 10.
+THE 100 UNIVERSES OF THE DAY (from 18 December 2026): each day's space holds 100 universes of 1,000 worlds. Universe
+1 is the day's first space, unchanged (its master seed as above); universe U (2 to 100) has its own master seed,
+SHA-256('atelier-primordial/jour/2|DATE|GENERATION|ENGINE|U'). Universes 11, 22, 33, 44, 55, 66, 77, 88 and 99 are
+two-channel universes: one channel of the ball is emptied at the start and its matter shared by the other two (red in
+11, 44, 77; green in 22, 55, 88; blue in 33, 66, 99), as in the two-channel batch that found Y027. A find is its
+date, its universe and its world number; an entry with no universe is in universe 1.
 EVERY BODY HAS ITS PAGE (corps.html on the website), named by the first 12 characters of its fingerprint: its names,
 seeds, checks and videos, and the NOTES people add when they run it: a note is a few lines of plain text (format
 'note/1', at most 600 characters) and perhaps the numbers of the run, sent like an entry (a GitHub issue with one
@@ -75,7 +81,8 @@ BALL = dict(n_rand=32, ball_cells=900, ball_matter=700.)
 KEYS = ('R', 'r', 'm', 's', 'a', 'b', 'w', 'c0', 'c1', 'theta', 'P', 'Q', 'seed')
 SHAPES = dict(R=(), r=(9,), m=(9,), s=(9,), a=(9, 3), b=(9, 3), w=(9, 3), c0=(9,), c1=(9,), theta=(), P=(1, 9), Q=(1, 9), seed=())
 MAX_BYTES = 16000
-DAY_FORMAT, DAY_WORLDS = 'jour/1', 1000
+DAY_FORMAT, DAY_WORLDS, DAY_UNIVERSES = 'jour/1', 1000, 100
+TWO_CHANNEL = {u: (u // 11 - 1) % 3 for u in range(11, 100, 11)}      # universe: the channel emptied at the start
 # the generations of the model: each has its own engine, hence its own seed spaces and rankings
 GENERATIONS = {1: dict(nom='Rouxel Lenia+, the sealed engine of Study 10', depuis='2026-12-18',
                        univers3d_sha256='286c84e6f444d9f42d0dd2628f9b40ebafc67df948b32caf10704f0a6475cd67')}
@@ -103,15 +110,18 @@ def check(entry):
         j = entry['jour']
         if not isinstance(j, dict) or not isinstance(j.get('date'), str) or not isinstance(j.get('numero'), int) or isinstance(j.get('numero'), bool):
             raise EntryError('jour must hold a date (YYYY-MM-DD) and a world number (numero)')
+        uni = j.get('univers', 1)
+        if not isinstance(uni, int) or isinstance(uni, bool) or not 1 <= uni <= DAY_UNIVERSES:
+            raise EntryError(f'jour.univers must be a whole number from 1 to {DAY_UNIVERSES}')
         try:
-            world_of_day = day_world(j['date'], j['numero'])
+            world_of_day = day_world(j['date'], j['numero'], uni)
         except ValueError as x:
             raise EntryError(f'jour: {x}') from None
         canon = dict(monde={k: world_of_day['reglages'][k] for k in KEYS},
-                     depart=dict(recette='etude10', graine=world_of_day['graine'], canaux=3, canal_vide=-1))
+                     depart=dict(recette='etude10', graine=world_of_day['graine'], canaux=3, canal_vide=TWO_CHANNEL.get(uni, -1)))
         if entry.get('monde') is None and entry.get('depart') is None:
             entry = dict(entry, **canon)
-        day_of = (dict(date=j['date'], numero=j['numero'], generation=generation_of(j['date'])), canon)
+        day_of = (dict(date=j['date'], numero=j['numero'], **({'univers': uni} if uni != 1 else {}), generation=generation_of(j['date'])), canon)
     w, d = entry.get('monde'), entry.get('depart')
     if not isinstance(w, dict) or not isinstance(d, dict):
         raise EntryError('the fields monde and depart are needed')
@@ -160,7 +170,7 @@ def check(entry):
         same = out['depart'] == canon['depart'] and all(
             np.allclose(np.asarray(world[k], float), np.asarray(canon['monde'][k], float), rtol=1e-9, atol=1e-12) for k in KEYS)
         if not same:
-            raise EntryError(f"this is not world {day_of[0]['numero']} of {day_of[0]['date']}: the code draws another one")
+            raise EntryError(f"this is not world {day_of[0]['numero']} of universe {day_of[0].get('univers', 1)} of {day_of[0]['date']}: the code draws another one")
         out['monde'], out['jour'] = canon['monde'], day_of[0]      # the code's own numbers, to the last digit
     var = entry.get('var')
     if var not in (None, ''):
@@ -302,12 +312,24 @@ def day_master(date, generation=None):
     return int(hashlib.sha256(text.encode()).hexdigest()[:8], 16) % (2 ** 31 - 1) + 1
 
 
+def universe_master(date, univers=1, generation=None):
+    """The master seed of one universe of a day: universe 1 is the day's first space (day_master); universe U, 2 to 100,
+    the first 31 bits of SHA-256('atelier-primordial/jour/2|DATE|GENERATION|ENGINE|U'), plus 1."""
+    generation = generation or generation_of(date)
+    if univers == 1:
+        return day_master(date, generation)
+    text = f"atelier-primordial/jour/2|{date}|{generation}|{GENERATIONS[generation]['univers3d_sha256']}|{univers}"
+    return int(hashlib.sha256(text.encode()).hexdigest()[:8], 16) % (2 ** 31 - 1) + 1
+
+
 def day_params(date=None):
     """The global parameters of a day (today, in UTC, by default): everything that day's ranking depends on."""
     date = date or today()
     g = generation_of(date)
     return dict(format=DAY_FORMAT, date=date, generation=g, modele=GENERATIONS[g]['nom'],
                 univers3d_sha256=GENERATIONS[g]['univers3d_sha256'], graine_maitresse=day_master(date, g), mondes=DAY_WORLDS,
+                univers=DAY_UNIVERSES, graines_maitresses={u: universe_master(date, u, g) for u in range(1, DAY_UNIVERSES + 1)},
+                deux_canaux={u: ['rouge', 'vert', 'bleu'][c] + ' vidé au départ' for u, c in TWO_CHANNEL.items()},
                 tirage='univers3d.draw(k=9, channels=3, genomes=1), then the world seed, then the ball seed, world after world',
                 depart=dict(recette='etude10', canaux=3, **BALL),
                 verification=dict(espace='ouvert', cote=SIDE, pas=STEPS, regard_tous_les=LOOK, saut_ecarte=HOP),
@@ -317,22 +339,26 @@ def day_params(date=None):
 _DAY_CACHE = {}
 
 
-def day_world(date, numero):
-    """World `numero` (0 to 999) of a day's seed space: dict(numero, reglages, graine)."""
+def day_world(date, numero, univers=1):
+    """World `numero` (0 to 999) of one universe (1 to 100) of a day's seed space: dict(numero, reglages, graine)."""
     g = generation_of(date)
     if _engine()['univers3d_sha256'] != GENERATIONS[g]['univers3d_sha256']:
         raise ValueError(f'this kit does not hold the engine of generation {g}')
     if not 0 <= numero < DAY_WORLDS:
         raise ValueError(f'world numbers go from 0 to {DAY_WORLDS - 1}')
-    if date not in _DAY_CACHE:
-        _DAY_CACHE.clear()
-        _DAY_CACHE[date] = draw_worlds(day_master(date, g), DAY_WORLDS)
-    return _DAY_CACHE[date][numero]
+    if not 1 <= univers <= DAY_UNIVERSES:
+        raise ValueError(f'universes go from 1 to {DAY_UNIVERSES}')
+    key = (date, univers)
+    if key not in _DAY_CACHE:
+        if len(_DAY_CACHE) > 8:
+            _DAY_CACHE.clear()
+        _DAY_CACHE[key] = draw_worlds(universe_master(date, univers, g), DAY_WORLDS)
+    return _DAY_CACHE[key][numero]
 
 
-def day_entry(date, numero, var=None, note=None):
+def day_entry(date, numero, var=None, note=None, univers=1):
     """The entry of a world of a day's space, checked."""
-    e = dict(format=FORMAT, jour=dict(date=date, numero=int(numero)))
+    e = dict(format=FORMAT, jour=dict(date=date, numero=int(numero), **({'univers': int(univers)} if univers != 1 else {})))
     for k, v in (('var', var), ('note', note)):
         if v:
             e[k] = v
@@ -445,16 +471,17 @@ def check_results(res):
     except (ValueError, TypeError) as x:
         raise EntryError(f'jour: {x}') from None
     rows = res.get('essais')
-    if not isinstance(rows, list) or not rows or len(rows) > DAY_WORLDS:
-        raise EntryError(f'essais: 1 to {DAY_WORLDS} rows')
+    if not isinstance(rows, list) or not rows or len(rows) > 2 * DAY_WORLDS:
+        raise EntryError(f'essais: 1 to {2 * DAY_WORLDS} rows')
     out = {}
     for r in rows:
-        ok = (isinstance(r, list) and len(r) == 5 and all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in r)
+        ok = (isinstance(r, list) and len(r) in (5, 6) and all(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for v in r)
               and r[0] == int(r[0]) and 0 <= r[0] < DAY_WORLDS and 0 <= r[1] < 1e5 and 0 <= r[2] <= 1.001 and r[3] == int(r[3]) and 0 <= r[3] <= 32 ** 3
-              and r[4] in (0, 1))
+              and r[4] in (0, 1) and (len(r) == 5 or (r[5] == int(r[5]) and 1 <= r[5] <= DAY_UNIVERSES)))
         if not ok:
-            raise EntryError('each row is [world 0-999, distance, straightness 0-1, cells, travels 0 or 1]')
-        out[int(r[0])] = [int(r[0]), round(float(r[1]), 2), round(float(r[2]), 3), int(r[3]), int(r[4])]
+            raise EntryError('each row is [world 0-999, distance, straightness 0-1, cells, travels 0 or 1, universe 1-100 (optional)]')
+        u = int(r[5]) if len(r) == 6 else 1
+        out[(u, int(r[0]))] = [int(r[0]), round(float(r[1]), 2), round(float(r[2]), 3), int(r[3]), int(r[4]), u]
     return dict(format=RESULTS_FORMAT, jour=date, pseudo=check_pseudo(res.get('pseudo')), essais=[out[k] for k in sorted(out)])
 
 
@@ -485,7 +512,7 @@ def scores(home=None, rows=None):
         return q
     for f in sorted((home / 'essais').glob('*.jsonl')) if (home / 'essais').exists() else []:
         for x in map(json.loads, filter(None, f.read_text(encoding='utf-8').splitlines())):
-            k = (x['jour'], x['numero'])
+            k = (x['jour'], x.get('univers', 1), x['numero'])
             q = player(x['par'], x.get('pseudo'))
             q['jours'].add(x['jour'])
             if k not in first or x['envoye'] < first[k][0]:
@@ -655,23 +682,23 @@ def day(items, home=HOME, today=None, say=print):
             (home / 'essais').mkdir(exist_ok=True)
             f = home / 'essais' / f"{res['jour']}.jsonl"
             old = [json.loads(x) for x in f.read_text(encoding='utf-8').splitlines() if x.strip()] if f.exists() else []
-            had = {(o['numero'], o['par']) for o in old}
-            fresh = [r for r in res['essais'] if (r[0], it['par']) not in had]
+            had = {(o.get('univers', 1), o['numero'], o['par']) for o in old}
+            fresh = [r for r in res['essais'] if (r[5], r[0], it['par']) not in had]
             with open(f, 'a', encoding='utf-8') as out:
                 for r in fresh:
-                    out.write(json.dumps(dict(jour=res['jour'], numero=r[0], distance=r[1], rectitude=r[2], cases=r[3], voyage=bool(r[4]),
+                    out.write(json.dumps(dict(jour=res['jour'], univers=r[5], numero=r[0], distance=r[1], rectitude=r[2], cases=r[3], voyage=bool(r[4]),
                                               par=it['par'], pseudo=pseudo, envoye=it['envoye'], ticket=it.get('ticket')), ensure_ascii=False) + '\n')
             text = [f"{len(fresh)} result(s) kept for {res['jour']}, as {pseudo}" + (f" ({len(res['essais']) - len(fresh)} were here already)." if len(fresh) < len(res['essais']) else '.')]
             claims = [r for r in res['essais'] if r[4]]
             for r in claims[:CHECKS_PER_SENDING]:
-                e = day_entry(res['jour'], r[0])
+                e = day_entry(res['jour'], r[0], univers=r[5])
                 fp = fingerprint(e)
                 if fp in done:
                     d = done[fp]
-                    text.append(f"World {r[0]} ({d['nom']}): checked already on {d['jour']}, sent by {d.get('pseudo') or d['par']}.")
+                    text.append(f"World {r[0]} of universe {r[5]} ({d['nom']}): checked already on {d['jour']}, sent by {d.get('pseudo') or d['par']}.")
                     continue
-                v = verify(e, it, f'{where}, world {r[0]}', pseudo)
-                text.append(f"World {r[0]}, checked by the lab:\n\n" + _answer(e, v))
+                v = verify(e, it, f'{where}, universe {r[5]}, world {r[0]}', pseudo)
+                text.append(f"World {r[0]} of universe {r[5]}, checked by the lab:\n\n" + _answer(e, v))
             if len(claims) > CHECKS_PER_SENDING:
                 text.append(f'{len(claims) - CHECKS_PER_SENDING} more reported travellers were not checked: at most {CHECKS_PER_SENDING} per sending.')
             answers.append((it, '\n\n'.join(text)))
@@ -764,7 +791,7 @@ def draw_worlds(master, count, avoid=()):
     return out
 
 
-def follow_in_cube(settings, seed, channels=3, steps=STEPS, progress=None, watch=None, watch_every=250):
+def follow_in_cube(settings, seed, channels=3, steps=STEPS, progress=None, watch=None, watch_every=250, emptied=-1):
     """A world started as in Study 10 in its wrapped cube of 32, its body followed as the largest piece (hops left
     out): (distance, rectitude, cells at the end, hops)."""
     from .bases import universe
@@ -773,7 +800,7 @@ def follow_in_cube(settings, seed, channels=3, steps=STEPS, progress=None, watch
     s['murs'] = [0, 0, 0]
     n = BALL['n_rand']
     u = universe(s, n=n)
-    u.A[:] = _ball(BALL['ball_cells'], BALL['ball_matter'], channels, n, seed)
+    u.A[:] = _ball(BALL['ball_cells'], BALL['ball_matter'], channels, n, seed, (emptied,) if emptied >= 0 else ())
     u.G[:] = 0
     ang = 2 * np.pi * np.arange(n) / n
     pos, prev, hops, seg, cells = np.zeros(3), None, 0, 0., 0
@@ -832,29 +859,29 @@ def search(master=None, count=10, folder=None, rows=(), say=print):
     return found
 
 
-def search_day(count=10, folder=None, date=None, numbers=None, say=print):
+def search_day(count=10, folder=None, date=None, numbers=None, say=print, univers=1):
     """Mine the day's seed space: run `count` of its worlds (drawn at random among the 1,000, or the given numbers) in
     the cube of 32, and write an entry for each world whose body travels. Those entries count in the day's ranking."""
     date = date or today()
     if numbers is None:
         numbers = sorted(int(x) for x in np.random.default_rng().choice(DAY_WORLDS, size=min(count, DAY_WORLDS), replace=False))
-    folder = Path(folder or '.') / f'jour_{date}'
+    folder = Path(folder or '.') / (f'jour_{date}' + (f'_univers_{univers}' if univers != 1 else ''))
     folder.mkdir(parents=True, exist_ok=True)
     found = []
     for i, k in enumerate(numbers):
-        w = day_world(date, k)
+        w = day_world(date, k, univers)
         t0 = time.time()
-        d, st, cells, hops = follow_in_cube(w['reglages'], w['graine'])
+        d, st, cells, hops = follow_in_cube(w['reglages'], w['graine'], emptied=TWO_CHANNEL.get(univers, -1))
         travels = d >= TRAVEL and st >= STRAIGHT
         with open(folder / 'recherche.jsonl', 'a', encoding='utf-8') as f:
-            f.write(json.dumps(dict(date=date, numero=k, distance=round(d, 2), rectitude=round(st, 3), cases=cells, sauts_suivi=hops,
+            f.write(json.dumps(dict(date=date, univers=univers, numero=k, distance=round(d, 2), rectitude=round(st, 3), cases=cells, sauts_suivi=hops,
                                     voyage=travels, secondes=round(time.time() - t0))) + '\n')
-        e = day_entry(date, k)
-        say(f"{i + 1}/{len(numbers)}  world {k} of {date}, {auto_name(e)}: {d:.1f} cases, rectitude {st:.2f}" + ('  -> voyage' if travels else ''))
+        e = day_entry(date, k, univers=univers)
+        say(f"{i + 1}/{len(numbers)}  world {k} of universe {univers} of {date}, {auto_name(e)}: {d:.1f} cases, rectitude {st:.2f}" + ('  -> voyage' if travels else ''))
         if travels:
-            p = folder / f'planeur_{date}_{k:03d}.json'
+            p = folder / f'planeur_{date}_{univers:03d}_{k:03d}.json'
             if not p.exists():
-                p.write_text(json.dumps(dict(format=FORMAT, jour=dict(date=date, numero=k)), indent=1), encoding='utf-8')
+                p.write_text(json.dumps(dict(format=FORMAT, jour=dict(date=date, numero=k, **({'univers': univers} if univers != 1 else {}))), indent=1), encoding='utf-8')
             found.append(e)
     return found
 
@@ -864,7 +891,8 @@ def main(args):
     """tournoi verifier FICHIER | tournoi fiche CODE [VAR] | tournoi chercher [N] [GRAINE_MAITRESSE]
     tournoi jour [DOSSIER]   the daily run: the open GitHub issues (or the entries in DOSSIER), checked here
     tournoi parametres [DATE]   the global parameters of a day (today, UTC, by default)
-    chercher with no master seed mines the seed space of the day; with one, a space of your own (all-time ranking only)"""
+    chercher with no master seed mines the seed space of the day; with one, a space of your own (all-time ranking only)
+    chercher N uU   mines universe U (1 to 100) of the day; 11, 22 ... 99 are two-channel universes"""
     what = args[0] if args else ''
     if what == 'verifier' and len(args) > 1:
         e = check(Path(args[1]).read_text(encoding='utf-8'))
@@ -893,7 +921,10 @@ def main(args):
         from .app.vivant import default_folder
         n = int(args[1]) if len(args) > 1 else 10
         where = default_folder().parent / 'tournoi'
-        found = search(int(args[2]), n, where) if len(args) > 2 else search_day(n, where)
+        if len(args) > 2 and args[2].lower().startswith('u'):           # tournoi chercher 10 u37: universe 37 of the day
+            found = search_day(n, where, univers=int(args[2][1:]))
+        else:
+            found = search(int(args[2]), n, where) if len(args) > 2 else search_day(n, where)
         print(f'{len(found)} world(s) out of {n} with a body that travels.')
         return 0
     print(main.__doc__)
