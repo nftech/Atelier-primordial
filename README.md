@@ -99,7 +99,7 @@ spot (`primordial/bases.py`).
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
 
-## New in 1.25.0 pre-release: one window, every tool in a tab (18 December 2026)
+## New in 1.25.0 pre-release: one window, every tool in a tab (18 December 2026, the 18:00 France time update)
 
 A pre-release for testers: not archived. The engine (`primordial/univers3d.py`) is unchanged: the same SHA-256 as in
 1.22.0. The version that can be cited is still 1.22.0 (`CITATION.cff`, doi:10.5281/zenodo.25046241).
@@ -125,6 +125,11 @@ A pre-release for testers: not archived. The engine (`primordial/univers3d.py`) 
   side, each in its own box, the first one big: channels, energy, rotation, movement, the rule, the path from above;
   the camera can turn. Qualities: Discord (720p, 20 MB at most), Discord Nitro Basic (1080p, 50 MB), HD, 4K. With
   ffmpeg the size is aimed at and checked; without it, Qt's own recorder aims at it.
+- **Clouds tab** (`primordial/nuages.py`, or `python -m primordial nuage`): a huge world that starts as a diffuse cloud
+  of matter, drawn from a seed, where bodies can condense. The rules of a catalogue glider's world, or a random draw
+  with several strains side by side. About 790 bytes a cell: a cube of 128 needs about 1.7 GB, 256 about 13 GB; the
+  memory and the time are given before it starts (`--estimer`). Views, a series and save points are written as it goes.
+  Made for computers bigger than the lab's.
 - The 1.24 launcher stays: `python -m primordial accueil`, or **+ → Classic launcher**.
 
 ## New in 1.24.0 beta: open space, leads and the glider tournament (18 December 2026)

@@ -47,6 +47,7 @@ def tools():
         'paillasse': (tr('lab.poste.t_paillasse', 'Boîte de Petri'), tr('lab.poste.q_paillasse', 'La paillasse : boîtes avec ou sans murs, points de reprise, carte des chemins')),
         'vivant': (tr('lab.poste.t_vivant', 'Monde vivant'), tr('lab.poste.q_vivant', 'Rouxel Lenia+ en 3D, ses paramètres, la pipette')),
         'etudes': (tr('lab.poste.t_etudes', 'Études'), tr('lab.poste.q_etudes', 'Les études 1 à 10 : protocoles, sceaux, résultats, et ce que le kit peut refaire')),
+        'nuages': (tr('lab.poste.t_nuages', 'Nuages'), tr('lab.poste.q_nuages', 'Un monde immense parti d’un nuage de matière, pour les grosses machines')),
         'films': (tr('lab.poste.t_films', 'Films'), tr('lab.poste.q_films', 'Filmer un planeur ou les meilleurs du jour, toutes les vues côte à côte : Discord, HD, 4K')),
         'modeles': (tr('lab.poste.t_modeles', 'Modèles des chercheurs'), tr('lab.poste.q_modeles', 'Lenia, Flow-Lenia, MaCE… à côté de Rouxel Lenia+')),
         'bibliotheque': (tr('lab.poste.t_bibliotheque', 'Bibliothèque'), tr('lab.poste.q_bibliotheque', 'Les espèces gardées et leurs courbes')),
@@ -315,6 +316,9 @@ class Poste(QMainWindow):
             split.setSizes([1000, 380])
             split._inner = live
             return split
+        if key == 'nuages':
+            from .onglet_nuages import Clouds
+            return Clouds(self)
         if key == 'films':
             from .onglet_films import Films
             return Films(self)
@@ -428,7 +432,7 @@ class Poste(QMainWindow):
         if st is not None and st.isRunning():
             out.append(('vivant', tr('lab.poste.chip_vivant', 'Monde vivant : {n}').format(n=st.name), getattr(st, 'serial', None), st.ms, st.paused,
                         lambda st=st: setattr(st, 'paused', not st.paused)))
-        for key in ('planeurs', 'etudes', 'films', *add_ons()):
+        for key in ('planeurs', 'etudes', 'films', 'nuages', *add_ons()):
             w = self.widgets.get(key)
             if w is not None and hasattr(w, 'running'):
                 out += [(key, *x) for x in w.running()]
@@ -459,7 +463,7 @@ class Poste(QMainWindow):
                 self.chips.addWidget(pb)
         if len(runs) > 12:
             self.chips.addWidget(QLabel(tr('lab.poste.et_plus', 'et {n} de plus').format(n=len(runs) - 12)))
-        for key in ('planeurs', 'films', *add_ons()):
+        for key in ('planeurs', 'films', 'nuages', *add_ons()):
             w = self.widgets.get(key)
             if w is not None and hasattr(w, 'tick'):
                 w.tick()

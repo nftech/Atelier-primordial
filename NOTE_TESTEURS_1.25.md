@@ -1,6 +1,8 @@
 # Atelier primordial 1.25.0 — pre-release for testers / pré-version pour les testeurs
 
-*English first, français ensuite. 18 December 2026.*
+*English first, français ensuite. 18 December 2026, the 18:00 France time update. Runs made earlier today keep their
+results: this update changes none of them. / Mise à jour de 18 h, heure de France : les essais faits plus tôt dans la
+journée gardent leurs résultats, cette mise à jour n'en change aucun.*
 
 **An invitation to bigger machines.** This pre-release was made on a small computer. Long runs, many dishes at once
 and 4K films want more cores and memory than it has: if you have a strong rig, this is for you to push. It should
@@ -21,6 +23,8 @@ work; tell us how far it goes (the cores setting, a 4K film of the day's best, s
 6. **Films**: check one glider (or press "The day's best"), choose Discord, HD or 4K, press Film. The MP4 lands in
    `<your data folder>/films/`.
 7. **Studies**: a miniature trial of Study 9 or 10 takes a few minutes.
+8. **Clouds** (for big machines): a huge cube filled with a diffuse cloud of matter. The tab gives the memory and the
+   time before you start; try the biggest side your computer holds and tell us what condenses.
 
 ## What to tell us
 
@@ -58,6 +62,8 @@ puissante, c'est pour vous. Ça devrait marcher ; dites-nous jusqu'où ça va.
 6. **Films** : cochez un planeur (ou « Les meilleurs du jour »), choisissez Discord, HD ou 4K, puis Filmer. Le MP4 va
    dans `<votre dossier de données>/films/`.
 7. **Études** : un essai en miniature de l'étude 9 ou 10 prend quelques minutes.
+8. **Nuages** (pour les grosses machines) : un cube immense rempli d'un nuage diffus de matière. L'onglet dit la mémoire
+   et le temps avant de lancer ; essayez le plus grand côté que votre ordinateur tient.
 
 ## Quoi nous dire
 

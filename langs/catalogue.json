@@ -5105,6 +5105,118 @@
    "function": "DimToggles.__init__",
    "kind": "lab"
   },
+  "lab.nuages.chip": {
+   "source": "Nuage de {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.running",
+   "kind": "lab"
+  },
+  "lab.nuages.cote": {
+   "source": "Côté du cube (cases)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.__init__",
+   "kind": "lab"
+  },
+  "lab.nuages.densite": {
+   "source": "Matière par case, en moyenne",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.__init__",
+   "kind": "lab"
+  },
+  "lab.nuages.estimation": {
+   "source": "Cube de {n} : environ {g:.1f} Go de mémoire ; environ {s:.1f} s par pas sur le petit ordinateur du labo (2 cœurs), soit {h:.1f} h pour {p} pas. Une machine plus grosse va plus vite.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.estimate",
+   "kind": "lab"
+  },
+  "lab.nuages.etat": {
+   "source": "pas {t} / {n} · {c} corps · le plus grand {g} cases · {r} règles vivantes · matière {m:.6f} (départ {m0:.6f}) · {d}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.tick",
+   "kind": "lab"
+  },
+  "lab.nuages.grain": {
+   "source": "Grain du nuage (cases)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.__init__",
+   "kind": "lab"
+  },
+  "lab.nuages.graine": {
+   "source": "Graine",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.__init__",
+   "kind": "lab"
+  },
+  "lab.nuages.lancer": {
+   "source": "Lancer",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.__init__",
+   "kind": "lab"
+  },
+  "lab.nuages.memoire": {
+   "source": "Pas assez de mémoire pour ce cube : choisissez un côté plus petit.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Stepper.run",
+   "kind": "lab"
+  },
+  "lab.nuages.monde_de": {
+   "source": "Le monde de {n} ({c})",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.__init__",
+   "kind": "lab"
+  },
+  "lab.nuages.note": {
+   "source": "Tout le cube est rempli d’un nuage diffus, tiré d’une graine ; des corps peuvent s’en condenser. La matière reste la même, à l’arrondi près. Fait pour les grosses machines : la mémoire et le temps sont dits avant de lancer.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.__init__",
+   "kind": "lab"
+  },
+  "lab.nuages.pas": {
+   "source": "Pas",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.__init__",
+   "kind": "lab"
+  },
+  "lab.nuages.regles": {
+   "source": "Les règles",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.__init__",
+   "kind": "lab"
+  },
+  "lab.nuages.tirage": {
+   "source": "Un tirage au hasard (graine {k}), plusieurs souches",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.__init__",
+   "kind": "lab"
+  },
+  "lab.nuages.titre": {
+   "source": "Un monde immense, parti d’un nuage de matière",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.__init__",
+   "kind": "lab"
+  },
+  "lab.nuages.vues": {
+   "source": "Une vue tous les … pas",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.__init__",
+   "kind": "lab"
+  },
   "lab.paillasse.arretee_erreur": {
    "source": "arrêtée : erreur",
    "source_lang": "fr",
@@ -6435,6 +6547,13 @@
    "function": "tools",
    "kind": "lab"
   },
+  "lab.poste.q_nuages": {
+   "source": "Un monde immense parti d’un nuage de matière, pour les grosses machines",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
   "lab.poste.q_paillasse": {
    "source": "La paillasse : boîtes avec ou sans murs, points de reprise, carte des chemins",
    "source_lang": "fr",
@@ -6549,6 +6668,13 @@
   },
   "lab.poste.t_modeles": {
    "source": "Modèles des chercheurs",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_nuages": {
+   "source": "Nuages",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "tools",

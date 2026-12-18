@@ -2,6 +2,7 @@
 
 The 1.25 window (the default):
   poste              every tool as a tab, every running simulation at the top; gliders, Petri dish, live world first
+  nuage [options]    a huge world started as a diffuse cloud of matter, for big computers (--estimer: memory and time)
   films [options]    gliders filmed as the check replays them, every view side by side (Discord, HD or 4K MP4)
 
 The lab (windows):
@@ -156,6 +157,9 @@ def main():
     elif what == 'servir':
         from .web import serve
         serve(rest)
+    elif what == 'nuage':
+        from .nuages import main as m
+        return m(args[1:])
     elif what == 'films':
         from .films import main as m
         return m(args[1:])

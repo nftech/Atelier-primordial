@@ -429,7 +429,7 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
 
-### 1.25.0 pré-version — une fenêtre, tous les outils en onglets (18 décembre 2026)
+### 1.25.0 pré-version — une fenêtre, tous les outils en onglets (18 décembre 2026, mise à jour de 18 h, heure de France)
 
 Pour les testeurs, pas archivée ; le moteur n'a pas changé (même empreinte qu'en 1.22.0).
 
@@ -444,6 +444,8 @@ Pour les testeurs, pas archivée ; le moteur n'a pas changé (même empreinte qu
 - **Onglet Films** (`primordial/films.py`) : un planeur ou les meilleurs du jour dans un seul MP4, rejoués comme le
   contrôle du tournoi ; les vues côte à côte, chacune dans sa boîte, la première en grand ; Discord (720p, 20 Mo),
   Discord Nitro Basic (1080p, 50 Mo), HD, 4K.
+- **Onglet Nuages** (`primordial/nuages.py`, `python -m primordial nuage`) : un monde immense parti d'un nuage diffus
+  de matière, tiré d'une graine ; environ 790 octets par case (128 : 1,7 Go ; 256 : 13 Go). Pour les grosses machines.
 
 ### 1.23.0 et 1.24.0 bêta — l'espace ouvert, les pistes, le tournoi (17-18 décembre 2026)
 
