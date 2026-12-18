@@ -8,9 +8,9 @@ from primordial import tournoi as T
 def params(date):
     return json.dumps(T.day_params(date))
 
-def run(date, numero, emit):
-    w = T.day_world(date, numero)
-    e = T.day_entry(date, numero)
+def run(date, numero, univers, emit):
+    w = T.day_world(date, numero, univers)
+    e = T.day_entry(date, numero, univers=univers)
     emit(json.dumps(dict(type='start', numero=numero, name=T.auto_name(e), P=w['reglages']['P'][0], ws=w['reglages']['seed'],
                          bs=w['graine'], fp=T.fingerprint(e)[:12])), None)
     scale = [None]
@@ -20,8 +20,8 @@ def run(date, numero, emit):
         data = np.clip(A / scale[0] * 255, 0, 255).astype(np.uint8).tobytes()
         emit(json.dumps(dict(type='frame', t=t, pos=[round(float(x), 2) for x in pos])), data)
     d, st, cells, hops = T.follow_in_cube(w['reglages'], w['graine'], progress=lambda t, n: emit(json.dumps(dict(type='progress', t=t, n=n)), None),
-                                          watch=watch, watch_every=1)
-    emit(json.dumps(dict(type='done', numero=numero, distance=round(d, 2), rectitude=round(st, 3), cases=cells, sauts=hops,
+                                          watch=watch, watch_every=1, emptied=T.TWO_CHANNEL.get(univers, -1))
+    emit(json.dumps(dict(type='done', univers=univers, numero=numero, distance=round(d, 2), rectitude=round(st, 3), cases=cells, sauts=hops,
                          voyage=bool(d >= T.TRAVEL and st >= T.STRAIGHT))), None)
 `;
 let py = null;
@@ -40,7 +40,7 @@ onmessage = async (ev) => {
       py.runPython(PY);
       postMessage({ type: 'ready', params: JSON.parse(py.globals.get('params')(m.date)) });
     } else if (m.type === 'run') {
-      py.globals.get('run')(m.date, m.numero, emit);
+      py.globals.get('run')(m.date, m.numero, m.univers || 1, emit);
     }
   } catch (e) { postMessage({ type: 'error', message: String(e && e.message || e).slice(-600) }); }
 };
