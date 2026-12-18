@@ -28,7 +28,7 @@ work; tell us how far it goes (the cores setting, a 4K film of the day's best, s
 
 ## What to tell us
 
-On Discord (https://discord.gg/QUNqCvDHzJ) or as a GitHub issue: your system, what you clicked, what you expected,
+On Discord (https://discord.gg/6xhWtqsrdd) or as a GitHub issue: your system, what you clicked, what you expected,
 what happened, and a screenshot if something looks wrong. A film that is too big for Discord, a tab that does not come
 back, a pause that does not pause: all of it helps.
 
@@ -67,7 +67,7 @@ puissante, c'est pour vous. Ça devrait marcher ; dites-nous jusqu'où ça va.
 
 ## Quoi nous dire
 
-Sur Discord (https://discord.gg/QUNqCvDHzJ) ou dans un ticket GitHub : votre système, ce que vous avez cliqué, ce que
+Sur Discord (https://discord.gg/6xhWtqsrdd) ou dans un ticket GitHub : votre système, ce que vous avez cliqué, ce que
 vous attendiez, ce qui s'est passé, et une capture si quelque chose cloche.
 
 ## Ce que ce n'est pas

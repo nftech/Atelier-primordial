@@ -16,7 +16,7 @@ What the Atelier primordial is, with its dated record and fingerprints: `docs/AT
 
 The 3-minute tour, filmed in the app: [youtu.be/NkbumUMeLKE](https://youtu.be/NkbumUMeLKE).
 
-Paper: S. Rouxel (2026), *A three-dimensional Flow-Lenia laboratory with sealed protocols*, version 3, [doi:10.5281/zenodo.24926102](https://doi.org/10.5281/zenodo.24926102). Discussion: [discord.gg/QUNqCvDHzJ](https://discord.gg/QUNqCvDHzJ).
+Paper: S. Rouxel (2026), *A three-dimensional Flow-Lenia laboratory with sealed protocols*, version 3, [doi:10.5281/zenodo.24926102](https://doi.org/10.5281/zenodo.24926102). Discussion: [discord.gg/6xhWtqsrdd](https://discord.gg/6xhWtqsrdd).
 Website, with the models and a small lab in the browser: [nftech.github.io/Atelier-primordial](https://nftech.github.io/Atelier-primordial/).
 
 Nothing here is declared alive.

@@ -22,7 +22,7 @@ from .i18n import tr
 
 ROOT = Path(__file__).resolve().parent.parent
 DOI = 'https://doi.org/10.5281/zenodo.24926102'
-DISCORD = 'https://discord.gg/QUNqCvDHzJ'
+DISCORD = 'https://discord.gg/6xhWtqsrdd'
 SAMPLE = Path(__file__).resolve().parent / 'data' / 'apercu_bocal.png'
 
 
