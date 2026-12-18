@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit 1.25 pre-release · Atelier primordial</title>
+<meta name="description" content="Atelier primordial 1.25 pre-release: one window with every tool in a tab, everything that runs at the top, and films of the gliders for Discord, HD or 4K.">
+<style>
+:root{--bg:#0b0d14;--panel:#12151f;--ink:#e9ecf4;--soft:#a3abbe;--line:#252a3a;--teal:#4fd1c0;--amber:#f2b441;--coral:#ef7a63}
+@media (prefers-color-scheme:light){:root{--bg:#f7f7f4;--panel:#fff;--ink:#1b1e27;--soft:#565d70;--line:#dcdfe6;--teal:#0f7f72;--amber:#9a6400;--coral:#b8432c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.25rem 1.25rem 4rem}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:1.5rem 0 .5rem;text-wrap:balance}
+h2{font-size:1.5rem;margin:3rem 0 .75rem;padding-top:1rem;border-top:1px solid var(--line)}
+h3{font-size:1.08rem;margin:1.5rem 0 .4rem}
+a{color:var(--teal)}
+p,li{max-width:65ch}
+.lead{font-size:1.2rem;color:var(--soft)}
+.by{color:var(--soft);font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem 1rem;font-size:.95rem;margin:1rem 0}
+figure{margin:1.5rem 0}
+figure img{width:100%;height:auto;border-radius:12px;display:block}
+figcaption,.note{color:var(--soft);font-size:.9rem;margin-top:.5rem}
+.cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.card h3{margin-top:0}
+.btn{display:inline-block;background:var(--teal);color:var(--bg);font-weight:650;text-decoration:none;padding:.5rem .9rem;border-radius:8px;margin:.3rem .4rem .3rem 0}
+.btn.ghost{background:none;color:var(--teal);border:1px solid var(--teal)}
+.big{font-size:2.6rem;font-weight:800;color:var(--teal);line-height:1}
+.charts{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+svg{width:100%;height:auto}
+.grid{stroke:var(--line)}.tick,.lab{fill:var(--soft);font-size:11px}.lab{fill:var(--ink);font-size:12px}
+.pair line{stroke-width:2}.pair.up line{stroke:var(--teal)}.pair.up circle{fill:var(--teal)}
+.pair.down line{stroke:var(--soft);stroke-dasharray:4 3}.pair.down circle{fill:var(--soft)}
+.pair:hover line{stroke-width:4}
+table{border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+td,th{padding:.2rem .8rem;border-bottom:1px solid var(--line);text-align:right}
+details{margin:.75rem 0}summary{cursor:pointer;color:var(--teal)}
+.video{position:relative;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:.5rem 0}
+.video.tall{aspect-ratio:9/16;max-width:20rem}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);text-align:center;padding:1rem}
+.vids{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));align-items:start}
+.limit{border-left:4px solid var(--coral);padding:.2rem 0 .2rem 1rem;margin:1rem 0}
+footer{color:var(--soft);font-size:.9rem;margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.langbar{display:flex;flex-wrap:wrap;gap:.4rem;margin:.25rem 0 1rem}
+.langbar a{font-size:.95rem;text-decoration:none;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:.2rem .75rem}
+.langbar a[aria-current=true]{color:var(--bg);background:var(--teal);border-color:var(--teal);font-weight:650}
+.L{display:none}.L.en{display:block}
+body[data-l=en] .L{display:none}body[data-l=en] .L.en{display:block}body[data-l=fr] .L{display:none}body[data-l=fr] .L.fr{display:block}body[data-l=de] .L{display:none}body[data-l=de] .L.de{display:block}body[data-l=es] .L{display:none}body[data-l=es] .L.es{display:block}body[data-l=ja] .L{display:none}body[data-l=ja] .L.ja{display:block}body[data-l=zh] .L{display:none}body[data-l=zh] .L.zh{display:block}
+table.gloss{width:100%;font-variant-numeric:normal}
+table.gloss th,table.gloss td{text-align:left;vertical-align:top;padding:.45rem .8rem .45rem 0}
+table.gloss th{width:34%;font-weight:650}
+table.gloss .en{color:var(--soft);font-weight:400;font-size:.85em}
+table.gloss .field{color:var(--teal);font-size:.9em}
+ol li{margin:.5rem 0}
+.glider{border-top:1px solid var(--line);padding-top:1rem;margin-top:1.5rem}
+.glider h3{font-size:1.25rem;margin:0 0 .2rem}
+.meta{color:var(--soft);font-size:.92rem;margin:.1rem 0 .6rem}
+table.facts{font-size:.88rem;margin:.4rem 0 .8rem}table.facts th{text-align:left;font-weight:500;color:var(--soft);padding-right:1.2rem}table.facts td{text-align:left}
+table.over{width:100%;font-size:.88rem}table.over th{white-space:nowrap}table.over .l{text-align:left}table.over th{font-weight:600}
+.views{display:grid;gap:1rem;grid-template-columns:1fr 1fr}@media (max-width:40rem){.views{grid-template-columns:1fr}}
+.views figure{margin:0}.views video{width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:10px;background:#000;display:block}
+main{max-width:58rem}
+.leadcard{border-top:1px solid var(--line);padding-top:1rem;margin-top:1.5rem}.leadcard h3{font-size:1.15rem;margin:0 0 .2rem}
+h3.group{font-size:1.05rem;margin:2rem 0 .2rem;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+p.name{margin:.1rem 0 .2rem}.chips{margin:.3rem 0 .5rem}
+.chip{display:inline-block;font-size:.8rem;padding:.05rem .5rem;margin:0 .3rem .3rem 0;border:1px solid var(--line);border-radius:999px;color:var(--soft)}
+.chip.on{background:var(--teal);color:var(--bg);border-color:transparent}
+.over td.st{white-space:nowrap}
+.sortbar{font-size:.9rem;color:var(--soft)}.sortbar button{font:inherit;font-size:.85rem;background:none;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:.15rem .7rem;margin:0 .2rem;cursor:pointer}
+.sortbar button.on{background:var(--teal);color:var(--bg);border-color:transparent}.over td.st .chip{margin-bottom:0}
+table.facts th{vertical-align:top}
+.leadcard video{width:100%;max-width:44rem;aspect-ratio:16/9;object-fit:contain;border-radius:10px;background:#000;display:block;margin:.4rem 0}
+code{font-size:.8rem;word-break:break-all}
+</style>
+<link rel="canonical" href="https://nftech.github.io/Atelier-primordial/prerelease.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Atelier primordial">
+<meta property="og:title" content="Kit 1.25 pre-release · Atelier primordial">
+<meta property="og:description" content="One window, every tool in a tab, and films of the gliders.">
+<meta property="og:url" content="https://nftech.github.io/Atelier-primordial/prerelease.html">
+
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+<div class="langbar" role="navigation" aria-label="Language"><a href="?lang=en" data-set="en" lang="en">English</a><a href="?lang=fr" data-set="fr" lang="fr">Français</a></div>
+<div class="L en" lang="en">
+<p class="by"><a href="./">Atelier primordial</a> · Sébastien Rouxel · 18 December 2026</p>
+<h1>Kit 1.25 pre-release</h1>
+<p class="lead">One window for the whole lab: every tool in a tab, everything that runs listed at the top, and films of the gliders made for Discord, in HD or in 4K.</p>
+<nav><a href="./">Back to the main page</a><a href="#new">What is new</a><a href="#films">Films</a><a href="#which">Which download</a><a href="#test">How to test</a></nav>
+<h2 id="new">What is new</h2>
+<ul>
+<li><strong>One window.</strong> It opens on three tabs: Gliders, the Petri dish and the live world. The <strong>+</strong> button opens any other tool, so nothing is open that you did not ask for. A tab can be pulled out into its own window.</li>
+<li><strong>Everything that runs, at the top.</strong> Each live world, Petri dish, miner, film or study shows its step and its time per step, with a pause button.</li>
+<li><strong>Settings.</strong> Drawing on the graphics card or the processor, how many cores the engine may use (the numbers stay the same, bit for bit), the tools open at start, and what a trial keeps.</li>
+<li><strong>Gliders tab.</strong> The catalogue, the leads and the day's seed space, mined on your computer as in the <a href="miner.html">browser miner</a>.</li>
+<li><strong>Studies tab.</strong> Studies 1 to 10 with their protocols, seals and DOIs, and the ones the kit can run again (6, 8, 9, 10).</li>
+<li><strong>Add-ons.</strong> A tool can be added as one file; the dev kit has a template and a script that makes a kit with your own tools.</li>
+</ul>
+<h2 id="films">Films</h2>
+<p>The Films tab films one glider, or the day's best checked movers, in one MP4. Each glider is replayed exactly as the <a href="tournoi.html">tournament's check</a> replays it. The views sit side by side, each in its own box, the first one big: channels, energy, rotation, movement, the rule, and the path seen from above. The camera can turn around the body.</p>
+
+<table><thead><tr><th style="text-align:left">Quality</th><th style="text-align:left">Picture</th><th style="text-align:left">Size</th></tr></thead><tbody>
+<tr><td style="text-align:left">Discord</td><td style="text-align:left">1280×720</td><td style="text-align:left">20 MB at most, Discord's free limit</td></tr>
+<tr><td style="text-align:left">Discord Nitro Basic</td><td style="text-align:left">1920×1080</td><td style="text-align:left">50 MB at most</td></tr>
+<tr><td style="text-align:left">HD</td><td style="text-align:left">1920×1080</td><td style="text-align:left">any</td></tr>
+<tr><td style="text-align:left">4K</td><td style="text-align:left">3840×2160</td><td style="text-align:left">any</td></tr></tbody></table>
+<h2 id="which">Which download</h2>
+<div class="cards">
+<div class="card"><h3>To test what is new</h3><p>The 1.25 pre-release. Not archived; it can change.</p><p><a class="btn" href="Atelier_primordial_1.25_prerelease.zip" data-goatcounter-click="download-prerelease-1.25.0">Download (40.8 MB)</a></p><p class="note">SHA-256 <code>ff289e9a8a93003adb229f5d482ec8c95664ac390d35da63c5ec7f72cbcc4d69</code></p></div>
+<div class="card"><h3>To cite or reproduce</h3><p>Kit 1.22.0, archived with a DOI: the version the paper and the sealed studies use.</p><p><a class="btn ghost" href="https://doi.org/10.5281/zenodo.25046241">The record on Zenodo</a></p><p class="note">doi:10.5281/zenodo.25046241</p></div>
+<div class="card"><h3>To build on the model</h3><p>The dev kit: tune, scale, replicate, seal your own study. Dev kit 1.2 (add-on template, kit maker) comes inside the repository for now.</p><p><a class="btn ghost" href="devkit.html">The dev kit</a></p></div>
+<div class="card"><h3>Nothing to install</h3><p>Mine the day's seed space or watch the worlds in your browser.</p><p><a class="btn ghost" href="miner.html">The miner</a><a class="btn ghost" href="play.html">Play</a></p></div>
+</div>
+<h2 id="test">How to test</h2>
+<p>Unzip, then double-click <code>Atelier primordial.cmd</code> on Windows, or run <code>./atelier-primordial.sh</code> on macOS and Linux. Python 3.12 or later is needed; the first start installs the rest. The file <code>NOTE_TESTEURS_1.25.md</code> in the zip lists what to try.</p>
+<p>Tell us what breaks on <a href="discord.html">Discord</a> or in a <a href="https://github.com/nftech/Atelier-primordial/issues/new/choose">GitHub issue</a>.</p>
+<p class="note">A pre-release: not archived on Zenodo, and it can change. The engine is the sealed one, unchanged since 1.22.0, which stays the version to cite. A world mined or filmed on your computer is a preview: the lab's daily check is the one that counts. Lenia is Bert Chan's work; Flow-Lenia is Plantec et al.'s; Rouxel Lenia+ is a model of the Flow-Lenia family. Nothing here is declared alive.</p>
+<footer>Atelier primordial · Sébastien Rouxel, independent researcher, France. This page sets no cookie and collects nothing about you: visits and downloads are counted anonymously with GoatCounter.</footer>
+</div>
+<div class="L fr" lang="fr">
+<p class="by"><a href="./">Atelier primordial</a> · Sébastien Rouxel · 18 décembre 2026</p>
+<h1>Kit 1.25, pré-version</h1>
+<p class="lead">Une seule fenêtre pour tout l’atelier : chaque outil dans un onglet, tout ce qui tourne en haut, et des films des planeurs pour Discord, en HD ou en 4K.</p>
+<nav><a href="./?lang=fr">Retour à la page principale</a><a href="#new-fr">Les nouveautés</a><a href="#films-fr">Films</a><a href="#which-fr">Quel téléchargement</a><a href="#test-fr">Comment tester</a></nav>
+<h2 id="new-fr">Les nouveautés</h2>
+<ul>
+<li><strong>Une fenêtre.</strong> Elle s’ouvre sur trois onglets : Planeurs, Boîte de Petri, Monde vivant. Le bouton <strong>+</strong> ouvre les autres outils : rien n’est ouvert sans que vous l’ayez demandé. Un onglet peut sortir dans sa propre fenêtre.</li>
+<li><strong>En haut, tout ce qui tourne.</strong> Chaque monde, boîte, mineur, film ou étude, avec son pas, son temps par pas et un bouton pause.</li>
+<li><strong>Réglages.</strong> Dessin sur la carte graphique ou le processeur, nombre de cœurs (mêmes nombres au bit près), outils de départ, et ce qu’un essai garde.</li>
+<li><strong>Onglet Planeurs.</strong> Le catalogue, les pistes, et l’espace de graines du jour miné sur votre ordinateur, comme dans le <a href="miner.html?lang=fr">mineur du navigateur</a>.</li>
+<li><strong>Onglet Études.</strong> Les études 1 à 10, leurs protocoles, sceaux et DOI, et celles que le kit peut refaire (6, 8, 9, 10).</li>
+<li><strong>Ajouts.</strong> Un outil s’ajoute en un seul fichier ; le kit de développement a un modèle et un script qui fait un kit avec vos outils.</li>
+</ul>
+<h2 id="films-fr">Films</h2>
+<p>L’onglet Films filme un planeur, ou les meilleurs du jour vérifiés, dans un seul MP4. Chaque planeur est rejoué exactement comme le <a href="tournoi.html?lang=fr">contrôle du tournoi</a> le rejoue. Les vues sont côte à côte, chacune dans sa boîte, la première en grand : canaux, énergie, rotation, mouvement, la règle, et le chemin vu de dessus. La caméra peut tourner autour du corps.</p>
+
+<p>Qualités : Discord (1280×720, 20 Mo au plus), Discord Nitro Basic (1920×1080, 50 Mo au plus), HD (1920×1080), 4K (3840×2160).</p>
+<h2 id="which-fr">Quel téléchargement</h2>
+<div class="cards">
+<div class="card"><h3>Pour essayer les nouveautés</h3><p>La pré-version 1.25. Pas archivée ; elle peut changer.</p><p><a class="btn" href="Atelier_primordial_1.25_prerelease.zip" data-goatcounter-click="download-prerelease-1.25.0">Télécharger (40.8 Mo)</a></p><p class="note">SHA-256 <code>ff289e9a8a93003adb229f5d482ec8c95664ac390d35da63c5ec7f72cbcc4d69</code></p></div>
+<div class="card"><h3>Pour citer ou reproduire</h3><p>Le kit 1.22.0, archivé avec un DOI : la version de l’article et des études scellées.</p><p><a class="btn ghost" href="https://doi.org/10.5281/zenodo.25046241">Le dépôt sur Zenodo</a></p><p class="note">doi:10.5281/zenodo.25046241</p></div>
+<div class="card"><h3>Pour construire sur le modèle</h3><p>Le kit de développement : régler, changer d’échelle, répliquer, sceller votre étude. Le kit de développement 1.2 (modèle d’ajout, fabrique de kits) est dans le dépôt pour l’instant.</p><p><a class="btn ghost" href="devkit.html">Le kit de développement</a></p></div>
+<div class="card"><h3>Sans rien installer</h3><p>Minez l’espace du jour ou regardez les mondes dans votre navigateur.</p><p><a class="btn ghost" href="miner.html?lang=fr">Le mineur</a><a class="btn ghost" href="play.html">Jouer</a></p></div>
+</div>
+<h2 id="test-fr">Comment tester</h2>
+<p>Dézippez, puis double-cliquez <code>Atelier primordial.cmd</code> sous Windows, ou lancez <code>./atelier-primordial.sh</code> sous macOS et Linux. Il faut Python 3.12 ou plus ; le premier lancement installe le reste. Le fichier <code>NOTE_TESTEURS_1.25.md</code> dans le zip dit quoi essayer.</p>
+<p>Dites-nous ce qui casse sur <a href="discord.html">Discord</a> ou dans un <a href="https://github.com/nftech/Atelier-primordial/issues/new/choose">ticket GitHub</a>.</p>
+<p class="note">Une pré-version : pas archivée sur Zenodo, elle peut changer. Le moteur est celui qui est scellé, inchangé depuis 1.22.0, qui reste la version à citer. Un monde miné ou filmé sur votre ordinateur est un aperçu : seule la vérification quotidienne du labo compte. Rien ici n’est déclaré vivant.</p>
+<footer>Atelier primordial · Sébastien Rouxel, chercheur indépendant, France. Cette page ne pose aucun cookie et ne collecte rien sur vous : les visites et téléchargements sont comptés anonymement avec GoatCounter.</footer>
+</div>
+</main>
+<script>
+(function(){
+  var all=['en', 'fr', 'de', 'es', 'ja', 'zh'], full=['en', 'fr'];
+  function pick(){
+    var q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1];
+    if(all.indexOf(q)>=0) return q;
+    try{var s=localStorage.getItem('lang'); if(all.indexOf(s)>=0) return s;}catch(e){}
+    var n=(navigator.language||'en').slice(0,2).toLowerCase();
+    return all.indexOf(n)>=0?n:'en';
+  }
+  function set(l,keep){
+    if(full.indexOf(l)<0) l='en';
+    document.body.setAttribute('data-l',l); document.documentElement.lang=l;
+    var a=document.querySelectorAll('.langbar a');
+    for(var i=0;i<a.length;i++) a[i].setAttribute('aria-current', a[i].getAttribute('data-set')===l?'true':'false');
+    if(keep){try{localStorage.setItem('lang',l);}catch(e){}}
+  }
+  var first=pick(); set(first,false);
+  try{localStorage.getItem('lang')||0;}catch(e){}
+  document.addEventListener('click',function(ev){
+    var t=ev.target.closest?ev.target.closest('[data-set]'):null; if(!t) return;
+    ev.preventDefault(); var l=t.getAttribute('data-set'); set(l,true);
+    try{history.replaceState(null,'','?lang='+l+location.hash);}catch(e){}
+    window.scrollTo(0,0);
+  });
+})();
+</script>
+<script data-goatcounter="https://3pyxrage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
