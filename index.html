@@ -59,6 +59,25 @@ table.gloss .en{color:var(--soft);font-weight:400;font-size:.85em}
 table.gloss .field{color:var(--teal);font-size:.9em}
 ol li{margin:.5rem 0}
 .hero{margin:.5rem 0 1rem}.hero .brand{display:flex;align-items:center;gap:.8rem;margin-top:1rem}.hero .brand img{width:56px;height:56px;border-radius:12px;flex:none}.hero .kicker{margin:0;color:var(--soft);font-weight:600;font-size:.95rem}.hero h1{margin-top:.6rem}.hero-btns{margin:1rem 0 .5rem}.wide{width:min(72rem,calc(100vw - 2.5rem));margin-left:50%;transform:translateX(-50%)}.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:.5rem}.shots figure{margin:0}.shots img{aspect-ratio:5/3;object-fit:cover}figcaption{font-size:.88rem;color:var(--soft);margin-top:.35rem}@media (max-width:760px){.shots{grid-template-columns:1fr}}h2.story{font-size:clamp(1.5rem,4vw,2rem);border-top:1px solid var(--line);margin-top:2.5rem}
+.doors{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));margin:1rem 0}
+.door{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;display:flex;flex-direction:column}
+.door:first-child{border-color:var(--teal)}
+.door h3{margin:.1rem 0 .3rem;font-size:1.15rem}.door p{margin:.2rem 0;font-size:.95rem}.door .go{margin-top:auto;padding-top:.5rem}
+.cards.res{grid-template-columns:1fr;gap:.7rem}.cards.res .card p{margin:.3rem 0;font-size:.98rem}.cards.res h3{margin:0 0 .2rem}
+.tag{color:var(--teal);font-size:.75rem;font-weight:650;text-transform:uppercase;letter-spacing:.05em}
+.go .btn{font-size:.9rem;padding:.35rem .7rem;margin:.2rem .35rem .1rem 0}
+ul.latest{list-style:none;padding:0;margin:0}ul.latest li{padding:.55rem 0;border-bottom:1px solid var(--line);margin:0}
+.when{display:inline-block;min-width:6.6rem;color:var(--soft);font-size:.85rem;font-variant-numeric:tabular-nums}
+table.rows{width:100%;border-collapse:collapse}table.rows th{text-align:left;font-weight:650;white-space:nowrap;padding:.5rem 1rem .5rem 0;vertical-align:top;width:1%}
+table.rows td{text-align:left;padding:.5rem 0}table.rows tr{border-bottom:1px solid var(--line)}
+details.fold{border-top:1px solid var(--line);margin:0;padding:0}
+details.fold>summary{list-style:none;display:flex;align-items:center;gap:.6rem;padding:.7rem 0;color:var(--ink)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"+";color:var(--teal);font-weight:650;font-size:1.3rem;width:1.1rem;flex:none;text-align:center}
+details.fold[open]>summary::before{content:"\2212"}
+details.fold>summary h2{border:0;margin:0;padding:0;font-size:1.15rem}
+details.fold[open]{padding-bottom:1.2rem}details.fold[open]>summary h2{font-size:1.5rem}
+@media (max-width:560px){table.rows th{white-space:normal;width:34%}.when{display:block}}
 </style>
 <link rel="canonical" href="https://nftech.github.io/Atelier-primordial/">
 <meta property="og:type" content="website">
@@ -84,19 +103,31 @@ ol li{margin:.5rem 0}
 <div class="shots wide"><figure><a href="play.html"><img src="showcase_world.jpg" alt="The live 3D world and its three cuts." loading="lazy" width="1000" height="600"></a><figcaption>The live 3D world and its three cuts.</figcaption></figure><figure><a href="models.html"><img src="showcase_shared.jpg" alt="Populations of different models sharing one world." loading="lazy" width="1000" height="600"></a><figcaption>Populations of different models sharing one world.</figcaption></figure><figure><a href="MANUAL_EN.pdf" data-goatcounter-click="download-MANUAL_EN.pdf"><img src="showcase_locate.jpg" alt="One species located: the rest fades, the cuts follow it." loading="lazy" width="1000" height="600"></a><figcaption>One species located: the rest fades, the cuts follow it.</figcaption></figure></div>
 <p class="note">These are my implementations of the published equations, not the authors' code; no author has reviewed them yet. Nothing here is declared alive. To start: on Windows, double-click “Atelier primordial.cmd”; on macOS and Linux, run ./atelier-primordial.sh.</p>
 </section>
-<p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>, independent researcher · updated 17 December 2026</p>
-<h2 class="story">A 3D artificial-life lab on a home PC, and what held up when I tested it</h2>
-<p class="lead">It began with one idea: grow a pineapple on a screen. There is no pineapple yet. One effect was found twice. A third, pre-registered test did not confirm it and points to where it comes from. Several hypotheses failed. Some observations are still open. This page explains the project in plain words and keeps the papers and the videos in one place. <strong>The lab is now open: anyone can <a href="models.html">run other researchers' models in it</a> and correct them, <a href="play.html">play it in the browser</a> or download it.</strong></p>
+<p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>, independent researcher · updated 18 December 2026</p>
+<h2 class="story" id="do">What you can do here</h2>
+<div class="doors"><div class="door"><p class="tag">New · beta</p><h3>Find a glider</h3><p>Mine a world nobody has tried, in your browser. Pick a nickname: every result is kept, and the lab checks each find the same way for everyone.</p><p class="go"><a class="btn" href="miner.html">Mine a world</a><a class="btn ghost" href="tournoi.html">Tournament and scores</a></p></div><div class="door"><p class="tag">Results</p><h3>See the 3D gliders</h3><p>Fourteen bodies that travel on their own, with every test, their seeds, and the leads found since.</p><p class="go"><a class="btn" href="gliders.html">The gliders</a></p></div><div class="door"><p class="tag">Models</p><h3>Compare the models</h3><p>Lenia, asymptotic Lenia, Flow-Lenia, MaCE and Gray-Scott next to Rouxel Lenia+, from the same seed.</p><p class="go"><a class="btn" href="models.html">Open their models</a></p></div><div class="door"><p class="tag">In the browser</p><h3>Play the 3D lab</h3><p>A live 3D world to turn, cut and change while it runs. Nothing to install.</p><p class="go"><a class="btn" href="play.html">Play</a></p></div><div class="door"><p class="tag">On your PC</p><h3>Get the kit</h3><p>The whole lab, in six languages: the 3D world, the Petri bench, the studies to run again.</p><p class="go"><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">Kit 1.22.0 (Zenodo)</a><a class="btn ghost" href="#kit">What is in it</a></p></div><div class="door"><p class="tag">Papers</p><h3>Read and check</h3><p>The paper, the pre-registrations and the data, each with its DOI. Failures are reported with the successes.</p><p class="go"><a class="btn" href="#papers">Papers and records</a></p></div></div>
+<h2 id="latest">Latest</h2>
+<ul class="latest"><li><span class="when">18 Dec 2026</span> <strong>Glider crowd search and tournament (beta).</strong> Each day has its own 1,000 worlds, drawn by the code from the date. Mine them in your browser, send your results under a nickname, and see the global scores. <a href="tournoi.html">How it works</a></li><li><span class="when">18 Dec 2026</span> <strong>Kit 1.24.0 beta.</strong> Gliders in open space on the Petri bench, the map of their paths, the leads register, the tournament tools. <a href="gliders.html#beta">Test the beta</a></li><li><span class="when">17 Dec 2026</span> <strong>Study 10: data, seeds, method and videos archived.</strong> Every seed is public, so anyone can run each glider again. <a href="https://doi.org/10.5281/zenodo.25317469">The record on Zenodo</a></li><li><span class="when">16 Dec 2026</span> <strong>The fourteen travellers of Study 10,</strong> each with its refinement and open-space tests. <a href="gliders.html">The glider page</a></li></ul>
+<h2 id="results">Results</h2>
+<div class="cards res"><div class="card"><h3>3D gliders</h3><p>Study 10 was registered before it ran, then run blind on 286 worlds. A ball of matter became a body that travels on its own in 12 of 80 worlds with three channels, against 2 of 160 with one channel. Two of the fourteen travellers hold when time and space are refined. To our knowledge, these may be the first documented gliders that hold under refinement in a 3D mass-conserving model of the Flow-Lenia family.</p><p class="go"><a class="btn ghost" href="gliders.html">All the gliders</a><a class="btn ghost" href="#gliders">The preview and its clips</a></p></div><div class="card"><h3>A simulated CRISPR</h3><p>One effect was found twice. A third, pre-registered test did not confirm it, and points to where it comes from.</p><p class="go"><a class="btn ghost" href="#crispr">The result, step by step</a></p></div><div class="card"><h3>What failed, what is open</h3><p>Several hypotheses failed, and they are reported. New leads are tested in the open: of the 9 travellers found in new worlds on 17 and 18 December, none held under refinement.</p><p class="go"><a class="btn ghost" href="#failed">What failed</a><a class="btn ghost" href="gliders.html#leads">The leads</a></p></div></div>
+<h2 id="tools">Models and tools</h2>
+<table class="rows"><tbody><tr><th>Rouxel Lenia+</th><td>My model: Flow-Lenia in three dimensions, with conserved matter and a rule carried by each bit of matter. Its engine is sealed; a new generation will get its own engine. <a href="#what">What it is</a></td></tr><tr><th>Their models</th><td>Lenia, asymptotic Lenia, Flow-Lenia, MaCE and Gray-Scott in 1D, 2D and 3D: my implementations of the published equations. <a href="models.html">Open</a></td></tr><tr><th>The 3D lab</th><td>In the browser, or the kit on your PC. <a href="play.html">Play</a> · <a href="#kit">The kit</a></td></tr><tr><th>Glider search</th><td>The miner, the seeds already tried, and a page for every body with the notes of those who ran it. <a href="miner.html">Miner</a> · <a href="graines.html">Seeds</a> · <a href="corps.html">Bodies</a></td></tr><tr><th>Dev kit</th><td>Turn the equations of a paper into a module, by hand or with an AI agent; a checker tells you whether it does what the math says. <a href="devkit.html">Dev kit</a> · <a href="writer/index.html">Writer app</a></td></tr><tr><th>Words</th><td>The lab’s words, and their translations. <a href="#glossary">Glossary</a> · <a href="wiki.html">Words and translations</a></td></tr></tbody></table>
+<h2 id="releases">Releases and papers</h2>
+<table class="rows"><tbody><tr><th>Kit 1.22.0</th><td>the version to cite · <a href="https://doi.org/10.5281/zenodo.25046241">10.5281/zenodo.25046241</a></td></tr><tr><th>Kit 1.24.0 beta</th><td>to test; no DOI yet · <a href="gliders.html#beta">download</a></td></tr><tr><th>The paper, version 3</th><td>English and French · <a href="https://doi.org/10.5281/zenodo.24926102">10.5281/zenodo.24926102</a></td></tr><tr><th>Study 10</th><td>pre-registration · <a href="https://doi.org/10.5281/zenodo.25197973">10.5281/zenodo.25197973</a></td></tr><tr><th>Study 10</th><td>data, seeds, method, videos · <a href="https://doi.org/10.5281/zenodo.25317469">10.5281/zenodo.25317469</a></td></tr><tr><th>Study 9</th><td>results (run as registered) · <a href="https://doi.org/10.5281/zenodo.25181084">10.5281/zenodo.25181084</a></td></tr></tbody></table>
+<p><a href="#papers">All the papers and records, and how to cite</a></p>
+<h2 id="more">Everything, in detail</h2>
+<p class="note">Each part opens when you need it.</p>
 <nav><a href="models.html">Their models</a><a href="#what">What it is</a><a href="#gliders">3D gliders</a><a href="#crispr">The CRISPR result</a><a href="#failed">What failed</a><a href="#videos">Videos</a><a href="#kit">Try the lab</a><a href="#devkit">Dev kit</a><a href="#papers">Papers</a><a href="#guide">How to read them</a><a href="#glossary">The lab's words</a><a href="wiki.html">Words and translations</a><a href="#side">Side research</a><a href="#live">Follow</a><a href="about.html">Author</a><a href="#press">Press</a><a href="#thanks">Thanks</a></nav>
+<details class="fold" id="what"><summary><h2>What it is</h2></summary>
+<p class="lead"><strong>A 3D artificial-life lab on a home PC, and what held up when I tested it.</strong></p>
+<p class="lead">It began with one idea: grow a pineapple on a screen. There is no pineapple yet. One effect was found twice. A third, pre-registered test did not confirm it and points to where it comes from. Several hypotheses failed. Some observations are still open. This page explains the project in plain words and keeps the papers and the videos in one place. <strong>The lab is now open: anyone can <a href="models.html">run other researchers' models in it</a> and correct them, <a href="play.html">play it in the browser</a> or download it.</strong></p>
 <figure><img src="world.jpg" alt="A cube seen in 3D, filled with green and yellow clouds of matter" width="1040" height="980"><figcaption>One world of the lab: a cube of cells holding matter. The colours show which rule each bit of matter carries.</figcaption></figure>
-
-<h2 id="what">What it is</h2>
 <p>In 1970, the Game of Life showed that a few rules on a grid can make shapes that move. <strong>Lenia</strong> (Bert Chan) made those shapes smooth. <strong>Flow-Lenia</strong> (Erwan Plantec and colleagues) added two things: matter is conserved, and each bit of matter carries its own rule, so several "species" can share one world, mix and mutate.</p>
 <p>The Atelier primordial runs Flow-Lenia in <strong>three dimensions</strong>, in Python with NumPy, on one home computer. You can turn a world around, cut through it, and change its physics while it runs. Every run writes down its settings, its measures and every change, so it can be checked and replayed.</p>
 <p>It is built for experiments more than for pictures. Each hypothesis was written before any world was run. The main studies were sealed and run blind: the conditions were hidden behind codes until the analysis was done. Failures are reported with the successes.</p>
 <p><strong>Nothing here is declared alive.</strong> Words like species, body or CRISPR name measurable things in a simulation. They are likenesses, chosen so you know what to look at.</p>
-
-<h2 id="gliders">Preview of Study 10: two 3D gliders that hold when the grid is refined</h2>
+</details>
+<details class="fold" id="gliders"><summary><h2>Preview of Study 10: two 3D gliders that hold when the grid is refined</h2></summary>
 <p>Study 10 was <a href="https://doi.org/10.5281/zenodo.25197973">registered before it ran</a>, then run blind on 286 worlds. In random worlds, a smooth ball of matter became a body that travels on its own in 12 of 80 worlds with three channels, against 2 of 160 with one channel (p = 0.00005). The full results are not published yet; this is a preview of two of the 14 travellers.</p>
 <p>To our knowledge, these may be the first documented gliders that hold under refinement in a 3D mass-conserving model of the Flow-Lenia family. Bert Chan's Lenia already has 3D creatures that move; what is new here is the conserved matter, and the test below.</p>
 <figure><video controls preload="none" playsinline poster="gliders/thalia-indigans/refinement.jpg" style="width:100%;border-radius:12px" aria-label="Thalia indigans at the reference setting, at half the time step and on a finer grid"><source src="gliders/thalia-indigans/refinement.mp4" type="video/mp4"></video><figcaption><strong>Thalia indigans var. cyanescens.</strong> The same start in three settings: the reference, half the time step, and a grid 1.5 times finer with wider kernels. It travels in all three (192, 194 and 212 cells), with no flicker, and at the same speed in a cube twice as wide.</figcaption></figure>
@@ -104,8 +135,8 @@ ol li{margin:.5rem 0}
 <figure><video controls preload="none" playsinline poster="gliders/thalia-indigans/open-space.jpg" style="width:100%;border-radius:12px" aria-label="Thalia indigans travelling in open space, seen in perspective over a floor grid"><source src="gliders/thalia-indigans/open-space.mp4" type="video/mp4"></video><figcaption><strong>Thalia indigans var. cyanescens in open space.</strong> No walls: only a box around the body is computed, and it follows the body. From the same start it travels 192 cells, as in the sealed run (191.9). In its sealed world it moves through a thin blue fog of its own matter; here that fog drains away by step 1,000 and its speed does not change. With a thin blue medium held around it, it travels 194 cells. Open space will come with version 1.23 of the Atelier.</figcaption></figure>
 <p><a class="btn" href="gliders.html">See all fourteen travellers and their tests</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.25317469">Data and seeds on Zenodo</a></p>
 <p class="note">The refinement checks were made after the study was opened, with one run per setting: they are exploratory, and a sealed test is planned. Each clip shows the whole run, then every single step slowed down. The engine is Rouxel Lenia+, built on Lenia (Bert Chan) and Flow-Lenia (Plantec and colleagues). Nothing here is declared alive.</p>
-
-<h2 id="crispr">The result that held twice: a simulated CRISPR</h2>
+</details>
+<details class="fold" id="crispr"><summary><h2>The result that held twice: a simulated CRISPR</h2></summary>
 <h3>CRISPR in four sentences</h3>
 <p>Bacteria remember the viruses that attack them. They keep a piece of the attacker's DNA. At the next attack they recognise that piece and cut it. People turned this into a tool to edit genes, which earned the Nobel Prize in Chemistry in 2020.</p>
 <h3>The same idea, on letters, in the lab</h3>
@@ -142,22 +173,22 @@ ol li{margin:.5rem 0}
 
 <p><strong>One limit of the control:</strong> it made almost all the planned births but reached only about three quarters of the planned cells (under 90% in 17 starts of 18). It is not a perfect match.</p>
 <p>One size, one duration, one set of settings. Nothing here is declared alive.</p></div>
-
-<h2 id="failed">What failed, and what is still open</h2>
+</details>
+<details class="fold" id="failed"><summary><h2>What failed, and what is still open</h2></summary>
 <ul>
 <li><strong>CRISPR did not make divisions last longer</strong> (3.9 without, 3.5 with, p = 0.79). That hypothesis failed.</li>
 <li><strong>Travelling bodies: shapes, not species.</strong> No body met the criterion for a body that travels on its own, in 27 worlds; the best candidates of a guided search held up in 0, 0 and 1 of 10 new seeds. In December 2026, Study 9 tested two candidates from worlds with no walls: their new bodies stayed still (0 of 20 each), while the bodies first seen travelled again (20 of 20 and 12 of 20). Study 10 then found travellers in random worlds: see <a href="#gliders">the preview above</a>.</li>
 <li><strong>Apparent motion came from the surroundings.</strong> Bodies that seemed to move in their worlds did not move when placed alone in closed dishes (0 of 48 runs).</li>
 <li><strong>Open, not yet tested:</strong> divisions whose daughters stay apart for 200 steps or more, one lineage replacing another every 1,000 to 1,500 steps in a large world, and 541 small motifs that move inside their host bodies. These were each seen in single worlds. They are observations, not results.</li>
 </ul>
-
-<h2 id="videos">Videos</h2>
+</details>
+<details class="fold" id="videos"><summary><h2>Videos</h2></summary>
 <p>All the videos of the channel play here, newest first, including the 90-second video. Use the list button at the top of the player to pick one. The player is YouTube's own, so watching here counts as a view there.</p>
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUfYEuej7SHj5liSl4rpD2dg" title="Videos of Atelier primordial" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <p class="note">The teaser exists in English and French. The German, Spanish, Japanese and Chinese versions are coming. New videos appear here by themselves as they are published.</p>
 <p><a class="btn" href="https://www.youtube.com/@SebastienRouxel-gf3oe">Open the channel on YouTube</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe?sub_confirmation=1">Subscribe</a></p>
-
-<h2 id="kit">Try the lab: the open kit</h2>
+</details>
+<details class="fold" id="kit"><summary><h2>Try the lab: the open kit</h2></summary>
 <p>The kit is the whole lab on your PC. It opens with one click, in English, French, German, Spanish, Japanese or Chinese, and its engine is the exact one that ran Study 6: its sealed files are unchanged, and a script checks them against the seal.</p>
 <ul>
 <li><strong>The live world in 3D,</strong> with food, heat, terrain, light, plants, fungi and eaters; cut it, colour it, locate one species and follow it.</li>
@@ -169,13 +200,13 @@ ol li{margin:.5rem 0}
 <p><a class="btn" href="https://doi.org/10.5281/zenodo.25046241" data-goatcounter-click="download-kit-zenodo">Download the kit (Zenodo, 27 MB)</a><a class="btn ghost" href="MANUAL_EN.pdf" data-goatcounter-click="download-MANUAL_EN.pdf">User manual (PDF)</a><a class="btn ghost" href="MANUEL_FR.pdf" data-goatcounter-click="download-MANUEL_FR.pdf">Manuel en français (PDF)</a></p>
 <p class="note">Needs Python 3.12 or later. On Windows, unzip and double-click “Atelier primordial.cmd”; on macOS and Linux, run ./atelier-primordial.sh. Both open the launcher. Tested on Linux; please report anything that goes wrong on Windows or macOS. The browser version is a lighter viewer, with its interface in English: the kit's own Python engine runs in the page, about 9 MB the first time.</p>
 <p class="note"><strong>To test: the 1.24.0 beta</strong>, with the gliders in open space, the leads found since Study 10 and the glider tournament. <a href="gliders.html#beta" data-goatcounter-click="beta-from-index">Download the beta</a> · <a href="tournoi.html">The tournament</a> · <a href="miner.html">Mine a world in your browser</a></p>
-
-<h2 id="devkit">Make your own model: the dev kit (beta)</h2>
+</details>
+<details class="fold" id="devkit"><summary><h2>Make your own model: the dev kit (beta)</h2></summary>
 <p>The models of the Atelier were written with a kit that is open too. Take the equations of a paper, or your own, and turn them into a module by hand or with an AI agent; one checker tells you whether it does what the math says and nothing else. A module that passes runs in the Atelier beside the others.</p>
 <p><a class="btn" href="devkit.html">The dev kit</a><a class="btn ghost" href="writer/index.html">The writer app</a></p>
 <p class="note">These are my implementations of the published equations, not the authors' code. I did not ask the authors for explicit permission before writing them, and no author has reviewed them; if an author wants a change or a removal, I will do it. Our legacy is open science (code MIT, texts CC BY 4.0). The aim is a community of researchers comparing models by running them together from the same seeds, in 1D, 2D and 3D, correcting each other in the open, and following shared glossaries: <a href="models.html#why">why these models are here</a>.</p>
-
-<h2 id="papers">Papers</h2>
+</details>
+<details class="fold" id="papers"><summary><h2>Papers</h2></summary>
 <p>The files are kept on this page as well as on Zenodo, so they stay readable when Zenodo is unreachable. The Zenodo record is the reference to cite.</p>
 <div class="cards">
 <div class="card"><h3>The paper, version 3 (English)</h3><p>A three-dimensional Flow-Lenia laboratory with sealed protocols: an effect found twice and not confirmed by a third pre-registered test, several negative results, and open observations. 7 December 2026, 37 pages. Preprint, not peer reviewed. It adds Study 6, the follow-up on the fate of new rules, an outlook, and a tour of the tools and their mathematics.</p><a class="btn" href="Rouxel_2026_3D_Flow-Lenia_laboratory_v3_EN.pdf" data-goatcounter-click="download-Rouxel_2026_3D_Flow-Lenia_laboratory_v3_EN.pdf">Read version 3 (PDF)</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24926102">Zenodo record</a></div>
@@ -200,8 +231,8 @@ ol li{margin:.5rem 0}
 <p class="note">Zenodo keeps every version. If a link does not answer, Zenodo is probably down for a moment: the PDF buttons above work without it.</p>
 <h3>How to cite</h3>
 <p>S. Rouxel (2026). <em>A three-dimensional Flow-Lenia laboratory with sealed protocols: an effect found twice and not confirmed by a third pre-registered test, several negative results, and open observations</em> (version 3). Zenodo. doi:10.5281/zenodo.24926102</p>
-
-<h2 id="guide">How to read them</h2>
+</details>
+<details class="fold" id="guide"><summary><h2>How to read them</h2></summary>
 <ul>
 <li><strong>Two minutes:</strong> watch the 90-second video in the player above, then read "What failed" above.</li>
 <li><strong>Ten minutes:</strong> read the paper's abstract and introduction, then its section on Studies 4 and 5, then its limits.</li>
@@ -213,33 +244,24 @@ ol li{margin:.5rem 0}
 <p>Yes: <a href="play.html">in your browser</a>, or <a href="#kit">download the open kit</a>. The editing tools of the full lab (live editor, dishes, bench, searches) are not in it yet; they are still changing.</p>
 <h3>Credits</h3>
 <p>The lab builds on Lenia, by Bert Wang-Chak Chan, and on Flow-Lenia, by Erwan Plantec, Gautier Hamon, Mayalen Etcheverry, Pierre-Yves Oudeyer, Clément Moulin-Frier and Bert Wang-Chak Chan. Their work is open for anyone to read, and this project would not exist without it. The code was written with Claude, under rules set by the author.</p>
-
-<h2 id="glossary">The lab's words</h2>
+</details>
+<details class="fold" id="glossary"><summary><h2>The lab's words</h2></summary>
 <table class="gloss"><tr><th>Term</th><td><strong>What it means</strong></td></tr><tr><th>World</th><td>The cube of cells where everything happens. Here: 40 × 40 × 40 cells.<br><span class="field">In the field: Cellular Automaton</span></td></tr><tr><th>Matter</th><td>What the cells hold. It flows from cell to cell and is never created or destroyed (this comes from Flow-Lenia).</td></tr><tr><th>Kernel</th><td>A Lenia term: the neighbourhood a cell looks at, and how much each distance counts.<br><span class="field">In the field: Convolution Kernel</span></td></tr><tr><th>Growth</th><td>A Lenia term: how what a cell sees around it becomes a pull, towards more matter or less.</td></tr><tr><th>Rule</th><td>A set of numbers (kernels and growth) that decides how matter moves. Each bit of matter carries its rule. In the pictures, each colour is a rule.</td></tr><tr><th>Gene</th><td>A rule written as 72 letters: A, C, G and T. Change one letter and the rule changes.</td></tr><tr><th>Simulated CRISPR</th><td>A tool in the model that cuts a gene where it matches a stored piece, then repairs it. It works on letters. It has no biochemistry.<br><span class="field">In the field: Artificial Immune System; Mutation</span></td></tr><tr><th>Kingdom</th><td>A family of rules with one role in the world: plants, fungi or eaters.</td></tr><tr><th>Body, creature</th><td>A mass of matter that holds together. "Creature" is the word Lenia uses. Nothing here is declared alive.<br><span class="field">In the field: Virtual Creature; Digital Organism</span></td></tr><tr><th>Glider</th><td>A body that travels on its own. Lenia has many in 2D. None in the first 27 worlds of this lab; Study 10 then found travellers in random worlds (see <a href="gliders.html">the gliders page</a>).</td></tr><tr><th>Seed</th><td>The number that starts a world. Same seed, same world: this is what makes every run replayable.</td></tr><tr><th>Step</th><td>One tick of time in a world. The studies run 800 steps.</td></tr><tr><th>Effective number of rules</th><td>The measure of variety: how many rules really share the matter. A rule that holds almost nothing counts for almost nothing.<br><span class="field">In the field: Open-Ended Evolution (what this measure tries to speak to)</span></td></tr><tr><th>Blind study</th><td>The conditions are hidden behind codes until the measures are frozen, so the analysis cannot lean towards a wished result.</td></tr><tr><th>Sealed, registered in advance</th><td>The question, the measure and the threshold are deposited before any world is run. The verdict is written in advance.</td></tr></table>
 <p class="note">These are the lab's own words so far: I chose them, and they are not a standard. I offer them to the community as a proposal, to be corrected, so that we can read each other's work more easily. Where the field already has an established term, it is given under "In the field", taken from the <a href="https://docs.google.com/spreadsheets/d/19apxuAP0esXyNTIuyORDNrhox8nCS1Z8tSYyzTxyl7s/edit?usp=sharing">AI &amp; ALife Glossary</a> kept by Bert Chan, which is the reference I follow. Kernel, growth and creature come from his Lenia. The Japanese and Chinese on this site have not been checked by a native reader yet.</p>
-
-<h2 id="side">Side research</h2>
+</details>
+<details class="fold" id="side"><summary><h2>Side research</h2></summary>
 <p>Two published papers I am reading next to my own work. Nothing in this section has been run yet: these are questions, not results.</p>
 <div class="cards">
 <div class="card"><h3>Beyond Heredity</h3><p>J. Prevett, preprint (2026). It asks whether three things arrive together when a group becomes an individual: selection between groups, resistance to cheaters, and control spread across the whole group. In its model, every part feels the group at once. In a world with space, like this lab, a nudge takes time to cross a body.</p><p><strong>The question for the lab:</strong> does the answer depend on the shape of a body, and not only on its size?</p><a class="btn ghost" href="https://doi.org/10.5281/zenodo.22882807">Read the preprint (Zenodo)</a></div>
 <div class="card"><h3>MaCE: mass-conserving cellular automata</h3><p>V. Papadopoulos and E. Guichard, arXiv:2507.12306 (2025). A simpler way to conserve matter than the one this lab inherits from Flow-Lenia. Its authors report that it gives travelling bodies easily in 2D.</p><p><strong>What it could bring the lab:</strong> a simpler rule to move matter, an equation that can be worked by hand, and a lead on gliders. <strong>What the lab could bring:</strong> rules that travel with the matter, a 3D world with light, food and heat, and sealed tests.</p><a class="btn ghost" href="https://arxiv.org/abs/2507.12306">Read the paper (arXiv)</a></div>
 </div>
 <p class="note">The authors are named only as authors of their published papers. They have not reviewed or endorsed this page.</p>
-
-<h2 id="live">Follow the lab live</h2>
-<p>The studies are run and discussed in the open on the lab's Discord server, Lenia 3D+. New results, the next protocols before they are sealed, and the questions that are still open are posted there first. Anyone can read, ask and criticise.</p>
-<p><a class="btn" href="discord.html" data-goatcounter-click="discord">Join the Discord</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe?sub_confirmation=1">Subscribe on YouTube</a></p>
-<p class="note">Permanent invite: <a href="https://discord.gg/QUNqCvDHzJ" data-goatcounter-click="discord">discord.gg/QUNqCvDHzJ</a>. No sign-up form and no mailing list: nothing about you is collected here; visits are only counted, anonymously.</p>
-<h2 id="press">Press</h2>
+</details>
+<details class="fold" id="press"><summary><h2>Press</h2></summary>
 <p>The press kit (updated 10 December for 1.22.0) gives plain explanations in English and French, a fact sheet, images on light and dark backgrounds and the models side by side (CC BY 4.0), the icon, screenshots of the interface, and short descriptions ready to use.</p>
 <p><a class="btn ghost" href="Atelier_primordial_press_kit_2026-12-10.zip" data-goatcounter-click="download-Atelier_primordial_press_kit_2026-12-10.zip">Download the press kit (18 MB)</a></p>
-
-<h2 id="author">About the author</h2>
-<p><strong>Sébastien Rouxel</strong>, independent researcher, France. I build the Atelier primordial and run its studies on a home computer. I am not a mathematician and not a professional biologist; I publish what holds and what fails, and I welcome criticism.</p>
-<p><a class="btn" href="about.html">About me</a><a class="btn ghost" href="https://www.linkedin.com/in/s%C3%A9bastien-rouxel-61730b86/" rel="me">LinkedIn</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe" rel="me">YouTube channel</a></p>
-<p class="note">To write to me, send a message on LinkedIn.</p>
-
-<h2 id="thanks">Thanks</h2>
+</details>
+<details class="fold" id="thanks"><summary><h2>Thanks</h2></summary>
 <p>Thank you to everyone who made this possible or took the time to look at it.</p>
 <ul>
 <li>Bert Wang-Chak Chan, for Lenia and for his creatures, shared openly.</li>
@@ -252,6 +274,16 @@ ol li{margin:.5rem 0}
 <li>Everyone who watched, read, commented or shared.</li>
 </ul>
 <p>The mistakes are mine.</p>
+</details>
+
+<h2 id="live">Follow the lab live</h2>
+<p>The studies are run and discussed in the open on the lab's Discord server, Lenia 3D+. New results, the next protocols before they are sealed, and the questions that are still open are posted there first. Anyone can read, ask and criticise.</p>
+<p><a class="btn" href="discord.html" data-goatcounter-click="discord">Join the Discord</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe?sub_confirmation=1">Subscribe on YouTube</a></p>
+<p class="note">Permanent invite: <a href="https://discord.gg/QUNqCvDHzJ" data-goatcounter-click="discord">discord.gg/QUNqCvDHzJ</a>. No sign-up form and no mailing list: nothing about you is collected here; visits are only counted, anonymously.</p>
+<h2 id="author">About the author</h2>
+<p><strong>Sébastien Rouxel</strong>, independent researcher, France. I build the Atelier primordial and run its studies on a home computer. I am not a mathematician and not a professional biologist; I publish what holds and what fails, and I welcome criticism.</p>
+<p><a class="btn" href="about.html">About me</a><a class="btn ghost" href="https://www.linkedin.com/in/s%C3%A9bastien-rouxel-61730b86/" rel="me">LinkedIn</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe" rel="me">YouTube channel</a></p>
+<p class="note">To write to me, send a message on LinkedIn.</p>
 
 <footer>Atelier primordial · Sébastien Rouxel, independent researcher, France. This page sets no cookie of its own and collects nothing about you: visits and downloads are counted anonymously with GoatCounter, and the video players are YouTube's privacy-enhanced players.</footer>
 </div>
@@ -267,19 +299,31 @@ ol li{margin:.5rem 0}
 <div class="shots wide"><figure><a href="play.html"><img src="showcase_world.jpg" alt="Le monde vivant en 3D et ses trois coupes." loading="lazy" width="1000" height="600"></a><figcaption>Le monde vivant en 3D et ses trois coupes.</figcaption></figure><figure><a href="models.html"><img src="showcase_shared.jpg" alt="Des populations de modèles différents dans un même monde." loading="lazy" width="1000" height="600"></a><figcaption>Des populations de modèles différents dans un même monde.</figcaption></figure><figure><a href="MANUAL_EN.pdf" data-goatcounter-click="download-MANUAL_EN.pdf"><img src="showcase_locate.jpg" alt="Une espèce localisée : le reste s'efface, les coupes la suivent." loading="lazy" width="1000" height="600"></a><figcaption>Une espèce localisée : le reste s'efface, les coupes la suivent.</figcaption></figure></div>
 <p class="note">Ce sont mes écritures des équations publiées, pas le code des auteurs ; aucun ne les a encore relues. Rien ici n'est déclaré vivant. Pour commencer : sous Windows, double-cliquez « Atelier primordial.cmd » ; sous macOS et Linux, lancez ./atelier-primordial.sh.</p>
 </section>
-<p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>, chercheur indépendant · mis à jour le 17 décembre 2026</p>
-<h2 class="story">Un laboratoire de vie artificielle en 3D sur un ordinateur de maison, et ce qui a tenu quand je l'ai testé</h2>
-<p class="lead">Tout est parti d'une idée : faire pousser un ananas sur un écran. Il n'y a pas encore d'ananas. Un effet a été trouvé deux fois. Un troisième test, enregistré à l'avance, ne l'a pas confirmé et indique d'où il vient. Plusieurs hypothèses ont échoué. Certaines observations restent ouvertes. Cette page explique le projet en mots simples et réunit les articles et les vidéos. <strong>Le laboratoire est ouvert : chacun peut <a href="models.html">y faire tourner les modèles d'autres chercheurs</a> et les corriger, <a href="play.html">y jouer dans son navigateur</a> ou le télécharger.</strong></p>
+<p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>, chercheur indépendant · mis à jour le 18 décembre 2026</p>
+<h2 class="story" id="do-fr">Ce que vous pouvez faire ici</h2>
+<div class="doors"><div class="door"><p class="tag">Nouveau · bêta</p><h3>Trouver un planeur</h3><p>Minez un monde que personne n’a essayé, dans votre navigateur. Choisissez un pseudo : chaque résultat est gardé, et le labo vérifie chaque trouvaille de la même façon pour tous.</p><p class="go"><a class="btn" href="miner.html?lang=fr">Miner un monde</a><a class="btn ghost" href="tournoi.html?lang=fr">Tournoi et scores</a></p></div><div class="door"><p class="tag">Résultats</p><h3>Voir les planeurs 3D</h3><p>Quatorze corps qui voyagent seuls, avec chaque test, leurs graines, et les pistes trouvées depuis.</p><p class="go"><a class="btn" href="gliders.html?lang=fr">Les planeurs</a></p></div><div class="door"><p class="tag">Modèles</p><h3>Comparer les modèles</h3><p>Lenia, Lenia asymptotique, Flow-Lenia, MaCE et Gray-Scott à côté de Rouxel Lenia+, depuis la même graine.</p><p class="go"><a class="btn" href="models.html">Ouvrir leurs modèles</a></p></div><div class="door"><p class="tag">Dans le navigateur</p><h3>Jouer avec le labo 3D</h3><p>Un monde 3D vivant à tourner, couper et modifier pendant qu’il tourne. Rien à installer.</p><p class="go"><a class="btn" href="play.html">Jouer</a></p></div><div class="door"><p class="tag">Sur votre PC</p><h3>Prendre le kit</h3><p>Tout le labo, en six langues : le monde 3D, le banc de Petri, les études à refaire.</p><p class="go"><a class="btn" href="https://doi.org/10.5281/zenodo.25046241">Kit 1.22.0 (Zenodo)</a><a class="btn ghost" href="#kit-fr">Ce qu’il contient</a></p></div><div class="door"><p class="tag">Articles</p><h3>Lire et vérifier</h3><p>L’article, les pré-enregistrements et les données, chacun avec son DOI. Les échecs sont rapportés avec les succès.</p><p class="go"><a class="btn" href="#papers-fr">Articles et dépôts</a></p></div></div>
+<h2 id="latest-fr">Dernières nouvelles</h2>
+<ul class="latest"><li><span class="when">18 déc. 2026</span> <strong>Recherche collective de planeurs et tournoi (bêta).</strong> Chaque jour a ses 1 000 mondes, tirés par le code à partir de la date. Minez-les dans votre navigateur, envoyez vos résultats sous un pseudo, et voyez les scores globaux. <a href="tournoi.html?lang=fr">Comment ça marche</a></li><li><span class="when">18 déc. 2026</span> <strong>Kit 1.24.0 bêta.</strong> Les planeurs en espace ouvert sur le banc de Petri, la carte de leurs chemins, le registre des pistes, les outils du tournoi. <a href="gliders.html?lang=fr#beta-fr">Essayer la bêta</a></li><li><span class="when">17 déc. 2026</span> <strong>Étude 10 : données, graines, méthode et vidéos archivées.</strong> Chaque graine est publique : chacun peut relancer chaque planeur. <a href="https://doi.org/10.5281/zenodo.25317469">Le dépôt sur Zenodo</a></li><li><span class="when">16 déc. 2026</span> <strong>Les quatorze voyageurs de l’étude 10,</strong> chacun avec ses tests de raffinement et d’espace ouvert. <a href="gliders.html?lang=fr">La page des planeurs</a></li></ul>
+<h2 id="results-fr">Résultats</h2>
+<div class="cards res"><div class="card"><h3>Planeurs 3D</h3><p>L’étude 10 a été enregistrée avant d’être lancée, puis menée à l’aveugle sur 286 mondes. Une boule de matière est devenue un corps qui voyage seul dans 12 mondes sur 80 à trois canaux, contre 2 sur 160 à un canal. Deux des quatorze voyageurs tiennent quand le temps et l’espace sont affinés. À notre connaissance, ce sont peut-être les premiers planeurs documentés qui tiennent au raffinement dans un modèle 3D à masse conservée de la famille Flow-Lenia.</p><p class="go"><a class="btn ghost" href="gliders.html?lang=fr">Tous les planeurs</a><a class="btn ghost" href="#gliders-fr">L’aperçu et ses clips</a></p></div><div class="card"><h3>Un CRISPR simulé</h3><p>Un effet a été trouvé deux fois. Un troisième test, enregistré à l’avance, ne l’a pas confirmé, et indique d’où il vient.</p><p class="go"><a class="btn ghost" href="#crispr-fr">Le résultat, pas à pas</a></p></div><div class="card"><h3>Ce qui a échoué, ce qui reste ouvert</h3><p>Plusieurs hypothèses ont échoué, et c’est rapporté. Les nouvelles pistes sont testées au grand jour : sur les 9 voyageurs trouvés dans de nouveaux mondes les 17 et 18 décembre, aucun n’a tenu au raffinement.</p><p class="go"><a class="btn ghost" href="#failed-fr">Ce qui a échoué</a><a class="btn ghost" href="gliders.html?lang=fr#leads-fr">Les pistes</a></p></div></div>
+<h2 id="tools-fr">Modèles et outils</h2>
+<table class="rows"><tbody><tr><th>Rouxel Lenia+</th><td>Mon modèle : Flow-Lenia en trois dimensions, avec une matière conservée et une règle portée par chaque morceau de matière. Son moteur est scellé ; une nouvelle génération aura son propre moteur. <a href="#what-fr">Ce que c’est</a></td></tr><tr><th>Leurs modèles</th><td>Lenia, Lenia asymptotique, Flow-Lenia, MaCE et Gray-Scott en 1D, 2D et 3D : mes implémentations des équations publiées. <a href="models.html">Ouvrir</a></td></tr><tr><th>Le labo 3D</th><td>Dans le navigateur, ou le kit sur votre PC. <a href="play.html">Jouer</a> · <a href="#kit-fr">Le kit</a></td></tr><tr><th>Recherche de planeurs</th><td>Le mineur, les graines déjà essayées, et une page pour chaque corps avec les notes de ceux qui l’ont fait tourner. <a href="miner.html?lang=fr">Mineur</a> · <a href="graines.html?lang=fr">Graines</a> · <a href="corps.html?lang=fr">Corps</a></td></tr><tr><th>Kit de développement</th><td>Transformez les équations d’un article en module, à la main ou avec un agent IA ; un vérificateur dit s’il fait ce que disent les maths. <a href="devkit.html">Kit de développement</a> · <a href="writer/index.html">L’appli d’écriture</a></td></tr><tr><th>Les mots</th><td>Les mots du laboratoire, et leurs traductions. <a href="#glossary-fr">Glossaire</a> · <a href="wiki.html">Mots et traductions</a></td></tr></tbody></table>
+<h2 id="releases-fr">Versions et articles</h2>
+<table class="rows"><tbody><tr><th>Kit 1.22.0</th><td>la version à citer · <a href="https://doi.org/10.5281/zenodo.25046241">10.5281/zenodo.25046241</a></td></tr><tr><th>Kit 1.24.0 bêta</th><td>à essayer ; pas encore de DOI · <a href="gliders.html?lang=fr#beta-fr">télécharger</a></td></tr><tr><th>L’article, version 3</th><td>français et anglais · <a href="https://doi.org/10.5281/zenodo.24926102">10.5281/zenodo.24926102</a></td></tr><tr><th>Étude 10</th><td>pré-enregistrement · <a href="https://doi.org/10.5281/zenodo.25197973">10.5281/zenodo.25197973</a></td></tr><tr><th>Étude 10</th><td>données, graines, méthode, vidéos · <a href="https://doi.org/10.5281/zenodo.25317469">10.5281/zenodo.25317469</a></td></tr><tr><th>Étude 9</th><td>résultats (menée comme enregistrée) · <a href="https://doi.org/10.5281/zenodo.25181084">10.5281/zenodo.25181084</a></td></tr></tbody></table>
+<p><a href="#papers-fr">Tous les articles et dépôts, et comment citer</a></p>
+<h2 id="more-fr">Tout, en détail</h2>
+<p class="note">Chaque partie s’ouvre quand vous en avez besoin.</p>
 <nav><a href="models.html">Leurs modèles</a><a href="#what-fr">Ce que c'est</a><a href="#gliders-fr">Planeurs 3D</a><a href="#crispr-fr">Le résultat CRISPR</a><a href="#failed-fr">Ce qui a échoué</a><a href="#videos-fr">Vidéos</a><a href="#kit-fr">Essayer</a><a href="#devkit-fr">Kit de développement</a><a href="#papers-fr">Articles</a><a href="#guide-fr">Comment les lire</a><a href="#glossary-fr">Les mots du laboratoire</a><a href="#side-fr">Recherches à côté</a><a href="#live-fr">Suivre</a><a href="about.html">L'auteur</a><a href="#press-fr">Presse</a><a href="#thanks-fr">Merci</a><a href="wiki.html">Mots et traductions</a></nav>
+<details class="fold" id="what-fr"><summary><h2>Ce que c'est</h2></summary>
+<p class="lead"><strong>Un laboratoire de vie artificielle en 3D sur un ordinateur de maison, et ce qui a tenu quand je l'ai testé.</strong></p>
+<p class="lead">Tout est parti d'une idée : faire pousser un ananas sur un écran. Il n'y a pas encore d'ananas. Un effet a été trouvé deux fois. Un troisième test, enregistré à l'avance, ne l'a pas confirmé et indique d'où il vient. Plusieurs hypothèses ont échoué. Certaines observations restent ouvertes. Cette page explique le projet en mots simples et réunit les articles et les vidéos. <strong>Le laboratoire est ouvert : chacun peut <a href="models.html">y faire tourner les modèles d'autres chercheurs</a> et les corriger, <a href="play.html">y jouer dans son navigateur</a> ou le télécharger.</strong></p>
 <figure><img src="world.jpg" alt="Un cube vu en 3D, rempli de nuages de matière verts et jaunes" width="1040" height="980"><figcaption>Un monde du laboratoire : un cube de cellules qui contiennent de la matière. Les couleurs montrent la règle que porte chaque morceau de matière.</figcaption></figure>
-
-<h2 id="what-fr">Ce que c'est</h2>
 <p>En 1970, le Jeu de la vie a montré que quelques règles sur une grille peuvent faire des formes qui bougent. <strong>Lenia</strong> (Bert Chan) a rendu ces formes lisses. <strong>Flow-Lenia</strong> (Erwan Plantec et ses collègues) a ajouté deux choses : la matière est conservée, et chaque morceau de matière porte sa propre règle, si bien que plusieurs « espèces » peuvent partager un monde, se mélanger et muter.</p>
 <p>L'Atelier primordial fait tourner Flow-Lenia en <strong>trois dimensions</strong>, en Python avec NumPy, sur un seul ordinateur de maison. On peut tourner autour d'un monde, le couper, et changer sa physique pendant qu'il tourne. Chaque lancement note ses réglages, ses mesures et chaque changement, pour pouvoir être vérifié et rejoué.</p>
 <p>Il est fait pour des expériences plus que pour des images. Chaque hypothèse a été écrite avant de lancer le moindre monde. Les études principales ont été scellées et menées à l'aveugle : les conditions étaient cachées derrière des codes jusqu'à la fin de l'analyse. Les échecs sont publiés avec les réussites.</p>
 <p><strong>Rien ici n'est déclaré vivant.</strong> Des mots comme espèce, corps ou CRISPR désignent des choses mesurables dans une simulation. Ce sont des ressemblances, choisies pour que vous sachiez quoi regarder.</p>
-
-<h2 id="gliders-fr">Aperçu de l'étude 10 : deux planeurs 3D qui tiennent quand la grille est affinée</h2>
+</details>
+<details class="fold" id="gliders-fr"><summary><h2>Aperçu de l'étude 10 : deux planeurs 3D qui tiennent quand la grille est affinée</h2></summary>
 <p>L'étude 10 a été <a href="https://doi.org/10.5281/zenodo.25197973">enregistrée avant d'être lancée</a>, puis menée à l'aveugle sur 286 mondes. Dans des mondes tirés au hasard, une boule lisse de matière est devenue un corps qui voyage tout seul dans 12 mondes sur 80 avec trois canaux, contre 2 sur 160 avec un seul canal (p = 0,00005). Les résultats complets ne sont pas encore publiés ; voici un aperçu de deux des 14 voyageurs.</p>
 <p>À notre connaissance, ce sont peut-être les premiers planeurs documentés qui tiennent au raffinement dans un modèle 3D de la famille Flow-Lenia, qui conserve la matière. Le Lenia de Bert Chan a déjà des créatures 3D qui se déplacent ; ce qui est nouveau ici, c'est la matière conservée, et le test ci-dessous.</p>
 <figure><video controls preload="none" playsinline poster="gliders/thalia-indigans/refinement.jpg" style="width:100%;border-radius:12px" aria-label="Thalia indigans au réglage de référence, avec un pas de temps divisé par deux et sur une grille plus fine"><source src="gliders/thalia-indigans/refinement.mp4" type="video/mp4"></video><figcaption><strong>Thalia indigans var. cyanescens.</strong> Le même départ dans trois réglages : la référence, un pas de temps divisé par deux, et une grille 1,5 fois plus fine avec des noyaux plus larges. Elle voyage dans les trois (192, 194 et 212 cases), sans scintillement, et à la même vitesse dans un cube deux fois plus large. La vidéo est en anglais.</figcaption></figure>
@@ -287,8 +331,8 @@ ol li{margin:.5rem 0}
 <figure><video controls preload="none" playsinline poster="gliders/thalia-indigans/open-space.jpg" style="width:100%;border-radius:12px" aria-label="Thalia indigans voyageant dans l'espace ouvert, vue en perspective au-dessus d'une grille au sol"><source src="gliders/thalia-indigans/open-space.mp4" type="video/mp4"></video><figcaption><strong>Thalia indigans var. cyanescens dans l'espace ouvert.</strong> Sans murs : seule une boîte autour du corps est calculée, et elle le suit. Du même départ, elle parcourt 192 cases, comme dans l'essai scellé (191,9). Dans son monde scellé, elle avance dans un brouillard bleu fin de sa propre matière ; ici ce brouillard s'en va avant le pas 1 000, et sa vitesse ne change pas. Avec un milieu bleu fin maintenu autour d'elle, elle parcourt 194 cases. L'espace ouvert viendra avec la version 1.23 de l'Atelier. La vidéo est en anglais.</figcaption></figure>
 <p><a class="btn" href="gliders.html?lang=fr">Voir les quatorze voyageurs et leurs tests</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.25317469">Données et graines sur Zenodo</a></p>
 <p class="note">Les vérifications de raffinement ont été faites après l'ouverture de l'étude, avec un seul essai par réglage : elles sont exploratoires, et un test scellé est prévu. Chaque vidéo montre l'essai entier, puis chaque pas au ralenti. Le moteur est Rouxel Lenia+, construit sur Lenia (Bert Chan) et Flow-Lenia (Plantec et ses collègues). Rien ici n'est déclaré vivant.</p>
-
-<h2 id="crispr-fr">Le résultat qui a tenu deux fois : un CRISPR simulé</h2>
+</details>
+<details class="fold" id="crispr-fr"><summary><h2>Le résultat qui a tenu deux fois : un CRISPR simulé</h2></summary>
 <h3>CRISPR en quatre phrases</h3>
 <p>Les bactéries se souviennent des virus qui les attaquent. Elles gardent un morceau de l'ADN de l'attaquant. À l'attaque suivante, elles reconnaissent ce morceau et le coupent. On en a fait un outil pour modifier les gènes, ce qui a valu le prix Nobel de chimie en 2020.</p>
 <h3>La même idée, sur des lettres, dans le laboratoire</h3>
@@ -325,22 +369,22 @@ ol li{margin:.5rem 0}
 
 <p><strong>Une limite du témoin :</strong> il a fait presque toutes les naissances prévues mais n'a atteint qu'environ les trois quarts des cellules prévues (moins de 90 % dans 17 départs sur 18). Ce n'est pas un témoin parfait.</p>
 <p>Une seule taille, une seule durée, un seul jeu de réglages. Rien ici n'est déclaré vivant.</p></div>
-
-<h2 id="failed-fr">Ce qui a échoué, et ce qui reste ouvert</h2>
+</details>
+<details class="fold" id="failed-fr"><summary><h2>Ce qui a échoué, et ce qui reste ouvert</h2></summary>
 <ul>
 <li><strong>CRISPR n'a pas fait durer les divisions plus longtemps</strong> (3,9 sans, 3,5 avec, p = 0,79). Cette hypothèse a échoué.</li>
 <li><strong>Corps voyageurs : des formes, pas des espèces.</strong> Aucun corps n'a rempli le critère d'un corps qui voyage tout seul, dans 27 mondes ; les meilleurs candidats d'une recherche guidée ont tenu dans 0, 0 et 1 nouvelles graines sur 10. En décembre 2026, l'étude 9 a testé deux candidats de mondes sans murs : leurs nouveaux corps sont restés immobiles (0 sur 20 chacun), tandis que les corps vus d'abord ont voyagé de nouveau (20 sur 20 et 12 sur 20). L'étude 10 a ensuite trouvé des voyageurs dans des mondes tirés au hasard : voir <a href="#gliders-fr">l'aperçu plus haut</a>.</li>
 <li><strong>Le mouvement apparent venait des alentours.</strong> Des corps qui semblaient bouger dans leur monde n'ont pas bougé une fois placés seuls dans des boîtes fermées (0 lancement sur 48).</li>
 <li><strong>Ouvert, pas encore testé :</strong> des divisions dont les filles restent séparées 200 pas ou plus, une lignée qui en remplace une autre tous les 1 000 à 1 500 pas dans un grand monde, et 541 petits motifs qui bougent à l'intérieur de leur corps hôte. Chacun a été vu dans un seul monde. Ce sont des observations, pas des résultats.</li>
 </ul>
-
-<h2 id="videos-fr">Vidéos</h2>
+</details>
+<details class="fold" id="videos-fr"><summary><h2>Vidéos</h2></summary>
 <p>Toutes les vidéos de la chaîne se lisent ici, la plus récente en premier, y compris la vidéo de 90 secondes. Le bouton de liste en haut du lecteur permet d'en choisir une. Le lecteur est celui de YouTube : une lecture ici compte comme une vue là-bas.</p>
 <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUfYEuej7SHj5liSl4rpD2dg" title="Atelier primordial" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <p class="note">Le teaser existe en français et en anglais. Les versions allemande, espagnole, japonaise et chinoise arrivent. Les nouvelles vidéos apparaissent ici toutes seules.</p>
 <p><a class="btn" href="https://www.youtube.com/@SebastienRouxel-gf3oe">Ouvrir la chaîne sur YouTube</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe?sub_confirmation=1">S'abonner</a></p>
-
-<h2 id="kit-fr">Essayer le labo : le kit ouvert</h2>
+</details>
+<details class="fold" id="kit-fr"><summary><h2>Essayer le labo : le kit ouvert</h2></summary>
 <p>Le kit, c'est tout le laboratoire sur votre PC. Il s'ouvre en un clic, en français, anglais, allemand, espagnol, japonais ou chinois, et son moteur est exactement celui qui a fait tourner l'étude 6 : ses fichiers scellés sont inchangés, et un script les contrôle par rapport au sceau.</p>
 <ul>
 <li><strong>Le monde vivant en 3D,</strong> avec nourriture, chaleur, terrain, lumière, plantes, champignons et mangeurs ; coupez-le, colorez-le, retrouvez une espèce et suivez-la.</li>
@@ -352,13 +396,13 @@ ol li{margin:.5rem 0}
 <p><a class="btn" href="https://doi.org/10.5281/zenodo.25046241" data-goatcounter-click="download-kit-zenodo">Télécharger le kit (Zenodo, 27 Mo)</a><a class="btn ghost" href="MANUEL_FR.pdf" data-goatcounter-click="download-MANUEL_FR.pdf">Manuel (PDF, français)</a><a class="btn ghost" href="MANUAL_EN.pdf" data-goatcounter-click="download-MANUAL_EN.pdf">English manual (PDF)</a></p>
 <p class="note">Il faut Python 3.12 ou plus. Sous Windows, dézippez et double-cliquez « Atelier primordial.cmd » ; sous macOS et Linux, lancez ./atelier-primordial.sh. Les deux ouvrent le lanceur. Testé sous Linux ; signalez tout ce qui se passe mal sous Windows ou macOS. La version navigateur est une vue plus légère, avec une interface en anglais : le moteur Python du kit tourne dans la page, environ 9 Mo la première fois.</p>
 <p class="note"><strong>À essayer : la bêta 1.24.0</strong>, avec les planeurs en espace ouvert, les pistes trouvées depuis l’étude 10 et le tournoi des planeurs. <a href="gliders.html?lang=fr#beta-fr" data-goatcounter-click="beta-from-index">Télécharger la bêta</a> · <a href="tournoi.html?lang=fr">Le tournoi</a> · <a href="miner.html?lang=fr">Miner un monde dans votre navigateur</a></p>
-
-<h2 id="devkit-fr">Écrire votre modèle : le kit de développement (bêta)</h2>
+</details>
+<details class="fold" id="devkit-fr"><summary><h2>Écrire votre modèle : le kit de développement (bêta)</h2></summary>
 <p>Les modèles de l'Atelier ont été écrits avec un kit, ouvert lui aussi. Prenez les équations d'un article, ou les vôtres, et faites-en un module, à la main ou avec un agent IA ; un seul vérificateur dit s'il fait ce que disent les maths et rien d'autre. Un module qui passe tourne dans l'Atelier à côté des autres.</p>
 <p><a class="btn" href="devkit.html?lang=fr">Le kit de développement</a><a class="btn ghost" href="writer/index.html">L'appli d'écriture</a></p>
 <p class="note">Ce sont mes écritures des équations publiées, pas le code des auteurs. Je n'ai pas demandé la permission explicite des auteurs avant de les écrire, et aucun ne les a relues ; si un auteur souhaite un changement ou un retrait, je le ferai. Notre héritage est la science ouverte (code MIT, textes CC BY 4.0). Le but : une communauté de chercheurs qui comparent leurs modèles en les faisant tourner ensemble, des mêmes graines, en 1D, 2D et 3D, se corrigent en public et suivent des glossaires communs : <a href="models.html#why">pourquoi ces modèles sont ici</a>.</p>
-
-<h2 id="papers-fr">Articles</h2>
+</details>
+<details class="fold" id="papers-fr"><summary><h2>Articles</h2></summary>
 <p>Les fichiers sont gardés sur cette page comme sur Zenodo, pour rester lisibles quand Zenodo est injoignable. La fiche Zenodo est la référence à citer.</p>
 <div class="cards">
 <div class="card"><h3>L'article, version 3 (français)</h3><p>Un laboratoire Flow-Lenia en trois dimensions avec des protocoles scellés : un effet trouvé deux fois et non confirmé par un troisième test enregistré à l'avance, plusieurs résultats négatifs et des observations ouvertes. 7 décembre 2026, 39 pages. Prépublication, non relue par des pairs.</p><a class="btn" href="Rouxel_2026_3D_Flow-Lenia_laboratory_v3_FR.pdf" data-goatcounter-click="download-Rouxel_2026_3D_Flow-Lenia_laboratory_v3_FR.pdf">Lire la version 3 (PDF)</a><a class="btn ghost" href="https://doi.org/10.5281/zenodo.24926102">Fiche Zenodo</a></div>
@@ -371,8 +415,8 @@ ol li{margin:.5rem 0}
 </div>
 <h3>Comment citer</h3>
 <p>S. Rouxel (2026). <em>A three-dimensional Flow-Lenia laboratory with sealed protocols: an effect found twice and not confirmed by a third pre-registered test, several negative results, and open observations</em> (version 3). Zenodo. doi:10.5281/zenodo.24926102</p>
-
-<h2 id="guide-fr">Comment les lire</h2>
+</details>
+<details class="fold" id="guide-fr"><summary><h2>Comment les lire</h2></summary>
 <ul>
 <li><strong>Deux minutes :</strong> regardez la vidéo de 90 secondes dans le lecteur plus haut, puis lisez « Ce qui a échoué ».</li>
 <li><strong>Dix minutes :</strong> lisez le résumé et l'introduction de l'article, puis sa partie sur les études 4 et 5, puis ses limites.</li>
@@ -382,34 +426,24 @@ ol li{margin:.5rem 0}
 </ul>
 <h3>Crédits</h3>
 <p>Le laboratoire s'appuie sur Lenia, de Bert Wang-Chak Chan, et sur Flow-Lenia, d'Erwan Plantec, Gautier Hamon, Mayalen Etcheverry, Pierre-Yves Oudeyer, Clément Moulin-Frier et Bert Wang-Chak Chan. Leur travail est ouvert à tous, et ce projet n'existerait pas sans lui. Le code a été écrit avec Claude, selon des règles fixées par l'auteur.</p>
-
-<h2 id="glossary-fr">Les mots du laboratoire</h2>
+</details>
+<details class="fold" id="glossary-fr"><summary><h2>Les mots du laboratoire</h2></summary>
 <table class="gloss"><tr><th>Terme</th><td><strong>Ce que cela veut dire</strong></td></tr><tr><th>Monde <span class="en">(World)</span></th><td>Le cube de cellules où tout se passe. Ici : 40 × 40 × 40 cellules.<br><span class="field">Dans le domaine: Cellular Automaton</span></td></tr><tr><th>Matière <span class="en">(Matter)</span></th><td>Ce que contiennent les cellules. Elle coule de cellule en cellule et n'est jamais créée ni détruite (cela vient de Flow-Lenia).</td></tr><tr><th>Noyau <span class="en">(Kernel)</span></th><td>Un terme de Lenia : le voisinage qu'une cellule regarde, et le poids de chaque distance.<br><span class="field">Dans le domaine: Convolution Kernel</span></td></tr><tr><th>Croissance <span class="en">(Growth)</span></th><td>Un terme de Lenia : comment ce qu'une cellule voit autour d'elle devient une attirance, vers plus ou moins de matière.</td></tr><tr><th>Règle <span class="en">(Rule)</span></th><td>Un ensemble de nombres (noyaux et croissance) qui décide comment la matière bouge. Chaque morceau de matière porte sa règle. Dans les images, chaque couleur est une règle.</td></tr><tr><th>Gène <span class="en">(Gene)</span></th><td>Une règle écrite en 72 lettres : A, C, G et T. Changez une lettre et la règle change.</td></tr><tr><th>CRISPR simulé <span class="en">(Simulated CRISPR)</span></th><td>Un outil du modèle qui coupe un gène là où il correspond à un morceau gardé, puis le répare. Il agit sur des lettres. Il n'a pas de biochimie.<br><span class="field">Dans le domaine: Artificial Immune System; Mutation</span></td></tr><tr><th>Règne <span class="en">(Kingdom)</span></th><td>Une famille de règles avec un rôle dans le monde : plantes, champignons ou mangeurs.</td></tr><tr><th>Corps, créature <span class="en">(Body, creature)</span></th><td>Une masse de matière qui tient ensemble. « Créature » est le mot de Lenia. Rien ici n'est déclaré vivant.<br><span class="field">Dans le domaine: Virtual Creature; Digital Organism</span></td></tr><tr><th>Planeur <span class="en">(Glider)</span></th><td>Un corps qui voyage tout seul. Lenia en a beaucoup en 2D. Aucun dans les 27 premiers mondes de ce laboratoire ; l'étude 10 en a ensuite trouvé dans des mondes tirés au hasard (voir <a href="gliders.html?lang=fr">la page des planeurs</a>).</td></tr><tr><th>Graine <span class="en">(Seed)</span></th><td>Le nombre qui démarre un monde. Même graine, même monde : c'est ce qui rend chaque lancement rejouable.</td></tr><tr><th>Pas <span class="en">(Step)</span></th><td>Un instant du temps d'un monde. Les études durent 800 pas.</td></tr><tr><th>Nombre effectif de règles <span class="en">(Effective number of rules)</span></th><td>La mesure de la variété : combien de règles se partagent vraiment la matière. Une règle qui ne tient presque rien compte pour presque rien.<br><span class="field">Dans le domaine: Open-Ended Evolution (what this measure tries to speak to)</span></td></tr><tr><th>Étude à l'aveugle <span class="en">(Blind study)</span></th><td>Les conditions sont cachées derrière des codes jusqu'au gel des mesures, pour que l'analyse ne penche pas vers le résultat espéré.</td></tr><tr><th>Scellée, enregistrée à l'avance <span class="en">(Sealed, registered in advance)</span></th><td>La question, la mesure et le seuil sont déposés avant de lancer le moindre monde. Le verdict est écrit à l'avance.</td></tr></table>
 <p class="note">Ce sont les mots du laboratoire pour l'instant : je les ai choisis, et ils ne sont pas une norme. Je les propose à la communauté, pour être corrigés, afin que nous puissions lire plus facilement le travail des uns et des autres. Quand le domaine a déjà un terme établi, il est donné sous « Dans le domaine », d'après l'<a href="https://docs.google.com/spreadsheets/d/19apxuAP0esXyNTIuyORDNrhox8nCS1Z8tSYyzTxyl7s/edit?usp=sharing">AI &amp; ALife Glossary</a> tenu par Bert Chan, qui est la référence que je suis. Noyau, croissance et créature viennent de son Lenia. Le japonais et le chinois de ce site n'ont pas encore été relus par un locuteur natif.</p>
-
-<h2 id="side-fr">Recherches à côté</h2>
+</details>
+<details class="fold" id="side-fr"><summary><h2>Recherches à côté</h2></summary>
 <p>Deux articles publiés que je lis à côté de mon propre travail. Rien dans cette partie n'a encore été lancé : ce sont des questions, pas des résultats.</p>
 <div class="cards">
 <div class="card"><h3>Beyond Heredity</h3><p>J. Prevett, prépublication (2026). Il demande si trois choses arrivent ensemble quand un groupe devient un individu : la sélection entre groupes, la résistance aux tricheurs, et un contrôle réparti sur tout le groupe. Dans son modèle, chaque partie ressent le groupe d'un seul coup. Dans un monde avec de l'espace, comme ce laboratoire, une poussée met du temps à traverser un corps.</p><p><strong>La question pour le laboratoire :</strong> la réponse dépend-elle de la forme d'un corps, et pas seulement de sa taille ?</p><a class="btn ghost" href="https://doi.org/10.5281/zenodo.22882807">Lire la prépublication (Zenodo, en anglais)</a></div>
 <div class="card"><h3>MaCE : des automates cellulaires qui conservent la masse</h3><p>V. Papadopoulos et E. Guichard, arXiv:2507.12306 (2025). Une façon plus simple de conserver la matière que celle que ce laboratoire hérite de Flow-Lenia. Ses auteurs rapportent qu'elle donne facilement des corps qui voyagent en 2D.</p><p><strong>Ce que cela pourrait apporter au laboratoire :</strong> une règle plus simple pour déplacer la matière, une équation qu'on peut travailler à la main, et une piste pour les planeurs. <strong>Ce que le laboratoire pourrait apporter :</strong> des règles qui voyagent avec la matière, un monde en 3D avec lumière, nourriture et chaleur, et des tests scellés.</p><a class="btn ghost" href="https://arxiv.org/abs/2507.12306">Lire l'article (arXiv, en anglais)</a></div>
 </div>
 <p class="note">Les auteurs ne sont cités que comme auteurs de leurs articles publiés. Ils n'ont ni relu ni approuvé cette page.</p>
-
-<h2 id="live-fr">Suivre le laboratoire en direct</h2>
-<p>Les études sont menées et discutées ouvertement sur le serveur Discord du laboratoire, Lenia 3D+. Les nouveaux résultats, les prochains protocoles avant leur scellement et les questions encore ouvertes y sont publiés en premier. Chacun peut lire, demander et critiquer.</p>
-<p><a class="btn" href="discord.html" data-goatcounter-click="discord">Rejoindre le Discord</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe?sub_confirmation=1">S'abonner sur YouTube</a></p>
-<p class="note">Invitation permanente : <a href="https://discord.gg/QUNqCvDHzJ" data-goatcounter-click="discord">discord.gg/QUNqCvDHzJ</a>. Pas de formulaire ni de liste de diffusion : rien n'est collecté sur vous ici ; les visites sont seulement comptées, anonymement.</p>
-
-<h2 id="press-fr">Presse</h2>
+</details>
+<details class="fold" id="press-fr"><summary><h2>Presse</h2></summary>
 <p>Le dossier de presse (mis à jour le 10 décembre pour la 1.22.0) donne des explications simples en français et en anglais, une fiche de faits, des images sur fond clair et foncé et les modèles côte à côte (CC BY 4.0), l'icône, des captures de l'interface, et de courtes descriptions prêtes à l'emploi.</p>
 <p><a class="btn ghost" href="Atelier_primordial_press_kit_2026-12-10.zip" data-goatcounter-click="download-Atelier_primordial_press_kit_2026-12-10.zip">Télécharger le dossier de presse (18 Mo)</a></p>
-
-<h2 id="author-fr">L'auteur</h2>
-<p><strong>Sébastien Rouxel</strong>, chercheur indépendant, France. Je construis l'Atelier primordial et je mène ses études sur un ordinateur de maison. Je ne suis ni mathématicien ni biologiste de métier ; je publie ce qui tient et ce qui échoue, et la critique est bienvenue.</p>
-<p><a class="btn" href="about.html">À propos de moi</a><a class="btn ghost" href="https://www.linkedin.com/in/s%C3%A9bastien-rouxel-61730b86/" rel="me">LinkedIn</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe" rel="me">Chaîne YouTube</a></p>
-<p class="note">Pour m'écrire, envoyez un message sur LinkedIn.</p>
-
-<h2 id="thanks-fr">Merci</h2>
+</details>
+<details class="fold" id="thanks-fr"><summary><h2>Merci</h2></summary>
 <p>Merci à tous ceux qui ont rendu cela possible ou ont pris le temps de regarder.</p>
 <ul>
 <li>Bert Wang-Chak Chan, pour Lenia et pour ses créatures, partagées ouvertement.</li>
@@ -422,6 +456,16 @@ ol li{margin:.5rem 0}
 <li>Tous ceux qui ont regardé, lu, commenté ou partagé.</li>
 </ul>
 <p>Les erreurs sont les miennes.</p>
+</details>
+
+<h2 id="live-fr">Suivre le laboratoire en direct</h2>
+<p>Les études sont menées et discutées ouvertement sur le serveur Discord du laboratoire, Lenia 3D+. Les nouveaux résultats, les prochains protocoles avant leur scellement et les questions encore ouvertes y sont publiés en premier. Chacun peut lire, demander et critiquer.</p>
+<p><a class="btn" href="discord.html" data-goatcounter-click="discord">Rejoindre le Discord</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe?sub_confirmation=1">S'abonner sur YouTube</a></p>
+<p class="note">Invitation permanente : <a href="https://discord.gg/QUNqCvDHzJ" data-goatcounter-click="discord">discord.gg/QUNqCvDHzJ</a>. Pas de formulaire ni de liste de diffusion : rien n'est collecté sur vous ici ; les visites sont seulement comptées, anonymement.</p>
+<h2 id="author-fr">L'auteur</h2>
+<p><strong>Sébastien Rouxel</strong>, chercheur indépendant, France. Je construis l'Atelier primordial et je mène ses études sur un ordinateur de maison. Je ne suis ni mathématicien ni biologiste de métier ; je publie ce qui tient et ce qui échoue, et la critique est bienvenue.</p>
+<p><a class="btn" href="about.html">À propos de moi</a><a class="btn ghost" href="https://www.linkedin.com/in/s%C3%A9bastien-rouxel-61730b86/" rel="me">LinkedIn</a><a class="btn ghost" href="https://www.youtube.com/@SebastienRouxel-gf3oe" rel="me">Chaîne YouTube</a></p>
+<p class="note">Pour m'écrire, envoyez un message sur LinkedIn.</p>
 
 <footer>Atelier primordial · Sébastien Rouxel, chercheur indépendant, France. Cette page ne pose aucun cookie à elle et ne collecte rien sur vous : les visites et les téléchargements sont comptés anonymement avec GoatCounter, et les lecteurs vidéo sont ceux de YouTube en mode confidentialité renforcée.</footer>
 </div>
@@ -437,7 +481,7 @@ ol li{margin:.5rem 0}
 <div class="shots wide"><figure><a href="play.html"><img src="showcase_world.jpg" alt="Die lebende 3D-Welt und ihre drei Schnitte." loading="lazy" width="1000" height="600"></a><figcaption>Die lebende 3D-Welt und ihre drei Schnitte.</figcaption></figure><figure><a href="models.html"><img src="showcase_shared.jpg" alt="Populationen verschiedener Modelle in einer Welt." loading="lazy" width="1000" height="600"></a><figcaption>Populationen verschiedener Modelle in einer Welt.</figcaption></figure><figure><a href="MANUAL_EN.pdf" data-goatcounter-click="download-MANUAL_EN.pdf"><img src="showcase_locate.jpg" alt="Eine Art gefunden: der Rest verblasst, die Schnitte folgen ihr." loading="lazy" width="1000" height="600"></a><figcaption>Eine Art gefunden: der Rest verblasst, die Schnitte folgen ihr.</figcaption></figure></div>
 <p class="note">Dies sind meine Umsetzungen der veröffentlichten Gleichungen, nicht der Code der Autorinnen und Autoren; niemand von ihnen hat sie bisher geprüft. Nichts hier wird für lebendig erklärt.</p>
 </section>
-<p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>, unabhängiger Forscher · aktualisiert am 17. Dezember 2026</p>
+<p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>, unabhängiger Forscher · aktualisiert am 18. Dezember 2026</p>
 <h2 class="story">Ein 3D-Labor für künstliches Leben auf einem Heim-PC, und was den Tests standhielt</h2>
 <p class="lead">Alles begann mit einer Idee: eine Ananas auf einem Bildschirm wachsen lassen. Noch gibt es keine Ananas. Diese Seite zeigt, was stattdessen gewachsen ist und wie jeder Schritt geprüft wird. <strong>Das Labor ist offen: Jede und jeder kann es <a href="play.html">im Browser ausprobieren</a> oder herunterladen.</strong></p>
 <figure><img src="world.jpg" alt="Ein Würfel in 3D, gefüllt mit grünen und gelben Wolken aus Materie" width="1040" height="980"><figcaption>Eine Welt des Labors: ein Würfel aus Zellen, die Materie enthalten. Die Farben zeigen, welche Regel jedes Stück Materie trägt.</figcaption></figure>
@@ -468,7 +512,7 @@ ol li{margin:.5rem 0}
 <div class="shots wide"><figure><a href="play.html"><img src="showcase_world.jpg" alt="El mundo vivo en 3D y sus tres cortes." loading="lazy" width="1000" height="600"></a><figcaption>El mundo vivo en 3D y sus tres cortes.</figcaption></figure><figure><a href="models.html"><img src="showcase_shared.jpg" alt="Poblaciones de modelos distintos en un mismo mundo." loading="lazy" width="1000" height="600"></a><figcaption>Poblaciones de modelos distintos en un mismo mundo.</figcaption></figure><figure><a href="MANUAL_EN.pdf" data-goatcounter-click="download-MANUAL_EN.pdf"><img src="showcase_locate.jpg" alt="Una especie localizada: el resto se atenúa y los cortes la siguen." loading="lazy" width="1000" height="600"></a><figcaption>Una especie localizada: el resto se atenúa y los cortes la siguen.</figcaption></figure></div>
 <p class="note">Son mis implementaciones de las ecuaciones publicadas, no el código de sus autores; ninguno las ha revisado todavía. Nada de esto se declara vivo.</p>
 </section>
-<p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>, investigador independiente · actualizado el 17 de diciembre de 2026</p>
+<p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>, investigador independiente · actualizado el 18 de diciembre de 2026</p>
 <h2 class="story">Un laboratorio de vida artificial en 3D en un PC de casa, y lo que resistió cuando lo puse a prueba</h2>
 <p class="lead">Todo empezó con una idea: hacer crecer una piña en una pantalla. Todavía no hay piña. Esta página muestra lo que creció en su lugar y cómo se comprueba cada paso. <strong>El laboratorio está abierto: cualquiera puede <a href="play.html">probarlo en el navegador</a> o descargarlo.</strong></p>
 <figure><img src="world.jpg" alt="Un cubo visto en 3D, lleno de nubes de materia verdes y amarillas" width="1040" height="980"><figcaption>Un mundo del laboratorio: un cubo de celdas que contienen materia. Los colores muestran qué regla lleva cada trozo de materia.</figcaption></figure>
@@ -499,7 +543,7 @@ ol li{margin:.5rem 0}
 <div class="shots wide"><figure><a href="play.html"><img src="showcase_world.jpg" alt="生きている 3D の世界と三つの断面。" loading="lazy" width="1000" height="600"></a><figcaption>生きている 3D の世界と三つの断面。</figcaption></figure><figure><a href="models.html"><img src="showcase_shared.jpg" alt="異なるモデルの集団が一つの世界を共有する。" loading="lazy" width="1000" height="600"></a><figcaption>異なるモデルの集団が一つの世界を共有する。</figcaption></figure><figure><a href="MANUAL_EN.pdf" data-goatcounter-click="download-MANUAL_EN.pdf"><img src="showcase_locate.jpg" alt="一つの種を特定：ほかは薄くなり、断面がそれを追う。" loading="lazy" width="1000" height="600"></a><figcaption>一つの種を特定：ほかは薄くなり、断面がそれを追う。</figcaption></figure></div>
 <p class="note">これらは公開された方程式を私が実装したもので、著者のコードではありません。まだどの著者も確認していません。ここにあるものは生きているとは主張しません。</p>
 </section>
-<p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>（独立研究者）· 2026年12月17日更新</p>
+<p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>（独立研究者）· 2026年12月18日更新</p>
 <h2 class="story">家庭用パソコンで動く 3D 人工生命の研究室と、検証に耐えたこと</h2>
 <p class="lead">始まりは一つの思いつきでした。画面の上でパイナップルを育てること。パイナップルはまだありません。このページでは、代わりに育ったものと、各段階をどう確かめたかを紹介します。<strong>研究室は公開中です。<a href="play.html">ブラウザで試す</a>ことも、ダウンロードすることもできます。</strong></p>
 <figure><img src="world.jpg" alt="3D で見た立方体。緑と黄色の物質の雲で満たされている" width="1040" height="980"><figcaption>研究室の世界の一つ：物質を入れたセルの立方体。色は、それぞれの物質が運ぶルールを表します。</figcaption></figure>
@@ -530,7 +574,7 @@ ol li{margin:.5rem 0}
 <div class="shots wide"><figure><a href="play.html"><img src="showcase_world.jpg" alt="活的三维世界及其三个切面。" loading="lazy" width="1000" height="600"></a><figcaption>活的三维世界及其三个切面。</figcaption></figure><figure><a href="models.html"><img src="showcase_shared.jpg" alt="不同模型的种群共享一个世界。" loading="lazy" width="1000" height="600"></a><figcaption>不同模型的种群共享一个世界。</figcaption></figure><figure><a href="MANUAL_EN.pdf" data-goatcounter-click="download-MANUAL_EN.pdf"><img src="showcase_locate.jpg" alt="定位一个物种：其余部分变淡，切面跟随它。" loading="lazy" width="1000" height="600"></a><figcaption>定位一个物种：其余部分变淡，切面跟随它。</figcaption></figure></div>
 <p class="note">这些是我根据已发表方程写出的实现，不是作者的代码；还没有作者审阅过。这里没有任何东西被宣称是活的。</p>
 </section>
-<p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>，独立研究者 · 2026年12月17日更新</p>
+<p class="by">Atelier primordial · <a href="about.html">Sébastien Rouxel</a>，独立研究者 · 2026年12月18日更新</p>
 <h2 class="story">家用电脑上的三维人工生命实验室，以及经得起检验的结果</h2>
 <p class="lead">一切始于一个想法：在屏幕上种出一个菠萝。菠萝还没有长出来。这个页面介绍长出来的是什么，以及每一步是怎样检验的。<strong>实验室已经开放：任何人都可以<a href="play.html">在浏览器里试玩</a>，或者下载。</strong></p>
 <figure><img src="world.jpg" alt="一个三维立方体，里面充满绿色和黄色的物质云" width="1040" height="980"><figcaption>实验室里的一个世界：由装着物质的细胞组成的立方体。颜色表示每份物质所带的规则。</figcaption></figure>
@@ -590,6 +634,19 @@ document.addEventListener('click',function(ev){
   f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
   d.appendChild(f); b.replaceWith(d);
 });
+</script>
+<script>
+(function(){
+  function openHash(){
+    var id; try{id=decodeURIComponent(location.hash.slice(1));}catch(e){return;}
+    if(!id) return; var t=document.getElementById(id); if(!t) return;
+    for(var e=t;e;e=e.parentElement){ if(e.tagName==='DETAILS') e.open=true; }
+    setTimeout(function(){t.scrollIntoView();},0);
+  }
+  window.addEventListener('hashchange',openHash);
+  document.addEventListener('click',function(ev){var a=ev.target.closest?ev.target.closest('a[href^="#"]'):null; if(a&&a.getAttribute('href')===location.hash) openHash();});
+  openHash();
+})();
 </script>
 <script data-goatcounter="https://3pyxrage.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
