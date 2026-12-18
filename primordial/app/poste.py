@@ -1,0 +1,538 @@
+"""The 1.25 window (pre-release): every tool of the lab in one window, as tabs that can be pulled out into their own
+windows, with every simulation that runs shown in a strip at the very top.
+
+  - It opens with three tools, in this order: the gliders, the Petri dish, the live world (Settings changes which).
+  - The + button opens any other tool: the studies, the models of other researchers, the library, the situations,
+    the voxel lab, watch and play, the classic launcher.
+  - The Petri dish is the live world's own bench: the pipette, a copied region and a glider sent to a dish work
+    between tabs as they did between windows.
+  - Settings: drawing on the graphics card or the processor (the engine always computes on the processor); the cores
+    each simulation's FFTs use (checked: the same numbers, bit for bit, on one core or several); the storage level
+    (light, normal, full: what a run keeps, onglet_planeurs.py); the tools at start.
+Settings live in config.json, under 'poste'. The engine is the sealed one. Nothing here is declared alive."""
+import functools
+import json
+import os
+from pathlib import Path
+
+from PySide6.QtCore import QTimer, Qt
+from PySide6.QtGui import QAction
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel,
+                               QListWidget, QListWidgetItem, QMainWindow, QMenu, QMessageBox, QPushButton, QScrollArea,
+                               QSpinBox, QTabWidget, QToolButton, QVBoxLayout, QWidget)
+
+from .. import VERSION
+from ..i18n import tr
+from ..langues import save_settings, settings
+
+DEFAULT_START = ['planeurs', 'paillasse', 'vivant']
+
+
+def default_start():
+    """The tools open at start when the person has not chosen: a kit made by devkit/make_kit.py may set them
+    (primordial/ajouts/_kit.json, key 'depart'); else gliders, Petri dish, live world."""
+    p = Path(__file__).resolve().parent.parent / 'ajouts' / '_kit.json'
+    try:
+        d = json.loads(p.read_text(encoding='utf-8')).get('depart')
+        return [str(k) for k in d] if d else list(DEFAULT_START)
+    except (OSError, ValueError, AttributeError):
+        return list(DEFAULT_START)
+LEVELS = ('leger', 'normal', 'complet')
+
+
+def tools():
+    """key: (name, what it is). The order of the + menu."""
+    return {
+        'planeurs': (tr('lab.poste.t_planeurs', 'Planeurs'), tr('lab.poste.q_planeurs', 'Les planeurs, les pistes et les trouvailles ; miner l’espace du jour')),
+        'paillasse': (tr('lab.poste.t_paillasse', 'Boîte de Petri'), tr('lab.poste.q_paillasse', 'La paillasse : boîtes avec ou sans murs, points de reprise, carte des chemins')),
+        'vivant': (tr('lab.poste.t_vivant', 'Monde vivant'), tr('lab.poste.q_vivant', 'Rouxel Lenia+ en 3D, ses paramètres, la pipette')),
+        'etudes': (tr('lab.poste.t_etudes', 'Études'), tr('lab.poste.q_etudes', 'Les études 1 à 10 : protocoles, sceaux, résultats, et ce que le kit peut refaire')),
+        'films': (tr('lab.poste.t_films', 'Films'), tr('lab.poste.q_films', 'Filmer un planeur ou les meilleurs du jour, toutes les vues côte à côte : Discord, HD, 4K')),
+        'modeles': (tr('lab.poste.t_modeles', 'Modèles des chercheurs'), tr('lab.poste.q_modeles', 'Lenia, Flow-Lenia, MaCE… à côté de Rouxel Lenia+')),
+        'bibliotheque': (tr('lab.poste.t_bibliotheque', 'Bibliothèque'), tr('lab.poste.q_bibliotheque', 'Les espèces gardées et leurs courbes')),
+        'situations': (tr('lab.poste.t_situations', 'Situations'), tr('lab.poste.q_situations', 'Des situations dessinées et lancées en série')),
+        'atelier': (tr('lab.poste.t_atelier', 'Atelier des voxels'), tr('lab.poste.q_atelier', 'Créer un monde case par case, les coupes, le plan')),
+        'regarder': (tr('lab.poste.t_regarder', 'Regarder et jouer'), tr('lab.poste.q_regarder', 'Les mondes de l’article, à la souris, et le jeu')),
+        'lanceur': (tr('lab.poste.t_lanceur', 'Lanceur classique'), tr('lab.poste.q_lanceur', 'Le lanceur de 1.24, pour toutes les commandes')),
+        **{k: (m.TOOL['nom'], m.TOOL.get('quoi', '')) for k, m in add_ons().items()},
+    }
+
+
+@functools.lru_cache(maxsize=1)
+def add_ons():
+    """Tools added to the kit (1.25): every module of primordial/ajouts/ with a TOOL dict (key, nom, quoi) and a
+    make(main) returning a QWidget (optional: running(), stop_all(), tick()). Only the files in that folder of this
+    kit run: put nothing there you have not read. A module that fails to load is left out and said on the console."""
+    import importlib
+    import pkgutil
+    out = {}
+    try:
+        from .. import ajouts
+    except ImportError:
+        return out
+    for info in sorted(pkgutil.iter_modules(ajouts.__path__), key=lambda i: i.name):
+        if info.name.startswith('_'):
+            continue
+        try:
+            m = importlib.import_module(f'primordial.ajouts.{info.name}')
+            key = str(m.TOOL['key'])
+            if callable(getattr(m, 'make', None)) and key not in out:
+                out[key] = m
+        except Exception as e:                               # never stops the window
+            print(f'ajout {info.name} : {type(e).__name__}: {e}')
+    return out
+
+
+class Settings(QDialog):
+    def __init__(self, main):
+        super().__init__(main)
+        self.setWindowTitle(tr('lab.poste.reglages', 'Réglages'))
+        s = main.settings
+        form = QFormLayout(self)
+        self.draw = QComboBox()
+        self.draw.addItem(tr('lab.poste.dessin_gpu', 'Carte graphique (OpenGL)'), 'gpu')
+        self.draw.addItem(tr('lab.poste.dessin_cpu', 'Processeur'), 'cpu')
+        self.draw.setCurrentIndex(1 if s.get('dessin') == 'cpu' else 0)
+        form.addRow(tr('lab.poste.dessin', 'Dessin des vues 3D'), self.draw)
+        self.cores = QSpinBox()
+        n = os.cpu_count() or 1
+        self.cores.setRange(1, n)
+        self.cores.setValue(int(s.get('coeurs', max(1, n - 1))))
+        form.addRow(tr('lab.poste.coeurs', 'Cœurs pour le calcul (par simulation)'), self.cores)
+        self.level = QComboBox()
+        for k, name in zip(LEVELS, (tr('lab.poste.leger', 'Léger : les chiffres, le chemin, les graines'),
+                                    tr('lab.poste.normal', 'Normal : + les vues des canaux, une image finale ; chaque 10e pas des voyageurs'),
+                                    tr('lab.poste.complet', 'Complet : + chaque 10e pas de chaque essai'))):
+            self.level.addItem(name, k)
+        self.level.setCurrentIndex(max(0, self.level.findData(s.get('stockage', 'normal'))))
+        form.addRow(tr('lab.poste.stockage', 'Ce qu’un essai garde'), self.level)
+        self.start = QListWidget()
+        self.start.setDragDropMode(QListWidget.DragDropMode.InternalMove)
+        chosen = s.get('depart', default_start())
+        names = tools()
+        for k in chosen + [k for k in names if k not in chosen]:
+            it = QListWidgetItem(names[k][0])
+            it.setData(Qt.ItemDataRole.UserRole, k)
+            it.setFlags(it.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+            it.setCheckState(Qt.CheckState.Checked if k in chosen else Qt.CheckState.Unchecked)
+            self.start.addItem(it)
+        form.addRow(tr('lab.poste.depart', 'Outils ouverts au départ (glisser pour l’ordre)'), self.start)
+        note = QLabel(tr('lab.poste.reglages_note', 'Le moteur calcule toujours sur le processeur ; la carte graphique dessine. '
+                                                    'Le dessin et les outils de départ servent aux outils ouverts ensuite. '
+                                                    'Un ou plusieurs cœurs donnent les mêmes nombres, au bit près.'))
+        note.setWordWrap(True)
+        note.setStyleSheet('color: #8a92a8; font-size: 11px;')
+        form.addRow(note)
+        bb = QDialogButtonBox(QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel)
+        bb.accepted.connect(self.accept)
+        bb.rejected.connect(self.reject)
+        form.addRow(bb)
+
+    def value(self):
+        start = [self.start.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.start.count())
+                 if self.start.item(i).checkState() == Qt.CheckState.Checked]
+        return dict(dessin=self.draw.currentData(), coeurs=self.cores.value(), stockage=self.level.currentData(), depart=start)
+
+
+class Chip(QToolButton):
+    """One running simulation in the strip: a click shows its tool; the small button pauses it."""
+
+
+class Poste(QMainWindow):
+    def __init__(self, force_cpu=False):
+        super().__init__()
+        self.setWindowTitle(tr('lab.poste.titre', 'Atelier primordial {v} · pré-version').format(v=VERSION))
+        self.settings = dict(settings().get('poste') or {})
+        if force_cpu:
+            self.settings['dessin'] = 'cpu'
+        self.widgets, self.windows, self._live, self._bench = {}, {}, None, None
+        self._patch_threads()
+
+        central = QWidget()
+        lay = QVBoxLayout(central)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(0)
+        # the running strip
+        self.strip = QWidget()
+        self.strip.setObjectName('strip')
+        self.strip.setStyleSheet('#strip { background: rgba(79,209,192,0.10); border-bottom: 1px solid rgba(128,128,128,0.35); }')
+        sl = QHBoxLayout(self.strip)
+        sl.setContentsMargins(10, 6, 10, 6)
+        self.strip_label = QLabel()
+        self.strip_label.setStyleSheet('font-weight: 600;')
+        sl.addWidget(self.strip_label)
+        self.chips = QHBoxLayout()
+        self.chips.setSpacing(6)
+        sl.addLayout(self.chips)
+        sl.addStretch(1)
+        lay.addWidget(self.strip)
+        # the tabs
+        self.tabs = QTabWidget()
+        self.tabs.setTabsClosable(True)
+        self.tabs.setMovable(True)
+        self.tabs.setDocumentMode(True)
+        self.tabs.tabCloseRequested.connect(self.close_tab)
+        corner = QWidget()
+        cl = QHBoxLayout(corner)
+        cl.setContentsMargins(4, 0, 4, 0)
+        plus = QToolButton(text='+')
+        plus.setToolTip(tr('lab.poste.plus_aide', 'Ouvrir un autre outil'))
+        plus.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        self.menu = QMenu(plus)
+        plus.setMenu(self.menu)
+        self.menu.aboutToShow.connect(self.fill_menu)
+        cl.addWidget(plus)
+        out = QToolButton(text='⧉')
+        out.setToolTip(tr('lab.poste.sortir_aide', 'Sortir cet onglet dans sa propre fenêtre'))
+        out.clicked.connect(lambda: self.pull_out(self.tabs.currentIndex()))
+        cl.addWidget(out)
+        gear = QPushButton(tr('lab.poste.reglages', 'Réglages'))
+        gear.clicked.connect(self.edit_settings)
+        cl.addWidget(gear)
+        self.tabs.setCornerWidget(corner, Qt.Corner.TopRightCorner)
+        lay.addWidget(self.tabs, 1)
+        self.setCentralWidget(central)
+
+        for k in self.settings.get('depart', default_start()):
+            if k in tools():
+                self.open_tool(k)
+        if self.tabs.count():
+            self.tabs.setCurrentIndex(0)
+        self.timer = QTimer(self, interval=500)
+        self.timer.timeout.connect(self.refresh)
+        self.timer.start()
+        self.refresh()
+
+    # ---------- settings
+    def setting(self, key, default=None):
+        return self.settings.get(key, default)
+
+    def set_setting(self, key, value):
+        self.settings[key] = value
+        save_settings(poste=self.settings)
+
+    def edit_settings(self):
+        d = Settings(self)
+        if d.exec():
+            self.settings.update(d.value())
+            save_settings(poste=self.settings)
+            self._apply_storage()
+
+    def workers(self):
+        return max(1, int(self.settings.get('coeurs', max(1, (os.cpu_count() or 1) - 1))))
+
+    def with_workers(self, thread):
+        """Run a thread's simulation with the chosen number of FFT threads (same numbers on any count)."""
+        run, main = thread.run, self
+
+        def wrapped():
+            try:
+                from scipy import fft
+            except ImportError:
+                return run()
+            with fft.set_workers(main.workers()):
+                return run()
+        thread.run = wrapped
+
+    def _patch_threads(self):
+        """The Petri dishes and the live world step in their own threads: give them the chosen cores."""
+        main = self
+
+        def patch(cls):
+            if getattr(cls, '_poste', False):
+                return
+            orig = cls.run
+
+            def run(self):
+                try:
+                    from scipy import fft
+                except ImportError:
+                    return orig(self)
+                with fft.set_workers(main.workers()):
+                    return orig(self)
+            cls.run, cls._poste = run, True
+        from .paillasse import Runner
+        from .vivant import Stepper
+        patch(Runner)
+        patch(Stepper)
+
+    def _apply_storage(self):
+        b = self._bench
+        if b is not None and hasattr(b, 'record'):
+            b.record.setChecked(self.settings.get('stockage', 'normal') != 'leger')
+
+    def data_folder(self):
+        from .vivant import default_folder
+        return default_folder().parent
+
+    # ---------- tools
+    def force_cpu(self):
+        return self.settings.get('dessin') == 'cpu'
+
+    def live(self):
+        if self._live is None:
+            from .vivant import Live
+            self._live = Live(force_cpu=self.force_cpu())
+            self._live.show_bench = self._show_bench_tab              # the live world's bench is the Petri tab
+            self._live.bench = self.bench()
+            self._live.show_parameters = lambda: self.show_tool('vivant')
+        return self._live
+
+    def bench(self):
+        if self._bench is None:
+            from .paillasse import Paillasse
+            root = self.data_folder()
+            self._bench = Paillasse(root / 'boites', root / 'banque', live=self._live, worlds=root / 'mondes')
+            self._apply_storage()
+            if self._live is not None:
+                self._live.bench = self._bench
+        return self._bench
+
+    def _show_bench_tab(self, show=True):
+        b = self.bench()
+        if show:
+            self.show_tool('paillasse')
+        return b
+
+    def make(self, key):
+        if key == 'planeurs':
+            from .onglet_planeurs import Gliders
+            return Gliders(self)
+        if key == 'paillasse':
+            return self.bench()
+        if key == 'vivant':
+            from PySide6.QtWidgets import QSplitter
+            live = self.live()
+            if self._bench is not None:
+                self._bench.live = live
+            split = QSplitter(Qt.Orientation.Horizontal)
+            split.addWidget(live)
+            scroll = QScrollArea()
+            scroll.setWidgetResizable(True)
+            live.params.setWindowFlags(Qt.WindowType.Widget)
+            scroll.setWidget(live.params)
+            split.addWidget(scroll)
+            split.setSizes([1000, 380])
+            split._inner = live
+            return split
+        if key == 'films':
+            from .onglet_films import Films
+            return Films(self)
+        if key in add_ons():
+            return add_ons()[key].make(self)
+        if key == 'etudes':
+            from .onglet_etudes import Studies
+            return Studies(self)
+        if key == 'modeles':
+            from .modeles import Models
+            return Models()
+        if key == 'bibliotheque':
+            from .bibliotheque import Bibliotheque
+            from .vivant import default_folder
+            return Bibliotheque(default_folder())
+        if key == 'situations':
+            from .situations import Situations
+            return Situations()
+        if key == 'atelier':
+            from .window import Window
+            w = Window(force_cpu=self.force_cpu())
+            w.setWindowFlags(Qt.WindowType.Widget)
+            return w
+        if key == 'regarder':
+            from ..regarder import Window
+            return Window()
+        if key == 'lanceur':
+            from ..accueil import Launcher
+            w = Launcher()
+            w.setWindowFlags(Qt.WindowType.Widget)
+            return w
+        raise KeyError(key)
+
+    def open_tool(self, key):
+        if key in self.widgets:
+            return self.show_tool(key)
+        w = self.make(key)
+        w.setWindowFlags(Qt.WindowType.Widget)
+        w._poste_key = key
+        self.widgets[key] = w
+        self.tabs.addTab(w, tools()[key][0])
+        self.show_tool(key)
+        return w
+
+    def show_tool(self, key):
+        if key not in self.widgets:
+            return self.open_tool(key)
+        w = self.widgets[key]
+        if key in self.windows:
+            self.windows[key].raise_()
+            self.windows[key].activateWindow()
+        else:
+            self.tabs.setCurrentWidget(w)
+        return w
+
+    def fill_menu(self):
+        self.menu.clear()
+        for k, (name, what) in tools().items():
+            a = QAction(name + ('  ✓' if k in self.widgets else ''), self.menu)
+            a.setToolTip(what)
+            a.setStatusTip(what)
+            a.triggered.connect(lambda _=False, k=k: self.open_tool(k))
+            self.menu.addAction(a)
+        self.menu.setToolTipsVisible(True)
+
+    def close_tab(self, i):
+        w = self.tabs.widget(i)
+        key = getattr(w, '_poste_key', None)
+        if key in ('paillasse', 'vivant') and self._busy(key):
+            if QMessageBox.question(self, tr('lab.poste.fermer', 'Fermer'),
+                                    tr('lab.poste.fermer_onglet', 'Des simulations tournent dans cet outil. Les arrêter et fermer l’onglet ?')) \
+                    != QMessageBox.StandardButton.Yes:
+                return
+        self.tabs.removeTab(i)
+        self._stop(key, w)
+        self.widgets.pop(key, None)
+
+    def pull_out(self, i):
+        """The tab becomes its own window; closing that window puts it back."""
+        if i < 0:
+            return
+        w = self.tabs.widget(i)
+        key = getattr(w, '_poste_key', None)
+        title = self.tabs.tabText(i)
+        self.tabs.removeTab(i)
+        holder = Holder(self, key, w, title)
+        self.windows[key] = holder
+        holder.resize(1100, 800)
+        holder.show()
+
+    def put_back(self, key, w, title):
+        self.windows.pop(key, None)
+        w.setParent(None)
+        w.setWindowFlags(Qt.WindowType.Widget)
+        self.tabs.addTab(w, title)
+        self.tabs.setCurrentWidget(w)
+
+    # ---------- the running strip
+    def running(self):
+        """[(tool key, label, step, ms, paused, toggle)] for every simulation that runs, in any tool."""
+        out = []
+        b = self._bench
+        if b is not None:
+            for p in list(getattr(b, 'panels', [])):
+                r = getattr(p, 'runner', None)
+                if r is not None and r.isRunning():
+                    out.append(('paillasse', tr('lab.poste.chip_boite', 'Petri : {n}').format(n=p.name()), r.tick, r.ms, r.paused,
+                                lambda p=p: p.pause.setChecked(not p.pause.isChecked())))
+        live = self._live
+        st = getattr(live, 'stepper', None) if live is not None else None
+        if st is not None and st.isRunning():
+            out.append(('vivant', tr('lab.poste.chip_vivant', 'Monde vivant : {n}').format(n=st.name), getattr(st, 'serial', None), st.ms, st.paused,
+                        lambda st=st: setattr(st, 'paused', not st.paused)))
+        for key in ('planeurs', 'etudes', 'films', *add_ons()):
+            w = self.widgets.get(key)
+            if w is not None and hasattr(w, 'running'):
+                out += [(key, *x) for x in w.running()]
+        return out
+
+    def refresh(self):
+        runs = self.running()
+        while self.chips.count():
+            it = self.chips.takeAt(0)
+            if it.widget():
+                it.widget().deleteLater()
+        self.strip_label.setText(tr('lab.poste.en_cours', 'En cours ({n})').format(n=len(runs)) if runs
+                                 else tr('lab.poste.rien', 'Rien ne tourne pour l’instant'))
+        for key, label, step, ms, paused, toggle in runs[:12]:
+            text = label + (tr('lab.poste.pas_n', ' · pas {n}').format(n=step) if step is not None else '')
+            if ms:
+                text += f' · {ms:.0f} ms'
+            if paused:
+                text += tr('lab.poste.en_pause', ' · en pause')
+            chip = Chip(text=text)
+            chip.setStyleSheet('QToolButton { border: 1px solid rgba(79,209,192,0.8); border-radius: 11px; padding: 2px 10px; }')
+            chip.clicked.connect(lambda _=False, k=key: self.show_tool(k))
+            self.chips.addWidget(chip)
+            if toggle is not None:
+                pb = QToolButton(text='▶' if paused else '❚❚')
+                pb.setToolTip(tr('lab.poste.pause_aide', 'Mettre en pause ou reprendre'))
+                pb.clicked.connect(lambda _=False, f=toggle: f())
+                self.chips.addWidget(pb)
+        if len(runs) > 12:
+            self.chips.addWidget(QLabel(tr('lab.poste.et_plus', 'et {n} de plus').format(n=len(runs) - 12)))
+        for key in ('planeurs', 'films', *add_ons()):
+            w = self.widgets.get(key)
+            if w is not None and hasattr(w, 'tick'):
+                w.tick()
+
+    def _busy(self, key):
+        return any(r[0] == key for r in self.running())
+
+    def _stop(self, key, w):
+        inner = getattr(w, '_inner', w)
+        if hasattr(inner, 'stop_all'):
+            inner.stop_all()
+        else:
+            inner.close()
+        if key == 'vivant':
+            self._live = None
+        if key == 'paillasse':
+            self._bench = None
+            if self._live is not None:
+                self._live.bench = None
+
+    def closeEvent(self, e):
+        if self.running():
+            if QMessageBox.question(self, tr('lab.poste.fermer', 'Fermer'),
+                                    tr('lab.poste.fermer_tout', 'Des simulations tournent. Les arrêter et fermer l’Atelier ? Chaque boîte écrit son résumé avant.')) \
+                    != QMessageBox.StandardButton.Yes:
+                e.ignore()
+                return
+        self.timer.stop()
+        for key, w in list(self.widgets.items()):
+            self._stop(key, w)
+        for h in list(self.windows.values()):
+            h.closing = True
+            h.close()
+        super().closeEvent(e)
+
+
+class Holder(QMainWindow):
+    """A tool pulled out of the tabs."""
+
+    def __init__(self, main, key, w, title):
+        super().__init__()
+        self.main, self.key, self.w, self.title, self.closing = main, key, w, title, False
+        self.setWindowTitle(f'{title} · Atelier primordial {VERSION}')
+        self.setCentralWidget(w)
+
+    def closeEvent(self, e):
+        if not self.closing:
+            self.takeCentralWidget()
+            self.main.put_back(self.key, self.w, self.title)
+        super().closeEvent(e)
+
+
+def main(force_cpu=False):
+    import sys
+    from PySide6.QtGui import QSurfaceFormat
+    from PySide6.QtWidgets import QApplication
+    fmt = QSurfaceFormat()
+    fmt.setVersion(3, 3)
+    fmt.setProfile(QSurfaceFormat.OpenGLContextProfile.CoreProfile)
+    QSurfaceFormat.setDefaultFormat(fmt)
+    app = QApplication.instance() or QApplication(sys.argv)
+    from .. import icone, theme
+    from ..bienvenue import ask
+    from ..presse import install
+    from .window import dark
+    icone.apply(app)
+    install(app)
+    theme.apply(app, True)
+    ask(app)
+    dark(app)
+    w = Poste(force_cpu=force_cpu)
+    g = w.screen().availableGeometry()
+    w.resize(int(g.width() * .92), int(g.height() * .9))
+    w.move(g.left() + int(g.width() * .04), g.top() + int(g.height() * .04))
+    w.show()
+    return app.exec()

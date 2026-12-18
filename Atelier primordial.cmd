@@ -1,5 +1,5 @@
 @echo off
-rem Atelier primordial - un clic : cherche Python, prepare les bibliotheques la premiere fois, ouvre le lanceur.
+rem Atelier primordial - un clic : cherche Python, prepare les bibliotheques la premiere fois, ouvre la fenetre 1.25 (le lanceur classique : commande accueil).
 rem Avec un mot, ouvre directement une fenetre ou une tache (les fichiers du dossier raccourcis le font).
 rem ASCII seulement. Rien n'est installe hors de ce dossier, sauf Python lui-meme si tu dis oui.
 setlocal EnableExtensions
@@ -55,10 +55,10 @@ rem La partie video de PySide6 (films mp4) : ajoutee une seule fois si elle manq
 "%PY%" "%VERIF%" --film "%LOG%" 2>> "%LOG%"
 
 :lancer
-rem 1.22.0 : sans argument, le lanceur. Les fenetres s'ouvrent sans console ; les etudes et les autres taches
+rem 1.25.0 : sans argument, la fenetre 1.25 (onglets) ; le lanceur classique reste la commande accueil. 1.22.0 : Les fenetres s'ouvrent sans console ; les etudes et les autres taches
 rem (essai, etude6, relance6, etude8, replication, banc, film, images, csv, web...) ecrivent leurs lignes ici.
 if "%~1"=="" goto fenetre
-for %%W in (accueil atelier vivant bibliotheque situations modeles regarder espace) do if /i "%~1"=="%%W" goto fenetre
+for %%W in (poste accueil atelier vivant bibliotheque situations modeles regarder espace) do if /i "%~1"=="%%W" goto fenetre
 goto lancer_console
 
 :fenetre

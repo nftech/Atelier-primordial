@@ -19,8 +19,9 @@ MISSING = ('la partie vidéo de PySide6 manque ; fermez l\'atelier et relancez A
 
 
 class Film:
-    def __init__(self, folder, name='film', fps=FPS):
+    def __init__(self, folder, name='film', fps=FPS, bitrate=None):
         self.folder, self.fps, self.count, self.sent, self.error = Path(folder), int(fps), 0, 0, None
+        self.bitrate = int(bitrate) if bitrate else None          # 1.25: bits a second, to aim at a size (films.py)
         self.folder.mkdir(parents=True, exist_ok=True)
         k = 1
         while (self.folder / f'{name}_{k:03d}.mp4').exists() or (self.folder / f'{name}_{k:03d}_images').exists():
@@ -39,6 +40,9 @@ class Film:
             fmt.setVideoCodec(QMediaFormat.VideoCodec.H264)
             self.rec.setMediaFormat(fmt)
             self.rec.setQuality(QMediaRecorder.Quality.HighQuality)
+            if self.bitrate:
+                self.rec.setEncodingMode(QMediaRecorder.EncodingMode.AverageBitRateEncoding)
+                self.rec.setVideoBitRate(self.bitrate)
             self.rec.setVideoFrameRate(self.fps)
             self.rec.setVideoResolution(size)
             self.rec.setOutputLocation(QUrl.fromLocalFile(str(self.path)))

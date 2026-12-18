@@ -2578,6 +2578,608 @@
    "function": "PathMap.draw",
    "kind": "lab"
   },
+  "lab.etudes.article": {
+   "source": "L’article, version 3",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.c_essai": {
+   "source": "Essai en miniature",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.c_essai10": {
+   "source": "Essai en miniature",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.c_essai9": {
+   "source": "Essai en miniature",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.c_etude6": {
+   "source": "L’étude 6, exactement",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.c_etude8": {
+   "source": "Le brouillon de l’étude 8",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.c_relance6": {
+   "source": "Sur de nouvelles graines (graine 1)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.c_tout10": {
+   "source": "L’étude entière, de nouveau",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.c_tout9": {
+   "source": "L’étude entière, de nouveau",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.chip": {
+   "source": "Étude {l}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "Studies.running",
+   "kind": "lab"
+  },
+  "lab.etudes.donnees": {
+   "source": "Données, graines, méthode, vidéos",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.etude_n": {
+   "source": "Étude {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "Studies.show_study",
+   "kind": "lab"
+  },
+  "lab.etudes.fini": {
+   "source": "— fini : {l}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "Studies.run",
+   "kind": "lab"
+  },
+  "lab.etudes.h68": {
+   "source": "6 à 8 heures",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.heures": {
+   "source": "plusieurs heures",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.journal": {
+   "source": "Ce que disent les commandes lancées d’ici.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "Studies.__init__",
+   "kind": "lab"
+  },
+  "lab.etudes.minutes": {
+   "source": "quelques minutes",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.pas_de_commande": {
+   "source": "Le kit garde son protocole et ses résultats ; il n’a pas de commande pour la refaire.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "Studies.show_study",
+   "kind": "lab"
+  },
+  "lab.etudes.preenreg": {
+   "source": "Pré-enregistrement",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.protocole": {
+   "source": "Le protocole",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "Studies.show_study",
+   "kind": "lab"
+  },
+  "lab.etudes.q1": {
+   "source": "Tirages au hasard, un canal : des corps tiennent-ils ?",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.q10": {
+   "source": "Une boule de matière devient-elle un corps qui voyage, avec un canal et avec trois ?",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.q2": {
+   "source": "Les mondes de Flow-Lenia, refaits comme publiés.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.q3": {
+   "source": "Une physique où les corps se divisent encore.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.q4": {
+   "source": "Un CRISPR simulé garde-t-il plus de lignées en vie ?",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.q5": {
+   "source": "L’effet de l’étude 4 tient-il sur de nouvelles graines, et sa piste ?",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.q6": {
+   "source": "CRISPR monte-t-il la diversité au-delà d’autant de nouvelles règles ?",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.q8": {
+   "source": "Les champignons font-ils passer la nourriture le long de leur corps ?",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.q9": {
+   "source": "Les nouveaux corps de Helus violacula et Zelaix violacifera voyagent-ils ?",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.resultats": {
+   "source": "Résultats",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.resultats_dossier": {
+   "source": "Les résultats",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "Studies.show_study",
+   "kind": "lab"
+  },
+  "lab.etudes.s_archivee": {
+   "source": "enregistrée, menée, archivée",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.s_brouillon": {
+   "source": "brouillon, pas scellé",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.s_ecrit": {
+   "source": "protocole écrit avant de lancer",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.s_enregistree": {
+   "source": "enregistrée, menée à l’aveugle",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.s_menee": {
+   "source": "enregistrée, menée, publiée",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.s_non_divulguee": {
+   "source": "non divulguée",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.s_scellee": {
+   "source": "scellée, menée à l’aveugle",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.t1": {
+   "source": "Première recherche",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.t10": {
+   "source": "Des corps qui voyagent, un canal et trois",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.t2": {
+   "source": "Suivre l’article",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.t3": {
+   "source": "Des corps qui se divisent",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.t4": {
+   "source": "CRISPR et les lignées",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.t5": {
+   "source": "Réplication de l’étude 4",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.t6": {
+   "source": "CRISPR contre un témoin",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.t7": {
+   "source": "Étude 7",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.t8": {
+   "source": "Le transit fongique",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.etudes.t9": {
+   "source": "Des corps qui bougent seuls en 3D",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_etudes.py",
+   "function": "studies",
+   "kind": "lab"
+  },
+  "lab.films.aucun": {
+   "source": "Tout décocher",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.carte_verifie": {
+   "source": " · vérifié : {d:g} cases en {p} pas, rectitude {r:g}",
+   "source_lang": "fr",
+   "module": "primordial/films.py",
+   "function": "make.card",
+   "kind": "lab"
+  },
+  "lab.films.chip": {
+   "source": "Film : {k} planeur(s), {p} %",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Maker.label",
+   "kind": "lab"
+  },
+  "lab.films.col_distance": {
+   "source": "Distance vérifiée",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.comment": {
+   "source": "Le film",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.dix_cases": {
+   "source": "10 cases",
+   "source_lang": "fr",
+   "module": "primordial/films.py",
+   "function": "make.path_panel",
+   "kind": "lab"
+  },
+  "lab.films.entete": {
+   "source": "pas {t} / {n} · {d:.1f} cases depuis le départ · {c} cases",
+   "source_lang": "fr",
+   "module": "primordial/films.py",
+   "function": "make",
+   "kind": "lab"
+  },
+  "lab.films.estimation": {
+   "source": "{n} planeur(s) · un film de {s:.0f} s ({w}×{h}) · une image tous les {e} pas · environ {m:.0f} min à faire sur un ordinateur moyen",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.estimate",
+   "kind": "lab"
+  },
+  "lab.films.fait": {
+   "source": "Fait : {p} ({s:g} s{size}, écrit par {how}).",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.tick",
+   "kind": "lab"
+  },
+  "lab.films.filmer": {
+   "source": "Filmer",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.g_jour": {
+   "source": "Les meilleurs du jour {d}, vérifiés par le labo",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.fill",
+   "kind": "lab"
+  },
+  "lab.films.g_mes": {
+   "source": "Mes trouvailles du jour (des aperçus)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.fill",
+   "kind": "lab"
+  },
+  "lab.films.grande": {
+   "source": "La première vue en grand, les autres en petit, chacune dans sa boîte",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.meilleurs": {
+   "source": "Les meilleurs du jour",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.note": {
+   "source": "Chaque planeur est rejoué comme le contrôle du tournoi le rejoue (espace ouvert, boîte de 48). Avec ffmpeg sur l’ordinateur, la taille est visée puis vérifiée ; sans lui, le codeur de Qt la vise sans la garantir.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.ouvrir": {
+   "source": "Voir le film",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.pas": {
+   "source": "Pas par planeur (le contrôle : 3000)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.pas_de_meilleurs": {
+   "source": "Le registre de ce kit n’a pas encore de planeur vérifié pour ce jour. Le registre du site est à jour chaque jour.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.check_best",
+   "kind": "lab"
+  },
+  "lab.films.piste": {
+   "source": "piste",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.fill",
+   "kind": "lab"
+  },
+  "lab.films.q_4k": {
+   "source": "4K : 2160p, haute qualité, toute taille (long à faire)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "presets",
+   "kind": "lab"
+  },
+  "lab.films.q_discord": {
+   "source": "Discord : 720p, 20 Mo au plus (la limite gratuite)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "presets",
+   "kind": "lab"
+  },
+  "lab.films.q_hd": {
+   "source": "HD : 1080p, haute qualité, toute taille",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "presets",
+   "kind": "lab"
+  },
+  "lab.films.q_nitro": {
+   "source": "Discord Nitro Basic : 1080p, 50 Mo au plus",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "presets",
+   "kind": "lab"
+  },
+  "lab.films.qualite": {
+   "source": "Qualité",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.quoi": {
+   "source": "Quoi filmer",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.quoi_note": {
+   "source": "Cochez un ou plusieurs planeurs : ils passent l’un après l’autre dans le même film, dans cet ordre.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.reste": {
+   "source": "{d} images sur {t} · encore environ {m:.0f} min",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.tick",
+   "kind": "lab"
+  },
+  "lab.films.rien_coche": {
+   "source": "Cochez au moins un planeur.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.estimate",
+   "kind": "lab"
+  },
+  "lab.films.secondes": {
+   "source": "Durée par planeur",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.taille": {
+   "source": "Taille au plus",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.tourne": {
+   "source": "La caméra tourne autour du corps",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.v_canaux": {
+   "source": "Canaux : rouge, vert, bleu",
+   "source_lang": "fr",
+   "module": "primordial/films.py",
+   "function": "labels",
+   "kind": "lab"
+  },
+  "lab.films.v_chemin": {
+   "source": "Le chemin, vu de dessus",
+   "source_lang": "fr",
+   "module": "primordial/films.py",
+   "function": "labels",
+   "kind": "lab"
+  },
+  "lab.films.v_energie": {
+   "source": "Énergie : orange attire, bleu chasse",
+   "source_lang": "fr",
+   "module": "primordial/films.py",
+   "function": "labels",
+   "kind": "lab"
+  },
+  "lab.films.v_especes": {
+   "source": "La règle que porte la matière",
+   "source_lang": "fr",
+   "module": "primordial/films.py",
+   "function": "labels",
+   "kind": "lab"
+  },
+  "lab.films.v_mouvement": {
+   "source": "Mouvement : violet immobile, jaune rapide",
+   "source_lang": "fr",
+   "module": "primordial/films.py",
+   "function": "labels",
+   "kind": "lab"
+  },
+  "lab.films.v_rotation": {
+   "source": "Rotation : combien le flot tourne",
+   "source_lang": "fr",
+   "module": "primordial/films.py",
+   "function": "labels",
+   "kind": "lab"
+  },
+  "lab.films.vues": {
+   "source": "Les vues, côte à côte",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
   "lab.hypercube.1_pas": {
    "source": "+1 pas",
    "source_lang": "fr",
@@ -5397,6 +5999,629 @@
    "source_lang": "fr",
    "module": "primordial/app/planeurs.py",
    "function": "PlaneurSearch.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.arreter": {
+   "source": "Arrêter",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.toggle",
+   "kind": "lab"
+  },
+  "lab.poste.bleu": {
+   "source": "bleu",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.boite_de": {
+   "source": "boîte de {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.catalogue": {
+   "source": "catalogue",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.fill_tree",
+   "kind": "lab"
+  },
+  "lab.poste.chip_boite": {
+   "source": "Petri : {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.running",
+   "kind": "lab"
+  },
+  "lab.poste.chip_vivant": {
+   "source": "Monde vivant : {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.running",
+   "kind": "lab"
+  },
+  "lab.poste.choisir_voyageur": {
+   "source": "Choisissez d’abord un monde dont le corps voyage.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.send_glider",
+   "kind": "lab"
+  },
+  "lab.poste.coeurs": {
+   "source": "Cœurs pour le calcul (par simulation)",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.col_cases": {
+   "source": "Cases",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.col_distance": {
+   "source": "Depuis le départ",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.col_etat": {
+   "source": "Où il en est",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.col_monde": {
+   "source": "Monde",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.col_nom": {
+   "source": "Nom",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.col_ou": {
+   "source": "D’où il vient",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.col_rectitude": {
+   "source": "Rectitude",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.col_univers": {
+   "source": "Univers",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.col_voyage": {
+   "source": "Voyage",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.complet": {
+   "source": "Complet : + chaque 10e pas de chaque essai",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.depart": {
+   "source": "Outils ouverts au départ (glisser pour l’ordre)",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.dessin": {
+   "source": "Dessin des vues 3D",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.dessin_cpu": {
+   "source": "Processeur",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.dessin_gpu": {
+   "source": "Carte graphique (OpenGL)",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.deux_canaux": {
+   "source": "deux canaux : {c} vidé au départ",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.dossier": {
+   "source": "Le dossier",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.en_cours": {
+   "source": "En cours ({n})",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.en_pause": {
+   "source": " · en pause",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.envoyer_planeur": {
+   "source": "Envoyer au tournoi",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.envoyer_resultats": {
+   "source": "Envoyer mes résultats",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.erreur": {
+   "source": "Le moteur s’est arrêté : {e}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.tick",
+   "kind": "lab"
+  },
+  "lab.poste.et_plus": {
+   "source": "et {n} de plus",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.etape": {
+   "source": "étape {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.fill_tree",
+   "kind": "lab"
+  },
+  "lab.poste.etude10_monde": {
+   "source": "étude 10, monde {code}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.fill",
+   "kind": "lab"
+  },
+  "lab.poste.fermer": {
+   "source": "Fermer",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.close_tab",
+   "kind": "lab"
+  },
+  "lab.poste.fermer_onglet": {
+   "source": "Des simulations tournent dans cet outil. Les arrêter et fermer l’onglet ?",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.close_tab",
+   "kind": "lab"
+  },
+  "lab.poste.fermer_tout": {
+   "source": "Des simulations tournent. Les arrêter et fermer l’Atelier ? Chaque boîte écrit son résumé avant.",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.closeEvent",
+   "kind": "lab"
+  },
+  "lab.poste.groupe_catalogue": {
+   "source": "Le catalogue de l’étude 10",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.fill",
+   "kind": "lab"
+  },
+  "lab.poste.groupe_ecartees": {
+   "source": "Les pistes écartées, avec la raison",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.fill_tree",
+   "kind": "lab"
+  },
+  "lab.poste.groupe_pistes": {
+   "source": "Les pistes, dernières trouvées d’abord",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.fill",
+   "kind": "lab"
+  },
+  "lab.poste.jour": {
+   "source": "Jour {d}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.leger": {
+   "source": "Léger : les chiffres, le chemin, les graines",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.miner": {
+   "source": "Miner",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.miner_chip": {
+   "source": "Planeurs : univers {u}, monde {w}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Miner.label",
+   "kind": "lab"
+  },
+  "lab.poste.miner_note": {
+   "source": "Chaque jour (UTC) a 100 univers de 1 000 mondes, tirés par le code à partir de la date, les mêmes pour tous ; dans les univers 11, 22, 33 … 99, un canal est vidé au départ. Un monde ici est un aperçu : l’ordinateur du labo vérifie chaque trouvaille de la même façon, et seule cette vérification compte.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.miner_titre": {
+   "source": "Miner l’espace de graines du jour",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.non": {
+   "source": "non",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.normal": {
+   "source": "Normal : + les vues des canaux, une image finale ; chaque 10e pas des voyageurs",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.oui": {
+   "source": "oui",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.ouvrir_espace_ouvert": {
+   "source": "Ouvrir en espace ouvert",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.ouvrir_trouvaille": {
+   "source": "Ouvrir en espace ouvert",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.page_site": {
+   "source": "La page des planeurs",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.pas_n": {
+   "source": " · pas {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.pause_aide": {
+   "source": "Mettre en pause ou reprendre",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.planeurs_titre": {
+   "source": "Les planeurs et les pistes",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.plus_aide": {
+   "source": "Ouvrir un autre outil",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.pseudo": {
+   "source": "Pseudo",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.pseudo_aide": {
+   "source": "pour les scores du tournoi",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.q_atelier": {
+   "source": "Créer un monde case par case, les coupes, le plan",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.q_bibliotheque": {
+   "source": "Les espèces gardées et leurs courbes",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.q_etudes": {
+   "source": "Les études 1 à 10 : protocoles, sceaux, résultats, et ce que le kit peut refaire",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.q_films": {
+   "source": "Filmer un planeur ou les meilleurs du jour, toutes les vues côte à côte : Discord, HD, 4K",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.q_lanceur": {
+   "source": "Le lanceur de 1.24, pour toutes les commandes",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.q_modeles": {
+   "source": "Lenia, Flow-Lenia, MaCE… à côté de Rouxel Lenia+",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.q_paillasse": {
+   "source": "La paillasse : boîtes avec ou sans murs, points de reprise, carte des chemins",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.q_planeurs": {
+   "source": "Les planeurs, les pistes et les trouvailles ; miner l’espace du jour",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.q_regarder": {
+   "source": "Les mondes de l’article, à la souris, et le jeu",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.q_situations": {
+   "source": "Des situations dessinées et lancées en série",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.q_vivant": {
+   "source": "Rouxel Lenia+ en 3D, ses paramètres, la pipette",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.reglages": {
+   "source": "Réglages",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.reglages_note": {
+   "source": "Le moteur calcule toujours sur le processeur ; la carte graphique dessine. Le dessin et les outils de départ servent aux outils ouverts ensuite. Un ou plusieurs cœurs donnent les mêmes nombres, au bit près.",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.rien": {
+   "source": "Rien ne tourne pour l’instant",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.rouge": {
+   "source": "rouge",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.sortir_aide": {
+   "source": "Sortir cet onglet dans sa propre fenêtre",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.stockage": {
+   "source": "Ce qu’un essai garde",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.t_atelier": {
+   "source": "Atelier des voxels",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_bibliotheque": {
+   "source": "Bibliothèque",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_etudes": {
+   "source": "Études",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_films": {
+   "source": "Films",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_lanceur": {
+   "source": "Lanceur classique",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_modeles": {
+   "source": "Modèles des chercheurs",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_paillasse": {
+   "source": "Boîte de Petri",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_planeurs": {
+   "source": "Planeurs",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_regarder": {
+   "source": "Regarder et jouer",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_situations": {
+   "source": "Situations",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_vivant": {
+   "source": "Monde vivant",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.titre": {
+   "source": "Atelier primordial {v} · pré-version",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.trop_long": {
+   "source": "Trop de résultats pour un lien : le bloc est copié. Collez-le dans un nouveau ticket « Results ».",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.send_results",
+   "kind": "lab"
+  },
+  "lab.poste.univers": {
+   "source": "Univers",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.vert": {
+   "source": "vert",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.voyage_trouve": {
+   "source": "{n} voyage : {d} cases depuis le départ, rectitude {s}. Envoyez-le au tournoi : le labo le vérifiera.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.on_found",
    "kind": "lab"
   },
   "lab.presse.coller_ici": {

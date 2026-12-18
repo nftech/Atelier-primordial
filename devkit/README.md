@@ -24,5 +24,14 @@ study did not confirm that the targeting itself is the cause. Everything else is
 
 ![Four models from the same start](figures/four_models.png)
 
+**New in dev kit 1.2 (18 December 2026, with the kit 1.25 pre-release): your own tools and your own kits.**
+- `nouvel_outil/exemple_outil.py`: a template for a tool of the 1.25 window. Copy it into `primordial/ajouts/` under
+  its own name; it becomes a tab in the **+** menu, shows what it runs in the strip at the top, and can be pulled out
+  into its own window. Its docstring gives the contract (`TOOL`, `make(main)`, `running()`, `stop_all()`, `tick()`).
+- `make_kit.py` and `kit.json`: a kit with your tools added and your own start tabs, as one zip to hand to someone.
+  It refuses to run if the engine is not the sealed one.
+- Issue templates for a bug, a tool, a model and a translation (`.github/ISSUE_TEMPLATE/`).
+A tool uses the engine and never changes it; a new physics is a new model, with its own name.
+
 Dev kit 1.1 beta, 10 December 2026: shared to be corrected, not archived yet. It lives in the `devkit/` folder of https://github.com/nftech/Atelier-primordial and on https://nftech.github.io/Atelier-primordial/devkit.html. New since 1.0 (9 December): the checker of the Atelier 1.22.0, and the seven models of the Atelier in `agent_writer/atelier_models/` as examples, each passing the checker. Tested on Linux, Python 3.13, NumPy 2.5. MIT licence.
 Built on Lenia (Bert Chan), Flow-Lenia (Plantec and colleagues) and MaCE (Papadopoulos and Guichard).

@@ -1,0 +1,18 @@
+name: Fix or add a translation
+description: A wrong word in a language, or a new language for the kit.
+title: "Translation: "
+labels: [traduction]
+body:
+  - type: input
+    id: lang
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: textarea
+    id: lines
+    attributes:
+      label: The text ID (or where it shows) and the better wording
+      description: The IDs are in langs/catalogue.json.
+    validations:
+      required: true

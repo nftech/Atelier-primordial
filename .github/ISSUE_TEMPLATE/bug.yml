@@ -1,0 +1,27 @@
+name: Something does not work (1.25 pre-release and later)
+description: A crash, a tab that does not come back, a film too big, a pause that does not pause.
+title: "Bug: "
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Kit version
+      description: The window's title shows it (for example 1.25.0-pre).
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      placeholder: Windows 11, macOS 15, Ubuntu 24.04…
+  - type: textarea
+    id: what
+    attributes:
+      label: What you did, what you expected, what happened
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Message or screenshot (optional)

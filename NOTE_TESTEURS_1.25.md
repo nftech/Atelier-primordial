@@ -1,0 +1,63 @@
+# Atelier primordial 1.25.0 — pre-release for testers / pré-version pour les testeurs
+
+*English first, français ensuite. 18 December 2026.*
+
+## What to try
+
+1. Unzip, then open `Atelier primordial.cmd` (Windows) or `./atelier-primordial.sh` (macOS, Linux). The first start
+   installs what Python needs.
+2. The window opens with three tabs: **Gliders**, **Petri dish**, **Live world**. Everything that is running is listed
+   at the top, with a pause button for each.
+3. **+** (top right) opens any other tool: Studies, Films, Researchers' models, Library, Situations, Voxel workshop,
+   Watch and play, the classic launcher. **⧉** pulls a tab out into its own window; closing that window puts it back.
+4. **Settings**: drawing on the graphics card or the processor, cores per simulation, the tools open at start, and
+   what a trial keeps (Light, Normal, Full).
+5. **Gliders → Mine**: choose a universe (1 to 100) and let it run. When a body travels, open it in open space, or
+   send it to the tournament.
+6. **Films**: check one glider (or press "The day's best"), choose Discord, HD or 4K, press Film. The MP4 lands in
+   `<your data folder>/films/`.
+7. **Studies**: a miniature trial of Study 9 or 10 takes a few minutes.
+
+## What to tell us
+
+On Discord (https://discord.gg/QUNqCvDHzJ) or as a GitHub issue: your system, what you clicked, what you expected,
+what happened, and a screenshot if something looks wrong. A film that is too big for Discord, a tab that does not come
+back, a pause that does not pause: all of it helps.
+
+## What this is not
+
+A pre-release: not archived on Zenodo, and it can change. The engine (`primordial/univers3d.py`) is the sealed one,
+unchanged since 1.22.0. The version to cite stays 1.22.0 (doi:10.5281/zenodo.25046241). A world mined or filmed on
+your computer is a preview: the lab's daily check is the one that counts. Nothing here is declared alive.
+
+Lenia is Bert Chan's work; Flow-Lenia is Plantec et al.'s. Rouxel Lenia+ is a model of the Flow-Lenia family.
+
+---
+
+## Quoi essayer
+
+1. Dézippez, puis ouvrez `Atelier primordial.cmd` (Windows) ou `./atelier-primordial.sh` (macOS, Linux). Le premier
+   lancement installe ce qu'il faut à Python.
+2. La fenêtre s'ouvre sur trois onglets : **Planeurs**, **Boîte de Petri**, **Monde vivant**. Tout ce qui tourne est
+   en haut, avec un bouton pause pour chacun.
+3. **+** (en haut à droite) ouvre les autres outils : Études, Films, Modèles des chercheurs, Bibliothèque, Situations,
+   Atelier des voxels, Regarder et jouer, le lanceur classique. **⧉** sort un onglet dans sa propre fenêtre ; fermer
+   cette fenêtre le remet en place.
+4. **Réglages** : dessin sur la carte graphique ou le processeur, cœurs par simulation, outils ouverts au départ, et ce
+   qu'un essai garde (Léger, Normal, Complet).
+5. **Planeurs → Miner** : choisissez un univers (1 à 100) et laissez tourner. Quand un corps voyage, ouvrez-le en
+   espace ouvert, ou envoyez-le au tournoi.
+6. **Films** : cochez un planeur (ou « Les meilleurs du jour »), choisissez Discord, HD ou 4K, puis Filmer. Le MP4 va
+   dans `<votre dossier de données>/films/`.
+7. **Études** : un essai en miniature de l'étude 9 ou 10 prend quelques minutes.
+
+## Quoi nous dire
+
+Sur Discord (https://discord.gg/QUNqCvDHzJ) ou dans un ticket GitHub : votre système, ce que vous avez cliqué, ce que
+vous attendiez, ce qui s'est passé, et une capture si quelque chose cloche.
+
+## Ce que ce n'est pas
+
+Une pré-version : pas archivée sur Zenodo, elle peut changer. Le moteur est celui qui est scellé, inchangé depuis
+1.22.0 ; la version à citer reste 1.22.0. Un monde miné ou filmé sur votre ordinateur est un aperçu : seule la
+vérification quotidienne du labo compte. Rien ici n'est déclaré vivant.

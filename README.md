@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.24.0 beta: the lab and the open kit in one
+# Atelier primordial 1.25.0 pre-release: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046241.svg)](https://doi.org/10.5281/zenodo.25046241)
 
@@ -98,6 +98,34 @@ spot (`primordial/bases.py`).
   Generations are counted by lineage: a mature mushroom's spores carry a copy of its rule, recorded as its child, so
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
+
+## New in 1.25.0 pre-release: one window, every tool in a tab (18 December 2026)
+
+A pre-release for testers: not archived. The engine (`primordial/univers3d.py`) is unchanged: the same SHA-256 as in
+1.22.0. The version that can be cited is still 1.22.0 (`CITATION.cff`, doi:10.5281/zenodo.25046241).
+
+- **One window** (`primordial/app/poste.py`). `Atelier primordial.cmd`, `./atelier-primordial.sh` and
+  `python -m primordial` now open it. Every tool is a tab; it starts with **Gliders**, the **Petri dish** and the
+  **live world**, in that order. The **+** button opens any other tool, so nothing is open that you did not ask for.
+  A tab can be pulled out into its own window (⧉) and goes back when that window closes.
+- **Everything that runs, at the top.** A strip lists every simulation running in any tab (live world, each Petri
+  dish, a miner, a study) with its step and its time per step, and a pause button for each.
+- **Settings**: drawing of the 3D views on the graphics card or the processor; how many cores the engine may use per
+  simulation (one or several give the same numbers, bit for bit: checked); the tools open at start and their order;
+  and what a trial keeps (Light, Normal, Full; Normal by default).
+- **Gliders tab** (`primordial/app/onglet_planeurs.py`): the Study 10 catalogue, the leads (latest found first) and the
+  leads set aside, each one click from open space; and a miner for the day's seed space: choose a universe (1 to 100),
+  it tries untried worlds and stops at a body that travels, which you can open, send to the tournament, or send in
+  your results. A world mined here is a preview: only the lab's daily check counts.
+- **Studies tab** (`primordial/app/onglet_etudes.py`): Studies 1 to 10, their questions, protocols, seals, DOIs and
+  results, and every one the kit can run again (6, 8, 9, 10), from a miniature trial to the whole study. Study 7 is
+  not disclosed. The Study 9 and Study 10 programs and data are now in the kit, byte for byte as sealed.
+- **Films tab** (`primordial/films.py`, `primordial/app/onglet_films.py`, or `python -m primordial films`): one glider
+  or the day's best checked movers in one MP4, each replayed as the tournament's check replays it. The views side by
+  side, each in its own box, the first one big: channels, energy, rotation, movement, the rule, the path from above;
+  the camera can turn. Qualities: Discord (720p, 20 MB at most), Discord Nitro Basic (1080p, 50 MB), HD, 4K. With
+  ffmpeg the size is aimed at and checked; without it, Qt's own recorder aims at it.
+- The 1.24 launcher stays: `python -m primordial accueil`, or **+ → Classic launcher**.
 
 ## New in 1.24.0 beta: open space, leads and the glider tournament (18 December 2026)
 
@@ -324,9 +352,19 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.24.0 bêta : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.25.0 pré-version : l'atelier et le kit ouvert réunis
 
-**Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent le lanceur, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+**Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.25.0 pré-version : une seule fenêtre, chaque outil dans un onglet (18 décembre 2026).** Pour les
+testeurs, pas archivée ; le moteur n'a pas changé. `Atelier primordial.cmd` ouvre maintenant cette fenêtre : les
+**Planeurs**, la **Boîte de Petri** et le **Monde vivant** d'abord ; le bouton **+** ouvre les autres outils ; un onglet
+peut sortir dans sa propre fenêtre. En haut, tout ce qui tourne, avec un bouton pause. Les **Réglages** : dessin sur
+la carte graphique ou le processeur, nombre de cœurs (mêmes nombres au bit près), outils de départ, et ce qu'un essai
+garde (Léger, Normal, Complet). L'onglet **Études** rassemble les études 1 à 10 (la 7 n'est pas divulguée) et relance
+celles que le kit peut refaire. L'onglet **Films** filme un planeur ou les meilleurs du jour, toutes les vues côte à
+côte (canaux, énergie, rotation, chemin…), pour Discord (20 Mo), en HD ou en 4K. Le lanceur de 1.24 reste :
+`python -m primordial accueil`.
 
 **Nouveau en 1.24.0 bêta : l'espace ouvert, les pistes et le tournoi des planeurs (18 décembre 2026).** Une bêta à essayer, pas encore archivée ; le moteur n'a
 pas changé. **1.23 :** des boîtes sans murs, calculées seulement autour du corps : la boîte le suit. `raccourcis/ESPACE_OUVERT.cmd`

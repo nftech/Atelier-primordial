@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.24.0 bêta)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.0 pré-version)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -428,6 +428,22 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
   sous Windows ce sera celui du système (H.264 demandé) : **pas essayé**.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
+
+### 1.25.0 pré-version — une fenêtre, tous les outils en onglets (18 décembre 2026)
+
+Pour les testeurs, pas archivée ; le moteur n'a pas changé (même empreinte qu'en 1.22.0).
+
+- **Une fenêtre** (`primordial/app/poste.py`), ouverte par `Atelier primordial.cmd` sans argument. Planeurs, Boîte de
+  Petri, Monde vivant d'abord, dans cet ordre ; **+** pour le reste ; ⧉ pour sortir un onglet.
+- **En haut, tout ce qui tourne** : chaque simulation de chaque onglet, son pas, son temps par pas, une pause.
+- **Réglages** : dessin GPU ou processeur ; cœurs (vérifié : 1 ou 2 cœurs, mêmes nombres au bit près) ; outils de
+  départ ; stockage Léger, Normal (par défaut), Complet.
+- **Onglet Planeurs** : catalogue, pistes, pistes écartées ; un mineur pour l'espace du jour (100 univers).
+- **Onglet Études** : 1 à 10 (7 non divulguée), protocoles, sceaux, DOI ; relance des études 6, 8, 9, 10. Les programmes
+  et données des études 9 et 10 sont dans le kit, à l'octet près comme scellés.
+- **Onglet Films** (`primordial/films.py`) : un planeur ou les meilleurs du jour dans un seul MP4, rejoués comme le
+  contrôle du tournoi ; les vues côte à côte, chacune dans sa boîte, la première en grand ; Discord (720p, 20 Mo),
+  Discord Nitro Basic (1080p, 50 Mo), HD, 4K.
 
 ### 1.23.0 et 1.24.0 bêta — l'espace ouvert, les pistes, le tournoi (17-18 décembre 2026)
 

@@ -1,0 +1,18 @@
+name: Propose a model or an improvement to one
+description: A new model beside Rouxel Lenia+ (modeles/), or a change to an existing one.
+title: "Model: "
+labels: [modele]
+body:
+  - type: markdown
+    attributes:
+      value: "Credit the work it comes from (paper, author, licence). A change to the sealed engine is never taken: a new physics is a new model, with its own name."
+  - type: textarea
+    id: what
+    attributes:
+      label: The model, where it comes from, what it would let us see
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Paper or code (optional)

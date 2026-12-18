@@ -1,0 +1,18 @@
+name: Propose a tool
+description: A new tab for the window, or a change to one. The dev kit has a template (devkit/nouvel_outil/).
+title: "Tool: "
+labels: [outil]
+body:
+  - type: markdown
+    attributes:
+      value: "A tool is one Python file in primordial/ajouts/ with a TOOL dict and make(main). It may use the engine, never change it. Link your file (a gist or a fork); the lab reads it before anything runs."
+  - type: textarea
+    id: what
+    attributes:
+      label: What the tool does, and for whom
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the file (optional)

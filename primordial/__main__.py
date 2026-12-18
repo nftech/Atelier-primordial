@@ -1,4 +1,8 @@
-"""python -m primordial [command]           Atelier primordial 1.24.0 beta: the lab and the open kit in one
+"""python -m primordial [command]           Atelier primordial 1.25.0 pre-release: the lab and the open kit in one
+
+The 1.25 window (the default):
+  poste              every tool as a tab, every running simulation at the top; gliders, Petri dish, live world first
+  films [options]    gliders filmed as the check replays them, every view side by side (Discord, HD or 4K MP4)
 
 The lab (windows):
   atelier            the lab's window: worlds, views, bench, chambers, situations, searches
@@ -8,7 +12,7 @@ The lab (windows):
   situations         situations drawn and run in series
   espace             the gliders in open space: Petri dishes with no walls, all at the same zoom (1.23.0)
 The kit (windows):
-  accueil            the launcher: every command one click away, settings, language (the default)
+  accueil            the classic launcher: every command one click away, settings, language
   regarder           watch the worlds of the paper, the mouse only, and the game
 In the console, no window:
   etude6             Study 6 again, exactly: same seeds, same key, from the plan to the verdict (several hours)
@@ -105,7 +109,7 @@ def _window(what):
 def main():
     _journal()
     args = [a for a in sys.argv[1:] if a != '--cpu']
-    what = args[0] if args else 'accueil'
+    what = args[0] if args else 'poste'
     rest = args[1:]
     if what in ('atelier', 'vivant', 'bibliotheque', 'situations', 'modeles', 'espace'):
         return _window(what)
@@ -152,6 +156,12 @@ def main():
     elif what == 'servir':
         from .web import serve
         serve(rest)
+    elif what == 'films':
+        from .films import main as m
+        return m(args[1:])
+    elif what == 'poste':
+        from .app.poste import main as m
+        return m(force_cpu='--cpu' in sys.argv)
     elif what == 'accueil':
         from .accueil import main as m
         return m()

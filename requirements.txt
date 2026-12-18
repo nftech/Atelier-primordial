@@ -1,4 +1,4 @@
-# Atelier primordial 1.24.0 beta: the lab and the open kit in one
+# Atelier primordial 1.25.0 pre-release: the lab and the open kit in one
 numpy>=2.5.5
 PySide6_Essentials>=6.12.1
 # numpy 2.5.5 needs Python 3.12 or later. Study 6 was run with these versions.
