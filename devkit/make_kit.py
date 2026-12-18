@@ -31,7 +31,7 @@ def kit_files():
         files = set(git('ls-files')) | set(git('ls-files', '--others', '--exclude-standard'))
     except (OSError, subprocess.CalledProcessError):                   # no git: every file under the kit
         files = {str(p.relative_to(KIT)).replace(os.sep, '/') for p in KIT.rglob('*') if p.is_file()}
-    skip = ('devkit/', '.git/')
+    skip = ('devkit/', '.git/', '.venv/', '.pytest_cache/', 'mondes/', 'films/')
     return sorted(f for f in files if not f.startswith(skip) and '__pycache__' not in f and f != 'config.json'
                   and not f.startswith('primordial/ajouts/_kit.json') and (KIT / f).is_file())
 

@@ -2,6 +2,10 @@
 
 *English first, français ensuite. 18 December 2026.*
 
+**An invitation to bigger machines.** This pre-release was made on a small computer. Long runs, many dishes at once
+and 4K films want more cores and memory than it has: if you have a strong rig, this is for you to push. It should
+work; tell us how far it goes (the cores setting, a 4K film of the day's best, several miners at once).
+
 ## What to try
 
 1. Unzip, then open `Atelier primordial.cmd` (Windows) or `./atelier-primordial.sh` (macOS, Linux). The first start
@@ -33,6 +37,10 @@ your computer is a preview: the lab's daily check is the one that counts. Nothin
 Lenia is Bert Chan's work; Flow-Lenia is Plantec et al.'s. Rouxel Lenia+ is a model of the Flow-Lenia family.
 
 ---
+
+**Une invitation aux grosses machines.** Cette pré-version a été faite sur un petit ordinateur. Les longues séries,
+plusieurs boîtes à la fois et les films en 4K demandent plus de cœurs et de mémoire : si vous avez une machine
+puissante, c'est pour vous. Ça devrait marcher ; dites-nous jusqu'où ça va.
 
 ## Quoi essayer
 
