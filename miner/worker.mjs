@@ -15,14 +15,12 @@ def run(date, numero, emit):
                          bs=w['graine'], fp=T.fingerprint(e)[:12])), None)
     scale = [None]
     def watch(t, A, pos):
-        data = None
-        if t % 250 == 0:
-            if scale[0] is None:
-                scale[0] = float(np.percentile(A.sum(0), 99.9)) or 1.
-            data = np.clip(A / scale[0] * 255, 0, 255).astype(np.uint8).tobytes()
-        emit(json.dumps(dict(type='frame' if data else 'pos', t=t, pos=[round(float(x), 2) for x in pos])), data)
+        if scale[0] is None:
+            scale[0] = float(np.percentile(A.sum(0), 99.9)) or 1.
+        data = np.clip(A / scale[0] * 255, 0, 255).astype(np.uint8).tobytes()
+        emit(json.dumps(dict(type='frame', t=t, pos=[round(float(x), 2) for x in pos])), data)
     d, st, cells, hops = T.follow_in_cube(w['reglages'], w['graine'], progress=lambda t, n: emit(json.dumps(dict(type='progress', t=t, n=n)), None),
-                                          watch=watch, watch_every=50)
+                                          watch=watch, watch_every=1)
     emit(json.dumps(dict(type='done', numero=numero, distance=round(d, 2), rectitude=round(st, 3), cases=cells, sauts=hops,
                          voyage=bool(d >= T.TRAVEL and st >= T.STRAIGHT))), None)
 `;

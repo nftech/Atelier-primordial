@@ -208,7 +208,7 @@ if (typeof module !== 'undefined') module.exports = AN;
     else if (b.poster) h += '<img class="poster" loading="lazy" alt="" src="' + esc(b.poster) + '">';
     if (b.a) h += '<p><a href="' + b.a.replace('gliders.html', 'gliders.html' + q()) + (L() === 'fr' ? '-fr' : '') + '">' + t.card + '</a></p>';
     if (b.v) h += '<h2>' + t.check + '</h2><p>' + num(b.v.distance) + ' ' + t.d + ' · ' + t.st + ' ' + num(b.v.rectitude) + ' · ' + t.body + ' ' + big(b.v.cases) + ' ' + t.cells + '<br><span class="meta">' + t.checkd + ' ' + b.v.cote + ', ' + big(b.v.pas) + ' ' + t.steps +
-      (b.v.moteur ? ' · ' + t.kit + ' ' + esc(b.v.moteur.kit) + ' · ' + t.engine + ' <code>' + esc(String(b.v.moteur.univers3d_sha256).slice(0, 12)) + '</code>' : '') + '<br>' + t.by + ' <a href="https://github.com/' + encodeURIComponent(b.par) + '">' + esc(b.par) + '</a> ' + t.on + ' ' + esc(b.envoye) + '</span></p>';
+      (b.v.moteur ? ' · ' + t.kit + ' ' + esc(b.v.moteur.kit) + ' · ' + t.engine + ' <code>' + esc(String(b.v.moteur.univers3d_sha256).slice(0, 12)) + '</code>' : '') + '<br>' + t.by + ' <a href="https://github.com/' + encodeURIComponent(b.par) + '">' + esc(b.pseudo || b.par) + '</a> ' + t.on + ' ' + esc(b.envoye) + '</span></p>';
     var ns = notes.filter(function (n) { return n.corps === b.id; });
     h += '<h2>' + t.notes + '</h2>' + (ns.length ? ns.map(function (n) {
       return '<div class="noteb"><p>' + esc(n.texte) + '</p><p class="meta">' + (n.essai && n.essai.distance != null ? t.run + ': ' + num(n.essai.distance) + ' ' + t.d + ' · ' : '') + '<a href="https://github.com/' + encodeURIComponent(n.par) + '">' + esc(n.par) + '</a> · ' + esc(String(n.envoye).slice(0, 10)) + '</p></div>'; }).join('') : '<p class="meta">' + t.nonotes + '</p>');
@@ -232,7 +232,7 @@ if (typeof module !== 'undefined') module.exports = AN;
     var rows = ((r[1] && r[1].lignes) || []).filter(function (x) { return x.entree && x.entree.monde && x.empreinte; });
     return Promise.all(rows.map(function (x) {
       var id = String(x.empreinte).slice(0, 12), P = x.entree.monde.P[0], old = bodies.filter(function (b) { return b.id === id; })[0];
-      var extra = {v: x.verification, par: x.par, envoye: String(x.envoye).slice(0, 10), tr: true, d: x.verification.distance, st: x.verification.rectitude, jour: x.jour, numero: x.entree.jour && x.entree.jour.numero};
+      var extra = {v: x.verification, par: x.par, pseudo: x.pseudo, envoye: String(x.envoye).slice(0, 10), tr: true, d: x.verification.distance, st: x.verification.rectitude, jour: x.jour, numero: x.entree.jour && x.entree.jour.numero};
       if (old) { for (var k in extra) if (extra[k] != null) old[k] = extra[k]; if (x.nom) old.n = x.nom; return null; }
       var nb = {id: id, n: x.nom || '', col: AN.colour(P), c: '#' + (x.ticket || ''), src: 'tour', ws: x.entree.monde.seed, bs: x.entree.depart.graine, ch: x.entree.depart.canaux, vide: x.entree.depart.canal_vide};
       for (var k2 in extra) if (extra[k2] != null) nb[k2] = extra[k2];

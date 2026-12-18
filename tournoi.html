@@ -86,11 +86,11 @@ code{font-size:.85rem}
 <p class="by"><a href="./">Atelier primordial</a> · Sébastien Rouxel · 18 December 2026 · beta</p>
 <h1>Glider tournament</h1>
 <p class="lead">Find a glider in a world nobody has tried, send it as a few kilobytes of data, and see it ranked. Every entry is checked the same way, on the same computer.</p>
-<nav><a href="miner.html"><strong>Mine in your browser</strong></a><a href="gliders.html">The glider page</a><a href="corps.html">The bodies</a><a href="#how-en">How it works</a><a href="#send-en">Send a glider</a><a href="#rank-en">Rankings</a><a href="graines.html">The seeds already tried</a></nav>
+<nav><a href="miner.html"><strong>Mine in your browser</strong></a><a href="gliders.html">The glider page</a><a href="corps.html">The bodies</a><a href="#how-en">How it works</a><a href="#send-en">Send a glider</a><a href="#scores-en">Scores</a><a href="#rank-en">Rankings</a><a href="graines.html">The seeds already tried</a></nav>
 <h2 id="how-en">How it works</h2>
 <ol>
 <li><strong>Find one.</strong> Each day has its own seed space: 1,000 worlds that the code draws from the date, the same for everyone. <a href='miner.html'>Mine it in your browser</a>: the Atelier's own engine runs on your computer, nothing to install, about 3 to 10 minutes per world, and you watch the body in 3D, channel by channel. Or with <a href="gliders.html#beta">the beta kit 1.24.0</a>: <code>raccourcis\CHERCHER_DES_PLANEURS.cmd</code>, or <code>python -m primordial tournoi chercher 10</code>. A find is tiny: the date and the world's number. (<a href='graines.html'>The seeds already tried</a>.)</li>
-<li><strong>Send it</strong> with the form below. It opens an issue on GitHub (you need an account): your GitHub name and the date it was opened are how the registry keeps who found what, and when.</li>
+<li><strong>Send it.</strong> From the miner, one button sends all your results of the day under your nickname. With the kit, use the form below. It opens an issue on GitHub (you need an account): your GitHub name and the date it was opened are how the registry keeps who found what, and when.</li>
 <li><strong>Once a day, the lab's computer checks every new entry</strong> the same way: open space (a box of 48 cells that follows the body, so no wrapped world can help it), 3,000 steps, one kit for everyone. Only this run counts: that keeps the rankings fair. The answer comes as a comment on your issue.</li>
 <li><strong>A glider that travels</strong> by Study 10's rule (at least 15 cells from where it started, straightness at least 0.5) is registered and ranked. The same glider sent twice keeps its first finder, and a world the lab has already published stays credited where it was published.</li>
 </ol>
@@ -118,6 +118,9 @@ code{font-size:.85rem}
 <p><button class="btn" id="send-btn-en" disabled>Open the issue on GitHub</button></p>
 <p class="note" id="long-en" hidden>This entry is too long for a link. Copy the block below, open a <a href='https://github.com/nftech/Atelier-primordial/issues/new?template=planeur.yml'>new glider issue</a> and paste it in place of the example.<textarea id="block-en" rows="4" readonly></textarea></p>
 </div>
+<h2 id="scores-en">Global scores</h2>
+<p>Pick a nickname in the <a href='miner.html'>miner</a> and send your results: every world you ran is kept, travellers or not, so nobody explores the same world twice and everyone's runs add up to one shared map. 1 point per world you were the first to explore, 25 per glider the lab's check confirms.</p>
+<div id="scoretable-en" class="ranks"><p class="note">Loading the scores…</p></div>
 <h2 id="rank-en">Rankings</h2>
 <p class="tabs"><button data-by="distance" class="on">The farthest</button><button data-by="cases">The biggest</button>
 <span class="sep"></span><button data-week="day" class="on">Today's seed space</button><button data-week="now">This week</button><button data-week="all">All time</button></p>
@@ -130,11 +133,11 @@ code{font-size:.85rem}
 <p class="by"><a href="./">Atelier primordial</a> · Sébastien Rouxel · 18 décembre 2026 · bêta</p>
 <h1>Tournoi des planeurs</h1>
 <p class="lead">Trouvez un planeur dans un monde que personne n’a essayé, envoyez-le en quelques kilo-octets, et voyez-le classé. Chaque fiche est vérifiée de la même façon, sur le même ordinateur.</p>
-<nav><a href="miner.html?lang=fr"><strong>Miner dans votre navigateur</strong></a><a href="gliders.html?lang=fr">La page des planeurs</a><a href="corps.html?lang=fr">Les corps</a><a href="#how-fr">Comment ça marche</a><a href="#send-fr">Envoyer un planeur</a><a href="#rank-fr">Classements</a><a href="graines.html?lang=fr">Les graines déjà essayées</a></nav>
+<nav><a href="miner.html?lang=fr"><strong>Miner dans votre navigateur</strong></a><a href="gliders.html?lang=fr">La page des planeurs</a><a href="corps.html?lang=fr">Les corps</a><a href="#how-fr">Comment ça marche</a><a href="#send-fr">Envoyer un planeur</a><a href="#scores-fr">Scores</a><a href="#rank-fr">Classements</a><a href="graines.html?lang=fr">Les graines déjà essayées</a></nav>
 <h2 id="how-fr">Comment ça marche</h2>
 <ol>
 <li><strong>Trouvez-en un.</strong> Chaque jour a son propre espace de graines : 1 000 mondes que le code tire de la date, les mêmes pour tous. <a href='miner.html?lang=fr'>Minez-le dans votre navigateur</a> : le moteur de l’Atelier tourne sur votre ordinateur, rien à installer, environ 3 à 10 minutes par monde, et vous regardez le corps en 3D, canal par canal. Ou avec <a href="gliders.html?lang=fr#beta-fr">le kit bêta 1.24.0</a> : <code>raccourcis\CHERCHER_DES_PLANEURS.cmd</code>, ou <code>python -m primordial tournoi chercher 10</code>. Une trouvaille est minuscule : la date et le numéro du monde. (<a href='graines.html?lang=fr'>Les graines déjà essayées</a>.)</li>
-<li><strong>Envoyez-la</strong> avec le formulaire ci-dessous. Il ouvre un ticket sur GitHub (il faut un compte) : votre nom GitHub et la date d’ouverture sont ce qui garde, dans le registre, qui a trouvé quoi, et quand.</li>
+<li><strong>Envoyez.</strong> Depuis le mineur, un bouton envoie tous vos résultats du jour sous votre pseudo. Avec le kit, utilisez le formulaire ci-dessous. Il ouvre un ticket sur GitHub (il faut un compte) : votre nom GitHub et la date d’ouverture sont ce qui garde, dans le registre, qui a trouvé quoi, et quand.</li>
 <li><strong>Une fois par jour, l’ordinateur du labo vérifie chaque nouvelle fiche</strong> de la même façon : espace ouvert (une boîte de 48 cases qui suit le corps, pour qu’aucun monde refermé ne puisse l’aider), 3 000 pas, un seul kit pour tous. Seul ce passage compte : c’est ce qui garde les classements justes. La réponse arrive en commentaire sur votre ticket.</li>
 <li><strong>Un planeur qui voyage</strong> selon la règle de l’étude 10 (au moins 15 cases depuis son départ, rectitude au moins 0,5) est inscrit et classé. Le même planeur envoyé deux fois garde celui qui l’a envoyé le premier, et un monde déjà publié par le labo reste attribué là où il a été publié.</li>
 </ol>
@@ -162,6 +165,9 @@ code{font-size:.85rem}
 <p><button class="btn" id="send-btn-fr" disabled>Ouvrir le ticket sur GitHub</button></p>
 <p class="note" id="long-fr" hidden>Cette fiche est trop longue pour un lien. Copiez le bloc ci-dessous, ouvrez un <a href='https://github.com/nftech/Atelier-primordial/issues/new?template=planeur.yml'>nouveau ticket planeur</a> et collez-le à la place de l’exemple.<textarea id="block-fr" rows="4" readonly></textarea></p>
 </div>
+<h2 id="scores-fr">Scores globaux</h2>
+<p>Choisissez un pseudo dans le <a href='miner.html?lang=fr'>mineur</a> et envoyez vos résultats : chaque monde que vous avez fait tourner est gardé, qu’il voyage ou non, pour que personne n’explore deux fois le même et que les essais de tous forment une seule carte. 1 point par monde exploré en premier, 25 par planeur confirmé par la vérification du labo.</p>
+<div id="scoretable-fr" class="ranks"><p class="note">Chargement des scores…</p></div>
 <h2 id="rank-fr">Classements</h2>
 <p class="tabs"><button data-by="distance" class="on">Le plus loin</button><button data-by="cases">Le plus gros</button>
 <span class="sep"></span><button data-week="day" class="on">L’espace de graines du jour</button><button data-week="now">Cette semaine</button><button data-week="all">Depuis le début</button></p>
@@ -220,10 +226,12 @@ if (typeof module !== 'undefined') module.exports = AN;
   var VAR = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{0,39}$/;
   var W = {en: {bad: 'Not an entry: ', ok: 'Entry read · automatic name: ', size: ' · bytes: ', badvar: 'Variety name: letters, spaces, hyphens, apostrophes; 40 at most.',
                 none: 'No glider here yet. Mine one: the first ones come with the next daily run.', fail: 'The registry could not be read just now.',
-                head: ['', 'Name', 'Found by', 'Sent', 'From the start', 'Straightness', 'Body (cells)'], cells: ' cells'},
+                head: ['', 'Name', 'Found by', 'Sent', 'From the start', 'Straightness', 'Body (cells)'], cells: ' cells',
+                shead: ['', 'Player', 'Points', 'Worlds explored', 'Gliders found', 'Farthest', 'Biggest'], snone: 'No score yet: be the first to send results.'},
            fr: {bad: 'Pas une fiche : ', ok: 'Fiche lue · nom automatique : ', size: ' · octets : ', badvar: 'Nom de variété : lettres, espaces, traits d’union, apostrophes ; 40 au plus.',
                 none: 'Aucun planeur ici pour l’instant. Minez-en un : les premiers arrivent au prochain passage du jour.', fail: 'Le registre n’a pas pu être lu pour l’instant.',
-                head: ['', 'Nom', 'Trouvé par', 'Envoyé', 'Depuis le départ', 'Rectitude', 'Corps (cases)'], cells: ' cases'}};
+                head: ['', 'Nom', 'Trouvé par', 'Envoyé', 'Depuis le départ', 'Rectitude', 'Corps (cases)'], cells: ' cases',
+                shead: ['', 'Joueur', 'Points', 'Mondes explorés', 'Planeurs trouvés', 'Le plus loin', 'Le plus gros'], snone: 'Pas encore de score : soyez le premier à envoyer des résultats.'}};
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); }
   function read(text) {
@@ -286,7 +294,7 @@ if (typeof module !== 'undefined') module.exports = AN;
     var h = '<table class="over"><thead><tr>' + w.head.map(function (x, i) { return '<th' + (i < 4 ? ' class="l"' : '') + '>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
     ok.slice(0, 50).forEach(function (r, i) {
       var v = r.verification, nm = '<a href="corps.html#' + esc(String(r.empreinte).slice(0, 12)) + '">' + esc(r.nom) + '</a>';
-      h += '<tr><td class="l">' + (i + 1) + '</td><td class="l">' + nm + '</td><td class="l"><a href="https://github.com/' + encodeURIComponent(r.par) + '">' + esc(r.par) + '</a></td><td class="l">' + esc(String(r.envoye).slice(0, 10)) +
+      h += '<tr><td class="l">' + (i + 1) + '</td><td class="l">' + nm + '</td><td class="l"><a href="https://github.com/' + encodeURIComponent(r.par) + '">' + esc(r.pseudo || r.par) + '</a></td><td class="l">' + esc(String(r.envoye).slice(0, 10)) +
            '</td><td>' + esc(v.distance) + w.cells + '</td><td>' + esc(v.rectitude) + '</td><td>' + esc(v.cases) + '</td></tr>';
     });
     box.innerHTML = h + '</tbody></table>';
@@ -298,6 +306,19 @@ if (typeof module !== 'undefined') module.exports = AN;
     document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x.dataset.by ? x.dataset.by === state.by : x.dataset.week === state.week); });
     tables();
   });
+  function scoreTable(d) {
+    ['en', 'fr'].forEach(function (L) {
+      var w = W[L], box = $('scoretable-' + L), ps = (d && d.joueurs) || [];
+      if (!ps.length) { box.innerHTML = '<p class="note">' + w.snone + '</p>'; return; }
+      var h = '<table class="over"><thead><tr>' + w.shead.map(function (x, i) { return '<th' + (i < 2 ? ' class="l"' : '') + '>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+      ps.slice(0, 100).forEach(function (q, i) {
+        h += '<tr><td class="l">' + (i + 1) + '</td><td class="l"><a href="https://github.com/' + encodeURIComponent(q.par) + '">' + esc(q.pseudo) + '</a></td><td><b>' + esc(q.points) + '</b></td><td>' + esc(q.mondes) + '</td><td>' + esc(q.planeurs) +
+             '</td><td>' + (q.plus_loin ? esc(q.plus_loin) + w.cells : '–') + '</td><td>' + (q.plus_gros ? esc(q.plus_gros) : '–') + '</td></tr>';
+      });
+      box.innerHTML = h + '</tbody></table>';
+    });
+  }
+  fetch(RAW.replace('registre.json', 'scores.json'), {cache: 'no-store'}).then(function (r) { return r.ok ? r.json() : null; }).then(scoreTable).catch(function () { scoreTable(null); });
   form('en'); form('fr');
   fetch(RAW, {cache: 'no-store'}).then(function (r) { if (r.status === 404) return {lignes: []}; if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) { rows = d.lignes || []; tables(); }).catch(function () { rows = false; tables(); });
