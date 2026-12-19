@@ -228,6 +228,7 @@ class Window(unittest.TestCase):
                 self.assertIs(prises.plug(w, key, ('planeur', first.data(0, Qt.ItemDataRole.UserRole)[1])), w.widgets[key])
             else:
                 self.assertIsNone(menu)
+            self.assertEqual(len(w.kit_actions('vivant')), len(prises.kits_for('monde')))    # the world socket, on a chip's menu
             del hub
         finally:
             w.close()

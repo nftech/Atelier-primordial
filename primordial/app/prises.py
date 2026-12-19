@@ -2,9 +2,9 @@
 
 There are many kits now, each with its own rules. A kit says what it plugs into, in its TOOL: prise =
   'planeur'   a glider of the catalogue        (asked from the Gliders tab: « Ask a kit… »)
-  'monde'     a world that runs: the live world, a dish
+  'monde'     a world that runs: the live world, a dish   (asked from its chip at the top: « Kit: … » in its menu)
   'recette'   a recipe: a cloud, a drawing
-  'essai'     a past run of another kit
+  'essai'     a past run of another kit       (asked from that kit: « Confirm this lead »)
 The tool « Kits » lists every kit of this download under its socket, with what it asks, ITS RULES (the numbers it
 decides with, read from the kit itself: every one is a proposal) and a button to open it. plug(main, key, what) opens
 a kit with something already plugged in: the kit's own take(what) when it has one, else its glider box.
@@ -48,6 +48,11 @@ def plug(main, key, what=None):
         w.take(what)
     elif what[0] == 'planeur' and hasattr(w, 'glider'):
         w.glider.setCurrentIndex(max(0, w.glider.findData(what[1])))
+    elif what[0] == 'monde' and hasattr(w, 'source'):               # a kit with a box of the worlds that run
+        for fill in ('fill_sources', 'fill'):
+            if callable(getattr(w, fill, None)):
+                getattr(w, fill)()
+        w.source.setCurrentIndex(max(0, w.source.findData(what[1])))
     return w
 
 

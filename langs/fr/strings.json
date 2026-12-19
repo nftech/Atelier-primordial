@@ -1632,5 +1632,6 @@
  "lab.poste.q_kits": "Tous les kits de ce téléchargement, par ce sur quoi ils se branchent, avec leurs règles",
  "lab.poste.demander_kit": "Demander à un kit…",
  "lab.poste.demander_kit_aide": "Ouvrir un kit avec ce planeur déjà choisi (les kits qui se branchent sur un planeur du catalogue)",
- "lab.poste.demander_kit_non": "Choisissez un planeur du catalogue ; les kits viennent avec le téléchargement « tout en un »."
+ "lab.poste.demander_kit_non": "Choisissez un planeur du catalogue ; les kits viennent avec le téléchargement « tout en un ».",
+ "lab.poste.menu_kit": "Kit : {n}"
 }

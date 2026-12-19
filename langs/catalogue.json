@@ -6925,6 +6925,13 @@
    "function": "Clouds.running",
    "kind": "lab"
   },
+  "lab.poste.menu_kit": {
+   "source": "Kit : {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.kit_actions",
+   "kind": "lab"
+  },
   "lab.poste.menu_montrer": {
    "source": "Montrer l’outil",
    "source_lang": "fr",

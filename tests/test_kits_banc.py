@@ -72,6 +72,30 @@ class Bench(unittest.TestCase):
         self.assertEqual((sockets['invite'], sockets['temoin'], sockets['dessin'], sockets['confirmer']), ('planeur', 'monde', 'recette', 'essai'))
         self.assertEqual(prises.rules_of(kit('blessure')), {'HEAL': .8})
         self.assertIn('TURN', prises.rules_of(kit('rencontres')))
+        class Box:
+            def __init__(self):
+                self.at, self.filled = None, False
+
+            def findData(self, key):
+                return 2 if key == 'vivant' else -1
+
+            def setCurrentIndex(self, i):
+                self.at = i
+
+        class Old:                                                      # a kit without take(): its box of worlds is used
+            def __init__(self):
+                self.source = Box()
+
+            def fill_sources(self):
+                self.source.filled = True
+
+        class Window:
+            widgets = dict(vieux=Old())
+
+            def show_tool(self, key):
+                return self.widgets[key]
+        old = prises.plug(Window(), 'vieux', ('monde', 'vivant'))
+        self.assertEqual((old.source.at, old.source.filled), (2, True))
         hub = prises.Hub(Main())                                        # no add-on in the plain kit: it says so, and opens
         self.assertEqual(hub.running(), [])
 
@@ -150,6 +174,7 @@ class Bench(unittest.TestCase):
         self.assertEqual(len(w.run_.rows), 1)
         self.assertEqual(len(w.running()), 0)
         w.stop_all()
+        self.assertFalse(w.can_confirm())                               # no kit « Confirm this lead » in the plain kit: no button
         self.assertEqual(len(F.past_runs(main.tmp)), 1)
         c = F.make(main)
         self.assertEqual(c.past.count(), 1)

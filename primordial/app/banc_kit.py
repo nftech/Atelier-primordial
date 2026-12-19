@@ -285,6 +285,11 @@ class Panel(QWidget):
         self.go = QPushButton(self.GO or L('Lancer', 'Start'))
         self.go.clicked.connect(self.toggle)
         left.addWidget(self.go)
+        self.confirm = QPushButton(L('Confirmer cette piste (dt/2, grille fine)…', 'Confirm this lead (dt/2, finer grid)…'))
+        self.confirm.setToolTip(L('Ouvre le kit « Confirmer cette piste » sur cet essai, une fois fini', 'Opens the kit « Confirm this lead » on this run, once it is done'))
+        self.confirm.clicked.connect(self.ask_confirm)
+        self.confirm.setVisible(False)                           # shown when the run is done and this kit can be confirmed
+        left.addWidget(self.confirm)
         left.addStretch(1)
         box = QWidget()
         box.setLayout(left)
@@ -311,6 +316,22 @@ class Panel(QWidget):
         g = getattr(self, 'glider', None)
         if g is not None and what[0] == 'planeur':
             g.setCurrentIndex(max(0, g.findData(what[1])))
+
+    def can_confirm(self):
+        """The run-of-a-kit socket: this kit's last run can go to « Confirm this lead » (when that kit is here)."""
+        try:
+            from .prises import kits
+            found = kits().get('confirmer')
+        except Exception:
+            found = None
+        r = self.run_
+        return bool(found is not None and self.NAME in getattr(found, 'KITS', ()) and r is not None and r.finished and not r.isRunning() and r.rows)
+
+    def ask_confirm(self):
+        from .prises import plug
+        if self.can_confirm() and hasattr(self.main, 'show_tool'):
+            return plug(self.main, 'confirmer', ('essai', self.run_.where))
+        return None
 
     def glider_box(self):
         self.glider = combo([(c, f'{n} ({c})') for c, n in names().items()])
@@ -353,6 +374,7 @@ class Panel(QWidget):
             self.say.setText(head + '<br>' + self.report(r.rows, r.finished and not r.isRunning()))
         if not r.isRunning():
             self.go.setText(self.GO or L('Lancer', 'Start'))
+        self.confirm.setVisible(self.can_confirm())
 
     def running(self):
         r = self.run_

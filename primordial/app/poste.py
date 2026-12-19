@@ -666,6 +666,12 @@ class Poste(QMainWindow):
         self.tabs.setCurrentWidget(w)
 
     # ---------- the running strip
+    def kit_actions(self, world):
+        """The world socket (1.25.9): for a world that runs, a line of its chip's menu for each kit that plugs into
+        a world; the kit opens with that world chosen."""
+        from .prises import kits_for, plug
+        return [(tr('lab.poste.menu_kit', 'Kit : {n}').format(n=name), lambda key=key, world=world: plug(self, key, ('monde', world))) for key, name in kits_for('monde')]
+
     def running(self):
         """[(tool key, label, step, ms, paused, toggle[, view[, state]])] for every simulation that runs, in any tool;
         view, when given, shows that very simulation (the eye of its chip); state: 'error', 'warning' or 'interesting'
@@ -682,6 +688,7 @@ class Poste(QMainWindow):
                                               (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda r=r: self.folder_of(r.folder)),
                                               (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda r=r, p=p: self.export(r.folder, p.name())),
                                               (tr('lab.poste.menu_video_boite2', 'Une vidéo… (tour en 3D ou ce qu’elle a enregistré)'), lambda r=r, p=p: self.dish_video(r.folder, p.name(), panel=p)),
+                                              *self.kit_actions(id(p)),
                                               (tr('lab.poste.menu_retirer', 'Arrêter et retirer'), lambda p=p, b=b: b.remove(p))])))
                 elif r is not None and r.error:
                     out.append(('paillasse', tr('lab.poste.chip_erreur', '{n} : arrêtée sur une erreur').format(n=p.name()), r.tick, None, False,
@@ -697,7 +704,8 @@ class Poste(QMainWindow):
                         dict(grab=lambda st=st: self.picture_of(st), actions=[(tr('lab.poste.menu_5min', 'Garder les 5 dernières minutes'), lambda live=live: live.save_states('5min')),
                                       (tr('lab.poste.menu_tout', 'Tout sauvegarder'), lambda live=live: live.save_states('tout')),
                                       (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda live=live: self.folder_of(live.base_folder)),
-                                      (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda live=live, st=st: self.export(live.base_folder, st.name))])))
+                                      (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda live=live, st=st: self.export(live.base_folder, st.name)),
+                                      *self.kit_actions('vivant')])))
         for key in ('planeurs', 'etudes', 'films', 'nuages', 'robustesse', *add_ons()):
             w = self.widgets.get(key)
             if w is not None and hasattr(w, 'running'):

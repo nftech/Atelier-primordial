@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.25.9: the lab and the open kit in one
+# Atelier primordial 1.25.10: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046240.svg)](https://doi.org/10.5281/zenodo.25046240)
 
@@ -99,13 +99,15 @@ spot (`primordial/bases.py`).
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
 
-## New in 1.25.9 (19 December 2026, a test build, not on the website): where the kits plug in, and nine more
+## New in 1.25.9 and 1.25.10 (19 December 2026, test builds, not on the website): where the kits plug in, and nine more
 
 **Where the kits plug in.** There are many kits now, each with its own rules. A kit says what it plugs into
 (`prise` in its `TOOL`): a glider, a world that runs, a recipe, or another kit's run. The new tab **Kits**
 (`primordial/app/prises.py`) lists every kit of the download under its socket, with its question, **its rules** (the
 numbers it decides with, read from the kit itself; each is a proposal) and a button to open it. In the Gliders tab,
-**« Ask a kit… »** opens a kit with the chosen glider already in it.
+**« Ask a kit… »** opens a kit with the chosen glider already in it. Since 1.25.10 the other sockets are in the window
+too: the menu of a running world's chip (the strip at the top) has a line « Kit: … » for each kit that plugs into a
+world, and a kit run that is done offers **« Confirm this lead »**, which opens that kit on this very run.
 
 **The kit bench** (`primordial/app/banc_kit.py`): what the small kits share (grow a glider at the reference, at dt/2
 or on the finer grid; follow a body; a batch of jobs in a thread; the tab around it), so that a kit is its question
@@ -531,12 +533,13 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.25.9 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.25.10 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
 
-**Nouveau en 1.25.9 (19 décembre 2026, version d'essai, pas sur le site) : où se branchent les kits, et neuf de
-plus.** Chaque kit dit sur quoi il se branche (un planeur, un monde qui tourne, une recette, l'essai d'un autre kit).
+**Nouveau en 1.25.9 et 1.25.10 (19 décembre 2026, versions d'essai, pas sur le site) : où se branchent les kits, et
+neuf de plus.** Depuis 1.25.10, le menu d'un monde qui tourne (la bande du haut) propose les kits qui s'y branchent, et
+un essai fini propose « Confirmer cette piste ». Chaque kit dit sur quoi il se branche (un planeur, un monde qui tourne, une recette, l'essai d'un autre kit).
 Le nouvel onglet **Kits** les liste par prise, avec leur question et **leurs règles** (les nombres avec lesquels ils
 décident : des propositions). Dans l'onglet Planeurs, **« Demander à un kit… »** ouvre un kit avec le planeur choisi.
 Neuf kits bâtis sur l'établi des kits (`primordial/app/banc_kit.py`) : *Invité seul*, *Témoin de bruit*, *Pouls*,

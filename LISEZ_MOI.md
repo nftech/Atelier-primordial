@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.9)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.10)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -439,7 +439,8 @@ Seb : « All », puis « we need to figure out where the kit plug (multiple each
 `VERDICT` : c'est ce qui permet à `confirmer` de refaire ses travaux à dt/2 et en grille fine. Kits : `invite`,
 `temoin` (`surrogate` : mêmes corps, canaux retirés au hasard au même grain), `pouls` (`period_of`),
 `coup_de_pouce` (`nudged`), `blessure` (`wounded`), `masse`, `lignee` (`Node`, passe par `Paillasse.open_from`),
-`gaz` (`turned`, `places`, `gas`), `confirmer` (`verdict`). Tests : `tests/test_kits_banc.py`.
+`gaz` (`turned`, `places`, `gas`), `confirmer` (`verdict`). Tests : `tests/test_kits_banc.py`. 1.25.10 : les deux autres
+prises dans la fenêtre (`Poste.kit_actions` : le menu d'un monde qui tourne ; `banc_kit.Panel.ask_confirm` : un essai fini).
 
 ### 1.25.8 — six kits pour poser des questions (19 décembre 2026, version d'essai)
 
