@@ -157,7 +157,7 @@ class Window(unittest.TestCase):
             g = w.widgets['planeurs']
             g.spotted = dict(nom='Heloara aurantalis', distance=63.9, date='2026-12-18', numero=202, univers=1)
             w.refresh()
-            chips = [w.chips.itemAt(i).widget() for i in range(w.chips.count())]
+            chips = w.chip_widgets()
             states = [c.property('state') for c in chips if c is not None and c.property('state')]
             self.assertIn('interesting', states)
             self.assertTrue(any(c is not None and '3D' in c.text() for c in chips))
@@ -167,6 +167,71 @@ class Window(unittest.TestCase):
         finally:
             w.close()
             pump(.5)
+
+    def test_chip_menu_progress_and_video_from_the_strip(self):
+        from primordial import films as F
+        from primordial.app.poste import Poste
+        langues.save_settings(poste=dict(depart=['planeurs'], dessin='cpu'))
+        w = Poste(force_cpu=True)
+        try:
+            g = w.widgets['planeurs']
+            g.preview.play(F.source_code('Y015'))
+            end = time.time() + 60
+            while time.time() < end and not g.preview.running():
+                app.processEvents()
+                time.sleep(.05)
+            w.refresh()
+            chips = w.chip_widgets()
+            chip = [c for c in chips if c is not None and c.property('state') and 'Thalia' in c.text()][0]
+            self.assertIsNotNone(chip.property('progress'))                    # the chip fills as the replay goes
+            entry = [r for r in w.running() if 'Thalia' in r[1]][0]
+            actions = dict(entry[7]['actions'])
+            m = w.chip_menu(chip, entry[0], entry[6], entry[5], entry[7]['actions'], entry[4])
+            self.assertGreaterEqual(len(m.actions()), 5)
+            here = w.tabs.currentWidget()
+            films = w.film([F.source_code('Y015')])                        # a video from the strip: it joins the strip
+            self.assertIs(w.tabs.currentWidget(), here)                    # without leaving where one is
+            films.queue_film([F.source_code('Y234')])                     # a second waits its turn
+            self.assertEqual(len(films.queue), 1)
+            labels = [r[1] for r in w.running()]
+            self.assertTrue(any('Itheoma' in l for l in labels))
+            films.queue.clear()
+            films.stop_all()
+            g.preview.stop()
+            self.assertIn(tr_any('Faire une vidéo de ce planeur', 'Make a video of this glider'), actions)
+        finally:
+            w.close()
+            pump(.5)
+
+    def test_closing_the_live_world_keeps_the_dishes(self):
+        from primordial.app.poste import Poste, chip_state
+        self.assertEqual(chip_state(False, 9000, slow_ok=True), 'running')       # the viewer is slow on purpose
+        langues.save_settings(poste=dict(depart=['planeurs', 'paillasse', 'vivant'], dessin='cpu'))
+        w = Poste(force_cpu=True)
+        try:
+            pump(.5)
+            w.bench().add_glider('Y015', 48)
+            pump(1)
+            w.close_tab(w.tabs.indexOf(w.widgets['vivant']))
+            pump(1)
+            r = w.bench().panels[0].runner
+            t = r.tick
+            pump(2)
+            self.assertTrue(r.isRunning())
+            self.assertGreater(r.tick, t)                                         # the dish goes on
+            self.assertTrue(any('Petri' in x[1] for x in w.running()))
+            w.show_tool('vivant')                                                 # and the live world comes back
+            pump(1)
+            self.assertIs(w.bench().panels[0].runner, r)
+        finally:
+            w.close()
+            pump(.5)
+
+
+def tr_any(*texts):
+    from primordial.i18n import tr
+    t = tr('lab.poste.menu_video', texts[0])
+    return t
 
 
 if __name__ == '__main__':

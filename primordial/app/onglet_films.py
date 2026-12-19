@@ -56,7 +56,7 @@ class Maker(QThread):
 class Films(QWidget):
     def __init__(self, main):
         super().__init__()
-        self.main, self.maker = main, None
+        self.main, self.maker, self.queue = main, None, []      # queue: films asked while one is being made
         self.date = T.today()
         split = QSplitter(Qt.Orientation.Horizontal)
         lay = QVBoxLayout(self)
@@ -287,16 +287,28 @@ class Films(QWidget):
         if not src:
             self.say.setText(tr('lab.films.rien_coche', 'Cochez au moins un planeur.'))
             return
+        self.start_film(src)
+
+    def how(self):
         q = self.quality.currentData()
-        how = dict(preset=q, views=self.chosen_views() or list(F.DEFAULT_VIEWS), steps=self.steps.value(),
-                   seconds_each=float(self.seconds.value()), turn=self.turn.isChecked(), big=self.big.isChecked(),
-                   mb=float(self.mb.value()) if F.PRESETS[q]['mb'] else None, stem='planeurs_' + self.date)
-        self.maker = Maker(src, self.folder(), how)
+        return dict(preset=q, views=self.chosen_views() or list(F.DEFAULT_VIEWS), steps=self.steps.value(),
+                    seconds_each=float(self.seconds.value()), turn=self.turn.isChecked(), big=self.big.isChecked(),
+                    mb=float(self.mb.value()) if F.PRESETS[q]['mb'] else None, stem='planeurs_' + self.date)
+
+    def start_film(self, src):
+        self.maker = Maker(src, self.folder(), self.how())
         self.main.with_workers(self.maker)
         self.maker.start(QThread.Priority.LowestPriority)   # films come after the simulations and their saves
         self.go.setText(tr('lab.poste.arreter', 'Arrêter'))
         self.open_btn.setEnabled(False)
         self.say.setText('')
+
+    def queue_film(self, sources):
+        """A film asked from elsewhere (a chip's menu): now, or after the one being made."""
+        if self.maker and self.maker.isRunning():
+            self.queue.append(list(sources))
+        else:
+            self.start_film(list(sources))
 
     def tick(self):
         m = self.maker
@@ -318,6 +330,8 @@ class Films(QWidget):
         self.maker = None if not m.isRunning() else m
         if self.maker is None:
             self._last = m
+        if self.maker is None and self.queue:
+            self.start_film(self.queue.pop(0))
 
     def open_film(self):
         p = getattr(self, 'film_path', None)
@@ -327,7 +341,14 @@ class Films(QWidget):
     def running(self):
         m = self.maker
         if m and m.isRunning():
-            return [(m.label(), None, None, m.paused, lambda: setattr(m, 'paused', not m.paused))]
+            out = [(tr('lab.films.chip_nom', 'Film : {n}').format(n=', '.join(s['nom'] for s in m.sources)), None, None, m.paused, lambda: setattr(m, 'paused', not m.paused), None,
+                    dict(progress=m.done / max(m.total, 1),
+                         actions=[(tr('lab.films.menu_arreter', 'Arrêter ce film'), lambda: setattr(m, 'stop', True)),
+                                  (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda: self.main.folder_of(self.folder()))]))]
+            out += [(tr('lab.films.chip_attente', 'Film en attente : {n}').format(n=', '.join(s['nom'] for s in q)), None, None, True, None, None,
+                     dict(actions=[(tr('lab.films.menu_annuler', 'Annuler'), lambda q=q: q in self.queue and self.queue.remove(q))]))
+                    for q in self.queue]
+            return out
         if getattr(self, '_last', None) is not None and self._last.error:
             return [(tr('lab.films.chip_erreur', 'Film arrêté sur une erreur'), None, None, False, None, None, 'error')]
         return []

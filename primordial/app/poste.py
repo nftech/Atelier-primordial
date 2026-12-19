@@ -17,6 +17,8 @@ from pathlib import Path
 
 from PySide6.QtCore import QTimer, Qt
 from PySide6.QtGui import QAction
+from PySide6.QtCore import QThread, QUrl
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel,
                                QListWidget, QListWidgetItem, QMainWindow, QMenu, QMessageBox, QPushButton, QScrollArea,
                                QSpinBox, QTabWidget, QToolButton, QVBoxLayout, QWidget)
@@ -47,6 +49,7 @@ def tools():
         'paillasse': (tr('lab.poste.t_paillasse', 'Boîte de Petri'), tr('lab.poste.q_paillasse', 'La paillasse : boîtes avec ou sans murs, points de reprise, carte des chemins')),
         'vivant': (tr('lab.poste.t_vivant', 'Monde vivant'), tr('lab.poste.q_vivant', 'Rouxel Lenia+ en 3D, ses paramètres, la pipette')),
         'etudes': (tr('lab.poste.t_etudes', 'Études'), tr('lab.poste.q_etudes', 'Les études 1 à 10 : protocoles, sceaux, résultats, et ce que le kit peut refaire')),
+        'robustesse': (tr('lab.poste.t_robustesse', 'Robustesse'), tr('lab.poste.q_robustesse', 'Le test du labo : référence, pas de temps divisé par deux, grille plus fine, côte à côte')),
         'nuages': (tr('lab.poste.t_nuages', 'Nuages'), tr('lab.poste.q_nuages', 'Un monde immense parti d’un nuage de matière, pour les grosses machines')),
         'films': (tr('lab.poste.t_films', 'Films'), tr('lab.poste.q_films', 'Filmer un planeur ou les meilleurs du jour, toutes les vues côte à côte : Discord, HD, 4K')),
         'modeles': (tr('lab.poste.t_modeles', 'Modèles des chercheurs'), tr('lab.poste.q_modeles', 'Lenia, Flow-Lenia, MaCE… à côté de Rouxel Lenia+')),
@@ -151,15 +154,88 @@ VIEW_COLOUR = '#f3e3a0'         # pastel yellow: the 3D views, easy to spot
 SLOW_MS = 5000                  # PROPOSAL: a step slower than this is a warning
 
 
-def chip_state(paused, ms, state=None):
-    """The colour key of a chip: an explicit state wins, then paused, then slow, else running."""
+def chip_state(paused, ms, state=None, slow_ok=False):
+    """The colour key of a chip: an explicit state wins, then paused, then slow (unless slowness is its way:
+    the viewer uses only free time), else running."""
     if state in STATE_COLOURS:
         return state
     if paused:
         return 'paused'
-    if ms and ms > SLOW_MS:
+    if ms and ms > SLOW_MS and not slow_ok:
         return 'warning'
     return 'running'
+
+
+STATE_TIPS = None
+
+
+class ChipRow(QWidget):
+    """One simulation of the strip: its chip, its 3D button, its pause button. The row is kept and only what changed is
+    set again (text, colour, progress), so the strip does not flicker when it refreshes twice a second."""
+
+    def __init__(self, window):
+        super().__init__()
+        self.window_ = window
+        lay = QHBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 0)
+        lay.setSpacing(4)
+        self.chip = Chip()
+        self.eye = QToolButton(text='👁 3D')
+        self.eye.setStyleSheet(f'QToolButton {{ background: {VIEW_COLOUR}; color: #1b1e27; border-radius: 9px; padding: 2px 8px; font-weight: 600; }}')
+        self.eye.setToolTip(tr('lab.poste.voir_aide', 'Voir cette simulation'))
+        self.pb = QToolButton()
+        self.pb.setToolTip(tr('lab.poste.pause_aide', 'Mettre en pause ou reprendre'))
+        for w in (self.chip, self.eye, self.pb):
+            lay.addWidget(w)
+        self.entry, self._style, self._text = None, None, None
+        self.chip.clicked.connect(self._chip)
+        self.eye.clicked.connect(lambda: self.entry and self.window_.look_at(self.entry['key'], self.entry['view']))
+        self.pb.clicked.connect(lambda: self.entry and self.entry['toggle'] and self.entry['toggle']())
+
+    def _chip(self):
+        e = self.entry
+        if e:
+            self.window_.chip_menu(self.chip, e['key'], e['view'], e['toggle'], e['actions'], e['paused'])
+
+    def set(self, key, label, step, ms, paused, toggle, *rest):
+        view = rest[0] if rest else None
+        extra = next((x for x in rest[1:] if isinstance(x, dict)), {})
+        state = chip_state(paused, ms, next((x for x in rest[1:] if isinstance(x, str)), extra.get('state')), extra.get('slow_ok', False))
+        colour = STATE_COLOURS[state]
+        progress = extra.get('progress')
+        self.entry = dict(key=key, view=view, toggle=toggle, actions=extra.get('actions', []), paused=paused)
+        text = label + (tr('lab.poste.pas_n', ' · pas {n}').format(n=step) if step is not None else '')
+        if ms:
+            text += f' · {ms:.0f} ms'
+        if paused:
+            text += tr('lab.poste.en_pause', ' · en pause')
+        r_, g_, b_ = (int(colour[i:i + 2], 16) for i in (1, 3, 5))
+        fill = f'rgba({r_},{g_},{b_},0.22)'                     # Qt reads #RRGGBBAA as #AARRGGBB: rgba() it is
+        if progress is not None:                               # the chip fills up as the work goes, by whole percents
+            p_ = round(min(max(float(progress), 0.), 1.), 2)
+            fill = (f'qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 rgba({r_},{g_},{b_},0.55), stop:{p_:.2f} rgba({r_},{g_},{b_},0.55), '
+                    f'stop:{min(p_ + .001, 1.):.3f} rgba({r_},{g_},{b_},0.12), stop:1 rgba({r_},{g_},{b_},0.12))')
+            text += f' · {int(p_ * 100)} %'
+        style = f'QToolButton {{ border: 2px solid {colour}; border-radius: 11px; padding: 2px 10px; background: {fill}; }}'
+        if text != self._text:
+            self._text = text
+            self.chip.setText(text)
+        if style != self._style:                               # restyling repaints: only when the colour or fill moves
+            self._style = style
+            self.chip.setStyleSheet(style)
+            self.chip.setToolTip({'running': tr('lab.poste.etat_tourne', 'Tourne'), 'paused': tr('lab.poste.etat_pause', 'En pause'),
+                                  'warning': tr('lab.poste.etat_attention', 'Attention : très lent'),
+                                  'error': tr('lab.poste.etat_erreur', 'Arrêté sur une erreur : cliquez pour voir'),
+                                  'interesting': tr('lab.poste.etat_interessant', 'Quelque chose à regarder')}[state])
+        self.chip.setProperty('progress', progress)
+        self.chip.setProperty('state', state)
+        if self.eye.isVisibleTo(self) != (view is not None):
+            self.eye.setVisible(view is not None)
+        pb = '▶' if paused else '❚❚'
+        if self.pb.text() != pb:
+            self.pb.setText(pb)
+        if self.pb.isVisibleTo(self) != (toggle is not None):
+            self.pb.setVisible(toggle is not None)
 
 
 class Poste(QMainWindow):
@@ -358,6 +434,9 @@ class Poste(QMainWindow):
             split.setSizes([1000, 380])
             split._inner = live
             return split
+        if key == 'robustesse':
+            from .onglet_robustesse import Robustness
+            return Robustness(self)
         if key == 'nuages':
             from .onglet_nuages import Clouds
             return Clouds(self)
@@ -471,7 +550,7 @@ class Poste(QMainWindow):
         pane = pane or self.tabs
         w = pane.widget(i)
         key = getattr(w, '_poste_key', None)
-        if key in ('paillasse', 'vivant') and self._busy(key):
+        if self._busy(key):                                   # anything still running in it: ask first
             if QMessageBox.question(self, tr('lab.poste.fermer', 'Fermer'),
                                     tr('lab.poste.fermer_onglet', 'Des simulations tournent dans cet outil. Les arrêter et fermer l’onglet ?')) \
                     != QMessageBox.StandardButton.Yes:
@@ -513,20 +592,123 @@ class Poste(QMainWindow):
                 r = getattr(p, 'runner', None)
                 if r is not None and r.isRunning():
                     out.append(('paillasse', tr('lab.poste.chip_boite', 'Petri : {n}').format(n=p.name()), r.tick, r.ms, r.paused,
-                                lambda p=p: p.pause.setChecked(not p.pause.isChecked()), lambda p=p, b=b: b.choose(p) if hasattr(b, 'choose') else None))
+                                lambda p=p: p.pause.setChecked(not p.pause.isChecked()), lambda p=p, b=b: b.choose(p) if hasattr(b, 'choose') else None,
+                                dict(actions=[(tr('lab.poste.menu_3d_boite', 'Sa vue 3D'), lambda p=p, b=b: b.view3d(p)),
+                                              (tr('lab.poste.menu_reprise', 'Point de reprise (garder son état)'), lambda p=p, b=b: b.checkpoint(p)),
+                                              (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda r=r: self.folder_of(r.folder)),
+                                              (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda r=r, p=p: self.export(r.folder, p.name())),
+                                              (tr('lab.poste.menu_video_boite', 'Une vidéo de ce qu’elle a enregistré'), lambda r=r, p=p: self.dish_video(r.folder, p.name())),
+                                              (tr('lab.poste.menu_retirer', 'Arrêter et retirer'), lambda p=p, b=b: b.remove(p))])))
                 elif r is not None and r.error:
                     out.append(('paillasse', tr('lab.poste.chip_erreur', '{n} : arrêtée sur une erreur').format(n=p.name()), r.tick, None, False,
-                                None, lambda p=p, b=b: b.choose(p) if hasattr(b, 'choose') else None, 'error'))
+                                None, lambda p=p, b=b: b.choose(p) if hasattr(b, 'choose') else None,
+                                dict(state='error', actions=[(tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda r=r: self.folder_of(r.folder)),
+                                                             (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda r=r, p=p: self.export(r.folder, p.name())),
+                                                             (tr('lab.poste.menu_retirer', 'Arrêter et retirer'), lambda p=p, b=b: b.remove(p))])))
         live = self._live
         st = getattr(live, 'stepper', None) if live is not None else None
         if st is not None and st.isRunning():
             out.append(('vivant', tr('lab.poste.chip_vivant', 'Monde vivant : {n}').format(n=st.name), getattr(st, 'serial', None), st.ms, st.paused,
-                        lambda st=st: setattr(st, 'paused', not st.paused)))
-        for key in ('planeurs', 'etudes', 'films', 'nuages', *add_ons()):
+                        lambda st=st: setattr(st, 'paused', not st.paused), lambda: None,   # its 3D view is the tab itself
+                        dict(actions=[(tr('lab.poste.menu_5min', 'Garder les 5 dernières minutes'), lambda live=live: live.save_states('5min')),
+                                      (tr('lab.poste.menu_tout', 'Tout sauvegarder'), lambda live=live: live.save_states('tout')),
+                                      (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda live=live: self.folder_of(live.base_folder)),
+                                      (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda live=live, st=st: self.export(live.base_folder, st.name))])))
+        for key in ('planeurs', 'etudes', 'films', 'nuages', 'robustesse', *add_ons()):
             w = self.widgets.get(key)
             if w is not None and hasattr(w, 'running'):
                 out += [(key, *x) for x in w.running()]
+        return out + self._jobs_running()
+
+    def chip_menu(self, chip, key, view=None, toggle=None, actions=(), paused=False):
+        """A click on a chip: what can be done with that simulation, where it is."""
+        m = QMenu(self)                                  # the window's, not the chip's: the strip rebuilds its chips twice a second
+        if key in tools():                                 # a background job has no tool of its own
+            m.addAction(tr('lab.poste.menu_montrer', 'Montrer l’outil'), lambda: self.show_tool(key))
+        if view is not None:
+            m.addAction('👁 ' + tr('lab.poste.menu_3d', 'Vue 3D'), lambda: self.look_at(key, view))
+        if toggle is not None:
+            m.addAction(tr('lab.poste.menu_reprendre', 'Reprendre') if paused else tr('lab.poste.menu_pause', 'Pause'), toggle)
+        if actions:
+            m.addSeparator()
+            for label, fn in actions:
+                m.addAction(label, fn)
+        m.popup(chip.mapToGlobal(chip.rect().bottomLeft()))
+        self._menu = m
+        return m
+
+    def chip_widgets(self):
+        """The strip's visible buttons (chips and 3D buttons), for tests and for looking."""
+        out = []
+        for r in getattr(self, '_rows', []):
+            if r.isVisibleTo(self):
+                out += [r.chip] + ([r.eye] if r.eye.isVisibleTo(self) else [])
         return out
+
+    def film(self, sources):
+        """Make a film of these sources (films.source_* dicts) with the Films tab's settings, without leaving where
+        one is; it joins the strip, and waits its turn behind a film already being made."""
+        here = self.tabs.currentWidget()
+        if 'films' not in self.widgets:
+            self.open_tool('films')
+        w = self.widgets['films']
+        if here is not None and self.pane_of(here) is not None:
+            self.pane_of(here).setCurrentWidget(here)
+        w.queue_film(sources)
+        return w
+
+    def robustness(self, source, of=None):
+        """Test a glider's robustness (the three settings side by side), beside the tool that asked."""
+        w = self.show_beside('robustesse', of=of) if of else self.show_tool('robustesse')
+        w.test(source)
+        return w
+
+    # ---------- background jobs: exports and dish videos (travaux.py)
+    def export(self, folder, name):
+        """Pack a run's folder into one zip in <data folder>/exports/, in the background, shown in the strip."""
+        from .travaux import Export
+        if not folder or not Path(folder).exists():
+            return None
+        return self._job(Export(folder, self.data_folder() / 'exports', name))
+
+    def dish_video(self, folder, name):
+        """A video of a dish from the pictures it recorded, in <data folder>/films/, in the background."""
+        from .travaux import DishVideo
+        if not folder:
+            return None
+        return self._job(DishVideo(Path(folder) / 'images', self.data_folder() / 'films', name))
+
+    def _job(self, job):
+        self.jobs = getattr(self, 'jobs', [])
+        self.jobs.append(job)
+        job.start(QThread.Priority.LowPriority)              # below the simulations and their saves
+        return job
+
+    def _jobs_running(self):
+        out = []
+        for j in list(getattr(self, 'jobs', [])):
+            if j.isRunning():
+                out.append(('jobs', j.label(), None, None, j.paused, lambda j=j: setattr(j, 'paused', not j.paused), None,
+                            dict(progress=j.progress(), actions=[(tr('lab.travaux.annuler', 'Annuler'), lambda j=j: setattr(j, 'stop', True))])))
+            elif j.error:
+                out.append(('jobs', j.label() + ' · ' + j.error[:60], None, None, False, None, None,
+                            dict(state='error', actions=[(tr('lab.poste.menu_vu', 'Vu : retirer de la barre'), lambda j=j: self.jobs.remove(j))])))
+            elif j.result:
+                p = Path(j.result)
+                out.append(('jobs', tr('lab.travaux.pret', '{l} : prêt').format(l=j.label()), None, None, False, None, None,
+                            dict(state='interesting', actions=[
+                                (tr('lab.travaux.ouvrir', 'Ouvrir'), lambda p=p, j=j: (QDesktopServices.openUrl(QUrl.fromLocalFile(str(p))), self.jobs.remove(j))),
+                                (tr('lab.travaux.ouvrir_dossier', 'Ouvrir le dossier'), lambda p=p: self.folder_of(p.parent)),
+                                (tr('lab.poste.menu_vu', 'Vu : retirer de la barre'), lambda j=j: self.jobs.remove(j))])))
+            else:
+                self.jobs.remove(j)                               # cancelled
+        return out
+
+    def folder_of(self, path):
+        from pathlib import Path as P
+        if path:
+            P(path).mkdir(parents=True, exist_ok=True)
+            QDesktopServices.openUrl(QUrl.fromLocalFile(str(path)))
 
     def look_at(self, key, view=None):
         """The eye of a chip: bring its tool forward, then show the simulation itself when the tool can."""
@@ -535,56 +717,47 @@ class Poste(QMainWindow):
             view()
 
     def refresh(self):
+        menu = getattr(self, '_menu', None)
+        if menu is not None and menu.isVisible():                # a chip's menu is open: the strip waits
+            return
         runs = self.running()
-        while self.chips.count():
-            it = self.chips.takeAt(0)
-            if it.widget():
-                it.widget().hide()                           # gone at once, not drawn under the new chips
-                it.widget().deleteLater()
-        self.strip_label.setText(tr('lab.poste.en_cours', 'En cours ({n})').format(n=len(runs)) if runs
-                                 else tr('lab.poste.rien', 'Rien ne tourne pour l’instant'))
-        for key, label, step, ms, paused, toggle, *rest in runs[:12]:
-            view = rest[0] if rest else None
-            state = chip_state(paused, ms, rest[1] if len(rest) > 1 else None)
-            colour = STATE_COLOURS[state]
-            text = label + (tr('lab.poste.pas_n', ' · pas {n}').format(n=step) if step is not None else '')
-            if ms:
-                text += f' · {ms:.0f} ms'
-            if paused:
-                text += tr('lab.poste.en_pause', ' · en pause')
-            chip = Chip(text=text)
-            r_, g_, b_ = (int(colour[i:i + 2], 16) for i in (1, 3, 5))
-            chip.setStyleSheet(f'QToolButton {{ border: 2px solid {colour}; border-radius: 11px; padding: 2px 10px; '
-                               f'background: rgba({r_},{g_},{b_},0.22); }}')     # Qt reads #RRGGBBAA as #AARRGGBB: rgba() it is
-            chip.setProperty('state', state)
-            chip.setToolTip({'running': tr('lab.poste.etat_tourne', 'Tourne'), 'paused': tr('lab.poste.etat_pause', 'En pause'),
-                             'warning': tr('lab.poste.etat_attention', 'Attention : très lent'),
-                             'error': tr('lab.poste.etat_erreur', 'Arrêté sur une erreur : cliquez pour voir'),
-                             'interesting': tr('lab.poste.etat_interessant', 'Quelque chose à regarder')}[state])
-            chip.clicked.connect(lambda _=False, k=key: self.show_tool(k))
-            self.chips.addWidget(chip)
-            eye = QToolButton(text='👁 3D')
-            eye.setStyleSheet(f'QToolButton {{ background: {VIEW_COLOUR}; color: #1b1e27; border-radius: 9px; padding: 2px 8px; font-weight: 600; }}')
-            eye.setToolTip(tr('lab.poste.voir_aide', 'Voir cette simulation'))
-            eye.clicked.connect(lambda _=False, k=key, v=view: self.look_at(k, v))
-            self.chips.addWidget(eye)
-            if toggle is not None:
-                pb = QToolButton(text='▶' if paused else '❚❚')
-                pb.setToolTip(tr('lab.poste.pause_aide', 'Mettre en pause ou reprendre'))
-                pb.clicked.connect(lambda _=False, f=toggle: f())
-                self.chips.addWidget(pb)
-        if len(runs) > 12:
-            self.chips.addWidget(QLabel(tr('lab.poste.et_plus', 'et {n} de plus').format(n=len(runs) - 12)))
+        text = (tr('lab.poste.en_cours', 'En cours ({n})').format(n=len(runs)) if runs
+                else tr('lab.poste.rien', 'Rien ne tourne pour l’instant'))
+        if self.strip_label.text() != text:
+            self.strip_label.setText(text)
+        rows = getattr(self, '_rows', None)
+        if rows is None:
+            rows = self._rows = []
+            self._more = QLabel()
+            self._more.hide()
+            self.chips.addWidget(self._more)
+        while len(rows) < min(len(runs), 12):                     # the strip keeps its buttons: no flicker (1.25)
+            r = ChipRow(self)
+            rows.append(r)
+            self.chips.insertWidget(len(rows) - 1, r)
+        for i, row in enumerate(rows):
+            if i < len(runs):
+                row.set(*runs[i])
+                row.setVisible(True)
+            elif row.isVisible():
+                row.hide()
+        more = tr('lab.poste.et_plus', 'et {n} de plus').format(n=len(runs) - 12) if len(runs) > 12 else ''
+        if self._more.text() != more:
+            self._more.setText(more)
+        self._more.setVisible(bool(more))
         for key in ('planeurs', 'films', 'nuages', *add_ons()):
             w = self.widgets.get(key)
             if w is not None and hasattr(w, 'tick'):
                 w.tick()
 
     def _busy(self, key):
-        return any(r[0] == key for r in self.running())
+        return any(r[0] == key and (r[7] if len(r) > 7 and isinstance(r[7], dict) else {}).get('state') not in ('interesting', 'error')
+                   for r in self.running())
 
     def _stop(self, key, w):
         inner = getattr(w, '_inner', w)
+        if key == 'vivant':                                  # the 1.24 live world closes its own bench when it closes:
+            inner.bench = None                               # here the bench is the window's, and its dishes go on
         if hasattr(inner, 'stop_all'):
             inner.stop_all()
         else:

@@ -157,6 +157,9 @@ def main():
     elif what == 'servir':
         from .web import serve
         serve(rest)
+    elif what == 'robustesse':
+        from .robustesse import main as m
+        return m(args[1:])
     elif what == 'nuage':
         from .nuages import main as m
         return m(args[1:])

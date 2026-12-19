@@ -3012,8 +3012,22 @@
    "function": "Maker.label",
    "kind": "lab"
   },
+  "lab.films.chip_attente": {
+   "source": "Film en attente : {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.running",
+   "kind": "lab"
+  },
   "lab.films.chip_erreur": {
    "source": "Film arrêté sur une erreur",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.running",
+   "kind": "lab"
+  },
+  "lab.films.chip_nom": {
+   "source": "Film : {n}",
    "source_lang": "fr",
    "module": "primordial/app/onglet_films.py",
    "function": "Films.running",
@@ -3094,6 +3108,20 @@
    "source_lang": "fr",
    "module": "primordial/app/onglet_films.py",
    "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.menu_annuler": {
+   "source": "Annuler",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.running",
+   "kind": "lab"
+  },
+  "lab.films.menu_arreter": {
+   "source": "Arrêter ce film",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.running",
    "kind": "lab"
   },
   "lab.films.note": {
@@ -5259,6 +5287,20 @@
    "function": "Stepper.run",
    "kind": "lab"
   },
+  "lab.nuages.menu_arreter": {
+   "source": "Arrêter (un point de reprise est écrit)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.running",
+   "kind": "lab"
+  },
+  "lab.nuages.menu_reprise": {
+   "source": "Point de reprise maintenant",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.running",
+   "kind": "lab"
+  },
   "lab.nuages.monde_de": {
    "source": "Le monde de {n} ({c})",
    "source_lang": "fr",
@@ -6208,7 +6250,7 @@
    "source": "Arrêter",
    "source_lang": "fr",
    "module": "primordial/app/onglet_films.py",
-   "function": "Films.toggle",
+   "function": "Films.start_film",
    "kind": "lab"
   },
   "lab.poste.bleu": {
@@ -6411,7 +6453,7 @@
    "source": " · en pause",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
-   "function": "Poste.refresh",
+   "function": "ChipRow.set",
    "kind": "lab"
   },
   "lab.poste.envoyer_planeur": {
@@ -6453,35 +6495,35 @@
    "source": "Attention : très lent",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
-   "function": "Poste.refresh",
+   "function": "ChipRow.set",
    "kind": "lab"
   },
   "lab.poste.etat_erreur": {
    "source": "Arrêté sur une erreur : cliquez pour voir",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
-   "function": "Poste.refresh",
+   "function": "ChipRow.set",
    "kind": "lab"
   },
   "lab.poste.etat_interessant": {
    "source": "Quelque chose à regarder",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
-   "function": "Poste.refresh",
+   "function": "ChipRow.set",
    "kind": "lab"
   },
   "lab.poste.etat_pause": {
    "source": "En pause",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
-   "function": "Poste.refresh",
+   "function": "ChipRow.set",
    "kind": "lab"
   },
   "lab.poste.etat_tourne": {
    "source": "Tourne",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
-   "function": "Poste.refresh",
+   "function": "ChipRow.set",
    "kind": "lab"
   },
   "lab.poste.etude10_monde": {
@@ -6552,6 +6594,125 @@
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.menu_3d": {
+   "source": "Vue 3D",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.chip_menu",
+   "kind": "lab"
+  },
+  "lab.poste.menu_3d_boite": {
+   "source": "Sa vue 3D",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.running",
+   "kind": "lab"
+  },
+  "lab.poste.menu_5min": {
+   "source": "Garder les 5 dernières minutes",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.running",
+   "kind": "lab"
+  },
+  "lab.poste.menu_arreter_apercu": {
+   "source": "Arrêter l’aperçu",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.running",
+   "kind": "lab"
+  },
+  "lab.poste.menu_arreter_mineur": {
+   "source": "Arrêter le mineur",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.running",
+   "kind": "lab"
+  },
+  "lab.poste.menu_dossier": {
+   "source": "Ses données (le dossier)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.running",
+   "kind": "lab"
+  },
+  "lab.poste.menu_export": {
+   "source": "Exporter ses données (un zip)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.running",
+   "kind": "lab"
+  },
+  "lab.poste.menu_montrer": {
+   "source": "Montrer l’outil",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.chip_menu",
+   "kind": "lab"
+  },
+  "lab.poste.menu_pause": {
+   "source": "Pause",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.chip_menu",
+   "kind": "lab"
+  },
+  "lab.poste.menu_reprendre": {
+   "source": "Reprendre",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.chip_menu",
+   "kind": "lab"
+  },
+  "lab.poste.menu_reprise": {
+   "source": "Point de reprise (garder son état)",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.running",
+   "kind": "lab"
+  },
+  "lab.poste.menu_retirer": {
+   "source": "Arrêter et retirer",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.running",
+   "kind": "lab"
+  },
+  "lab.poste.menu_tout": {
+   "source": "Tout sauvegarder",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.running",
+   "kind": "lab"
+  },
+  "lab.poste.menu_video": {
+   "source": "Faire une vidéo de ce planeur",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.running",
+   "kind": "lab"
+  },
+  "lab.poste.menu_video_boite": {
+   "source": "Une vidéo de ce qu’elle a enregistré",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.running",
+   "kind": "lab"
+  },
+  "lab.poste.menu_video_monde": {
+   "source": "Une vidéo de ce monde",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.running",
+   "kind": "lab"
+  },
+  "lab.poste.menu_vu": {
+   "source": "Vu : retirer de la barre",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.running",
    "kind": "lab"
   },
   "lab.poste.miner": {
@@ -6642,7 +6803,7 @@
    "source": " · pas {n}",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
-   "function": "Poste.refresh",
+   "function": "ChipRow.set",
    "kind": "lab"
   },
   "lab.poste.pause_aide": {
@@ -6745,6 +6906,13 @@
   },
   "lab.poste.q_regarder": {
    "source": "Les mondes de l’article, à la souris, et le jeu",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.q_robustesse": {
+   "source": "Le test du labo : référence, pas de temps divisé par deux, grille plus fine, côte à côte",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "tools",
@@ -6876,6 +7044,13 @@
    "function": "tools",
    "kind": "lab"
   },
+  "lab.poste.t_robustesse": {
+   "source": "Robustesse",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
   "lab.poste.t_situations": {
    "source": "Situations",
    "source_lang": "fr",
@@ -6922,7 +7097,7 @@
    "source": "Voir cette simulation",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
-   "function": "Poste.refresh",
+   "function": "ChipRow.__init__",
    "kind": "lab"
   },
   "lab.poste.voyage_non": {
@@ -6951,6 +7126,167 @@
    "source_lang": "fr",
    "module": "primordial/presse.py",
    "function": "paste",
+   "kind": "lab"
+  },
+  "lab.robustesse.bouton": {
+   "source": "Tester sa robustesse",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.robustesse.bouton_aide": {
+   "source": "Référence, pas de temps divisé par deux, grille plus fine : côte à côte",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.robustesse.chip": {
+   "source": "Robustesse : {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "Robustness.running",
+   "kind": "lab"
+  },
+  "lab.robustesse.chip_attente": {
+   "source": "Robustesse en attente : {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "Robustness.running",
+   "kind": "lab"
+  },
+  "lab.robustesse.choisir": {
+   "source": "Choisissez d’abord un planeur, une piste ou un de vos mondes.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.test_selected",
+   "kind": "lab"
+  },
+  "lab.robustesse.en_cours": {
+   "source": "Les trois réglages tournent…",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "Robustness.test",
+   "kind": "lab"
+  },
+  "lab.robustesse.fait": {
+   "source": "pas {t} / {e} · {d:.1f} cases · rectitude {r:.2f}{v}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "Robustness.tick",
+   "kind": "lab"
+  },
+  "lab.robustesse.fine": {
+   "source": "Grille 1,5 fois plus fine, noyaux 1,5 fois plus larges",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "mode_names",
+   "kind": "lab"
+  },
+  "lab.robustesse.garde": {
+   "source": "Gardé dans {f}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "Robustness.tick",
+   "kind": "lab"
+  },
+  "lab.robustesse.half": {
+   "source": "Pas de temps divisé par deux",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "mode_names",
+   "kind": "lab"
+  },
+  "lab.robustesse.menu_arreter": {
+   "source": "Arrêter ce test",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "Robustness.running",
+   "kind": "lab"
+  },
+  "lab.robustesse.ne_voyage_pas": {
+   "source": "ne voyage pas",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "Robustness.tick",
+   "kind": "lab"
+  },
+  "lab.robustesse.note": {
+   "source": "Le même départ dans trois réglages, sur le même temps physique, comme le test du labo : le cube de 32 de l’étude 10, puis un pas de temps divisé par deux, puis une grille 1,5 fois plus fine. Un réglage est réussi quand le corps voyage selon la règle du tournoi (15 cases ou plus, rectitude 0,5 ou plus). Exploratoire : un essai par réglage.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "Robustness.__init__",
+   "kind": "lab"
+  },
+  "lab.robustesse.ref": {
+   "source": "Référence : cube de 32, pas de temps du monde",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "mode_names",
+   "kind": "lab"
+  },
+  "lab.robustesse.titre": {
+   "source": "Tester la robustesse",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "Robustness.__init__",
+   "kind": "lab"
+  },
+  "lab.robustesse.titre_de": {
+   "source": "Robustesse : {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "Robustness.test",
+   "kind": "lab"
+  },
+  "lab.robustesse.v_artefact": {
+   "source": "Il ne voyage qu’au réglage de référence : un artefact de la grille.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "verdict_text",
+   "kind": "lab"
+  },
+  "lab.robustesse.v_holds": {
+   "source": "Il tient quand le temps et l’espace sont affinés.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "verdict_text",
+   "kind": "lab"
+  },
+  "lab.robustesse.v_space": {
+   "source": "Il tient quand l’espace est affiné, pas le temps.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "verdict_text",
+   "kind": "lab"
+  },
+  "lab.robustesse.v_still": {
+   "source": "Il ne voyage pas au réglage de référence.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "verdict_text",
+   "kind": "lab"
+  },
+  "lab.robustesse.v_time": {
+   "source": "Il tient quand le temps est affiné, pas l’espace.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "verdict_text",
+   "kind": "lab"
+  },
+  "lab.robustesse.vide": {
+   "source": "Choisissez un planeur dans l’onglet Planeurs, puis « Tester sa robustesse ».",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "Robustness.__init__",
+   "kind": "lab"
+  },
+  "lab.robustesse.voyage": {
+   "source": "voyage",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_robustesse.py",
+   "function": "Robustness.tick",
    "kind": "lab"
   },
   "lab.situations.apercu_d_une_situation": {
@@ -7182,6 +7518,55 @@
    "source_lang": "fr",
    "module": "primordial/app/slices.py",
    "function": "",
+   "kind": "lab"
+  },
+  "lab.travaux.annuler": {
+   "source": "Annuler",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste._jobs_running",
+   "kind": "lab"
+  },
+  "lab.travaux.export": {
+   "source": "Export : {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "Export.label",
+   "kind": "lab"
+  },
+  "lab.travaux.ouvrir": {
+   "source": "Ouvrir",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste._jobs_running",
+   "kind": "lab"
+  },
+  "lab.travaux.ouvrir_dossier": {
+   "source": "Ouvrir le dossier",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste._jobs_running",
+   "kind": "lab"
+  },
+  "lab.travaux.pas_d_images": {
+   "source": "Cette boîte n’a pas encore enregistré d’images.",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "DishVideo.run",
+   "kind": "lab"
+  },
+  "lab.travaux.pret": {
+   "source": "{l} : prêt",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste._jobs_running",
+   "kind": "lab"
+  },
+  "lab.travaux.video": {
+   "source": "Vidéo : {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "DishVideo.label",
    "kind": "lab"
   },
   "lab.unite.gio": {

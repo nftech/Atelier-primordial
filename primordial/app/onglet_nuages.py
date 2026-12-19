@@ -28,6 +28,9 @@ class Stepper(QThread):
                     time.sleep(.2)
                     continue
                 self.run_.step_once()
+                if getattr(self.run_, 'save_now', False):           # asked from the strip: saved by the thread that steps
+                    self.run_.save_now = False
+                    self.run_.save()
             self.run_.save()
             self.run_.csv.close()
         except MemoryError:
@@ -146,8 +149,13 @@ class Clouds(QWidget):
     def running(self):
         st = self.stepper
         if st and st.isRunning() and st.run_ is not None:
-            return [(tr('lab.nuages.chip', 'Nuage de {n}').format(n=st.run_.n), st.run_.t, st.run_.ms, st.paused,
-                     lambda: setattr(st, 'paused', not st.paused))]
+            r = st.run_
+            return [(tr('lab.nuages.chip', 'Nuage de {n}').format(n=r.n), r.t, r.ms, st.paused, lambda: setattr(st, 'paused', not st.paused), None,
+                     dict(progress=r.t / max(r.steps, 1),
+                          actions=[(tr('lab.nuages.menu_reprise', 'Point de reprise maintenant'), lambda: setattr(r, 'save_now', True)),
+                                   (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda: self.main.folder_of(r.folder)),
+                                   (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda: self.main.export(r.folder, r.folder.name)),
+                                   (tr('lab.nuages.menu_arreter', 'Arrêter (un point de reprise est écrit)'), lambda: setattr(st, 'stop', True))]))]
         if st is not None and not st.isRunning() and st.error:
             return [(tr('lab.nuages.chip_erreur', 'Nuage arrêté : {e}').format(e=st.error[:60]), None, None, False, None, None, 'error')]
         return []

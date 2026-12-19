@@ -157,6 +157,10 @@ class Gliders(QWidget):
         b.clicked.connect(self.open_selected)
         row.addWidget(b)
         row.addWidget(self.side)
+        rob = QPushButton(tr('lab.robustesse.bouton', 'Tester sa robustesse'))
+        rob.setToolTip(tr('lab.robustesse.bouton_aide', 'Référence, pas de temps divisé par deux, grille plus fine : côte à côte'))
+        rob.clicked.connect(self.test_selected)
+        row.addWidget(rob)
         page = QPushButton(tr('lab.poste.page_site', 'La page des planeurs'))
         page.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(SITE + 'gliders.html')))
         row.addWidget(page)
@@ -301,6 +305,26 @@ class Gliders(QWidget):
             return
         self.preview.play(src)
 
+    def selected_source(self):
+        it = self.tree.currentItem()
+        what = it.data(0, Qt.ItemDataRole.UserRole) if it else None
+        if not what:
+            return None
+        from .. import films as F
+        return (F.source_code(what[1]) if what[0] == 'code' else F.source_day(*what[1:]) if what[0] == 'jour'
+                else F.source_lead(KIT / 'pistes' / what[1]))
+
+    def test_selected(self):
+        try:
+            src = self.selected_source()
+        except Exception as e:
+            self.say.setText(f'{type(e).__name__}: {e}')
+            return
+        if src is None:
+            self.say.setText(tr('lab.robustesse.choisir', 'Choisissez d’abord un planeur, une piste ou un de vos mondes.'))
+            return
+        self.main.robustness(src, of='planeurs')
+
     def preview_found(self):
         r = self.chosen()
         if not r:
@@ -430,19 +454,36 @@ class Gliders(QWidget):
             self.progress.setValue(int(self.miner.tick))
 
     def running(self):
-        """For the running strip: [(label, step, ms, paused, toggle)]."""
+        """For the running strip: [(label, step, ms, paused, toggle[, view[, extra]])]."""
+        from .. import films as F
         m = self.miner
         if m and m.isRunning():
-            out = [(m.label(), m.tick, m.ms, m.paused, lambda: setattr(m, 'paused', not m.paused), self.watch_miner)]
+            out = [(m.label(), m.tick, m.ms, m.paused, lambda: setattr(m, 'paused', not m.paused), self.watch_miner,
+                    dict(progress=m.tick / T.STEPS,
+                         actions=[(tr('lab.poste.menu_video_monde', 'Une vidéo de ce monde'), lambda: m.world is not None and self.main.film(
+                                       [F.source_day(m.date, m.world, m.univers, m.name)])),
+                                  (tr('lab.poste.menu_arreter_mineur', 'Arrêter le mineur'), self.toggle),
+                                  (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda: self.main.folder_of(self.folder())),
+                                  (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda: self.main.export(self.folder(), 'tournoi_' + self.date))]))]
         elif m is not None and m.error:
             out = [(tr('lab.poste.chip_mineur_erreur', 'Mineur arrêté sur une erreur'), None, None, False, None, None, 'error')]
         else:
             out = []
         r = getattr(self, 'spotted', None)
         if r:
+            src = F.source_day(r['date'], r['numero'], r.get('univers', 1), r.get('nom'))
             out.append((tr('lab.poste.chip_trouve', '{n} voyage : {d:g} cases').format(n=r['nom'], d=r['distance']), None, None, False, None,
-                        self.look_at_spotted, 'interesting'))
-        return out + [(*x, None) for x in self.preview.running()]
+                        self.look_at_spotted, dict(state='interesting', actions=[
+                            (tr('lab.poste.menu_video', 'Faire une vidéo de ce planeur'), lambda s=src: self.main.film([s])),
+                            (tr('lab.robustesse.bouton', 'Tester sa robustesse'), lambda s=src: self.main.robustness(s, of='planeurs')),
+                            (tr('lab.poste.menu_vu', 'Vu : retirer de la barre'), lambda: setattr(self, 'spotted', None))])))
+        for x in self.preview.running():
+            src = self.preview.source
+            out.append((*x, lambda: None, dict(progress=(x[1] or 0) / T.STEPS, slow_ok=True,   # its 3D is the viewer; free time only
+                                       actions=[(tr('lab.poste.menu_video', 'Faire une vidéo de ce planeur'), lambda s=src: self.main.film([s])),
+                                                (tr('lab.robustesse.bouton', 'Tester sa robustesse'), lambda s=src: self.main.robustness(s, of='planeurs')),
+                                                (tr('lab.poste.menu_arreter_apercu', 'Arrêter l’aperçu'), self.preview.stop)])))
+        return out
 
     def stop_all(self):
         self.preview.stop()
