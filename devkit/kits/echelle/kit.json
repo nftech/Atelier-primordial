@@ -1,0 +1,14 @@
+{
+ "nom": "echelle",
+ "ajouts": [
+  "devkit/kits/echelle/echelle.py"
+ ],
+ "depart": [
+  "planeurs",
+  "echelle",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/echelle/LISEZ_MOI_ECHELLE.md"
+}

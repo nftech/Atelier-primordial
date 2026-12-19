@@ -3,9 +3,12 @@ words and of thresholds, to look with; none is a finding, and nothing here is de
 
 For each body (a connected piece of matter above a threshold, walls wrapping: corps.label):
   hollow      it encloses empty space: filling its holes adds at least `hollow` of its cells (a candidate vesicle);
-  membrane    one channel dominates its surface (70 % of the surface cells or more) and another its inside: an
-              outside made of something else than the inside;
-  organelles  pieces inside it where one channel dominates, that do not touch its surface, of 8 cells or more and at
+  membrane    one channel dominates its skin (70 % or more of the matter of the two layers of cells nearest the
+              outside) and another its core (most of the matter of the inner half, by depth): an outside made of
+              something else than the inside. A thick shell is still a skin: the core is judged far from it.
+              The outside is the outside of the body with its holes filled, so a lattice or a foam inside a shell
+              does not count as skin (the drawing itself, painted, is the test: tests/test_ajouts.py);
+  organelles  pieces inside it where one channel dominates, that do not touch its outside, of 8 cells or more and at
               most 40 % of the body: something distinct, enclosed, smaller than its host.
 A drawing of 19 December 2026 gave the picture: a yellow outline, a purple lattice inside, a small green piece.
 
@@ -16,6 +19,7 @@ after look, so a run can mark them as it goes.
 import numpy as np
 
 MIN_CELLS, HOLLOW, SURFACE_SHARE, ORG_MIN, ORG_SHARE = 30, .15, .7, 8, .4          # PROPOSALS
+SKIN = 2                  # PROPOSAL: the skin is the two layers of cells nearest the outside (one when the body is thin)
 
 
 def inside(T, A=None, thr=.1, min_cells=MIN_CELLS):
@@ -33,16 +37,22 @@ def inside(T, A=None, thr=.1, min_cells=MIN_CELLS):
         cells = int(piece.sum())
         if cells < min_cells:
             continue
-        holes = int(ndimage.binary_fill_holes(piece).sum()) - cells
+        filled = ndimage.binary_fill_holes(piece)
+        holes = int(filled.sum()) - cells
         b = dict(label=k, cells=cells, holes=holes, hollow=holes >= HOLLOW * cells, membrane=False, organelles=0)
         if A is not None and A.shape[0] > 1:
-            surface = piece & ~ndimage.binary_erosion(piece, border_value=0)
+            # how many cells each cell is from the outside, holes filled (1: it touches the outside)
+            depth = ndimage.distance_transform_cdt(np.pad(filled, 1), metric='taxicab')[1:-1, 1:-1, 1:-1]
+            deepest = int(depth.max())
+            surface = piece & (depth == 1)
             dom = np.argmax(A[(slice(None),) + sl], axis=0)
-            core = piece & ~surface
-            if surface.any() and core.any():
-                s_counts = np.bincount(dom[surface], minlength=A.shape[0])
-                c_counts = np.bincount(dom[core], minlength=A.shape[0])
-                b['membrane'] = bool(s_counts.max() >= SURFACE_SHARE * surface.sum() and int(s_counts.argmax()) != int(c_counts.argmax()))
+            skin = piece & (depth <= (SKIN if deepest > SKIN + 1 else 1))
+            core = piece & (depth > max(deepest / 2, SKIN if deepest > SKIN + 1 else 1))
+            if skin.any() and core.any():                         # by matter, not by cells: a near-empty cell weighs little
+                local = A[(slice(None),) + sl]
+                s_matter = local[:, skin].sum(axis=1)
+                c_matter = local[:, core].sum(axis=1)
+                b['membrane'] = bool(s_matter.max() >= SURFACE_SHARE * s_matter.sum() and int(s_matter.argmax()) != int(c_matter.argmax()))
             host = int(np.bincount(dom[piece], minlength=A.shape[0]).argmax())
             for c in range(A.shape[0]):
                 if c == host:                                      # the host's own stuff is not an organelle

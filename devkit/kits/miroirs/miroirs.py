@@ -146,7 +146,7 @@ def turned(field, h, axis_to, sign_to):
     return np.ascontiguousarray(f)
 
 
-def build_mix(entry_a, entry_b, host='a', meeting='face', n=96, gap=40, offset=0, warm=300):
+def build_mix(entry_a, entry_b, host='a', meeting='face', n=96, gap=40, offset=0, warm=300, bodies=None):
     """(universe, start matter, info) of a world where glider A meets glider B.
 
     One world has one physics: its kernels and laws are the HOST's (A's or B's world, your choice). The guest comes
@@ -154,12 +154,22 @@ def build_mix(entry_a, entry_b, host='a', meeting='face', n=96, gap=40, offset=0
     second rule row: the engine lets each cell carry its rule, univers3d.plant). So the guest is not in its home
     physics: seeing what it does in the other's world is the comparison. Each body is first grown alone `warm` steps in
     its own world, then placed. info['regle_invitee'] says whether the guest kept its rule ('la sienne') or brought
-    only its matter ('matiere seule')."""
+    only its matter ('matiere seule'). `bodies`, when given, is (grown(entry_a), grown(entry_b)) already made: a
+    table of many meetings grows each glider once (the kit 'rencontres'). info['cap_a'] and info['cap_b'] are the
+    headings the two bodies start with, as unit vectors."""
     from primordial import univers3d as U
     from primordial.bases import universe
     from primordial.robustesse import parts
-    fa, ha, run_a = grown(entry_a, warm)
-    fb, hb, run_b = grown(entry_b, warm)
+    (fa, ha, run_a), (fb, hb, run_b) = bodies if bodies is not None else (grown(entry_a, warm), grown(entry_b, warm))
+    ha, hb = np.array(ha, float), np.array(hb, float)
+
+    def turn_vector(h, axis_to, sign_to):                     # the heading, turned as turned() turns the body
+        h = h.copy()
+        a = int(np.argmax(np.abs(h)))
+        h[a], h[axis_to] = h[axis_to], h[a]
+        if (1. if h[axis_to] >= 0 else -1.) != sign_to:
+            h[axis_to] = -h[axis_to]
+        return h
     axis = int(np.argmax(np.abs(ha)))
     sign = 1. if ha[axis] >= 0 else -1.
     side, third = (axis + 1) % 3, (axis + 2) % 3
@@ -167,15 +177,15 @@ def build_mix(entry_a, entry_b, host='a', meeting='face', n=96, gap=40, offset=0
     ca, cb = [mid] * 3, [mid] * 3
     if meeting == 'face':
         ca[axis], cb[axis] = mid - sign * gap / 2, mid + sign * gap / 2
-        fb = turned(fb, hb, axis, -sign)
+        fb, hb = turned(fb, hb, axis, -sign), turn_vector(hb, axis, -sign)
         cb[side] += offset
     elif meeting == 'poursuite':
         ca[axis], cb[axis] = mid + sign * gap / 2, mid - sign * gap / 2
-        fb = turned(fb, hb, axis, sign)
+        fb, hb = turned(fb, hb, axis, sign), turn_vector(hb, axis, sign)
         cb[side] += offset
     elif meeting == 'croix':
         ca[axis], cb[side] = mid - sign * gap / 2, mid - gap / 2
-        fb = turned(fb, hb, side, 1.)
+        fb, hb = turned(fb, hb, side, 1.), turn_vector(hb, side, 1.)
         cb[third] += offset
     else:                                                     # born side by side: each keeps its own heading
         ca[side], cb[side] = mid - gap / 2, mid + gap / 2
@@ -192,7 +202,8 @@ def build_mix(entry_a, entry_b, host='a', meeting='face', n=96, gap=40, offset=0
     rule, added = u.plant(P, Q, cg, block=fg)
     info = dict(axe=axis, sens=sign, cote=n, ecart=gap, decalage=offset, rencontre=meeting, hote=host, regle=int(rule),
                 regle_invitee='la sienne' if own else 'matiere seule', course_a=round(run_a, 2), course_b=round(run_b, 2),
-                canaux_hote=int(fh.shape[0]), canaux_invite=int(fg.shape[0]), matiere_invitee=round(added, 6))
+                canaux_hote=int(fh.shape[0]), canaux_invite=int(fg.shape[0]), matiere_invitee=round(added, 6),
+                cap_a=[round(float(x), 4) for x in ha], cap_b=[round(float(x), 4) for x in hb])
     return u, u.A.copy(), info
 
 

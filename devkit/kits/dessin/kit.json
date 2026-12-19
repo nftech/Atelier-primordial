@@ -1,0 +1,14 @@
+{
+ "nom": "dessin",
+ "ajouts": [
+  "devkit/kits/dessin/dessin.py"
+ ],
+ "depart": [
+  "planeurs",
+  "dessin",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/dessin/LISEZ_MOI_DESSIN.md"
+}

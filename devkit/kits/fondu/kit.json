@@ -1,0 +1,14 @@
+{
+ "nom": "fondu",
+ "ajouts": [
+  "devkit/kits/fondu/fondu.py"
+ ],
+ "depart": [
+  "planeurs",
+  "fondu",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/fondu/LISEZ_MOI_FONDU.md"
+}

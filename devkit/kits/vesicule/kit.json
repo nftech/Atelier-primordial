@@ -1,0 +1,14 @@
+{
+ "nom": "vesicule",
+ "ajouts": [
+  "devkit/kits/vesicule/vesicule.py"
+ ],
+ "depart": [
+  "planeurs",
+  "vesicule",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/vesicule/LISEZ_MOI_VESICULE.md"
+}

@@ -1,0 +1,16 @@
+{
+ "nom": "rencontres",
+ "ajouts": [
+  "devkit/kits/miroirs/miroirs.py",
+  "devkit/kits/rencontres/rencontres.py"
+ ],
+ "depart": [
+  "planeurs",
+  "rencontres",
+  "miroirs",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/rencontres/LISEZ_MOI_RENCONTRES.md"
+}

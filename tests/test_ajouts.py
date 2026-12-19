@@ -151,6 +151,253 @@ class Mirrors(unittest.TestCase):
         self.assertLess(w.run_.results[1]['derive'], 1e-9)
         w.stop_all()
 
+    def test_kit_vesicle_to_dish(self):
+        """1.25.7: a body with a membrane is found first, cut out alone with its rules into a box fitted to it, and the
+        box runs; a body across a face is measured across the face; a change is said once it has held three looks."""
+        import numpy as np
+        from primordial import etats, robustesse as R, tournoi as T
+        M = self.kit('vesicule')
+        wrap = np.zeros((32, 32, 32), bool)
+        wrap[[30, 31, 0, 1], 5:9, 5:9] = True
+        self.assertEqual(M.extent(wrap), 4)
+        u = R.Setting(T.entry_of('Y015'), 'ref').u
+        n = u.A.shape[1]
+        g = np.indices((n, n, n)).astype(float)
+        r1 = np.sqrt(((g - 10) ** 2).sum(0))
+        r2 = np.sqrt(((g - 24) ** 2).sum(0))
+        A = np.zeros_like(u.A)
+        A[0][(r1 >= 5.5) & (r1 < 7.2)] = 1.                              # a shell of channel 1...
+        A[1][r1 < 5.5] = 1.                                              # ...round a core of channel 2: a membrane
+        A[2][r2 < 3.6] = 1.                                              # and a plain ball
+        u.A[:] = A
+        u.G[:] = 0
+        u.G[r1 < 7.2] = 1 if len(u.P) > 1 else 0
+        arrays, meta = etats.state(u, 'test', 'monde')
+        lab, found = M.candidates(np.asarray(arrays['A'], float))
+        self.assertEqual(len(found), 2)
+        self.assertTrue(found[0]['membrane'] and found[0]['candidat'] and not found[1]['candidat'])
+        keep = M.mask_of(lab, found[0]['label'], 3)
+        self.assertFalse((keep & (lab == found[1]['label'])).any())      # never a cell of another body
+        a2, m2, side, matter = M.cut(arrays, meta, lab, found[0]['label'], 2)
+        self.assertEqual(side, M.fit_side(M.extent(M.mask_of(lab, found[0]['label'], 2))))
+        self.assertAlmostEqual(matter, found[0]['matiere'], places=9)   # all of it, and nothing of the other
+        self.assertEqual(np.asarray(a2['A']).shape[1:], (side,) * 3)
+        self.assertEqual(float(np.asarray(a2['A'])[2].sum()), 0.)
+        self.assertEqual(set(np.unique(np.asarray(a2['G'])[np.asarray(a2['A']).sum(0) > 0])), {int(u.G[10, 10, 10])})
+        u2, _ = etats.restore_arrays(a2, m2)
+        for _ in range(3):
+            u2.step()
+        self.assertTrue(np.isfinite(u2.A).all())
+        with self.assertRaises(ValueError):
+            M.cut(arrays, meta, lab, found[0]['label'], 2, side=M.MOST_SIDE + 16)
+        s = M.Sent(None, 'v', {}, 1.)
+        one, two = dict(corps=1, membranes=1, organites=0), dict(corps=2, membranes=0, organites=0)
+        said = [s.tell(m) for m in (one, two, one, two, two, two)]
+        self.assertEqual([bool(x) for x in said], [False, False, False, False, False, True])
+        self.assertEqual(len(said[-1]), 2)                               # it split, and the membrane is gone
+
+    def test_kit_scale_ladder(self):
+        """1.25.7: the rungs, their worlds at equal volume and the budget of time; a change of scale is said only
+        past counting noise; the starting cloud is the control; a short real ladder of two rungs runs and is saved."""
+        import tempfile
+        import time
+        from PySide6.QtWidgets import QApplication
+        app = QApplication.instance() or QApplication([])
+        M = self.kit('echelle')
+        self.assertEqual(M.parse_sides('48, 32 ;96 abc 8 32'), [32, 48, 96])
+        self.assertEqual(M.draws_for([32, 48, 96]), {32: 27, 48: 8, 96: 1})
+        self.assertEqual(M.draws_for([32, 96], equal_volume=False), {32: 1, 96: 1})
+        rows = M.plan([32, 48], 100, {32: 8, 48: 2}, lambda n: 10. * n)
+        self.assertEqual(rows, [(32, 8, 256.), (48, 2, 96.)])
+        self.assertEqual(len(M.within(rows, 5)), 1)                      # 5 minutes: the second rung does not fit
+        self.assertEqual(len(M.within(rows, 0)), 2)
+        look = lambda o, o0: dict(fin=dict(corps=10, creux=0, membranes=0, organites=o, plus_grand=500), depart=dict(organites=o0),
+                                  premier_organite=None, tournants=0)
+        few = [M.rung_row(32, [look(6, 6)] * 8), M.rung_row(64, [look(8 * 8, 6)])]
+        self.assertEqual(few[0]['organites'], 48)
+        self.assertEqual(M.scale_changes([M.rung_row(64, [look(6, 0)]), M.rung_row(64, [look(8, 0)])]), [])   # 6 against 8: noise
+        self.assertEqual(M.scale_changes([M.rung_row(64, [look(0, 0)]), M.rung_row(64, [look(1, 0)])]), [])
+        self.assertEqual([c[0] for c in M.scale_changes([M.rung_row(64, [look(10, 0)]), M.rung_row(64, [look(60, 0)])])], ['organites'])
+        said = ' '.join(M.tell([M.rung_row(32, [look(6, 6)] * 8), M.rung_row(64, [look(40, 48)])]))
+        self.assertTrue('No more than at the start' in said or 'Pas plus qu’au départ' in said)
+
+        class Main(FakeWindow):
+            def data_folder(self):
+                return Path(tempfile.mkdtemp())
+        w = M.make(Main())
+        w.sides.setText('16 24')
+        w.steps.setValue(50)
+        w.every.setValue(25)
+        w.budget.setValue(0)
+        self.assertIn('16', w.guess.text())
+        w.toggle()
+        t0 = time.time()
+        while w.run_.isRunning() and time.time() - t0 < 200:
+            app.processEvents()
+            time.sleep(.05)
+        self.assertIsNone(w.run_.error)
+        self.assertTrue(w.run_.finished)
+        self.assertEqual([(r['cote'], r['mondes']) for r in w.run_.rows], [(16, 3), (24, 1)])
+        self.assertTrue((w.run_.where / 'echelle.csv').exists())
+        w.tick()
+        self.assertIn('<table', w.say.text())
+        w.stop_all()
+
+    def test_kit_the_drawing(self):
+        """1.25.7: the drawing painted (an outline, a lattice, a piece) has a membrane and an organelle by the kit's
+        own measures; its matter is what was painted; the tries are ranked; a short real run conserves matter."""
+        import tempfile
+        import time
+        import numpy as np
+        from PySide6.QtWidgets import QApplication
+        from primordial import organites as O
+        app = QApplication.instance() or QApplication([])
+        M = self.kit('dessin')
+        for shape, length in (('boule', 0.), ('capsule', 12.)):
+            n = M.fit_side(shape, 12., length)
+            self.assertEqual(n, 48 if shape == 'boule' else 80)
+            outline, lattice, bit, hull = masks = M.paint(n, shape, 12., 2., 6, 2., 2.5, length)
+            self.assertFalse((outline & lattice).any() or (outline & bit).any() or (lattice & bit).any())
+            self.assertTrue(((outline | lattice | bit) & ~hull).sum() == 0 and bit.any() and lattice.any())
+            A = M.start(masks, 3, (.6, .5, .4))
+            for c, m, v in zip(range(3), (outline, lattice, bit), (.6, .5, .4)):
+                self.assertAlmostEqual(float(A[c].sum()), v * int(m.sum()), places=6)      # softened, the matter kept
+            found = O.inside(A.sum(0), A)[1]
+            self.assertEqual(len(found), 1)
+            self.assertTrue(found[0]['membrane'])                          # the drawing itself is the test of the word
+            self.assertGreaterEqual(found[0]['organelles'], 1)
+        v = M.colours(A, 1., (0, 1, 2))
+        self.assertEqual(v.shape, (n, n, n, 4))
+        i = tuple(np.argwhere(outline)[0])
+        self.assertGreater(int(v[i][0]), int(v[i][2]))                     # the outline is yellow: red above blue
+        self.assertEqual(int(M.cut_open(v, A.sum(0))[..., 3][:, :, -1].max()), 0)
+        self.assertEqual([r['essai'] for r in M.ranked([dict(essai=1, membranes=0, dedans=99.), dict(essai=2, membranes=1, dedans=50.),
+                                                        dict(essai=3, membranes=1, dedans=70.)])], [3, 2, 1])
+        self.assertEqual(M.rules_grid(masks, 1).max(), 0)
+        self.assertEqual(sorted(np.unique(M.rules_grid(masks, 4))), [0, 1, 2])
+
+        class Main(FakeWindow):
+            def data_folder(self):
+                return Path(tempfile.mkdtemp())
+        w = M.make(Main())
+        w.radius.setValue(7.)
+        w.side.setCurrentIndex(w.side.findData(32))
+        w.steps.setValue(20)
+        w.tries.setValue(2)
+        w.toggle()
+        t0 = time.time()
+        while w.run_.isRunning() and time.time() - t0 < 200:
+            app.processEvents()
+            time.sleep(.05)
+        self.assertIsNone(w.run_.error)
+        self.assertEqual([r['regles'] for r in w.run_.results], ['tirage:1', 'tirage:2'])
+        self.assertLess(max(r['derive'] for r in w.run_.results), 1e-9)
+        self.assertTrue((w.run_.where / 'resultats.csv').exists())
+        w.stop_all()
+
+    def test_kit_table_of_meetings(self):
+        """1.25.7: bodies and their centres across a face; a path followed back; one word per meeting, each from its
+        test; the pairs; Mirrors reports the starting headings and reuses bodies already grown."""
+        import numpy as np
+        M = self.kit('rencontres')
+        n = 32
+        A = np.zeros((1, n, n, n))
+        A[0, 30:32, 4:8, 4:8] = 1.
+        A[0, 0:2, 4:8, 4:8] = 1.                                        # one body across a face
+        A[0, 14:18, 20:24, 20:24] = 2.
+        G = np.zeros((n, n, n), np.int32)
+        G[14:18, 20:24, 20:24] = 1
+        found = sorted(M.bodies_of(A, G, 1), key=lambda b: b['g'])
+        self.assertEqual(len(found), 2)
+        self.assertLess(min(abs(found[0]['c'][0] - 31.5), abs(found[0]['c'][0] + .5)), 1e-6)
+        self.assertEqual((found[0]['g'], found[1]['g']), (0., 1.))
+        self.assertTrue(np.allclose(M.apart([31, 0, 0], [1, 0, 0], n), [2, 0, 0]))
+        looks = [(t, [dict(c=np.array([(30 + t / 10) % n, 5., 5.]), m=1., g=0., cells=50)]) for t in range(0, 210, 10)]
+        speed, straight, head = M.motion(M.path_back(looks, 0, n), n)
+        self.assertAlmostEqual(speed, 10.)                               # a cell every 10 steps, across the face
+        self.assertAlmostEqual(straight, 1.)
+        self.assertTrue(np.allclose(head, [1, 0, 0]))
+        x, y = np.array([1., 0, 0]), np.array([0., 1, 0])
+        par = dict(a=dict(m=100., cells=500, speed=5., heading=x), b=dict(m=100., cells=500, speed=5., heading=y))
+        body = lambda m, g, speed, h, cells=500: dict(m=m, g=g, cells=cells, speed=speed, straight=1., heading=h)
+        word = lambda end, drift=None: M.outcome(end, par, 200., drift)[0]
+        self.assertEqual(word([]), 'dissous')
+        self.assertEqual(word([body(60, 0, 5, x)] * 3), 'division')
+        self.assertEqual(word([body(100, 0, 5, x), body(100, 1, 5, y)], drift=0.), 'passe')       # side by side, untouched
+        self.assertEqual(word([body(100, 0, 5, y), body(100, 1, 5, y)], drift=9.), 'devie')
+        self.assertEqual(word([body(100, 0, 5, y), body(100, 1, 5, y)], drift=.5), 'ensemble')
+        self.assertEqual(word([body(120, 0, 5, x), body(80, 1, 5, y)], drift=9.), 'echange')
+        self.assertEqual(word([body(100, 0, 5, x), body(100, 1, 0, None)]), 'un_arret')
+        self.assertEqual(word([body(100, 0, 0, None), body(100, 1, 0, None)]), 'immobiles')
+        self.assertEqual(word([body(100, .5, 5, x)]), 'un_reste')
+        self.assertEqual(word([body(190, .5, 0, None)]), 'fusion_immobile')
+        self.assertEqual(word([body(190, .5, 5, x, cells=520)]), 'fusion_voyage')
+        self.assertEqual(word([body(190, .5, 9, x, cells=900)]), 'nouveau')
+        self.assertEqual(set(M.WORDS), set(M.COLOURS))
+        self.assertEqual(M.pairs_of(['a', 'b', 'c']), [('a', 'a'), ('a', 'b'), ('a', 'c'), ('b', 'b'), ('b', 'c'), ('c', 'c')])
+        self.assertEqual(len(M.pairs_of(['a', 'b', 'c'], False)), 3)
+        html = M.page([dict(a='a', b='b', hote='a', rencontre='face', mot='passe')], dict(a='A', b='B'), M.mirrors().MEETINGS, 'T')
+        self.assertIn(M.WORDS['passe'], html)
+        K = M.mirrors()
+        f = np.zeros((2, 32, 32, 32))
+        f[:, 14:18, 14:18, 14:18] = 1.
+        from primordial import tournoi as T
+        e = T.entry_of('Y015')
+        grown = (f, np.array([0., .9, .1]), 10.)
+        u, _, info = K.build_mix(e, e, meeting='face', n=48, gap=20, bodies=(grown, grown))
+        self.assertTrue(np.allclose(info['cap_a'], [0, .9, .1]) and np.allclose(info['cap_b'], [0, -.9, .1]))
+        self.assertEqual(len(M.bodies_of(u.A, u.G, info['regle'])), 2)
+
+    def test_kit_blend_to_a_ball(self):
+        """1.25.7: the ball has the body's matter channel by channel, its spread, and no side to lean to; the blend
+        keeps the matter; the tipping gap and its reading; a short real sweep where λ = 0 equals the plain body."""
+        import tempfile
+        import time
+        import numpy as np
+        from PySide6.QtWidgets import QApplication
+        app = QApplication.instance() or QApplication([])
+        M = self.kit('fondu')
+        rng = np.random.default_rng(3)
+        A = np.zeros((2, 24, 24, 24))
+        A[:, 20:24, 8:14, 8:12] = rng.random((2, 4, 6, 4))
+        A[:, 0:3, 8:14, 8:12] = rng.random((2, 3, 6, 4))                 # a lopsided body across a face
+        B = M.ball_like(A)
+        self.assertTrue(np.allclose(B.sum(axis=(1, 2, 3)), A.sum(axis=(1, 2, 3))))
+        T = B.sum(0)
+        c = [int(round(x)) % 24 for x in __import__('primordial.app.regard', fromlist=['centre_of']).centre_of(A.sum(0))]
+        R = np.roll(T, [12 - x for x in c], axis=(0, 1, 2))
+        for ax in range(3):                                              # symmetric about its centre cell, every way
+            self.assertTrue(np.allclose(np.roll(np.flip(R, axis=ax), 1, axis=ax), R))
+        mix = M.blend(A, B, .3)
+        self.assertTrue(np.allclose(mix.sum(axis=(1, 2, 3)), A.sum(axis=(1, 2, 3))))
+        self.assertEqual(M.sweep(3), [0., .5, 1.])
+        rs = [dict(lam=0., vitesse=6.), dict(lam=.5, vitesse=5.), dict(lam=.75, vitesse=4.6), dict(lam=1., vitesse=0.)]
+        self.assertEqual(M.tip(rs), (.75, 1.))
+        v = M.reading(rs)
+        self.assertEqual((v['tip'], v['largeur'], v['soudain'], v['encore']), ((.75, 1.), .25, False, False))
+        self.assertIsNone(M.tip([dict(lam=0., vitesse=6.), dict(lam=1., vitesse=5.)]))
+        self.assertTrue(M.reading(rs + [dict(lam=.9, vitesse=1.), dict(lam=.95, vitesse=5.)])['encore'])
+        self.assertIn('λ = 0.750', M.say(rs, 'x'))
+
+        class Main(FakeWindow):
+            def data_folder(self):
+                return Path(tempfile.mkdtemp())
+        w = M.make(Main())
+        w.count.setValue(2)
+        w.refine.setValue(0)
+        w.warm.setValue(20)
+        w.steps.setValue(100)
+        w.toggle()
+        t0 = time.time()
+        while w.run_.isRunning() and time.time() - t0 < 200:
+            app.processEvents()
+            time.sleep(.05)
+        self.assertIsNone(w.run_.error)
+        self.assertEqual([r['lam'] for r in w.run_.results], [0., 1.])
+        self.assertLess(max(r['derive'] for r in w.run_.results), 1e-9)
+        self.assertTrue((w.run_.where / 'resultats.csv').exists())
+        w.stop_all()
+
     def test_example_bodies_of_the_live_world(self):
         """Dev kit example 2 (1.25.6): a shell is hollow and a ball is not; a count is said once it holds; the job
         a live world would run gives its picture and its measures."""
