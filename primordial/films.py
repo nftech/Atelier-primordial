@@ -68,7 +68,14 @@ def source_lead(folder):
     """A lead of the register (pistes/Pnnn/reglages.json)."""
     r = json.loads((Path(folder) / 'reglages.json').read_text(encoding='utf-8'))
     e = T.entry_from(r['reglages'], int(r['graine_boule']), int(r['canaux']), int(r.get('canal_vide_au_depart', -1) if r.get('canal_vide_au_depart') is not None else -1))
-    return dict(entree=e, nom=r.get('nom') or Path(folder).name, code=Path(folder).name)
+    nom = r.get('nom')
+    if not nom:                                               # the register keeps the names (pistes/pistes.json)
+        try:
+            reg = json.loads((Path(folder).parent / 'pistes.json').read_text(encoding='utf-8')).get('pistes', [])
+            nom = next((L.get('nom') for L in reg if L.get('id') == Path(folder).name), None)
+        except (OSError, ValueError):
+            nom = None
+    return dict(entree=e, nom=f'{Path(folder).name} · {nom}' if nom else Path(folder).name, code=Path(folder).name)
 
 
 def source_day(date, numero, univers=1, nom=None):

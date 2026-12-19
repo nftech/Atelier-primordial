@@ -926,6 +926,83 @@
    "function": "Launcher.make_shortcut",
    "kind": "lab"
   },
+  "lab.apercu.attente": {
+   "source": "En attente du monde…",
+   "source_lang": "fr",
+   "module": "primordial/app/apercu.py",
+   "function": "Preview.watch",
+   "kind": "lab"
+  },
+  "lab.apercu.calcul": {
+   "source": "Le moteur calcule les premiers pas…",
+   "source_lang": "fr",
+   "module": "primordial/app/apercu.py",
+   "function": "Preview.play",
+   "kind": "lab"
+  },
+  "lab.apercu.chip": {
+   "source": "Aperçu : {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/apercu.py",
+   "function": "Preview.running",
+   "kind": "lab"
+  },
+  "lab.apercu.legende": {
+   "source": "{nom} · pas {t} / {n} · {d:.1f} cases depuis le départ",
+   "source_lang": "fr",
+   "module": "primordial/app/apercu.py",
+   "function": "Player.run",
+   "kind": "lab"
+  },
+  "lab.apercu.legende_mineur": {
+   "source": "univers {u}, monde {w} · {n} · pas {t}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.watch_miner.grab",
+   "kind": "lab"
+  },
+  "lab.apercu.mineur_arrete": {
+   "source": "Le mineur ne tourne pas : lancez « Miner » d’abord.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.watch_miner",
+   "kind": "lab"
+  },
+  "lab.apercu.titre": {
+   "source": "Aperçu",
+   "source_lang": "fr",
+   "module": "primordial/app/apercu.py",
+   "function": "Preview.__init__",
+   "kind": "lab"
+  },
+  "lab.apercu.titre_mineur": {
+   "source": "Le mineur, en direct",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.watch_miner",
+   "kind": "lab"
+  },
+  "lab.apercu.vide": {
+   "source": "Cliquez un planeur pour le voir voyager.",
+   "source_lang": "fr",
+   "module": "primordial/app/apercu.py",
+   "function": "Preview.__init__",
+   "kind": "lab"
+  },
+  "lab.apercu.voir_mineur": {
+   "source": "Voir le monde miné",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.apercu.voir_mineur_aide": {
+   "source": "Montre en 3D le monde que le mineur essaie en ce moment",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
   "lab.banque_motifs.aucun_motif_encore_ils_sont_gardes_quand": {
    "source": "Aucun motif encore : ils sont gardés quand le monde est enregistré et qu'un organite se termine.",
    "source_lang": "fr",
@@ -2933,6 +3010,13 @@
    "source_lang": "fr",
    "module": "primordial/app/onglet_films.py",
    "function": "Maker.label",
+   "kind": "lab"
+  },
+  "lab.films.chip_erreur": {
+   "source": "Film arrêté sur une erreur",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.running",
    "kind": "lab"
   },
   "lab.films.col_distance": {
@@ -5112,6 +5196,13 @@
    "function": "Clouds.running",
    "kind": "lab"
   },
+  "lab.nuages.chip_erreur": {
+   "source": "Nuage arrêté : {e}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.running",
+   "kind": "lab"
+  },
   "lab.nuages.cote": {
    "source": "Côté du cube (cases)",
    "source_lang": "fr",
@@ -6148,6 +6239,27 @@
    "function": "Poste.running",
    "kind": "lab"
   },
+  "lab.poste.chip_erreur": {
+   "source": "{n} : arrêtée sur une erreur",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.running",
+   "kind": "lab"
+  },
+  "lab.poste.chip_mineur_erreur": {
+   "source": "Mineur arrêté sur une erreur",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.running",
+   "kind": "lab"
+  },
+  "lab.poste.chip_trouve": {
+   "source": "{n} voyage : {d:g} cases",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.running",
+   "kind": "lab"
+  },
   "lab.poste.chip_vivant": {
    "source": "Monde vivant : {n}",
    "source_lang": "fr",
@@ -6237,6 +6349,13 @@
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.cote_aide": {
+   "source": "Mettre cet onglet à côté (ou le remettre)",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.__init__",
    "kind": "lab"
   },
   "lab.poste.depart": {
@@ -6330,6 +6449,41 @@
    "function": "Gliders.fill_tree",
    "kind": "lab"
   },
+  "lab.poste.etat_attention": {
+   "source": "Attention : très lent",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.etat_erreur": {
+   "source": "Arrêté sur une erreur : cliquez pour voir",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.etat_interessant": {
+   "source": "Quelque chose à regarder",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.etat_pause": {
+   "source": "En pause",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.etat_tourne": {
+   "source": "Tourne",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
   "lab.poste.etude10_monde": {
    "source": "étude 10, monde {code}",
    "source_lang": "fr",
@@ -6367,6 +6521,13 @@
   },
   "lab.poste.groupe_ecartees": {
    "source": "Les pistes écartées, avec la raison",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.fill_tree",
+   "kind": "lab"
+  },
+  "lab.poste.groupe_mes_mondes": {
+   "source": "Mes mondes minés, les plus récents d’abord",
    "source_lang": "fr",
    "module": "primordial/app/onglet_planeurs.py",
    "function": "Gliders.fill_tree",
@@ -6421,6 +6582,20 @@
    "function": "Gliders.__init__",
    "kind": "lab"
   },
+  "lab.poste.monde_code": {
+   "source": "Monde {c}",
+   "source_lang": "fr",
+   "module": "primordial/espace_ouvert.py",
+   "function": "gliders",
+   "kind": "lab"
+  },
+  "lab.poste.monde_deux_canaux": {
+   "source": "Monde {c}, deux canaux",
+   "source_lang": "fr",
+   "module": "primordial/espace_ouvert.py",
+   "function": "gliders",
+   "kind": "lab"
+  },
   "lab.poste.non": {
    "source": "non",
    "source_lang": "fr",
@@ -6473,8 +6648,8 @@
   "lab.poste.pause_aide": {
    "source": "Mettre en pause ou reprendre",
    "source_lang": "fr",
-   "module": "primordial/app/poste.py",
-   "function": "Poste.refresh",
+   "module": "primordial/app/apercu.py",
+   "function": "Preview.__init__",
    "kind": "lab"
   },
   "lab.poste.planeurs_titre": {
@@ -6741,6 +6916,27 @@
    "source_lang": "fr",
    "module": "primordial/app/onglet_planeurs.py",
    "function": "Gliders.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.voir_aide": {
+   "source": "Voir cette simulation",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.voyage_non": {
+   "source": "ne voyage pas ({d:g} cases)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.fill_tree",
+   "kind": "lab"
+  },
+  "lab.poste.voyage_oui": {
+   "source": "voyage : {d:g} cases",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.fill_tree",
    "kind": "lab"
   },
   "lab.poste.voyage_trouve": {

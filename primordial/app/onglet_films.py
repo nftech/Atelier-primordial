@@ -293,7 +293,7 @@ class Films(QWidget):
                    mb=float(self.mb.value()) if F.PRESETS[q]['mb'] else None, stem='planeurs_' + self.date)
         self.maker = Maker(src, self.folder(), how)
         self.main.with_workers(self.maker)
-        self.maker.start()
+        self.maker.start(QThread.Priority.LowestPriority)   # films come after the simulations and their saves
         self.go.setText(tr('lab.poste.arreter', 'Arrêter'))
         self.open_btn.setEnabled(False)
         self.say.setText('')
@@ -328,6 +328,8 @@ class Films(QWidget):
         m = self.maker
         if m and m.isRunning():
             return [(m.label(), None, None, m.paused, lambda: setattr(m, 'paused', not m.paused))]
+        if getattr(self, '_last', None) is not None and self._last.error:
+            return [(tr('lab.films.chip_erreur', 'Film arrêté sur une erreur'), None, None, False, None, None, 'error')]
         return []
 
     def stop_all(self):

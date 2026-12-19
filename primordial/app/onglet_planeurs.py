@@ -50,6 +50,7 @@ class Miner(QThread):
         super().__init__()
         self.date, self.univers, self.tried, self.folder, self.level, self.keep_going = date, univers, set(tried), folder, level, keep_going
         self.stop, self.paused, self.tick, self.ms, self.world, self.name, self.error = False, False, 0, None, None, '', None
+        self.last = None             # (matter, step) of the world being mined, for the viewer (1.25)
 
     def label(self):
         return tr('lab.poste.miner_chip', 'Planeurs : univers {u}, monde {w}').format(u=self.univers, w=self.world if self.world is not None else '…')
@@ -90,6 +91,7 @@ class Miner(QThread):
                 raise Stop()
             self.tick = t
             self.ms = (time.time() - t0) * 1000 / max(t, 1)
+            self.last = (np.array(A, copy=True), t)
             path.append([t, *[round(float(x), 3) for x in pos]])
             if self.level != 'leger' and t % 250 == 0:
                 views.append(A.max(axis=3).astype(np.float32))
@@ -138,7 +140,14 @@ class Gliders(QWidget):
         self.tree.setHeaderLabels([tr('lab.poste.col_nom', 'Nom'), tr('lab.poste.col_ou', 'D’où il vient'), tr('lab.poste.col_etat', 'Où il en est')])
         self.tree.header().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
         self.tree.itemDoubleClicked.connect(lambda *_: self.open_selected())
-        ll.addWidget(self.tree, 1)
+        self.tree.currentItemChanged.connect(lambda *_: self.preview_selected())
+        from .apercu import Preview
+        self.preview = Preview()
+        vsplit = QSplitter(Qt.Orientation.Vertical)
+        vsplit.addWidget(self.tree)
+        vsplit.addWidget(self.preview)
+        vsplit.setSizes([380, 420])
+        ll.addWidget(vsplit, 1)
         row = QHBoxLayout()
         self.side = QComboBox()
         for s in (32, 48, 64, 80):
@@ -190,6 +199,10 @@ class Gliders(QWidget):
         self.go = QPushButton(tr('lab.poste.miner', 'Miner'))
         self.go.clicked.connect(self.toggle)
         go.addWidget(self.go)
+        eye = QPushButton('👁 ' + tr('lab.apercu.voir_mineur', 'Voir le monde miné'))
+        eye.setToolTip(tr('lab.apercu.voir_mineur_aide', 'Montre en 3D le monde que le mineur essaie en ce moment'))
+        eye.clicked.connect(self.watch_miner)
+        go.addWidget(eye)
         self.progress = QProgressBar()
         self.progress.setRange(0, T.STEPS)
         go.addWidget(self.progress, 1)
@@ -201,6 +214,7 @@ class Gliders(QWidget):
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
         self.table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
         self.table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
+        self.table.itemSelectionChanged.connect(self.preview_found)
         rl.addWidget(self.table, 1)
         acts = QHBoxLayout()
         for label, fn in ((tr('lab.poste.ouvrir_trouvaille', 'Ouvrir en espace ouvert'), self.open_found),
@@ -250,11 +264,78 @@ class Gliders(QWidget):
                 it = QTreeWidgetItem([f"{L['id']} · {L.get('nom', '')}", L['monde'], state])
                 it.setData(0, Qt.ItemDataRole.UserRole, ('piste', L['id']))
                 g.addChild(it)
+        # every world this computer has mined, every day, newest first: kept to try again (1.25)
+        mine = []
+        for f in (self.main.data_folder() / 'tournoi').glob('jour_*/u*_w*/resultat.json'):
+            try:
+                r = json.loads(f.read_text(encoding='utf-8'))
+                mine.append(r)
+            except (OSError, ValueError):
+                continue
+        mine.sort(key=lambda r: (r.get('date', ''), r.get('fini', ''), r.get('numero', 0)), reverse=True)
+        if mine:
+            g = group('mine', tr('lab.poste.groupe_mes_mondes', 'Mes mondes minés, les plus récents d’abord'))
+            for r in mine:
+                state = (tr('lab.poste.voyage_oui', 'voyage : {d:g} cases') if r.get('voyage') else tr('lab.poste.voyage_non', 'ne voyage pas ({d:g} cases)')).format(d=r.get('distance', 0))
+                it = QTreeWidgetItem([r.get('nom', ''), f"{r.get('date', '')} · u{r.get('univers', 1)} · w{r.get('numero', '')}", state])
+                it.setData(0, Qt.ItemDataRole.UserRole, ('jour', r.get('date'), r.get('numero'), r.get('univers', 1), r.get('nom')))
+                g.addChild(it)
         self.tree.expandItem(groups.get('cat'))
         if 'in' in groups:
             self.tree.expandItem(groups['in'])
+        if 'mine' in groups:
+            self.tree.expandItem(groups['mine'])
+
+    def preview_selected(self):
+        """Play the glider or lead clicked in the list, as the check replays it."""
+        it = self.tree.currentItem()
+        what = it.data(0, Qt.ItemDataRole.UserRole) if it else None
+        if not what:
+            return
+        from .. import films as F
+        try:
+            src = (F.source_code(what[1]) if what[0] == 'code' else F.source_day(*what[1:]) if what[0] == 'jour'
+                   else F.source_lead(KIT / 'pistes' / what[1]))
+        except Exception as e:
+            self.say.setText(f'{type(e).__name__}: {e}')
+            return
+        self.preview.play(src)
+
+    def preview_found(self):
+        r = self.chosen()
+        if not r:
+            return
+        from .. import films as F
+        self.preview.play(F.source_day(r['date'], r['numero'], r.get('univers', 1), r.get('nom')))
+
+    def look_at_spotted(self):
+        r, self.spotted = getattr(self, 'spotted', None), None
+        if r:
+            from .. import films as F
+            self.preview.play(F.source_day(r['date'], r['numero'], r.get('univers', 1), r.get('nom')))
+
+    def watch_miner(self):
+        """Show the world the miner is trying now (the eye of the running strip comes here too)."""
+        m = self.miner
+        if m is None or not m.isRunning():
+            self.say.setText(tr('lab.apercu.mineur_arrete', 'Le mineur ne tourne pas : lancez « Miner » d’abord.'))
+            return
+
+        def grab():
+            last = m.last if m.isRunning() else None
+            if last is None:
+                return None
+            A, t = last
+            return A, t, tr('lab.apercu.legende_mineur', 'univers {u}, monde {w} · {n} · pas {t}').format(u=m.univers, w=m.world, n=m.name, t=t)
+        self.preview.watch(grab, tr('lab.apercu.titre_mineur', 'Le mineur, en direct'))
 
     def open_selected(self):
+        try:
+            self._open_selected()
+        except Exception as e:                               # never silent: say what went wrong
+            self.say.setText(tr('lab.poste.erreur', 'Le moteur s’est arrêté : {e}').format(e=f'{type(e).__name__}: {e}'))
+
+    def _open_selected(self):
         it = self.tree.currentItem()
         what = it.data(0, Qt.ItemDataRole.UserRole) if it else None
         if not what:
@@ -263,14 +344,18 @@ class Gliders(QWidget):
         side = self.side.currentData()
         if what[0] == 'code':
             bench.add_glider(what[1], side)
+        elif what[0] == 'jour':
+            e = T.day_entry(what[1], what[2], univers=what[3])
+            d = e['depart']
+            self.open_world(e['monde'], d['graine'], d['canaux'], d['canal_vide'], what[4] or T.auto_name(e), side)
         else:
             r = json.loads((KIT / 'pistes' / what[1] / 'reglages.json').read_text(encoding='utf-8'))
             self.open_world(r['reglages'], r['graine_boule'], r['canaux'], r.get('canal_vide_au_depart', -1), r.get('nom') or what[1], side)
-        self.main.show_tool('paillasse')
+        self.main.show_beside('paillasse', of='planeurs')
 
     def open_world(self, settings, seed, channels, emptied, name, side):
         from ..espace_ouvert import world_start
-        from .. import bases as B
+        from .. import boite as B                           # T_REF: the reference temperature, as the bench's own add_glider
         bench = self.main.bench()
         try:
             dish, start = world_start(settings, int(seed), int(channels), (int(emptied),) if emptied is not None and int(emptied) >= 0 else (),
@@ -331,7 +416,10 @@ class Gliders(QWidget):
             self.say.setText(tr('lab.poste.erreur', 'Le moteur s’est arrêté : {e}').format(e=self.miner.error))
 
     def on_found(self, r):
+        if r.get('voyage'):
+            self.spotted = r                                    # purple in the strip until it is looked at
         self.refresh()
+        self.fill_tree()                                   # the new world joins « Mes mondes minés »
         if r['voyage']:
             self.say.setText(tr('lab.poste.voyage_trouve', '{n} voyage : {d} cases depuis le départ, rectitude {s}. Envoyez-le au tournoi : le labo le vérifiera.')
                              .format(n=r['nom'], d=r['distance'], s=r['rectitude']))
@@ -345,10 +433,19 @@ class Gliders(QWidget):
         """For the running strip: [(label, step, ms, paused, toggle)]."""
         m = self.miner
         if m and m.isRunning():
-            return [(m.label(), m.tick, m.ms, m.paused, lambda: setattr(m, 'paused', not m.paused))]
-        return []
+            out = [(m.label(), m.tick, m.ms, m.paused, lambda: setattr(m, 'paused', not m.paused), self.watch_miner)]
+        elif m is not None and m.error:
+            out = [(tr('lab.poste.chip_mineur_erreur', 'Mineur arrêté sur une erreur'), None, None, False, None, None, 'error')]
+        else:
+            out = []
+        r = getattr(self, 'spotted', None)
+        if r:
+            out.append((tr('lab.poste.chip_trouve', '{n} voyage : {d:g} cases').format(n=r['nom'], d=r['distance']), None, None, False, None,
+                        self.look_at_spotted, 'interesting'))
+        return out + [(*x, None) for x in self.preview.running()]
 
     def stop_all(self):
+        self.preview.stop()
         if self.miner and self.miner.isRunning():
             self.miner.stop = True
             self.miner.wait(30000)
@@ -359,13 +456,19 @@ class Gliders(QWidget):
         return it.data(Qt.ItemDataRole.UserRole) if it else None
 
     def open_found(self):
+        try:
+            self._open_found()
+        except Exception as e:
+            self.say.setText(tr('lab.poste.erreur', 'Le moteur s’est arrêté : {e}').format(e=f'{type(e).__name__}: {e}'))
+
+    def _open_found(self):
         r = self.chosen()
         if not r:
             return
         e = T.day_entry(r['date'], r['numero'], univers=r.get('univers', 1))
         d = e['depart']
         self.open_world(e['monde'], d['graine'], d['canaux'], d['canal_vide'], r['nom'], self.side.currentData())
-        self.main.show_tool('paillasse')
+        self.main.show_beside('paillasse', of='planeurs')
 
     def send_glider(self):
         r = self.chosen()

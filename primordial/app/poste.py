@@ -25,7 +25,7 @@ from .. import VERSION
 from ..i18n import tr
 from ..langues import save_settings, settings
 
-DEFAULT_START = ['planeurs', 'paillasse', 'vivant']
+DEFAULT_START = ['planeurs', 'lanceur', 'paillasse', 'vivant']
 
 
 def default_start():
@@ -139,6 +139,29 @@ class Chip(QToolButton):
     """One running simulation in the strip: a click shows its tool; the small button pauses it."""
 
 
+# The strip's colours (1.25): a chip's state at a glance. PROPOSALS for the shades; the meaning is fixed.
+STATE_COLOURS = {
+    'running': '#4fd1a5',       # green: running
+    'paused': '#a9c9f0',        # pastel blue: paused
+    'warning': '#f2a65a',       # orange: a warning (very slow, for one)
+    'error': '#ef6b6b',         # red: stopped on an error
+    'interesting': '#c3a6f2',   # purple: something worth a look (a world that travels)
+}
+VIEW_COLOUR = '#f3e3a0'         # pastel yellow: the 3D views, easy to spot
+SLOW_MS = 5000                  # PROPOSAL: a step slower than this is a warning
+
+
+def chip_state(paused, ms, state=None):
+    """The colour key of a chip: an explicit state wins, then paused, then slow, else running."""
+    if state in STATE_COLOURS:
+        return state
+    if paused:
+        return 'paused'
+    if ms and ms > SLOW_MS:
+        return 'warning'
+    return 'running'
+
+
 class Poste(QMainWindow):
     def __init__(self, force_cpu=False):
         super().__init__()
@@ -190,8 +213,27 @@ class Poste(QMainWindow):
         gear = QPushButton(tr('lab.poste.reglages', 'Réglages'))
         gear.clicked.connect(self.edit_settings)
         cl.addWidget(gear)
+        beside = QToolButton(text='⫼')
+        beside.setToolTip(tr('lab.poste.cote_aide', 'Mettre cet onglet à côté (ou le remettre)'))
+        beside.clicked.connect(lambda: self.move_beside(self.tabs.currentWidget()))
+        cl.insertWidget(2, beside)
         self.tabs.setCornerWidget(corner, Qt.Corner.TopRightCorner)
-        lay.addWidget(self.tabs, 1)
+        # the second pane (1.25): a tab beside another, so open space sits next to the list that opened it
+        self.side_tabs = QTabWidget()
+        self.side_tabs.setTabsClosable(True)
+        self.side_tabs.setMovable(True)
+        self.side_tabs.setDocumentMode(True)
+        self.side_tabs.tabCloseRequested.connect(lambda i: self.close_tab(i, self.side_tabs))
+        back = QToolButton(text='⫼')
+        back.setToolTip(tr('lab.poste.cote_aide', 'Mettre cet onglet à côté (ou le remettre)'))
+        back.clicked.connect(lambda: self.move_beside(self.side_tabs.currentWidget()))
+        self.side_tabs.setCornerWidget(back, Qt.Corner.TopRightCorner)
+        self.side_tabs.hide()
+        from PySide6.QtWidgets import QSplitter
+        self.panes = QSplitter(Qt.Orientation.Horizontal)
+        self.panes.addWidget(self.tabs)
+        self.panes.addWidget(self.side_tabs)
+        lay.addWidget(self.panes, 1)
         self.setCentralWidget(central)
 
         for k in self.settings.get('depart', default_start()):
@@ -371,7 +413,48 @@ class Poste(QMainWindow):
             self.windows[key].raise_()
             self.windows[key].activateWindow()
         else:
-            self.tabs.setCurrentWidget(w)
+            pane = self.pane_of(w) or self.tabs
+            pane.setCurrentWidget(w)
+        return w
+
+    def pane_of(self, w):
+        for pane in (self.tabs, self.side_tabs):
+            if pane.indexOf(w) >= 0:
+                return pane
+        return None
+
+    def move_beside(self, w):
+        """A tab goes to the other pane; the second pane shows only when it holds a tab."""
+        pane = self.pane_of(w) if w is not None else None
+        if pane is None:
+            return
+        other = self.side_tabs if pane is self.tabs else self.tabs
+        i = pane.indexOf(w)
+        title = pane.tabText(i)
+        pane.removeTab(i)
+        other.addTab(w, title)
+        other.setCurrentWidget(w)
+        self.side_tabs.setVisible(self.side_tabs.count() > 0)
+        if self.side_tabs.count() and pane is self.tabs:
+            total = max(self.panes.width(), 800)
+            self.panes.setSizes([total // 2, total - total // 2])
+
+    def show_beside(self, key, of=None):
+        """Show a tool next to another (of: the tool that asked): open space beside the list of gliders, the list
+        staying where it is."""
+        asker = self.widgets.get(of) if of else None
+        if key not in self.widgets:
+            self.open_tool(key)
+        w = self.widgets[key]
+        if key in self.windows:
+            return self.show_tool(key)
+        if asker is not None and self.pane_of(w) is self.pane_of(asker):
+            self.move_beside(w)
+        pane = self.pane_of(w)
+        if pane is not None:
+            pane.setCurrentWidget(w)
+        if asker is not None and self.pane_of(asker) is not None:
+            self.pane_of(asker).setCurrentWidget(asker)
         return w
 
     def fill_menu(self):
@@ -384,17 +467,19 @@ class Poste(QMainWindow):
             self.menu.addAction(a)
         self.menu.setToolTipsVisible(True)
 
-    def close_tab(self, i):
-        w = self.tabs.widget(i)
+    def close_tab(self, i, pane=None):
+        pane = pane or self.tabs
+        w = pane.widget(i)
         key = getattr(w, '_poste_key', None)
         if key in ('paillasse', 'vivant') and self._busy(key):
             if QMessageBox.question(self, tr('lab.poste.fermer', 'Fermer'),
                                     tr('lab.poste.fermer_onglet', 'Des simulations tournent dans cet outil. Les arrêter et fermer l’onglet ?')) \
                     != QMessageBox.StandardButton.Yes:
                 return
-        self.tabs.removeTab(i)
+        pane.removeTab(i)
         self._stop(key, w)
         self.widgets.pop(key, None)
+        self.side_tabs.setVisible(self.side_tabs.count() > 0)
 
     def pull_out(self, i):
         """The tab becomes its own window; closing that window puts it back."""
@@ -418,7 +503,9 @@ class Poste(QMainWindow):
 
     # ---------- the running strip
     def running(self):
-        """[(tool key, label, step, ms, paused, toggle)] for every simulation that runs, in any tool."""
+        """[(tool key, label, step, ms, paused, toggle[, view[, state]])] for every simulation that runs, in any tool;
+        view, when given, shows that very simulation (the eye of its chip); state: 'error', 'warning' or 'interesting'
+        when there is more to say than running or paused (STATE_COLOURS). A dish stopped on an error stays here, red."""
         out = []
         b = self._bench
         if b is not None:
@@ -426,7 +513,10 @@ class Poste(QMainWindow):
                 r = getattr(p, 'runner', None)
                 if r is not None and r.isRunning():
                     out.append(('paillasse', tr('lab.poste.chip_boite', 'Petri : {n}').format(n=p.name()), r.tick, r.ms, r.paused,
-                                lambda p=p: p.pause.setChecked(not p.pause.isChecked())))
+                                lambda p=p: p.pause.setChecked(not p.pause.isChecked()), lambda p=p, b=b: b.choose(p) if hasattr(b, 'choose') else None))
+                elif r is not None and r.error:
+                    out.append(('paillasse', tr('lab.poste.chip_erreur', '{n} : arrêtée sur une erreur').format(n=p.name()), r.tick, None, False,
+                                None, lambda p=p, b=b: b.choose(p) if hasattr(b, 'choose') else None, 'error'))
         live = self._live
         st = getattr(live, 'stepper', None) if live is not None else None
         if st is not None and st.isRunning():
@@ -438,24 +528,46 @@ class Poste(QMainWindow):
                 out += [(key, *x) for x in w.running()]
         return out
 
+    def look_at(self, key, view=None):
+        """The eye of a chip: bring its tool forward, then show the simulation itself when the tool can."""
+        self.show_tool(key)
+        if view is not None:
+            view()
+
     def refresh(self):
         runs = self.running()
         while self.chips.count():
             it = self.chips.takeAt(0)
             if it.widget():
+                it.widget().hide()                           # gone at once, not drawn under the new chips
                 it.widget().deleteLater()
         self.strip_label.setText(tr('lab.poste.en_cours', 'En cours ({n})').format(n=len(runs)) if runs
                                  else tr('lab.poste.rien', 'Rien ne tourne pour l’instant'))
-        for key, label, step, ms, paused, toggle in runs[:12]:
+        for key, label, step, ms, paused, toggle, *rest in runs[:12]:
+            view = rest[0] if rest else None
+            state = chip_state(paused, ms, rest[1] if len(rest) > 1 else None)
+            colour = STATE_COLOURS[state]
             text = label + (tr('lab.poste.pas_n', ' · pas {n}').format(n=step) if step is not None else '')
             if ms:
                 text += f' · {ms:.0f} ms'
             if paused:
                 text += tr('lab.poste.en_pause', ' · en pause')
             chip = Chip(text=text)
-            chip.setStyleSheet('QToolButton { border: 1px solid rgba(79,209,192,0.8); border-radius: 11px; padding: 2px 10px; }')
+            r_, g_, b_ = (int(colour[i:i + 2], 16) for i in (1, 3, 5))
+            chip.setStyleSheet(f'QToolButton {{ border: 2px solid {colour}; border-radius: 11px; padding: 2px 10px; '
+                               f'background: rgba({r_},{g_},{b_},0.22); }}')     # Qt reads #RRGGBBAA as #AARRGGBB: rgba() it is
+            chip.setProperty('state', state)
+            chip.setToolTip({'running': tr('lab.poste.etat_tourne', 'Tourne'), 'paused': tr('lab.poste.etat_pause', 'En pause'),
+                             'warning': tr('lab.poste.etat_attention', 'Attention : très lent'),
+                             'error': tr('lab.poste.etat_erreur', 'Arrêté sur une erreur : cliquez pour voir'),
+                             'interesting': tr('lab.poste.etat_interessant', 'Quelque chose à regarder')}[state])
             chip.clicked.connect(lambda _=False, k=key: self.show_tool(k))
             self.chips.addWidget(chip)
+            eye = QToolButton(text='👁 3D')
+            eye.setStyleSheet(f'QToolButton {{ background: {VIEW_COLOUR}; color: #1b1e27; border-radius: 9px; padding: 2px 8px; font-weight: 600; }}')
+            eye.setToolTip(tr('lab.poste.voir_aide', 'Voir cette simulation'))
+            eye.clicked.connect(lambda _=False, k=key, v=view: self.look_at(k, v))
+            self.chips.addWidget(eye)
             if toggle is not None:
                 pb = QToolButton(text='▶' if paused else '❚❚')
                 pb.setToolTip(tr('lab.poste.pause_aide', 'Mettre en pause ou reprendre'))

@@ -273,7 +273,9 @@ def gliders():
     data = json.loads(GLIDERS.read_text(encoding='utf-8'))
     out = []
     for g in data['gliders']:
-        name = g['name'] or (f"Monde {g['code']}, deux canaux" if g.get('channels') == 2 else f"Monde {g['code']}")
+        from .i18n import tr
+        name = g['name'] or (tr('lab.poste.monde_deux_canaux', 'Monde {c}, deux canaux').format(c=g['code']) if g.get('channels') == 2
+                             else tr('lab.poste.monde_code', 'Monde {c}').format(c=g['code']))
         if g['code'] in NICK:
             name += ' ' + NICK[g['code']]
         out.append((g['code'], name))

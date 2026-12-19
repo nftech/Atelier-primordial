@@ -285,10 +285,10 @@ class OpenRunner(Runner):
                 if self.folder is not None:
                     f = self.folder / 'chemin.csv'
                     new = not f.exists()
-                    with open(f, 'a', encoding='utf-8') as out:
+                    with open(f, 'a', encoding='utf-8') as csv_file:      # not « out »: that name is the step's result (fixed 1.25)
                         if new:
-                            out.write('pas,x,y,z\n')
-                        out.write('%d,%.3f,%.3f,%.3f\n' % tuple(self.path[-1]))
+                            csv_file.write('pas,x,y,z\n')
+                        csv_file.write('%d,%.3f,%.3f,%.3f\n' % tuple(self.path[-1]))
         self.pieces = list(self.space.pieces)
         self.space_text = self.space.text() + (tr('lab.espace.reprises_ecrites', ' · {n} points de reprise écrits').format(n=self.saved) if self.saved else '')
         return -out

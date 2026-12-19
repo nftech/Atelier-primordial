@@ -148,6 +148,8 @@ class Clouds(QWidget):
         if st and st.isRunning() and st.run_ is not None:
             return [(tr('lab.nuages.chip', 'Nuage de {n}').format(n=st.run_.n), st.run_.t, st.run_.ms, st.paused,
                      lambda: setattr(st, 'paused', not st.paused))]
+        if st is not None and not st.isRunning() and st.error:
+            return [(tr('lab.nuages.chip_erreur', 'Nuage arrêté : {e}').format(e=st.error[:60]), None, None, False, None, None, 'error')]
         return []
 
     def stop_all(self):
