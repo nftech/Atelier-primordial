@@ -32,6 +32,7 @@ class Viewer(unittest.TestCase):
     def test_plays_a_glider_then_watches(self):
         p = apercu.Preview()
         p.resize(300, 300)
+        p.show()                                            # a hidden view draws nothing (1.25.5)
         p.play(F.source_code('Y015'))
         pump(lambda: p.worker.image is not None and p.worker.t >= 3)
         self.assertIsNotNone(p.worker.image)

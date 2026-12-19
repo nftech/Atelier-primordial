@@ -692,7 +692,7 @@ class Poste(QMainWindow):
         st = getattr(live, 'stepper', None) if live is not None else None
         if st is not None and st.isRunning():
             out.append(('vivant', tr('lab.poste.chip_vivant', 'Monde vivant : {n}').format(n=st.name), getattr(st, 'serial', None), st.ms, st.paused,
-                        lambda st=st: setattr(st, 'paused', not st.paused), lambda: None,   # its 3D view is the tab itself
+                        lambda st=st: setattr(st, 'paused', not st.paused), self.see_live,   # 1.25.5: its own 3D window
                         dict(actions=[(tr('lab.poste.menu_5min', 'Garder les 5 dernières minutes'), lambda live=live: live.save_states('5min')),
                                       (tr('lab.poste.menu_tout', 'Tout sauvegarder'), lambda live=live: live.save_states('tout')),
                                       (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda live=live: self.folder_of(live.base_folder)),
@@ -807,11 +807,38 @@ class Poste(QMainWindow):
             bench.choose(panel)
         return bench.view3d(panel)
 
+    def window3d(self, key, title, grab, views=None):
+        """A 3D window for what runs (regard.Window3D): one per key, brought back to the front when asked again."""
+        from .regard import VIEWS, Window3D
+        if not hasattr(self, 'views3d'):
+            self.views3d = {}
+        w = self.views3d.get(key)
+        if w is None or w.closed:
+            w = self.views3d[key] = Window3D(self, title, grab, views=views or VIEWS)
+        return w.bring()
+
+    def see_live(self):
+        """The live world in 3D, in its own window (the stepper is read at each picture: a world started again is followed)."""
+        from .. import univers3d as U
+        from .regard import ask_picture
+        live = self._live
+
+        def grab():
+            st = getattr(live, 'stepper', None)
+            if st is None or not st.isRunning():
+                return None
+            return ask_picture(st.ask, w.look.view(), getattr(st, 'focus', None))
+        st = getattr(live, 'stepper', None)
+        w = self.window3d('vivant', getattr(st, 'name', tr('lab.poste.vivant', 'Monde vivant')), grab, views=U.SHOWS)
+        return w
+
     def look_at(self, key, view=None):
-        """The eye of a chip: bring its tool forward, then show the simulation itself when the tool can."""
-        self.show_tool(key)
+        """The eye of a chip: bring its tool forward, then show the simulation itself in 3D when the tool can (its window
+        then comes in front of the tool)."""
+        if key in tools():
+            self.show_tool(key)
         if view is not None:
-            view()
+            return view()
 
     def refresh(self):
         menu = getattr(self, '_menu', None)
@@ -892,6 +919,8 @@ class Poste(QMainWindow):
                 e.ignore()
                 return
         self.timer.stop()
+        for w3 in list(getattr(self, 'views3d', {}).values()):        # the 3D windows first: their drawing threads stop
+            w3.close()
         for key, w in list(self.widgets.items()):
             self._stop(key, w)
         for h in list(self.windows.values()):

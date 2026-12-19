@@ -43,7 +43,7 @@ from .. import boite as B, chambres as CH, especes, espace_ouvert as EO, etats, 
 from ..i18n import tr, label as label_tr
 
 MOST, PICTURE_EVERY, REST, TILE = 48, 25, .01, 150
-CPU_VIEW = False                                   # the 3D view without a graphics card (tests, old machines)
+CPU_VIEW = True                                    # 1.25.5: the 3D view on the processor (None: the old graphics-card view)
 WAIT = 120.                                        # seconds a save or a chamber waits for the worlds to answer
 
 
@@ -973,12 +973,22 @@ class Paillasse(QWidget):
         return t
 
     def view3d(self, panel):
+        """The dish in 3D: one window per dish, above the Atelier's, drawn on the processor (regard.Window3D, 1.25.5;
+        before, DishView needed a graphics card and could open behind the window)."""
+        from .regard import Window3D, ask_picture
         v = self.views.get(id(panel))
-        if v is None:
-            v = self.views[id(panel)] = DishView(panel)
-        v.show()
-        v.raise_()
-        return v
+        if v is None or v.closed:
+            if CPU_VIEW is None:                                 # the old view on the graphics card, kept for who asks
+                v = DishView(panel)
+            else:
+                def grab(panel=panel):
+                    r = panel.runner
+                    if r is None or not r.isRunning():
+                        return None
+                    return ask_picture(r.ask, v.look.view(), r.focus)
+                v = Window3D(self.window(), panel.name(), grab, views=U.SHOWS + ('lois',))
+            self.views[id(panel)] = v
+        return v.bring() if hasattr(v, 'bring') else (v.show(), v.raise_(), v)[2]
 
     def show_contamination(self, chosen=()):
         from .chambres_ui import Contamination

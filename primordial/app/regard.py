@@ -92,6 +92,115 @@ def level_of(T):
     return max(float(np.percentile(T[T > .1 * top], 90)), 1e-6)
 
 
+def picture(rgba, side, yaw=.6, pitch=-.35, zoom=1., depth=None):
+    """The same picture as films.volume_picture (front to back, trilinear samples, opacity corrected for the step), made
+    for views that move (1.25.5): only rays that cross the part of the cube holding matter are followed, only samples
+    near matter are computed, and a ray stops once it is opaque (less than 1/1000 of the light left). On a glider in
+    a cube of 96 it is about ten times faster; on a cube full of matter, a little faster. Numpy only."""
+    n = rgba.shape[0]
+    D = int(depth or n)
+    R = F._rot(yaw, pitch)
+    half = n * .5 * math.sqrt(3) / zoom
+    bg = np.array(F.BG, np.float32) / 255.
+    out = np.zeros((side * side, 3), np.float32)
+    trans = np.ones(side * side, np.float32)
+    alpha = rgba[..., 3] > 0
+    if not alpha.any():
+        return np.broadcast_to((np.clip(bg * 255, 0, 255)).astype(np.uint8), (side, side, 3)).copy()
+    occ = alpha.copy()                                           # a sample is not empty if one of its 8 corners is not
+    for ax in range(3):
+        sl_a, sl_b = [slice(None)] * 3, [slice(None)] * 3
+        sl_a[ax], sl_b[ax] = slice(0, -1), slice(1, None)
+        occ[tuple(sl_a)] |= occ[tuple(sl_b)]
+    idx = np.argwhere(alpha)
+    lo, hi = np.maximum(idx.min(0) - 1, 0).astype(np.float32), np.minimum(idx.max(0) + 1, n - 1).astype(np.float32)
+    u = np.linspace(-half, half, side, dtype=np.float32)
+    zs = np.linspace(-half, half, D, dtype=np.float32)
+    X, Y = np.meshgrid(u, -u)
+    base = np.stack([X.ravel(), Y.ravel(), np.zeros(side * side, np.float32)], -1) @ R.T.astype(np.float32)
+    d = R.T[2].astype(np.float32)                                # a point of the ray at depth z: base + z * d
+    perm = (1, 0, 2)                                             # volume axes (0, 1, 2) <- camera-frame columns
+    zlo = np.full(side * side, -np.inf, np.float32)
+    zhi = np.full(side * side, np.inf, np.float32)
+    for k in range(3):                                           # where each ray is inside the box of the matter
+        b, dk = base[:, perm[k]] + n / 2 - .5, float(d[perm[k]])
+        if abs(dk) < 1e-9:
+            bad = (b < lo[k]) | (b > hi[k])
+            zlo[bad], zhi[bad] = np.inf, -np.inf
+            continue
+        z1, z2 = (lo[k] - b) / dk, (hi[k] - b) / dk
+        zlo, zhi = np.maximum(zlo, np.minimum(z1, z2)), np.minimum(zhi, np.maximum(z1, z2))
+    rays = np.flatnonzero(zlo <= zhi)
+    if len(rays):
+        vol = rgba.astype(np.float32) / 255.
+        step = 2 * half / D
+        rb, rlo, rhi = base[rays], zlo[rays], zhi[rays]
+        for zz in zs[::-1]:                                      # front (near the eye) first
+            on = (rlo <= zz) & (zz <= rhi)
+            if not on.any():
+                if zz < rlo.min():
+                    break
+                continue
+            sel = np.flatnonzero(on)
+            sel = sel[trans[rays[sel]] > 1e-3]
+            if not len(sel):
+                continue
+            pc = rb[sel] + zz * d
+            a0, a1, a2 = pc[:, 1] + n / 2 - .5, pc[:, 0] + n / 2 - .5, pc[:, 2] + n / 2 - .5
+            ok = (a0 >= 0) & (a0 <= n - 1) & (a1 >= 0) & (a1 <= n - 1) & (a2 >= 0) & (a2 <= n - 1)
+            f0, f1, f2 = np.floor(a0).astype(np.intp), np.floor(a1).astype(np.intp), np.floor(a2).astype(np.intp)
+            ok &= occ[np.clip(f0, 0, n - 1), np.clip(f1, 0, n - 1), np.clip(f2, 0, n - 1)]
+            if not ok.any():
+                continue
+            sel, a0, a1, a2, f0, f1, f2 = sel[ok], a0[ok], a1[ok], a2[ok], f0[ok], f1[ok], f2[ok]
+            g0, g1, g2 = np.minimum(f0 + 1, n - 1), np.minimum(f1 + 1, n - 1), np.minimum(f2 + 1, n - 1)
+            t0, t1, t2 = (a0 - f0)[:, None], (a1 - f1)[:, None], (a2 - f2)[:, None]
+            s_ = (vol[f0, f1, f2] * (1 - t0) * (1 - t1) * (1 - t2) + vol[g0, f1, f2] * t0 * (1 - t1) * (1 - t2)
+                  + vol[f0, g1, f2] * (1 - t0) * t1 * (1 - t2) + vol[f0, f1, g2] * (1 - t0) * (1 - t1) * t2
+                  + vol[g0, g1, f2] * t0 * t1 * (1 - t2) + vol[g0, f1, g2] * t0 * (1 - t1) * t2
+                  + vol[f0, g1, g2] * (1 - t0) * t1 * t2 + vol[g0, g1, g2] * t0 * t1 * t2)
+            a = 1 - (1 - np.clip(s_[:, 3], 0, .999)) ** step
+            px = rays[sel]
+            tr_ = trans[px]
+            out[px] += (tr_ * a)[:, None] * s_[:, :3]
+            trans[px] = tr_ * (1 - a)
+    out += trans[:, None] * bg
+    return np.clip(out * 255, 0, 255).astype(np.uint8).reshape(side, side, 3)
+
+
+MOST = 128                       # a bigger cube is shrunk before it is drawn: blocks of k³ cells become one
+
+
+def shrink_matter(A, most=MOST):
+    """Matter (C, n, n, n) of a big cube as (C, m, m, m) with m <= most: each block of k³ cells summed (nothing lost,
+    a thin body stays visible). The cube is cut to a multiple of k first (at most k - 1 cells of an edge)."""
+    n = A.shape[1]
+    if n <= most:
+        return A
+    k = -(-n // most)
+    m = n // k
+    B = A[:, :m * k, :m * k, :m * k]
+    return B.reshape(A.shape[0], m, k, m, k, m, k).sum(axis=(2, 4, 6), dtype=np.float32)
+
+
+def shrink_rgba(vol, most=MOST):
+    """A picture volume (n, n, n, 4) of a big cube as (m, m, m, 4): the opacity of a block its densest cell (a thin
+    body stays visible), the colour the mean weighed by opacity."""
+    n = vol.shape[0]
+    if n <= most:
+        return vol
+    k = -(-n // most)
+    m = n // k
+    v = vol[:m * k, :m * k, :m * k].reshape(m, k, m, k, m, k, 4)
+    a = v[..., 3].astype(np.float32)
+    w = a.sum(axis=(1, 3, 5))
+    out = np.empty((m, m, m, 4), np.uint8)
+    for c in range(3):
+        out[..., c] = ((v[..., c] * a).sum(axis=(1, 3, 5)) / np.maximum(w, 1e-6)).clip(0, 255).astype(np.uint8)
+    out[..., 3] = v[..., 3].max(axis=(1, 3, 5))
+    return out
+
+
 def project(points, m, side, yaw, pitch, zoom):
     """Picture coordinates (x, y, nearness) of points given in a drawn volume's cells (axes 0 up, 1, 2), as
     volume_picture draws a volume of side m."""
@@ -183,7 +292,7 @@ def volume_image(vol, follow, yaw, pitch, zoom, side, marks):
     """The 3D view as a QImage, and what part it shows (shift, start, m)."""
     n = vol.shape[0]
     v, shift, start, m = framed(vol, follow)
-    rgb = F.volume_picture(v, side, yaw=yaw, pitch=pitch, zoom=zoom)
+    rgb = picture(v, side, yaw=yaw, pitch=pitch, zoom=zoom, depth=min(m, 128))
     img = image_of(rgb)
     p = QPainter(img)
     p.setRenderHint(QPainter.RenderHint.Antialiasing)
@@ -219,7 +328,7 @@ class Camera:
 
     def __init__(self):
         self.yaw, self.pitch, self.zoom, self.follow, self.turning, self.dragging = .6, -.35, 1., True, True, False
-        self.t_turn, self.shown_yaw, self.version = time.time(), .6, 0
+        self.t_turn, self.shown_yaw, self.version, self.shown = time.time(), .6, 0, True
 
     def changed(self):
         self.version += 1
@@ -400,7 +509,9 @@ class Curves(QWidget):
 
 
 class Drawer(QThread):
-    """Draws the newest thing to see whenever it or the camera changed (at most 4 times a second while turning)."""
+    """Draws the newest thing to see whenever it or the camera changed. While it turns by itself it rests three times
+    as long as a picture took between two pictures (a quarter of a core at most), and it draws nothing while the view
+    is hidden (another tab in front, the window closed or folded away) (1.25.5)."""
 
     def __init__(self, look):
         super().__init__()
@@ -408,29 +519,36 @@ class Drawer(QThread):
 
     def run(self):
         lk = self.look
-        last_key, last_turn = None, 0.
+        last_key, last_turn, cost = None, 0., .1
         while not self.stop:
+            if not lk.shown:
+                time.sleep(.2)
+                continue
             job = lk.job()
             if job is None:
                 time.sleep(.04)
                 continue
             key, vol, t, drag = job
             turning = lk.turning and not drag and not lk.dragging
-            if key == last_key and not (turning and time.time() - last_turn > .25):
+            if key == last_key and not (turning and time.time() - last_turn > max(.25, 3 * cost)):
                 time.sleep(.04)
                 continue
             last_key, last_turn = key, time.time()
+            t_draw = time.time()
             try:
                 yaw = lk.yaw + (2 * math.pi * (time.time() - lk.t_turn) / TURN_S if turning else 0.)
                 if turning:
                     lk.shown_yaw = yaw
                 img, shown = volume_image(vol, lk.follow, yaw, lk.pitch, lk.zoom, DRAG_SIDE if drag else SIDE, lk.marks)
-                lk.pictures['3d'] = img
+                new = dict(lk.pictures)                          # made whole, then swapped: never seen half done
+                new['3d'], new['t'] = img, t
                 if not drag:
                     for a in range(3):
-                        lk.pictures[a] = flat_picture(vol, a, lk.marks, shown)
-                lk.pictures['t'] = t
+                        new[a] = flat_picture(vol, a, lk.marks, shown)
+                lk.pictures = new
                 lk.drawn += 1
+                if not drag:
+                    cost = time.time() - t_draw
             except Exception as e:   # a picture that fails is said, never a crash
                 lk.error = f'{type(e).__name__}: {e}'
                 time.sleep(.5)
@@ -445,7 +563,7 @@ class Regard(QWidget):
         self.every = every
         self.yaw, self.pitch, self.zoom, self.follow, self.turning, self.dragging = .6, -.35, 1., True, True, False
         self.t_turn, self.shown_yaw, self.version, self.pictures, self.drawn, self.error = time.time(), .6, 0, {}, 0, None
-        self.title_text = ''
+        self.title_text, self.shown = '', True
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         top = QHBoxLayout()
@@ -548,7 +666,7 @@ class Regard(QWidget):
     def feed(self, t, rgba=None, A=None, measures=None, events=None):
         """From any thread: what the world is at step t. rgba (n, n, n, 4) uint8 as the engine draws it, or A the
         matter (channels, n, n, n); measures {key: value}; events: texts of what happened at that step."""
-        vol = rgba if rgba is not None else rgba_of(A)
+        vol = shrink_rgba(rgba) if rgba is not None else rgba_of(shrink_matter(A))
         with self.lock:
             for k, v in (measures or {}).items():
                 self.values.setdefault(k, []).append((t, float(v)))
@@ -650,6 +768,8 @@ class Regard(QWidget):
 
     # ----- the screen
     def _refresh(self):
+        w = self.window()
+        self.shown = self.isVisible() and not w.isMinimized()
         if self.error:
             self.caption.setText(tr('lab.regard.erreur', 'L’image n’a pas pu être dessinée : ') + self.error)
         n = len(self.moments.items)
@@ -707,4 +827,105 @@ class Regard(QWidget):
 
     def closeEvent(self, e):
         self.stop()
+        super().closeEvent(e)
+
+
+# ---------- one 3D window for anything that runs (1.25.5)
+def ask_picture(ask, show='especes', focus=None):
+    """Ask a running world (a dish's runner or the live world's stepper: their ask(fn) is served between two steps,
+    also while paused) for its 3D picture, lit by its dense parts (level_of) so a haze stays faint. Returns the job."""
+    def fn(u):
+        rgba = u.rgba(level_of(u.A.sum(0)), 1.2, show)
+        if focus:
+            from .. import boite
+            found = boite.locate(u, focus)
+            if found:
+                rgba = boite.focus_rgba(rgba, found['mask'])
+        return dict(rgba=rgba, pas=int(u.tick))
+    return ask(fn, '3D')
+
+
+class Window3D(QWidget):
+    """A simulation in 3D, in its own window kept above the Atelier's (it cannot hide behind it), drawn on the
+    processor: no graphics card needed (1.25.5; before, a dish's 3D used the graphics card, and the live world, the
+    robustness test and the clouds had none). It holds a Regard: follow and frame, drag to turn, the flat views, and
+    the moments seen since it opened, with a slider.
+
+    grab() is called about twice a second and returns None (nothing new), (t, rgba) or (t, A), or a job of
+    chambres (done, result with 'rgba' and 'pas', error) that the window waits for. `views`: the colourings offered;
+    grab can read the one chosen with self.look.view()."""
+
+    def __init__(self, parent, title, grab, views=VIEWS, every_s=.5):
+        super().__init__(parent, Qt.WindowType.Window)
+        self.fetch, self.job, self.every_s, self.last, self.closed = grab, None, every_s, 0., False   # not « grab »: Qt's
+        self.setWindowTitle(tr('lab.regard.fenetre', 'Vue 3D · {n}').format(n=title))
+        self.resize(980, 760)
+        lay = QVBoxLayout(self)
+        self.look = Regard(views=views, every=1)
+        self.look.curves.hide()
+        self.look.start(title)
+        lay.addWidget(self.look)
+        self.said = QLabel(tr('lab.regard.attente', 'En attente de la première image…'))
+        self.said.setStyleSheet('color:#9aa5ad;font-size:11px')
+        lay.addWidget(self.said)
+        self.timer = QTimer(self, interval=100)
+        self.timer.timeout.connect(self.tick)
+        self.timer.start()
+
+    def tick(self):
+        if self.closed or not self.look.shown:
+            return
+        if self.job is not None:
+            if not self.job.done:
+                return
+            job, self.job = self.job, None
+            res = job.result or {}
+            if res.get('rgba') is not None:
+                self.look.feed(int(res.get('pas', 0)), rgba=res['rgba'])
+                self.said.setText(tr('lab.regard.pas_tourner', 'pas {t} · glisser pour tourner, molette pour s’approcher').format(t=res.get('pas', 0)))
+            elif job.error:
+                self.said.setText(tr('lab.regard.vue_impossible', 'Vue impossible : {e}').format(e=job.error))
+            return
+        if time.time() - self.last < self.every_s:
+            return
+        self.last = time.time()
+        try:
+            got = self.fetch()
+        except Exception as e:                                  # said, never a crash
+            self.said.setText(tr('lab.regard.vue_impossible', 'Vue impossible : {e}').format(e=f'{type(e).__name__}: {e}'))
+            return
+        if got is None:
+            return
+        if hasattr(got, 'done'):
+            self.job = got
+            return
+        t, what = got
+        if getattr(self, '_feeding', False):                     # the last one is still being turned into a picture
+            return
+        self._feeding = True
+
+        def feed():                                              # off the window's thread: a big cube takes a moment
+            try:
+                if what.ndim == 4 and what.shape[-1] == 4 and what.dtype == np.uint8:
+                    self.look.feed(int(t), rgba=what)
+                else:
+                    self.look.feed(int(t), A=np.asarray(what, np.float32))
+            except Exception as e:
+                self.look.error = f'{type(e).__name__}: {e}'
+            finally:
+                self._feeding = False
+        threading.Thread(target=feed, daemon=True).start()
+        self.said.setText(tr('lab.regard.pas_tourner', 'pas {t} · glisser pour tourner, molette pour s’approcher').format(t=int(t)))
+
+    def bring(self):
+        """Show it in front, unfolded."""
+        self.showNormal() if self.isMinimized() else self.show()
+        self.raise_()
+        self.activateWindow()
+        return self
+
+    def closeEvent(self, e):
+        self.closed = True
+        self.timer.stop()
+        self.look.stop()
         super().closeEvent(e)

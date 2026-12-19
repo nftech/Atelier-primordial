@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.25.4: the lab and the open kit in one
+# Atelier primordial 1.25.5: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046241.svg)](https://doi.org/10.5281/zenodo.25046241)
 
@@ -98,6 +98,21 @@ spot (`primordial/bases.py`).
   Generations are counted by lineage: a mature mushroom's spores carry a copy of its rule, recorded as its child, so
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
+
+## New in 1.25.5 (19 December 2026): every 3D button opens a 3D view, drawn faster
+
+A fix of 1.25.4. Pressing 👁 3D, or « Its 3D view » on a dish, did not show the 3D for most things: a dish's view
+needed a graphics card and could open behind the window, and the live world, the robustness test and the clouds had
+no 3D view at all (their button only showed their tab).
+- **One 3D window for anything that runs** (`regard.Window3D`): a dish, the live world, the robustness test, a cloud.
+  It is drawn on the processor (no graphics card needed), it stays above the Atelier's window, pressing the button
+  again brings the same window back, and it holds the Regard view: follow and frame, drag to turn, the wheel to come
+  closer, three flat views, and the moments seen since it opened.
+- **Faster 3D pictures** (`regard.picture`): the same picture as before (at most one shade in 255 apart, checked by a
+  test), 3 to 5 times faster: only rays that cross the matter are followed, only samples near matter computed.
+  Cubes bigger than 128 are shrunk before they are drawn, without losing a thin body.
+- **Lighter on the processor**: a view hidden behind another tab, or a folded window, draws nothing; turning by
+  itself, a view rests three times as long as a picture took (a quarter of a core at most). The simulations come first.
 
 ## New in 1.25.4 (19 December 2026): mixing gliders, a strip that shows everything, a library that sorts
 
@@ -416,9 +431,15 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.25.4 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.25.5 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.25.5 (19 décembre 2026) : chaque bouton 3D ouvre une vue 3D, dessinée plus vite.** Une correction de
+1.25.4 : la vue 3D d'une boîte demandait une carte graphique et pouvait s'ouvrir derrière la fenêtre ; le monde vivant,
+le test de robustesse et les nuages n'avaient pas de vue 3D. Maintenant une seule fenêtre 3D pour tout ce qui tourne,
+dessinée sur le processeur, toujours au-dessus de l'Atelier, avec la vue Regard. Les images 3D sont les mêmes, 3 à 5
+fois plus vite ; une vue cachée ne dessine rien, et une vue qui tourne seule se repose entre deux images.
 
 **Nouveau en 1.25.4 (19 décembre 2026) : mélanger des planeurs, une bande qui montre tout, une
 bibliothèque qui trie.** L'onglet Miroirs envoie aussi un planeur A vers un autre planeur B (de face, par derrière, en

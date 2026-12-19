@@ -1592,5 +1592,10 @@
  "lab.bibliotheque.astuce_potentiel": "Potentiel de mélange {p} / 100 (proposition) : sa plus grande part ({a:.1f} %), {r} espèces dans son monde, {f}. Dit ce qui s’est passé dans son monde, pas ce qu’elle fera ailleurs.",
  "lab.bibliotheque.astuce_la": "encore là à la fin",
  "lab.bibliotheque.astuce_partie": "partie avant la fin",
- "lab.bibliotheque.legende": "★ sur fond vert : déjà dans votre banque · en violet : fort potentiel de mélange (une proposition : grande part de matière, dans un monde à plusieurs espèces, encore là à la fin). Survolez une carte pour le détail."
+ "lab.bibliotheque.legende": "★ sur fond vert : déjà dans votre banque · en violet : fort potentiel de mélange (une proposition : grande part de matière, dans un monde à plusieurs espèces, encore là à la fin). Survolez une carte pour le détail.",
+ "lab.regard.fenetre": "Vue 3D · {n}",
+ "lab.regard.attente": "En attente de la première image…",
+ "lab.regard.pas_tourner": "pas {t} · glisser pour tourner, molette pour s’approcher",
+ "lab.regard.vue_impossible": "Vue impossible : {e}",
+ "lab.poste.vivant": "Monde vivant"
 }

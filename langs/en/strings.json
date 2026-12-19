@@ -1592,5 +1592,10 @@
  "lab.bibliotheque.astuce_potentiel": "Mixing potential {p} / 100 (a proposal): its biggest share ({a:.1f} %), {r} species in its world, {f}. It says what happened in its world, not what it will do elsewhere.",
  "lab.bibliotheque.astuce_la": "still there at the end",
  "lab.bibliotheque.astuce_partie": "gone before the end",
- "lab.bibliotheque.legende": "★ on green: already in your bank · in purple: high mixing potential (a proposal: a big share of matter, in a world with several species, still there at the end). Hover a card for the detail."
+ "lab.bibliotheque.legende": "★ on green: already in your bank · in purple: high mixing potential (a proposal: a big share of matter, in a world with several species, still there at the end). Hover a card for the detail.",
+ "lab.regard.fenetre": "3D view · {n}",
+ "lab.regard.attente": "Waiting for the first picture…",
+ "lab.regard.pas_tourner": "step {t} · drag to turn, wheel to come closer",
+ "lab.regard.vue_impossible": "View impossible: {e}",
+ "lab.poste.vivant": "Live world"
 }

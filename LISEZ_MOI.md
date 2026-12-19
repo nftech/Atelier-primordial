@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.4)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.5)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -428,6 +428,15 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
   sous Windows ce sera celui du système (H.264 demandé) : **pas essayé**.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
+
+### 1.25.5 — chaque bouton 3D ouvre une vue 3D, dessinée plus vite (19 décembre 2026)
+
+Retour de Seb sur 1.25.4 : appuyer sur 3D n'ouvrait pas de vue 3D. `app/regard.py` : `picture` (même image que
+`films.volume_picture`, à un ton près sur 255, 3 à 5 fois plus vite : seuls les rayons qui traversent la matière et les
+échantillons près d'elle sont calculés), `shrink_matter` et `shrink_rgba` (un cube de plus de 128 réduit avant d'être
+dessiné), `ask_picture`, `Window3D`. Le Drawer ne dessine rien quand la vue est cachée et se repose trois fois le temps
+d'une image quand elle tourne seule. `paillasse.view3d`, `poste.window3d`, `poste.see_live`, `onglet_robustesse.see`,
+le nuage : tous passent par `Window3D`. Le moteur n'a pas changé.
 
 ### 1.25.4 — mélanger des planeurs, une bande qui montre tout, une bibliothèque qui trie (19 décembre 2026)
 

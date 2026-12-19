@@ -53,7 +53,7 @@ class Player(QThread):
         super().__init__()
         from .regard import Camera
         self.cam = cam or Camera()
-        self.source, self.view, self.stop, self.paused = source, view, False, False
+        self.source, self.view, self.stop, self.paused, self.cost = source, view, False, False, .1
         self.image, self.caption, self.t, self.ms, self.error = None, '', 0, None, None
 
     def run(self):
@@ -70,10 +70,12 @@ class Player(QThread):
                 if self.stop:
                     return
                 self.t, self.ms = t, (time.time() - t0) * 1000 / max(t, 1)
-                if time.time() - drawn < (.08 if self.cam.dragging else .25) and t < F.T.STEPS:   # 4 pictures a second
+                rest = .08 if self.cam.dragging else max(.25, 3 * self.cost)          # the replay comes first (1.25.5)
+                if (time.time() - drawn < rest or not self.cam.shown) and t < F.T.STEPS:
                     continue
                 drawn = time.time()
                 self.image = self.cam.draw(vol)
+                self.cost = time.time() - drawn if not self.cam.dragging else self.cost
                 self.caption = tr('lab.apercu.legende', '{nom} · pas {t} / {n} · {d:.1f} cases depuis le départ').format(
                     nom=self.source['nom'], t=t, n=F.T.STEPS, d=fr['distance'])
         except Exception as e:
@@ -101,8 +103,13 @@ class Watcher(QThread):
                     A, t, caption = got
                     vol, last = rgba_of(A), time.time()
                     self.caption = caption
+                if not self.cam.shown:                                                # hidden: nothing drawn
+                    time.sleep(.3)
+                    continue
+                t_ = time.time()
                 self.image = self.cam.draw(vol)
-                time.sleep(.05 if self.cam.dragging else .35)
+                cost = time.time() - t_
+                time.sleep(.05 if self.cam.dragging else max(.35, 3 * cost))
         except Exception as e:
             self.error = f'{type(e).__name__}: {e}'
 
@@ -190,6 +197,7 @@ class Preview(QWidget):
                 self.pause.setText('▶')
 
     def show_newest(self):
+        self.cam.shown = self.isVisible() and not self.window().isMinimized()
         w = self.worker
         if w is None:
             return

@@ -143,5 +143,100 @@ class Panel(unittest.TestCase):
         self.assertTrue(c.turning)
 
 
+class Faster(unittest.TestCase):
+    """1.25.5: the views draw with regard.picture, the same picture as films.volume_picture, faster."""
+
+    def test_same_picture_as_the_films(self):
+        from primordial import films as F
+        from primordial.app import regard as R
+        for v in (ball(48, (20, 30, 24)), ball(40, (0, 0, 39))):              # one inside, one across the wrapped edges
+            v = v.copy()
+            v[..., 1] = 120
+            for yaw, pitch, zoom in ((.6, -.35, 1.), (2.2, .9, 1.6), (0., 0., 1.)):
+                a = F.volume_picture(v, 96, yaw=yaw, pitch=pitch, zoom=zoom)
+                b = R.picture(v, 96, yaw=yaw, pitch=pitch, zoom=zoom)
+                self.assertLessEqual(int(np.abs(a.astype(int) - b.astype(int)).max()), 1)
+        empty = R.picture(np.zeros((16, 16, 16, 4), np.uint8), 32)
+        self.assertEqual(tuple(empty[5, 5]), R.F.BG)
+
+    def test_big_cubes_are_shrunk_without_losing_matter(self):
+        from primordial.app import regard as R
+        A = np.zeros((2, 300, 300, 300), np.float32)
+        A[0, 150, 150, 150] = 1.                                           # one cell: it must stay
+        B = R.shrink_matter(A)
+        self.assertLessEqual(B.shape[1], R.MOST)
+        self.assertEqual(float(B.sum()), 1.)
+        v = np.zeros((260, 260, 260, 4), np.uint8)
+        v[10, 10, 10] = (200, 100, 50, 255)
+        w = R.shrink_rgba(v)
+        self.assertLessEqual(w.shape[0], R.MOST)
+        self.assertEqual(int(w[..., 3].max()), 255)
+        self.assertEqual(tuple(int(x) for x in w[10 // 3, 10 // 3, 10 // 3, :3]), (200, 100, 50))   # blocks of 3
+        small = v[:64, :64, :64]
+        self.assertIs(R.shrink_rgba(small), small)                         # a small cube is drawn as it is
+
+
+class Window(unittest.TestCase):
+    """1.25.5: one 3D window for anything that runs, fed by a job (a dish, the live world) or by matter (robustness,
+    clouds); it draws, says the step, and stops its thread when closed."""
+
+    def run_window(self, grab):
+        from PySide6.QtWidgets import QApplication
+        app = QApplication.instance() or QApplication([])
+        from primordial.app.regard import Window3D
+        w = Window3D(None, 'test', grab)
+        w.bring()
+        t0 = time.time()
+        while w.look.drawn == 0 and time.time() - t0 < 30:
+            app.processEvents()
+            time.sleep(.05)
+        app.processEvents()
+        return w
+
+    def test_fed_by_a_job(self):
+        from primordial import chambres
+        from primordial.app.regard import ask_picture
+
+        class World:
+            tick = 7
+            A = np.zeros((1, 24, 24, 24), np.float32)
+            A[0, 10:14, 10:14, 10:14] = 1.
+
+            def rgba(self, level, gamma, show):
+                return ball(24, (12, 12, 12))
+
+        def ask(fn, label=''):
+            j = chambres.Job(fn, label)
+            j.run(World())                                    # served at once, as between two steps
+            return j
+        w = self.run_window(lambda: ask_picture(ask, 'canaux'))
+        try:
+            self.assertGreater(w.look.drawn, 0)
+            self.assertIsNone(w.look.error)
+            self.assertIn('7', w.said.text())
+            self.assertEqual(w.look.pictures['t'], 7)
+            self.assertIn(2, w.look.pictures)                  # the three flat views come with the 3D one
+        finally:
+            w.close()
+        self.assertFalse(w.look.drawer.isRunning())
+
+    def test_fed_by_matter_and_a_failure_is_said(self):
+        A = np.zeros((2, 40, 40, 40), np.float32)
+        A[:, 18:22, 18:22, 18:22] = 1.
+        w = self.run_window(lambda: (12, A))
+        try:
+            self.assertGreater(w.look.drawn, 0)
+        finally:
+            w.close()
+
+        def broken():
+            raise RuntimeError('no world')
+        w = self.run_window(broken)
+        try:
+            self.assertIn('no world', w.said.text())
+        finally:
+            w.close()
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -150,7 +150,8 @@ class Clouds(QWidget):
         st = self.stepper
         if st and st.isRunning() and st.run_ is not None:
             r = st.run_
-            return [(tr('lab.nuages.chip', 'Nuage de {n}').format(n=r.n), r.t, r.ms, st.paused, lambda: setattr(st, 'paused', not st.paused), None,
+            return [(tr('lab.nuages.chip', 'Nuage de {n}').format(n=r.n), r.t, r.ms, st.paused, lambda: setattr(st, 'paused', not st.paused),
+                     lambda r=r: self.main.window3d('nuages', tr('lab.nuages.chip', 'Nuage de {n}').format(n=r.n), lambda: (r.t, r.u.A)),
                      dict(progress=r.t / max(r.steps, 1),
                           actions=[(tr('lab.nuages.menu_reprise', 'Point de reprise maintenant'), lambda: setattr(r, 'save_now', True)),
                                    (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda: self.main.folder_of(r.folder)),

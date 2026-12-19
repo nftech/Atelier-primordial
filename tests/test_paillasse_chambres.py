@@ -139,10 +139,15 @@ class BigBench(unittest.TestCase):
 
     def test_the_3d_view_follows_the_dish(self):
         p = self.bench.add(self.dish())
-        v = self.bench.view3d(p)
-        self.wait(lambda: v.seen >= 0)
+        v = self.bench.view3d(p)                            # 1.25.5: regard.Window3D, on the processor
+        self.wait(lambda: v.look.drawn > 0)
         self.assertIn('pas', v.said.text())
+        self.assertIsNone(v.look.error)
         self.assertIs(self.bench.view3d(p), v)
+        v.close()
+        w = self.bench.view3d(p)                            # closed, then asked again: a new window
+        self.assertIsNot(w, v)
+        w.close()
 
     def test_sterilize_keep_a_crystal_and_lay_it_in_a_printed_dish(self):
         p = self.bench.add(self.dish(), 'nu', 'riche')

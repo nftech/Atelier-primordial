@@ -7226,6 +7226,13 @@
    "function": "Gliders.refresh",
    "kind": "lab"
   },
+  "lab.poste.vivant": {
+   "source": "Monde vivant",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.see_live",
+   "kind": "lab"
+  },
   "lab.poste.voir_aide": {
    "source": "Voir cette simulation",
    "source_lang": "fr",
@@ -7266,6 +7273,13 @@
    "source_lang": "fr",
    "module": "primordial/app/regard.py",
    "function": "View3D.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.attente": {
+   "source": "En attente de la première image…",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Window3D.__init__",
    "kind": "lab"
   },
   "lab.regard.cote": {
@@ -7331,6 +7345,13 @@
    "function": "Regard.__init__",
    "kind": "lab"
   },
+  "lab.regard.fenetre": {
+   "source": "Vue 3D · {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Window3D.__init__",
+   "kind": "lab"
+  },
   "lab.regard.legende": {
    "source": "pas {t}",
    "source_lang": "fr",
@@ -7364,6 +7385,13 @@
    "source_lang": "fr",
    "module": "primordial/app/regard.py",
    "function": "Curves.paintEvent",
+   "kind": "lab"
+  },
+  "lab.regard.pas_tourner": {
+   "source": "pas {t} · glisser pour tourner, molette pour s’approcher",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Window3D.tick",
    "kind": "lab"
   },
   "lab.regard.photo": {
@@ -7429,6 +7457,13 @@
    "function": "View3D.__init__",
    "kind": "lab"
   },
+  "lab.regard.vue_impossible": {
+   "source": "Vue impossible : {e}",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Window3D.tick",
+   "kind": "lab"
+  },
   "lab.robustesse.bouton": {
    "source": "Tester sa robustesse",
    "source_lang": "fr",
@@ -7447,7 +7482,7 @@
    "source": "Robustesse : {n}",
    "source_lang": "fr",
    "module": "primordial/app/onglet_robustesse.py",
-   "function": "Robustness.running",
+   "function": "Robustness.see",
    "kind": "lab"
   },
   "lab.robustesse.chip_attente": {
