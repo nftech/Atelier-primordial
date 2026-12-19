@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.2)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.3)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -429,7 +429,9 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
 
-### 1.25.2 pré-version — bien voir, et un kit qui se vérifie lui-même (19 décembre 2026)
+### 1.25.2 et 1.25.3 pré-version — bien voir, et un kit qui se vérifie lui-même (19 décembre 2026)
+
+1.25.3 : la même chose en un seul téléchargement tout-en-un (kit, kit de développement 1.2.2, onglet Miroirs).
 
 La leçon de 1.25.0 : une fenêtre peut passer ses tests chez celui qui la fait et échouer chez vous. Le kit porte donc
 son parcours (`primordial/parcours.py`, `raccourcis/VERIFIER_CE_KIT.cmd`, `./atelier-primordial.sh parcours`) : le sceau du moteur, la

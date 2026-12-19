@@ -1,4 +1,4 @@
-"""python -m primordial [command]           Atelier primordial 1.25.2: the lab and the open kit in one
+"""python -m primordial [command]           Atelier primordial 1.25.3: the lab and the open kit in one
 
 The 1.25 window (the default):
   poste              every tool as a tab, every running simulation at the top; gliders, Petri dish, live world first

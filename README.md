@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.25.2: the lab and the open kit in one
+# Atelier primordial 1.25.3: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046241.svg)](https://doi.org/10.5281/zenodo.25046241)
 
@@ -99,7 +99,9 @@ spot (`primordial/bases.py`).
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
 
-## New in 1.25.2, pre-release (19 December 2026): seeing well, and a kit that checks itself
+## New in 1.25.2 and 1.25.3, pre-release (19 December 2026): seeing well, and a kit that checks itself
+
+1.25.3 is 1.25.2 as one all-in-one download: the kit, the dev kit 1.2.2 and the Mirrors tab, one file to start.
 
 - **The walk.** `raccourcis/VERIFIER_CE_KIT.cmd` on Windows, `./atelier-primordial.sh parcours` elsewhere: the kit checks its own window on
   your computer. It opens every tool in turn with a temporary data folder, catches any error, then runs the window's
@@ -397,11 +399,11 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.25.2 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.25.3 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
 
-**Nouveau en 1.25.2, pré-version (19 décembre 2026) : bien voir, et un kit qui se vérifie lui-même.** Le parcours
+**Nouveau en 1.25.2 et 1.25.3, pré-version (19 décembre 2026) : bien voir, et un kit qui se vérifie lui-même.** 1.25.3 est 1.25.2 en un seul téléchargement tout-en-un : le kit, le kit de développement 1.2.2 et l'onglet Miroirs. Le parcours
 (`raccourcis/VERIFIER_CE_KIT.cmd` sous Windows, `./atelier-primordial.sh parcours` ailleurs) : le kit vérifie sa propre fenêtre sur votre
 ordinateur, outil par outil, avec un dossier de données temporaire, et dit « Le parcours s'est bien passé » ou ce qui a
 échoué (`parcours_dernier.txt`, à nous envoyer). Les vues 3D suivent la matière et la cadrent (glisser pour tourner,
