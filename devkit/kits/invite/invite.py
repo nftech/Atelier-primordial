@@ -95,12 +95,6 @@ class Panel(K.Panel):
         self.side, self.steps = K.combo([(n, L(f'cube de {n}', f'cube of {n}')) for n in (48, 64, 96)]), K.spin(100, 20000, 400, 100)
         return [(L('Les planeurs', 'The gliders'), self.list), (L('Le monde', 'The world'), self.side), (L('Pas par essai', 'Steps per run'), self.steps)]
 
-    def take(self, what):
-        from PySide6.QtCore import Qt
-        for i in range(self.list.count()):
-            if self.list.item(i).data(Qt.ItemDataRole.UserRole) == what[1]:
-                self.list.item(i).setCheckState(Qt.CheckState.Checked)
-
     def how(self):
         return dict(codes=K.ticked(self.list), side=self.side.currentData(), steps=self.steps.value(), warm=300)
 

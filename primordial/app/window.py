@@ -297,20 +297,20 @@ class Window(QMainWindow):
     def open_baseline(self):
         from .baseline import Baseline
         self.baseline = Baseline(force_cpu=not isinstance(self.volume, Volume))
-        self.baseline.show()
-        return self.baseline
+        from .onglets import show as on_desk
+        return on_desk(self.baseline, self.baseline.windowTitle())
 
     def open_tesseract(self, side=32):
         from .hypercube import Hypercube
         self.hypercube = Hypercube(force_cpu=not isinstance(self.volume, Volume), side=side or 32)
-        self.hypercube.show()
-        return self.hypercube
+        from .onglets import show as on_desk
+        return on_desk(self.hypercube, self.hypercube.windowTitle())
 
     def open_ecosystem(self):
         from .ecosystem import Ecosystem
         self.ecosystem = Ecosystem(force_cpu=not isinstance(self.volume, Volume))
-        self.ecosystem.show()
-        return self.ecosystem
+        from .onglets import show as on_desk
+        return on_desk(self.ecosystem, self.ecosystem.windowTitle())
 
     # ---------- state
     def start(self, snapshot, ask=True, history=None, events=None):

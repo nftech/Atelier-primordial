@@ -22,7 +22,7 @@ from pathlib import Path
 
 KIT = Path(__file__).resolve().parent.parent
 SEAL = '286c84e6f444d9f42d0dd2628f9b40ebafc67df948b32caf10704f0a6475cd67'     # primordial/univers3d.py, since Study 6
-WINDOW_TESTS = ('test_poste', 'test_apercu', 'test_regard', 'test_travaux', 'test_robustesse', 'test_ajouts', 'test_bibliotheque', 'test_machine_organites')
+WINDOW_TESTS = ('test_poste', 'test_apercu', 'test_regard', 'test_travaux', 'test_robustesse', 'test_ajouts', 'test_bibliotheque', 'test_kits_banc', 'test_machine_organites')
 
 
 class Walk:
@@ -135,6 +135,43 @@ def tests(walk):
             walk.step(f'deeper checks: {name}', False, f'{type(e).__name__}: {e}')
 
 
+class Quiet:
+    """Qt's messages during the walk (1.25.11): the same harmless line said a hundred times (« QOpenGLWidget: Failed to
+    create context » on a computer without OpenGL, where the views are drawn on the processor) is counted, not
+    printed; every other message goes through as before."""
+    HARMLESS = ('QOpenGLWidget: Failed to create context', 'This plugin does not support')
+
+    def __init__(self):
+        self.counts, self.previous = {}, None
+
+    def __enter__(self):
+        try:
+            from PySide6.QtCore import qInstallMessageHandler
+        except ImportError:
+            return self
+
+        def handler(kind, context, text):
+            for h in self.HARMLESS:
+                if text.startswith(h):
+                    self.counts[h] = self.counts.get(h, 0) + 1
+                    return
+            sys.stderr.write(text + '\n')
+        self.previous = qInstallMessageHandler(handler)
+        return self
+
+    def __exit__(self, *exc):
+        try:
+            from PySide6.QtCore import qInstallMessageHandler
+            qInstallMessageHandler(self.previous)
+        except ImportError:
+            pass
+        return False
+
+    def said(self):
+        n = self.counts.get(self.HARMLESS[0], 0)
+        return f'     (no OpenGL on this computer: the 3D views are drawn on the processor; Qt said so {n} times)' if n else ''
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     from . import VERSION
@@ -142,9 +179,12 @@ def main(argv=None):
     import platform
     walk.say(f'Atelier primordial {VERSION} — the walk · {platform.system()} {platform.release()} · Python {platform.python_version()}')
     seal(walk)
-    window(walk, force_cpu='--cpu' in argv)
-    if '--vite' not in argv:
-        tests(walk)
+    with Quiet() as quiet:
+        window(walk, force_cpu='--cpu' in argv)
+        if '--vite' not in argv:
+            tests(walk)
+    if quiet.said():
+        walk.say(quiet.said())
     walk.say('The walk went well: every step passed.' if not walk.failed else
              f'{len(walk.failed)} step(s) failed: ' + '; '.join(walk.failed) + '. Please send this text (Discord or a GitHub issue).')
     try:

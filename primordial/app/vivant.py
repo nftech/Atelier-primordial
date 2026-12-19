@@ -2362,9 +2362,8 @@ class Live(QWidget):
         from .planeurs import PlaneurSearch
         if getattr(self, 'glider_search', None) is None:
             self.glider_search = PlaneurSearch()
-        self.glider_search.show()
-        self.glider_search.raise_()
-        return self.glider_search
+        from .onglets import show as on_desk
+        return on_desk(self.glider_search, self.glider_search.windowTitle(), 'moitie')
 
     def show_motif_bank(self):
         """The organites kept by every recorded world (key O)."""
@@ -2373,9 +2372,8 @@ class Live(QWidget):
             self.motif_bank = MotifBank(self.base_folder)
         else:
             self.motif_bank.reload()
-        self.motif_bank.show()
-        self.motif_bank.raise_()
-        return self.motif_bank
+        from .onglets import show as on_desk
+        return on_desk(self.motif_bank, self.motif_bank.windowTitle(), 'moitie')
 
     def show_library(self):
         """The species of every saved world, to browse (key B)."""
@@ -2384,9 +2382,8 @@ class Live(QWidget):
             self.library = Bibliotheque(self.base_folder, self.bank_folder())
         else:
             self.library.reload()
-        self.library.show()
-        self.library.raise_()
-        return self.library
+        from .onglets import show as on_desk
+        return on_desk(self.library, self.library.windowTitle(), 'moitie')
 
     follow = True
 

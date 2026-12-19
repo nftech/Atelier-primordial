@@ -1,0 +1,32 @@
+{
+ "note": "The all-in-one download (outils/tout_en_un.py): the kits installed as tabs, in this order, and the tabs open at the first start.",
+ "kits": [
+  "miroirs",
+  "vitesse",
+  "corps_vivant",
+  "bruit",
+  "vesicule",
+  "echelle",
+  "dessin",
+  "rencontres",
+  "fondu",
+  "naissance",
+  "invite",
+  "temoin",
+  "pouls",
+  "coup_de_pouce",
+  "blessure",
+  "masse",
+  "lignee",
+  "gaz",
+  "confirmer"
+ ],
+ "depart": [
+  "planeurs",
+  "kits",
+  "miroirs",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ]
+}

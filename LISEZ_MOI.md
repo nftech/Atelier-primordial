@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.10)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.11)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -428,6 +428,26 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
   sous Windows ce sera celui du système (H.264 demandé) : **pas essayé**.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
+
+### 1.25.11 — publier une version, écrit et outillé (19 décembre 2026, version d'essai)
+
+Seb : « improve all the atelier primordial workflow and details ». `PUBLIER.md` ; `outils/version.py` (`changes`,
+`apply` ; `--ecrire`, `--publiee`) ; `outils/tests.py` (`share` : les fichiers de tests répartis par durée sur les
+cœurs, durées dans `outils/tests_durees.json`, ignoré par git) ; `outils/tout_en_un.py` (remplace un script gardé hors
+du dépôt ; `devkit/kits/tout_en_un.json`) ; `outils/avant_publication.py` (`checks`) ; `outils/notes_de_version.py`.
+`tournoi.entry_of` lit aussi une piste (`pistes/Pnnn/reglages.json`) et un monde d'un jour (`jour:date:numero:univers`) ;
+`banc_kit.choose`, `tick_only`, `code_of` ; `prises.plug` ajoute ce qui manque au lieu de prendre le premier ; Miroirs
+a son `take`. `parcours.Quiet` ; `test_kits_banc` dans le parcours ; `prises.note_of`. Le zip joint à la version
+GitHub 1.25.7 était celui d'essai : `avant_publication.py --zip` l'attrape désormais. Plantage trouvé en lançant les tests deux à
+deux sous charge : `apercu.Preview.stop` lâchait au bout de 5 s un fil encore en marche (« QThread: Destroyed while
+thread is still running », puis arrêt du programme). `primordial/app/fils.py` enveloppe `QThread.start` : chaque fil
+est gardé jusqu'à sa fin, `end_all` (atexit) arrête et attend ceux qui tournent encore ; `Preview.stop` attend 300 ms. Seb : « nothing should open »,
+« add a kit to a main window ». `primordial/app/onglets.py` (`HOST`, `show`) ; `Poste.dock`, `undock`, `put_on_desk`,
+`_Undock`, `place`/`set_place`, `fill_menu` (où le poser, les outils, les kits par prise), `open_tool(key, place)` ;
+`threads_of` (un fil ou un processus gardé sous un nom de `RUNNERS` apparaît dans la bande, avec Arrêter) ; les sites
+convertis : `Window3D.bring`, la paillasse (imprimante, comparaison, chambres, planeurs, carte), `situations`,
+`vivant` (recherche, banque, bibliothèque), `window` (base, hypercube, écosystème), `modeles` (`bench_here`, fenêtres,
+boîtes, monde vivant dans cette fenêtre), `accueil` (`window`, `look`).
 
 ### 1.25.9 — où se branchent les kits, et neuf de plus (19 décembre 2026, version d'essai)
 

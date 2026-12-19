@@ -220,8 +220,19 @@ def entry_from(settings, seed, channels, emptied=-1, var=None, note=None, found_
 
 
 def entry_of(code, var=None, note=None):
-    """The entry of a public glider (data/planeurs_publics.json) or of a Study 10 world (data/etude10_cle.json)."""
+    """The entry of a public glider (data/planeurs_publics.json) or of a Study 10 world (data/etude10_cle.json); since
+    1.25.11 also of a lead of the lab ('P021': pistes/P021/reglages.json) and of a world of a day's space
+    ('jour:2026-12-19:748' or 'jour:2026-12-19:748:3', the last number its universe). So a kit that asks for a glider
+    takes any of them."""
     from .espace_ouvert import _entry
+    code = str(code)
+    if code.startswith('jour:'):
+        bits = code.split(':')
+        return day_entry(bits[1], int(bits[2]), var, note, int(bits[3]) if len(bits) > 3 else 1)
+    lead = Path(__file__).resolve().parent.parent / 'pistes' / code / 'reglages.json'
+    if re.fullmatch(r'P\d{3}', code) and lead.exists():
+        d = json.loads(lead.read_text(encoding='utf-8'))
+        return entry_from(d['reglages'], d['graine_boule'], d.get('canaux', 3), d.get('canal_vide', -1), var, note, f'lead {code}')
     settings, seed, channels, emptied, _, _ = _entry(code)
     return entry_from(settings, seed, channels, emptied[0] if emptied else -1, var, note, f'Study 10, world {code}')
 

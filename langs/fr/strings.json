@@ -1365,7 +1365,6 @@
  "lab.poste.pas_n": " · pas {n}",
  "lab.poste.pause_aide": "Mettre en pause ou reprendre",
  "lab.poste.planeurs_titre": "Les planeurs et les pistes",
- "lab.poste.plus_aide": "Ouvrir un autre outil",
  "lab.poste.pseudo": "Pseudo",
  "lab.poste.pseudo_aide": "pour les scores du tournoi",
  "lab.poste.q_atelier": "Créer un monde case par case, les coupes, le plan",
@@ -1632,6 +1631,15 @@
  "lab.poste.q_kits": "Tous les kits de ce téléchargement, par ce sur quoi ils se branchent, avec leurs règles",
  "lab.poste.demander_kit": "Demander à un kit…",
  "lab.poste.demander_kit_aide": "Ouvrir un kit avec ce planeur déjà choisi (les kits qui se branchent sur un planeur du catalogue)",
- "lab.poste.demander_kit_non": "Choisissez un planeur du catalogue ; les kits viennent avec le téléchargement « tout en un ».",
- "lab.poste.menu_kit": "Kit : {n}"
+ "lab.poste.menu_kit": "Kit : {n}",
+ "lab.poste.demander_kit_non2": "Choisissez un planeur, une piste ou un de vos mondes ; les kits viennent avec le téléchargement « tout en un ».",
+ "lab.poste.plus_aide2": "Ajouter un outil ou un kit au bureau, sur tout le bureau ou à côté",
+ "lab.poste.ou": "Où le poser sur le bureau",
+ "lab.poste.place_bureau": "Sur tout le bureau",
+ "lab.poste.place_moitie": "À côté, la moitié",
+ "lab.poste.place_petit": "À côté, en petit",
+ "lab.poste.outils": "Les outils",
+ "lab.poste.les_kits": "Les kits",
+ "lab.poste.menu_arreter2": "Arrêter",
+ "kit.on_the_desk.9a92": "sur le bureau"
 }

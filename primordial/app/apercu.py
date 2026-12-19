@@ -163,8 +163,8 @@ class Preview(QWidget):
         w = self.worker
         if w is not None and w.isRunning():
             w.stop = True
-            w.wait(5000)
-        self.worker = None
+            w.wait(300)                       # 1.25.11: no longer 5 s with the window frozen; a thread still finishing
+        self.worker = None                    # its step is kept until it has (primordial/app/fils.py)
 
     def play(self, source):
         """Replay a glider (a films.source_* dict)."""

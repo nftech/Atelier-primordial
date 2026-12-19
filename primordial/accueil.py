@@ -304,12 +304,23 @@ class Launcher(QMainWindow):
 
     # ---- tasks ----
     def look(self):
+        from .app.onglets import host
+        if host() is not None:                                  # 1.25.11: on the desk of the window
+            return host().open_tool('regarder')
         from .regarder import Window
         self.viewer = Window()
         self.viewer.show()
 
     def window(self, what):
-        """A window of the lab, in its own process: the launcher stays free (1.22.0)."""
+        """A window of the lab, in its own process: the launcher stays free (1.22.0). In the 1.25 window, the tool
+        comes onto its desk instead (1.25.11): nothing opens elsewhere."""
+        from .app.onglets import host
+        key = dict(modeles='modeles', vivant='vivant', atelier='atelier', bibliotheque='bibliotheque', situations='situations',
+                   espace='paillasse').get(what)
+        if host() is not None and key is not None:
+            host().open_tool(key)
+            self.log.appendPlainText(f'\n> {what}: ' + t('on the desk'))
+            return
         res = QProcess.startDetached(sys.executable, ['-m', 'primordial', what], str(ROOT))
         ok = res[0] if isinstance(res, tuple) else bool(res)           # PySide6 answers (started, pid)
         self.log.appendPlainText(f'\n> python -m primordial {what}' + ('' if ok else f'  ({t("could not start")})'))

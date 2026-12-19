@@ -962,15 +962,15 @@ class Paillasse(QWidget):
 
     # ---------- the printer, the comparison, the 3D view, the chambers
     def show_printer(self):
+        from .onglets import show as on_desk
         self.printer = Printer(self)
-        self.printer.show()
-        return self.printer
+        return on_desk(self.printer, self.printer.windowTitle(), 'moitie')
 
     def compare(self, panel):
+        from .onglets import show as on_desk
         t = Comparison(self, panel)
         self.tables.append(t)
-        t.show()
-        return t
+        return on_desk(t, t.windowTitle(), 'moitie')
 
     def view3d(self, panel):
         """The dish in 3D: one window per dish, above the Atelier's, drawn on the processor (regard.Window3D, 1.25.5;
@@ -992,17 +992,17 @@ class Paillasse(QWidget):
 
     def show_contamination(self, chosen=()):
         from .chambres_ui import Contamination
+        from .onglets import show as on_desk
         d = Contamination(self, chosen)
         self.dialogs.append(d)
-        d.show()
-        return d
+        return on_desk(d, d.windowTitle(), 'moitie')
 
     def show_sterilization(self, chosen=()):
         from .chambres_ui import Sterilisation
+        from .onglets import show as on_desk
         d = Sterilisation(self, chosen)
         self.dialogs.append(d)
-        d.show()
-        return d
+        return on_desk(d, d.windowTitle(), 'moitie')
 
     # ---------- copies, points de reprise, saves
     def copy_now(self, panel, same_chance=False):
@@ -1114,16 +1114,16 @@ class Paillasse(QWidget):
         return self.add(dish, 'espace ouvert', 'espace ouvert', (), B.T_REF, start=start, reseed=False)
 
     def show_gliders(self):
+        from .onglets import show as on_desk
         d = Gliders(self)
         self.dialogs.append(d)
-        d.show()
-        return d
+        return on_desk(d, d.windowTitle(), 'moitie')
 
     def show_map(self):
+        from .onglets import show as on_desk
         d = PathMap(self)
         self.dialogs.append(d)
-        d.show()
-        return d
+        return on_desk(d, d.windowTitle(), 'moitie')
 
     # ---------- the grid
     def add(self, dish, substrat='nu', milieu='sans', without=(), kelvin=B.T_REF, start=None, reseed=False):

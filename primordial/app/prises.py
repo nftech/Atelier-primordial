@@ -39,21 +39,40 @@ def kits_for(socket):
 
 
 def plug(main, key, what=None):
-    """Open a kit, with `what` plugged into it: ('planeur', code), ('monde', key) or ('essai', folder)."""
+    """Open a kit, with `what` plugged into it: ('planeur', code[, name]) where code is a glider ('Y015'), a lead
+    ('P021') or a day's world ('jour:2026-12-19:748:1'); ('monde', key); or ('essai', folder)."""
     main.show_tool(key)
     w = getattr(main, 'widgets', {}).get(key)
     if w is None or what is None:
         return w
+    from .banc_kit import choose, tick_only
+    name = what[2] if len(what) > 2 else None
     if callable(getattr(w, 'take', None)):
         w.take(what)
-    elif what[0] == 'planeur' and hasattr(w, 'glider'):
-        w.glider.setCurrentIndex(max(0, w.glider.findData(what[1])))
+    elif what[0] == 'planeur' and getattr(w, 'glider', None) is not None:
+        choose(w.glider, what[1], name)                              # added when it is not in the kit's own list
+    elif what[0] == 'planeur' and getattr(w, 'list', None) is not None:
+        tick_only(w.list, what[1], name)
     elif what[0] == 'monde' and hasattr(w, 'source'):               # a kit with a box of the worlds that run
         for fill in ('fill_sources', 'fill'):
             if callable(getattr(w, fill, None)):
                 getattr(w, fill)()
         w.source.setCurrentIndex(max(0, w.source.findData(what[1])))
     return w
+
+
+def note_of(key):
+    """The note of a kit (devkit/kits/<key>/LISEZ_MOI_*.md), when this download has the dev kit; else None."""
+    from pathlib import Path
+    d = Path(__file__).resolve().parent.parent.parent / 'devkit' / 'kits' / key
+    found = sorted(d.glob('LISEZ_MOI_*.md')) if d.is_dir() else []
+    return found[0] if found else None
+
+
+def open_note(path):
+    from PySide6.QtCore import QUrl
+    from PySide6.QtGui import QDesktopServices
+    return QDesktopServices.openUrl(QUrl.fromLocalFile(str(path)))
 
 
 def first_words(module):
@@ -96,6 +115,12 @@ class Hub(QWidget):
                 lab.setWordWrap(True)
                 lab.setToolTip(first_words(m))
                 row.addWidget(lab, 1)
+                note = note_of(key)
+                if note is not None:
+                    n = QPushButton(L('Sa note', 'Its note'))
+                    n.setToolTip(str(note))
+                    n.clicked.connect(lambda _=False, note=note: open_note(note))
+                    row.addWidget(n)
                 b = QPushButton(L('Ouvrir', 'Open'))
                 b.clicked.connect(lambda _=False, key=key: plug(self.main, key))
                 row.addWidget(b)

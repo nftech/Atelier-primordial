@@ -73,11 +73,6 @@ class Panel(K.Panel):
         self.list, self.steps = K.ticks([(c, f'{n} ({c})') for c, n in K.names().items()], first=3), K.spin(200, 20000, 600, 100)
         return [(L('Les planeurs', 'The gliders'), self.list), (L('Pas', 'Steps'), self.steps)]
 
-    def take(self, what):
-        from PySide6.QtCore import Qt
-        for i in range(self.list.count()):
-            self.list.item(i).setCheckState(Qt.CheckState.Checked if self.list.item(i).data(Qt.ItemDataRole.UserRole) == what[1] else Qt.CheckState.Unchecked)
-
     def how(self):
         return dict(codes=K.ticked(self.list), steps=self.steps.value())
 

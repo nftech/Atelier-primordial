@@ -925,6 +925,9 @@ class Window3D(QWidget):
     def bring(self):
         """Show it in front, unfolded."""
         self.last = 0.                                          # a fresh picture at once
+        from .onglets import host, show
+        if host() is not None:                                  # 1.25.11: on the desk, beside, in small
+            return show(self, self.windowTitle(), getattr(self, '_dock_place', None) or 'petit')
         self.showNormal() if self.isMinimized() else self.show()
         self.raise_()
         self.activateWindow()

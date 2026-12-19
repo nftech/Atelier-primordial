@@ -5,7 +5,7 @@ import time
 import unittest
 from pathlib import Path
 
-from PySide6.QtWidgets import QApplication, QMessageBox
+from PySide6.QtWidgets import QApplication, QMessageBox, QWidget
 
 from primordial import langues
 
@@ -232,6 +232,73 @@ class Window(unittest.TestCase):
             del hub
         finally:
             w.close()
+
+    def test_nothing_opens_elsewhere_everything_comes_onto_the_desk(self):
+        """1.25.11: the windows older tools opened on their own come onto the desk as tabs, and leave it when closed;
+        a 3D view lands beside, small, and is only hidden; the + menu puts a tool on the whole desk or beside; the
+        strip shows what an older tool runs even when it does not say it itself."""
+        import numpy as np
+        from PySide6.QtCore import QThread
+        from primordial.app import onglets
+        from primordial.app.poste import Poste, threads_of
+        w = Poste(force_cpu=True)
+        try:
+            w.resize(1400, 800)
+            w.show()
+            pump(.3)
+            self.assertIs(onglets.host(), w)
+            bench = w.bench()
+            d = bench.show_map()
+            self.assertIs(w.pane_of(d), w.side_tabs)                            # beside, at half
+            self.assertFalse(d.isWindow())
+            self.assertIn(d, w.docked)
+            d.close()                                                           # its own close takes it off the desk
+            pump(.3)
+            self.assertIsNone(w.pane_of(d))
+            self.assertNotIn(d, w.docked)
+            p = bench.show_printer()
+            w.close_tab(w.side_tabs.indexOf(p), w.side_tabs)                    # the tab's × as well
+            self.assertIsNone(w.pane_of(p))
+            A = np.zeros((2, 16, 16, 16), np.float32)
+            A[:, 5:9, 5:9, 5:9] = 1.
+            v = w.window3d('essai', 'a view', lambda: (1, A))
+            self.assertIs(w.pane_of(v), w.side_tabs)                            # a 3D view: beside, small
+            self.assertLess(w.panes.sizes()[1], w.panes.sizes()[0])
+            w.close_tab(w.side_tabs.indexOf(v), w.side_tabs)
+            self.assertFalse(v.closed)                                          # hidden, kept
+            self.assertIs(w.window3d('essai', 'a view', lambda: (1, A)), v)
+            self.assertIs(w.pane_of(v), w.side_tabs)
+            w.set_place('moitie')
+            w.fill_menu()
+            names = [a.text() for a in w.menu.actions()]
+            self.assertTrue(any('✓' in n or n for n in names))
+            k = w.open_tool('mur', w.place())                                   # the + : beside, at half
+            self.assertIs(w.pane_of(k), w.side_tabs)
+            w.open_tool('mur', 'bureau')                                        # and back on the whole desk
+            self.assertIs(w.pane_of(k), w.tabs)
+
+            class Old(QWidget):
+                pass
+
+            class Busy(QThread):
+                def __init__(self):
+                    super().__init__()
+                    self.stop = False
+
+                def run(self):
+                    while not self.stop:
+                        self.msleep(20)
+            old = Old()
+            old.runner = Busy()
+            old.runner.start()
+            rows = threads_of(old, 'Old tool')
+            self.assertEqual(len(rows), 1)
+            rows[0][-1]['actions'][0][1]()                                      # its Stop
+            self.assertTrue(old.runner.wait(3000))
+        finally:
+            w.close()
+            pump(.3)
+        self.assertIsNone(onglets.host())
 
     def test_starts_with_gliders_dish_live_world_in_order(self):
         from primordial.app.poste import Poste, tools

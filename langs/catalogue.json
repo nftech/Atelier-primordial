@@ -464,6 +464,13 @@
    "function": "Window.share",
    "kind": "kit"
   },
+  "kit.on_the_desk.9a92": {
+   "source": "on the desk",
+   "source_lang": "en",
+   "module": "primordial/accueil.py",
+   "function": "Launcher.window",
+   "kind": "kit"
+  },
   "kit.one_task_at_a_time_stop_the_running.6642": {
    "source": "One task at a time: stop the running one first.",
    "source_lang": "en",
@@ -6645,8 +6652,8 @@
    "function": "Gliders.__init__",
    "kind": "lab"
   },
-  "lab.poste.demander_kit_non": {
-   "source": "Choisissez un planeur du catalogue ; les kits viennent avec le téléchargement « tout en un ».",
+  "lab.poste.demander_kit_non2": {
+   "source": "Choisissez un planeur, une piste ou un de vos mondes ; les kits viennent avec le téléchargement « tout en un ».",
    "source_lang": "fr",
    "module": "primordial/app/onglet_planeurs.py",
    "function": "Gliders.ask_kit",
@@ -6883,6 +6890,13 @@
    "function": "Settings.__init__",
    "kind": "lab"
   },
+  "lab.poste.les_kits": {
+   "source": "Les kits",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.fill_menu",
+   "kind": "lab"
+  },
   "lab.poste.menu_3d": {
    "source": "Vue 3D",
    "source_lang": "fr",
@@ -6895,6 +6909,13 @@
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "Poste.running",
+   "kind": "lab"
+  },
+  "lab.poste.menu_arreter2": {
+   "source": "Arrêter",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "threads_of",
    "kind": "lab"
   },
   "lab.poste.menu_arreter_apercu": {
@@ -7128,11 +7149,25 @@
    "function": "Gliders.edit_note",
    "kind": "lab"
   },
+  "lab.poste.ou": {
+   "source": "Où le poser sur le bureau",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.fill_menu",
+   "kind": "lab"
+  },
   "lab.poste.oui": {
    "source": "oui",
    "source_lang": "fr",
    "module": "primordial/app/onglet_planeurs.py",
    "function": "Gliders.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.outils": {
+   "source": "Les outils",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.fill_menu",
    "kind": "lab"
   },
   "lab.poste.ouvrir_espace_ouvert": {
@@ -7170,6 +7205,27 @@
    "function": "Preview.__init__",
    "kind": "lab"
   },
+  "lab.poste.place_bureau": {
+   "source": "Sur tout le bureau",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.fill_menu",
+   "kind": "lab"
+  },
+  "lab.poste.place_moitie": {
+   "source": "À côté, la moitié",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.fill_menu",
+   "kind": "lab"
+  },
+  "lab.poste.place_petit": {
+   "source": "À côté, en petit",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.fill_menu",
+   "kind": "lab"
+  },
   "lab.poste.planeurs_titre": {
    "source": "Les planeurs et les pistes",
    "source_lang": "fr",
@@ -7177,8 +7233,8 @@
    "function": "Gliders.__init__",
    "kind": "lab"
   },
-  "lab.poste.plus_aide": {
-   "source": "Ouvrir un autre outil",
+  "lab.poste.plus_aide2": {
+   "source": "Ajouter un outil ou un kit au bureau, sur tout le bureau ou à côté",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "Poste.__init__",

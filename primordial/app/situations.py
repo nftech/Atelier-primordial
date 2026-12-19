@@ -153,9 +153,8 @@ class Situations(QWidget):
         from .planeurs import PlaneurSearch
         if getattr(self, 'gliders', None) is None:
             self.gliders = PlaneurSearch()
-        self.gliders.show()
-        self.gliders.raise_()
-        return self.gliders
+        from .onglets import show as on_desk
+        return on_desk(self.gliders, self.gliders.windowTitle(), 'moitie')
 
     def closeEvent(self, e):
         if self.runner is not None and self.runner.isRunning():

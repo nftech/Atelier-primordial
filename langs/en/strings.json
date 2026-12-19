@@ -1365,7 +1365,6 @@
  "lab.poste.pas_n": " · step {n}",
  "lab.poste.pause_aide": "Pause or resume",
  "lab.poste.planeurs_titre": "Gliders and leads",
- "lab.poste.plus_aide": "Open another tool",
  "lab.poste.pseudo": "Nickname",
  "lab.poste.pseudo_aide": "for the tournament scores",
  "lab.poste.q_atelier": "Build a world cell by cell, the slices, the plan",
@@ -1632,6 +1631,15 @@
  "lab.poste.q_kits": "Every kit of this download, by what it plugs into, with its rules",
  "lab.poste.demander_kit": "Ask a kit…",
  "lab.poste.demander_kit_aide": "Open a kit with this glider already chosen (the kits that plug into a glider of the catalogue)",
- "lab.poste.demander_kit_non": "Choose a glider of the catalogue; the kits come with the all-in-one download.",
- "lab.poste.menu_kit": "Kit: {n}"
+ "lab.poste.menu_kit": "Kit: {n}",
+ "lab.poste.demander_kit_non2": "Choose a glider, a lead or one of your worlds; the kits come with the all-in-one download.",
+ "lab.poste.plus_aide2": "Add a tool or a kit to the desk, on the whole desk or beside",
+ "lab.poste.ou": "Where to put it on the desk",
+ "lab.poste.place_bureau": "On the whole desk",
+ "lab.poste.place_moitie": "Beside, half",
+ "lab.poste.place_petit": "Beside, small",
+ "lab.poste.outils": "The tools",
+ "lab.poste.les_kits": "The kits",
+ "lab.poste.menu_arreter2": "Stop",
+ "kit.on_the_desk.9a92": "on the desk"
 }

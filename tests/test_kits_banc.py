@@ -62,7 +62,7 @@ class Bench(unittest.TestCase):
     def test_the_kits_say_where_they_plug_and_their_rules(self):
         from primordial.app import prises
         sockets = {}
-        for d in sorted(KITS.iterdir()):
+        for d in sorted(p for p in KITS.iterdir() if p.is_dir() and not p.name.startswith('_')):
             m = kit(d.name)
             self.assertTrue({'key', 'nom', 'quoi', 'prise'} <= set(m.TOOL), d.name)
             self.assertIn(m.TOOL['prise'], ('planeur', 'monde', 'recette', 'essai'))
@@ -120,6 +120,45 @@ class Bench(unittest.TestCase):
         self.assertFalse(np.allclose(S, A))
         v = N.reading(dict(membranes=5, organites=3), [dict(membranes=0, organites=2), dict(membranes=1, organites=4), dict(membranes=0, organites=3)])
         self.assertEqual((v['membranes']['ressort'], v['organites']['ressort']), (True, False))
+
+    def test_a_kit_takes_a_lead_or_a_days_world_and_never_picks_another_glider(self):
+        """1.25.11: what the Gliders tab plugs in reaches the kit as it is; a code a kit's own list lacks is added and
+        chosen (it used to fall silently on the first glider)."""
+        from primordial import tournoi as T
+        from primordial.app import banc_kit as K, prises
+        self.assertEqual(T.entry_of('P021')['depart']['graine'], T.entry_of('jour:2026-12-19:748')['depart']['graine'])
+        self.assertEqual(K.code_of(('jour', '2026-12-19', 748, None, 'x')), 'jour:2026-12-19:748:1')
+        self.assertEqual(K.code_of(('piste', 'P021')), 'P021')
+        self.assertIsNone(K.code_of(None))
+        main = Main()
+        for name in ('masse', 'pouls', 'invite', 'naissance', 'fondu'):
+            M = kit(name)
+            w = M.make(main)
+
+            class Window:
+                widgets = {name: w}
+
+                def show_tool(self, key):
+                    return self.widgets[key]
+            prises.plug(Window(), name, ('planeur', 'P021', 'Lumiix'))
+            if getattr(w, 'glider', None) is not None:
+                self.assertEqual(w.glider.currentData(), 'P021', name)
+                self.assertIn('Lumiix', w.glider.currentText())
+            else:
+                self.assertEqual(K.ticked(w.list), ['P021'], name)
+            w.stop_all()
+        R = kit('miroirs').make(main)
+
+        class Window2:
+            widgets = dict(miroirs=R)
+
+            def show_tool(self, key):
+                return self.widgets[key]
+        prises.plug(Window2(), 'miroirs', ('planeur', 'Y140'))
+        self.assertEqual(R.glider.currentData(), ('code', 'Y140'))
+        prises.plug(Window2(), 'miroirs', ('planeur', 'jour:2026-12-19:748:1', 'Lumiix'))
+        self.assertEqual(R.glider.currentData()[:4], ('jour', '2026-12-19', 748, 1))
+        R.stop_all()
 
     def test_heartbeat_nudge_wound_gas_tree_and_verdicts(self):
         P, C, B, G, F, T = kit('pouls'), kit('coup_de_pouce'), kit('blessure'), kit('gaz'), kit('confirmer'), kit('lignee')

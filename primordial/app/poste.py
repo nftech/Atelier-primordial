@@ -15,11 +15,11 @@ import json
 import os
 from pathlib import Path
 
-from PySide6.QtCore import QTimer, Qt
+from PySide6.QtCore import QEvent, QObject, QTimer, Qt
 from PySide6.QtGui import QAction
 from PySide6.QtCore import QThread, QUrl
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel,
+from PySide6.QtWidgets import (QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel,
                                QListWidget, QListWidgetItem, QMainWindow, QMenu, QMessageBox, QPushButton, QScrollArea,
                                QSpinBox, QTabWidget, QToolButton, QVBoxLayout, QWidget)
 
@@ -268,6 +268,9 @@ class Poste(QMainWindow):
         if force_cpu:
             self.settings['dessin'] = 'cpu'
         self.widgets, self.windows, self._live, self._bench = {}, {}, None, None
+        self.docked = []                                      # 1.25.11: what older tools used to open as windows
+        from . import onglets
+        onglets.HOST = self
         self._patch_threads()
 
         central = QWidget()
@@ -305,7 +308,7 @@ class Poste(QMainWindow):
         cl = QHBoxLayout(corner)
         cl.setContentsMargins(4, 0, 4, 0)
         plus = QToolButton(text='+')
-        plus.setToolTip(tr('lab.poste.plus_aide', 'Ouvrir un autre outil'))
+        plus.setToolTip(tr('lab.poste.plus_aide2', 'Ajouter un outil ou un kit au bureau, sur tout le bureau ou à côté'))
         plus.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         self.menu = QMenu(plus)
         plus.setMenu(self.menu)
@@ -558,14 +561,18 @@ class Poste(QMainWindow):
             return w
         raise KeyError(key)
 
-    def open_tool(self, key):
+    def open_tool(self, key, place=None):
+        """Open a tool or a kit on the desk; `place` ('bureau', 'moitie', 'petit') says where, and moves it there when
+        it is open already (1.25.11). Without it, a tool opens on the whole desk, or is shown where it is."""
         if key in self.widgets:
+            if place is not None and key not in self.windows:
+                self.put_on_desk(self.widgets[key], tools()[key][0], place)
             return self.show_tool(key)
         w = self.make(key)
         w.setWindowFlags(Qt.WindowType.Widget)
         w._poste_key = key
         self.widgets[key] = w
-        self.tabs.addTab(w, tools()[key][0])
+        self.put_on_desk(w, tools()[key][0], place)
         self.show_tool(key)
         return w
 
@@ -621,19 +628,115 @@ class Poste(QMainWindow):
             self.pane_of(asker).setCurrentWidget(asker)
         return w
 
+    def place(self):
+        p = self.settings.get('place', 'bureau')
+        return p if p in ('bureau', 'moitie', 'petit') else 'bureau'
+
+    def set_place(self, p):
+        self.settings['place'] = p
+        try:
+            save_settings(poste=self.settings)
+        except Exception:
+            pass
+
     def fill_menu(self):
+        """The + of the desk (1.25.11): where what is added lands (the whole desk, beside at half, beside small: kept
+        for next time), then the tools, then the kits by what they plug into. A tool already open is moved there."""
+        from PySide6.QtGui import QActionGroup
         self.menu.clear()
-        for k, (name, what) in tools().items():
-            a = QAction(name + ('  ✓' if k in self.widgets else ''), self.menu)
+        self.menu.addSection(tr('lab.poste.ou', 'Où le poser sur le bureau'))
+        group = QActionGroup(self.menu)
+        for p, label in (('bureau', tr('lab.poste.place_bureau', 'Sur tout le bureau')), ('moitie', tr('lab.poste.place_moitie', 'À côté, la moitié')),
+                         ('petit', tr('lab.poste.place_petit', 'À côté, en petit'))):
+            a = QAction(label, self.menu, checkable=True)
+            a.setChecked(self.place() == p)
+            a.triggered.connect(lambda _=False, p=p: self.set_place(p))
+            group.addAction(a)
+            self.menu.addAction(a)
+        try:
+            from .prises import SOCKETS, socket_of
+        except Exception:
+            SOCKETS, socket_of = [], None
+        kits = add_ons()
+        self.menu.addSection(tr('lab.poste.outils', 'Les outils'))
+
+        def item(menu, k, name, what):
+            a = QAction(name + ('  ✓' if k in self.widgets else ''), menu)
             a.setToolTip(what)
             a.setStatusTip(what)
-            a.triggered.connect(lambda _=False, k=k: self.open_tool(k))
-            self.menu.addAction(a)
+            a.triggered.connect(lambda _=False, k=k: self.open_tool(k, self.place()))
+            menu.addAction(a)
+        for k, (name, what) in tools().items():
+            if k not in kits:
+                item(self.menu, k, name, what)
+        if kits:
+            self.menu.addSection(tr('lab.poste.les_kits', 'Les kits'))
+            for socket, title in SOCKETS:
+                mine = [(k, m) for k, m in kits.items() if socket_of(m) == socket]
+                if mine:
+                    sub = self.menu.addMenu(title)
+                    sub.setToolTipsVisible(True)
+                    for k, m in mine:
+                        item(sub, k, m.TOOL['nom'], m.TOOL.get('quoi', ''))
         self.menu.setToolTipsVisible(True)
+
+    # ---------- the desk: what older tools opened as windows comes here (onglets.show)
+    def put_on_desk(self, w, title, place=None):
+        """Put a widget in a pane: the whole desk, or beside at half or a third. Returns the pane."""
+        place = place or 'bureau'
+        pane = self.side_tabs if place in ('moitie', 'petit') else self.tabs
+        now = self.pane_of(w)
+        if now is not None and now is not pane:
+            i = now.indexOf(w)
+            title = now.tabText(i)
+            now.removeTab(i)
+        if pane.indexOf(w) < 0:
+            pane.addTab(w, title)
+        pane.setCurrentWidget(w)
+        self.side_tabs.setVisible(self.side_tabs.count() > 0)
+        if pane is self.side_tabs:
+            total = max(self.panes.width(), 600)
+            share = .5 if place == 'moitie' else .32
+            self.panes.setSizes([int(total * (1 - share)), int(total * share)])
+        return pane
+
+    def dock(self, w, title, place=None):
+        """A window of an older tool, as a tab of the desk. Its own close (a button of it, the tab's ×) takes it off
+        the desk again; a 3D view is only hidden, as before."""
+        if self.pane_of(w) is None:
+            w.setWindowFlags(Qt.WindowType.Widget)
+            if not hasattr(w, '_dock_filter'):
+                w._dock_filter = _Undock(self, w)
+                w.installEventFilter(w._dock_filter)
+                if isinstance(w, QDialog):
+                    w.finished.connect(lambda *_, w=w: QTimer.singleShot(0, lambda: self.undock(w)))
+                w.windowTitleChanged.connect(lambda t, w=w: self._retitle(w, t))
+        if w not in self.docked:
+            self.docked.append(w)
+        self.put_on_desk(w, title, place or getattr(w, '_dock_place', None))
+        w.show()
+        return w
+
+    def _retitle(self, w, title):
+        pane = self.pane_of(w)
+        if pane is not None and title:
+            pane.setTabText(pane.indexOf(w), title)
+
+    def undock(self, w):
+        pane = self.pane_of(w)
+        if pane is not None:
+            pane.removeTab(pane.indexOf(w))
+        if w in self.docked:
+            self.docked.remove(w)
+        self.side_tabs.setVisible(self.side_tabs.count() > 0)
 
     def close_tab(self, i, pane=None):
         pane = pane or self.tabs
         w = pane.widget(i)
+        if w in self.docked:                                  # a window of an older tool: its own close decides
+            w.close()
+            self.undock(w)
+            return
         key = getattr(w, '_poste_key', None)
         if self._busy(key):                                   # anything still running in it: ask first
             if QMessageBox.question(self, tr('lab.poste.fermer', 'Fermer'),
@@ -706,10 +809,19 @@ class Poste(QMainWindow):
                                       (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda live=live: self.folder_of(live.base_folder)),
                                       (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda live=live, st=st: self.export(live.base_folder, st.name)),
                                       *self.kit_actions('vivant')])))
-        for key in ('planeurs', 'etudes', 'films', 'nuages', 'robustesse', *add_ons()):
-            w = self.widgets.get(key)
-            if w is not None and hasattr(w, 'running'):
-                out += [(key, *x) for x in w.running()]
+        for key, w in list(self.widgets.items()):           # 1.25.11: every tool, not five of them
+            if key in ('paillasse', 'vivant'):
+                continue
+            inner = getattr(w, '_inner', w)
+            if hasattr(inner, 'running'):
+                try:
+                    out += [(key, *x) for x in inner.running()]
+                except Exception:
+                    pass
+            else:
+                out += [(key, *x) for x in threads_of(inner, tools().get(key, (key,))[0])]
+        for w in list(self.docked):                           # and what older tools opened on the desk
+            out += [(None, *x) for x in (w.running() if hasattr(w, 'running') else threads_of(w, w.windowTitle()))]
         return out + self._jobs_running()
 
     def chip_menu(self, chip, key, view=None, toggle=None, actions=(), paused=False):
@@ -937,6 +1049,14 @@ class Poste(QMainWindow):
         QApplication.instance().removeEventFilter(self)
         for w3 in list(getattr(self, 'views3d', {}).values()):        # the 3D windows first: their drawing threads stop
             w3.end()
+        for d in list(self.docked):                                   # what older tools opened on the desk
+            try:
+                d.end() if hasattr(d, 'end') else d.close()
+            except RuntimeError:
+                pass
+        from . import onglets
+        if onglets.HOST is self:
+            onglets.HOST = None
         for key, w in list(self.widgets.items()):
             self._stop(key, w)
         for h in list(self.windows.values()):
@@ -959,6 +1079,43 @@ class Holder(QMainWindow):
             self.takeCentralWidget()
             self.main.put_back(self.key, self.w, self.title)
         super().closeEvent(e)
+
+
+class _Undock(QObject):
+    """Takes an older tool's window off the desk when it closes itself."""
+
+    def __init__(self, main, w):
+        super().__init__(w)
+        self.main, self.w = main, w
+
+    def eventFilter(self, obj, e):
+        if e.type() == QEvent.Type.Close:
+            QTimer.singleShot(0, lambda: self.main.undock(self.w))
+        return False
+
+
+RUNNERS = ('runner', 'worker', 'work', 'stepper', 'miner', 'maker', 'proc', 'search', 'thread')
+
+
+def threads_of(w, name):
+    """1.25.11: what an older tool runs, for the strip, when it does not say it itself: a thread or a process kept as
+    one of RUNNERS, with a pause when it has one and a stop."""
+    from PySide6.QtCore import QProcess, QThread
+    out = []
+    for attr in RUNNERS:
+        r = getattr(w, attr, None)
+        try:
+            if isinstance(r, QThread) and r.isRunning():
+                pause = (lambda r=r: setattr(r, 'paused', not r.paused)) if hasattr(r, 'paused') else None
+                stop = (lambda r=r: setattr(r, 'stop', True)) if hasattr(r, 'stop') and not callable(getattr(r, 'stop')) else r.requestInterruption
+                out.append((f'{name}', getattr(r, 'tick', getattr(r, 't', None)), getattr(r, 'ms', None), bool(getattr(r, 'paused', False)), pause, None,
+                            dict(slow_ok=True, actions=[(tr('lab.poste.menu_arreter2', 'Arrêter'), stop)])))
+            elif isinstance(r, QProcess) and r.state() != QProcess.ProcessState.NotRunning:
+                out.append((f'{name} · {getattr(w, "task", "") or ""}'.rstrip(' ·'), None, None, False, None, None,
+                            dict(slow_ok=True, actions=[(tr('lab.poste.menu_arreter2', 'Arrêter'), r.kill)])))
+        except RuntimeError:
+            pass
+    return out
 
 
 def crash_log():

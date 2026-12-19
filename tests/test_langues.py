@@ -127,6 +127,9 @@ class Copy(unittest.TestCase):
         w = Win()
         w.show()
         QTest.mouseClick(w.button, Qt.MouseButton.LeftButton)
+        w.activateWindow()                                               # another test's window may hold the focus
+        w.button.setFocus()
+        QApplication.processEvents()
         QTest.keyClick(w.button, Qt.Key.Key_C, Qt.KeyboardModifier.ControlModifier)
         d = json.loads(QApplication.clipboard().text())
         self.assertEqual(d['id'], 'lab.window.lancer_le_plan')

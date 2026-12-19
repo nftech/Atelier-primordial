@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.25.10: the lab and the open kit in one
+# Atelier primordial 1.25.11: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046240.svg)](https://doi.org/10.5281/zenodo.25046240)
 
@@ -98,6 +98,42 @@ spot (`primordial/bases.py`).
   Generations are counted by lineage: a mature mushroom's spores carry a copy of its rule, recorded as its child, so
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
+
+## New in 1.25.11 (19 December 2026, a test build, not on the website): the release workflow in the repo, and details
+
+**How a version is made, checked and published** is now written down and carried by tools in the repository, so
+anyone can do it the same way: `PUBLIER.md` (the steps, and who does what), `outils/version.py` (the version set
+everywhere it is written), `outils/tests.py` (every test in one command, on every core: about 4 minutes instead of 8
+on a 2-core computer), `outils/tout_en_un.py` (the all-in-one zip; its kits are listed in
+`devkit/kits/tout_en_un.json`), `outils/avant_publication.py` (every check that a version is whole and says the same
+thing everywhere, including the zip you are about to hand out) and `outils/notes_de_version.py` (the release notes).
+The zip attached to the GitHub release of 1.25.7 was the test build: the check now catches that.
+
+**Nothing opens elsewhere; the + puts tools and kits on the desk.** The windows older tools still opened on their
+own (a model's window and the dishes of the models, the printer, a comparison, the chambers, the map of paths, the
+glider search, the bank of organelles, the library from the live world, the voxel workshop's views, the 3D views)
+now come onto the desk as tabs, and leave it when closed (`primordial/app/onglets.py`). The classic launcher opens its
+tools on the desk too, instead of starting other programs, and the models send a world to this window's live world.
+The **+** of the desk says where what you add lands: on the whole desk, beside at half, or beside in small (kept for
+next time); then the tools, then the kits by what they plug into. A tool already open is moved there. A 3D view
+lands beside, in small. The strip at the top now shows what every tool runs, the older ones included (a thread or a
+process, with its Stop), not only five of them.
+
+**A crash found and fixed.** Running the tests two at a time showed a way for the Atelier to die: the glider
+preview asked its thread to stop, waited 5 seconds (the window frozen), then let go of it; on a busy computer (the
+live world running, the preview at idle priority) the thread could still be finishing its step, and Qt ends the
+whole program when a running thread is let go (« QThread: Destroyed while thread is still running »). Now every
+thread started in the Atelier is kept until it has finished, and the threads still running when the program ends are
+asked to stop and waited for (`primordial/app/fils.py`). The preview no longer freezes the window for 5 seconds.
+
+**Details.**
+- A kit asked from the Gliders tab now takes a **lead** (P021…) or **one of your mined worlds** as well as a glider of
+  the catalogue (`tournoi.entry_of` reads them). A code a kit's own list lacks is added and chosen: before, it fell
+  silently on the first glider of the list, and so did *Mirrors and mixes* for every glider.
+- The tab Kits opens each kit's **note**.
+- The walk counts Qt's repeated « QOpenGLWidget: Failed to create context » (a computer without OpenGL, the views
+  drawn on the processor) into one line, and runs the kits' own tests too.
+- The chip of a kit says « Mass limits: … » in English, not « Mass limits : … ».
 
 ## New in 1.25.9 and 1.25.10 (19 December 2026, test builds, not on the website): where the kits plug in, and nine more
 
@@ -533,9 +569,21 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.25.10 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.25.11 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.25.11 (19 décembre 2026, version d'essai, pas sur le site) : publier une version, écrit et outillé.**
+`PUBLIER.md` dit les étapes et qui fait quoi ; `outils/version.py` met la version partout où elle est écrite ;
+`outils/tests.py` lance tous les tests sur tous les cœurs ; `outils/tout_en_un.py` fait le zip tout en un ;
+`outils/avant_publication.py` vérifie que tout dit la même chose, zip compris ; `outils/notes_de_version.py` prépare
+les notes. **Rien ne s'ouvre ailleurs ; le + pose outils et kits sur le bureau** : les fenêtres que les anciens outils
+ouvraient seules (modèles, imprimante, comparaison, chambres, carte des chemins, vues 3D…) arrivent en onglets sur le
+bureau ; le lanceur classique ouvre ses outils sur le bureau ; le + dit où poser ce qu'on ajoute (tout le bureau, à
+côté la moitié, à côté en petit) ; la bande du haut montre ce que fait tourner chaque outil, anciens compris. **Un plantage trouvé et corrigé** : l'aperçu des planeurs lâchait son fil de calcul au bout de 5 secondes même
+s'il tournait encore, ce qui pouvait faire quitter l'Atelier sur un ordinateur occupé ; chaque fil est maintenant
+gardé jusqu'à sa fin (`primordial/app/fils.py`), et l'aperçu ne fige plus la fenêtre 5 secondes. Un kit demandé depuis l'onglet Planeurs prend aussi une piste ou un de vos mondes minés, sans plus jamais
+retomber en silence sur le premier planeur de sa liste.
 
 **Nouveau en 1.25.9 et 1.25.10 (19 décembre 2026, versions d'essai, pas sur le site) : où se branchent les kits, et
 neuf de plus.** Depuis 1.25.10, le menu d'un monde qui tourne (la bande du haut) propose les kits qui s'y branchent, et

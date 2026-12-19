@@ -55,3 +55,25 @@ class Viewer(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class NoThreadDestroyedWhileRunning(unittest.TestCase):
+    def test_a_running_thread_dropped_by_its_tool_is_kept_until_it_ends(self):
+        """1.25.11: a tool that lets go of a thread still finishing its step no longer ends the program."""
+        import gc
+        import time
+        from PySide6.QtCore import QThread
+        from primordial.app import fils
+
+        class Slow(QThread):
+            def run(self):
+                time.sleep(.6)
+        t = Slow()
+        t.start()
+        del t
+        gc.collect()                                                    # before 1.25.11: « Destroyed while running », abort
+        self.assertTrue(any(isinstance(x, Slow) for x in fils.alive()))
+        end = time.time() + 5
+        while time.time() < end and any(isinstance(x, Slow) for x in fils.alive()):
+            time.sleep(.05)
+        self.assertFalse(any(isinstance(x, Slow) for x in fils.alive()))

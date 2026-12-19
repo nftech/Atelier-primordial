@@ -312,10 +312,14 @@ class Panel(QWidget):
         return []
 
     def take(self, what):
-        """Something plugged into this kit: ('planeur', code) chooses that glider when the kit has a `glider` box."""
-        g = getattr(self, 'glider', None)
-        if g is not None and what[0] == 'planeur':
-            g.setCurrentIndex(max(0, g.findData(what[1])))
+        """Something plugged into this kit: ('planeur', code[, name]) chooses that glider, lead or day's world when the
+        kit has a `glider` box or a `list` to tick (it is added when it is not in it)."""
+        if what[0] != 'planeur':
+            return
+        if getattr(self, 'glider', None) is not None:
+            choose(self.glider, what[1], what[2] if len(what) > 2 else None)
+        elif getattr(self, 'list', None) is not None:
+            tick_only(self.list, what[1], what[2] if len(what) > 2 else None)
 
     def can_confirm(self):
         """The run-of-a-kit socket: this kit's last run can go to « Confirm this lead » (when that kit is here)."""
@@ -380,7 +384,7 @@ class Panel(QWidget):
         r = self.run_
         if r is None or not r.isRunning():
             return []
-        return [(f'{TOOLS.get(self.NAME, self.NAME)} : {r.now}', r.t, r.ms, r.paused, lambda: setattr(r, 'paused', not r.paused), None,
+        return [(TOOLS.get(self.NAME, self.NAME) + L(' : ', ': ') + str(r.now), r.t, r.ms, r.paused, lambda: setattr(r, 'paused', not r.paused), None,
                  dict(grab=self.look.newest_picture, progress=min(r.k / max(len(r.jobs), 1), 1.), slow_ok=True,
                       actions=[(L('Arrêter', 'Stop'), lambda: setattr(r, 'stop', True))]))]
 
@@ -437,6 +441,45 @@ def ticks(items, first=3, height=150):
         w.addItem(it)
     w.setMaximumHeight(height)
     return w
+
+
+def choose(box, code, name=None):
+    """Choose `code` in a combo box, adding it at the end when it is not there (a lead, a day's world)."""
+    i = box.findData(code)
+    if i < 0:
+        box.addItem(f'{name} ({code})' if name else str(code), code)
+        i = box.count() - 1
+    box.setCurrentIndex(i)
+    return i
+
+
+def tick_only(w, code, name=None):
+    """Tick `code` alone in a list of things to tick, adding it when it is not there."""
+    from PySide6.QtCore import Qt
+    from PySide6.QtWidgets import QListWidgetItem
+    found = False
+    for i in range(w.count()):
+        it = w.item(i)
+        me = it.data(Qt.ItemDataRole.UserRole) == code
+        found |= me
+        it.setCheckState(Qt.CheckState.Checked if me else Qt.CheckState.Unchecked)
+    if not found:
+        it = QListWidgetItem(f'{name} ({code})' if name else str(code))
+        it.setData(Qt.ItemDataRole.UserRole, code)
+        it.setFlags(it.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+        it.setCheckState(Qt.CheckState.Checked)
+        w.addItem(it)
+
+
+def code_of(what):
+    """The code a kit takes for an item of the Gliders tab: 'Y015', 'P021' or 'jour:date:numero:univers'; None."""
+    if not what:
+        return None
+    if what[0] in ('code', 'piste'):
+        return str(what[1])
+    if what[0] == 'jour':
+        return f'jour:{what[1]}:{int(what[2])}:{int(what[3] or 1)}'
+    return None
 
 
 def ticked(w):

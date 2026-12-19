@@ -7,3 +7,7 @@ installation.log
 .pytest_cache/
 .film_essaye
 parcours_dernier.txt
+
+# 1.25.11: the release tools
+dist/
+outils/tests_durees.json

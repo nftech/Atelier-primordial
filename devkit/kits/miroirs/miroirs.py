@@ -532,6 +532,25 @@ class Panel(QWidget):
             if mix:
                 self.look.view_box.setItemText(0, L('À qui est la règle : hôte vert, invité orange', 'Whose rule: host green, guest orange'))
 
+    def take(self, what):
+        """A glider plugged in (the tab Kits, « Ask a kit… »): ('planeur', 'Y015' | 'P021' | 'jour:date:n:u'[, name])."""
+        if what[0] != 'planeur':
+            return
+        code = str(what[1])
+        if code.startswith('jour:'):
+            b = code.split(':')
+            want = lambda d: d and d[0] == 'jour' and d[1] == b[1] and int(d[2]) == int(b[2]) and int(d[3] or 1) == int(b[3] if len(b) > 3 else 1)
+        else:
+            want = lambda d: d and d[0] in ('code', 'piste') and d[1] == code
+        for i in range(self.glider.count()):
+            if want(self.glider.itemData(i)):
+                self.glider.setCurrentIndex(i)
+                return
+        data = ('jour', b[1], int(b[2]), int(b[3]) if len(b) > 3 else 1, what[2] if len(what) > 2 else None) if code.startswith('jour:') else \
+            ('piste' if code.startswith('P') else 'code', code)
+        self.glider.addItem(f'{what[2]} ({code})' if len(what) > 2 and what[2] else code, data)
+        self.glider.setCurrentIndex(self.glider.count() - 1)
+
     def source_of(self, data):
         from primordial import films as F
         kit = Path(__file__).resolve().parent.parent.parent

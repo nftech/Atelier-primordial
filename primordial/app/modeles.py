@@ -419,6 +419,17 @@ def real_bench():
     return b
 
 
+def bench_here():
+    """1.25.11: with the main window open, its own bench (the Petri tab), not a second one in a window of its own."""
+    from .onglets import host
+    h = host()
+    if h is not None:
+        b = h.bench()
+        h.show_tool('paillasse')
+        return b
+    return real_bench()
+
+
 def bench_body(run, point):
     """The body of Rouxel Lenia+ at a point, on the real bench. Returns a message."""
     from .. import boite
@@ -432,7 +443,7 @@ def bench_body(run, point):
         boite.side_for(dish)
     except ValueError as e:
         return str(e)
-    panel = real_bench().add(dish, 'nu', 'sans')
+    panel = bench_here().add(dish, 'nu', 'sans')
     return (tr('lab.modeles.mis_en_boite', '{name} mis en boîte sur la paillasse ({cells} cases, {rules} règles).').format(
         name=dish['nom'], cells=dish['source']['cases'], rules=len(dish['P'])) if panel
         else tr('lab.vivant.la_paillasse_est_pleine', 'La paillasse est pleine.'))
@@ -723,8 +734,8 @@ class DishBench(QWidget):
         t.removed.connect(self.remove)
         self.tiles.append(t)
         self.place()
-        self.show()
-        self.raise_()
+        from .onglets import show as on_desk
+        on_desk(self, self.windowTitle() or tr('lab.modeles.boites_titre', 'Boîtes de Petri de leurs modèles · Atelier primordial'))
         return t
 
     def remove(self, t):
@@ -759,9 +770,8 @@ def dish_bench(entries=(), opts=None):
     if not _DISHES:
         _DISHES.append(DishBench(entries, opts if opts is not None else default_opts(entries)))
     b = _DISHES[0]
-    b.show()
-    b.raise_()
-    return b
+    from .onglets import show as on_desk
+    return on_desk(b, b.windowTitle() or tr('lab.modeles.boites_titre', 'Boîtes de Petri de leurs modèles · Atelier primordial'))
 
 
 def send_to_dish(entry, run, payload, seed, opts, without=(), entries=()):
@@ -1170,6 +1180,13 @@ class ModelWindow(QWidget):
             path = folder / f'{name}_graine{self.seed}_{k}.json'.replace(' ', '_')
             k += 1
         path.write_text(json.dumps(dict(name=name, n=max(24, self.opts['sizes'][3]), settings=to_json(settings)), ensure_ascii=False), encoding='utf-8')
+        from .onglets import host
+        h = host()
+        if h is not None:                                      # 1.25.11: the live world of this window, not another program
+            h.show_tool('vivant')
+            h.live().paste_world(json.loads(path.read_text(encoding='utf-8')))
+            self.note.setText(tr('lab.modeles.vivant_ouvert', 'Le monde vivant s’ouvre avec ce monde ({name}, graine {seed}).').format(name=name, seed=self.seed))
+            return
         env = QProcessEnvironment.systemEnvironment()
         env.insert('ATELIER_MONDE', str(path))                 # read by python -m primordial vivant (__main__.py)
         p = QProcess(self)
@@ -1193,8 +1210,8 @@ def open_window(entry, seed, states, opts=None, start=None, title=None, without=
     OPEN_WINDOWS.append(w)
     n = len(OPEN_WINDOWS)
     w.move(80 + 28 * (n % 12), 60 + 28 * (n % 12))
-    w.show()
-    return w
+    from .onglets import show as on_desk
+    return on_desk(w, w.windowTitle() or title or entry.get('name', ''))
 
 
 # ============================================================================ the window

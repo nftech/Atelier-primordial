@@ -369,15 +369,17 @@ class Gliders(QWidget):
     def ask_kit(self):
         """The kits that plug into a glider, as a menu; the one chosen opens with this glider in it."""
         from PySide6.QtWidgets import QMenu
+        from .banc_kit import code_of
         from .prises import kits_for, plug
         what = self.current_what()
-        found = kits_for('planeur')
-        if not what or what[0] != 'code' or not found:
-            self.say.setText(tr('lab.poste.demander_kit_non', 'Choisissez un planeur du catalogue ; les kits viennent avec le téléchargement « tout en un ».'))
+        code, found = code_of(what), kits_for('planeur')
+        if code is None or not found:
+            self.say.setText(tr('lab.poste.demander_kit_non2', 'Choisissez un planeur, une piste ou un de vos mondes ; les kits viennent avec le téléchargement « tout en un ».'))
             return None
+        name = self.name_of_current()
         menu = QMenu(self)
-        for key, name in found:
-            menu.addAction(name, lambda key=key: plug(self.main, key, ('planeur', what[1])))
+        for key, title in found:
+            menu.addAction(title, lambda key=key: plug(self.main, key, ('planeur', code, name)))
         menu.popup(self.kit_b.mapToGlobal(self.kit_b.rect().bottomLeft()))
         self._kit_menu = menu
         return menu
