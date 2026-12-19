@@ -213,7 +213,8 @@ class Bench(unittest.TestCase):
         self.assertEqual(len(w.run_.rows), 1)
         self.assertEqual(len(w.running()), 0)
         w.stop_all()
-        self.assertFalse(w.can_confirm())                               # no kit « Confirm this lead » in the plain kit: no button
+        from primordial.app.prises import kits
+        self.assertEqual(w.can_confirm(), 'confirmer' in kits())        # the button only where that kit is installed
         self.assertEqual(len(F.past_runs(main.tmp)), 1)
         c = F.make(main)
         self.assertEqual(c.past.count(), 1)
