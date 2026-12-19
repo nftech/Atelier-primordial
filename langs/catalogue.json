@@ -6757,6 +6757,27 @@
    "function": "Films.fill",
    "kind": "lab"
   },
+  "lab.poste.favori": {
+   "source": "★ Favori",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.favori_aide": {
+   "source": "Garder ce planeur parmi vos favoris (pour vous seul, sur cet ordinateur)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.favori_oui": {
+   "source": "★ Favori (retirer)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.show_note",
+   "kind": "lab"
+  },
   "lab.poste.fermer": {
    "source": "Fermer",
    "source_lang": "fr",
@@ -6801,6 +6822,13 @@
   },
   "lab.poste.groupe_ecartees": {
    "source": "Les pistes écartées, avec la raison",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.fill_tree",
+   "kind": "lab"
+  },
+  "lab.poste.groupe_favoris": {
+   "source": "★ Mes favoris",
    "source_lang": "fr",
    "module": "primordial/app/onglet_planeurs.py",
    "function": "Gliders.fill_tree",
@@ -7028,6 +7056,48 @@
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.note_aide": {
+   "source": "Une note privée sur ce planeur, ou un petit signalement à envoyer au labo : ce n’est pas une participation au tournoi",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.note_bouton": {
+   "source": "Note…",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.note_envoyer": {
+   "source": "Garder et envoyer au labo…",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.edit_note",
+   "kind": "lab"
+  },
+  "lab.poste.note_explique": {
+   "source": "Une note pour vous (une remarque, un petit problème, une idée). Elle reste sur cet ordinateur. « Garder et envoyer au labo » ouvre en plus GitHub avec la note déjà écrite : là, elle devient publique, sous votre nom GitHub, et c’est vous qui l’envoyez. Ce n’est pas une participation au tournoi.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.edit_note",
+   "kind": "lab"
+  },
+  "lab.poste.note_garder": {
+   "source": "Garder (privée)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.edit_note",
+   "kind": "lab"
+  },
+  "lab.poste.note_titre": {
+   "source": "Note sur {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.edit_note",
    "kind": "lab"
   },
   "lab.poste.oui": {
@@ -7636,7 +7706,7 @@
    "source": "Choisissez d’abord un planeur, une piste ou un de vos mondes.",
    "source_lang": "fr",
    "module": "primordial/app/onglet_planeurs.py",
-   "function": "Gliders.test_selected",
+   "function": "Gliders.toggle_favourite",
    "kind": "lab"
   },
   "lab.robustesse.en_cours": {

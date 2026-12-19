@@ -108,6 +108,10 @@ spot (`primordial/bases.py`).
   time-lapse (a slider, ▶ to play it again); ⤢ puts one in big. One thread draws them all: the views are centralised.
 - **The keys 1 to 9** show the first to ninth tab (each tab says its number); Ctrl+1 to Ctrl+9 do it from anywhere (in the live world the plain keys choose its worlds, as before). **★** keeps the layout: the tools open,
   their order and the ones beside come back at the next start.
+- **Favourites and notes on gliders** (Gliders tab): ★ keeps a glider, a lead or one of your mined worlds among your
+  favourites, and « Note… » attaches a private note to it (a remark, a small problem). Both stay on your computer
+  (`planeurs_marques.json` in your data folder). « Keep and send to the lab » also opens GitHub with the note written:
+  a note on the body's page when the lab has registered it, a plain issue otherwise. It is never a tournament entry.
 - **Noise and speed** (`devkit/kits/bruit/`, a tab of the all-in-one): does a shaken glider travel faster? The same
   body without noise, then with it, several draws; in all the channels or one.
 - **Measure this computer** (`raccourcis/MESURER_CET_ORDINATEUR.cmd`, `python -m primordial machine`, or the button of

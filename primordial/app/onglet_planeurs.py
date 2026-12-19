@@ -140,7 +140,7 @@ class Gliders(QWidget):
         self.tree.setHeaderLabels([tr('lab.poste.col_nom', 'Nom'), tr('lab.poste.col_ou', 'D’où il vient'), tr('lab.poste.col_etat', 'Où il en est')])
         self.tree.header().setSectionResizeMode(QHeaderView.ResizeMode.ResizeToContents)
         self.tree.itemDoubleClicked.connect(lambda *_: self.open_selected())
-        self.tree.currentItemChanged.connect(lambda *_: self.preview_selected())
+        self.tree.currentItemChanged.connect(lambda *_: (self.preview_selected(), self.show_note()))
         from .apercu import Preview
         self.preview = Preview()
         vsplit = QSplitter(Qt.Orientation.Vertical)
@@ -166,6 +166,20 @@ class Gliders(QWidget):
         row.addWidget(page)
         row.addStretch(1)
         ll.addLayout(row)
+        row2 = QHBoxLayout()                                     # 1.25.7: yours to mark, privately
+        self.star = QPushButton(tr('lab.poste.favori', '★ Favori'))
+        self.star.setToolTip(tr('lab.poste.favori_aide', 'Garder ce planeur parmi vos favoris (pour vous seul, sur cet ordinateur)'))
+        self.star.clicked.connect(self.toggle_favourite)
+        row2.addWidget(self.star)
+        note_b = QPushButton(tr('lab.poste.note_bouton', 'Note…'))
+        note_b.setToolTip(tr('lab.poste.note_aide', 'Une note privée sur ce planeur, ou un petit signalement à envoyer au labo : ce n’est pas une participation au tournoi'))
+        note_b.clicked.connect(self.edit_note)
+        row2.addWidget(note_b)
+        self.note_shown = QLabel()
+        self.note_shown.setWordWrap(True)
+        self.note_shown.setStyleSheet('color: #8a92a8;')
+        row2.addWidget(self.note_shown, 1)
+        ll.addLayout(row2)
         split.addWidget(left)
 
         # ---- right: mining
@@ -238,10 +252,130 @@ class Gliders(QWidget):
         self.fill_tree()
         self.refresh()
 
+    # ---------- favourites and notes (1.25.7): private, in <data folder>/planeurs_marques.json
+    @staticmethod
+    def key_of(what):
+        return ':'.join(str(x) for x in (what[:4] if what[0] == 'jour' else what[:2]))
+
+    def marks(self):
+        if getattr(self, '_marks', None) is None:
+            try:
+                self._marks = json.loads((self.main.data_folder() / 'planeurs_marques.json').read_text(encoding='utf-8'))
+            except (OSError, ValueError):
+                self._marks = {}
+        return self._marks
+
+    def save_marks(self):
+        f = self.main.data_folder() / 'planeurs_marques.json'
+        f.parent.mkdir(parents=True, exist_ok=True)
+        keep = {k: v for k, v in self.marks().items() if v.get('favori') or v.get('note')}
+        tmp = f.with_suffix('.tmp')
+        tmp.write_text(json.dumps(keep, ensure_ascii=False, indent=1), encoding='utf-8')
+        tmp.replace(f)
+        self._marks = keep
+
+    def current_what(self):
+        it = self.tree.currentItem()
+        return it.data(0, Qt.ItemDataRole.UserRole) if it else None
+
+    def name_of_current(self):
+        import re
+        it = self.tree.currentItem()
+        return re.sub(r'^[★✎ ]+', '', it.text(0)) if it else ''
+
+    def toggle_favourite(self):
+        what = self.current_what()
+        if not what:
+            self.say.setText(tr('lab.robustesse.choisir', 'Choisissez d’abord un planeur, une piste ou un de vos mondes.'))
+            return
+        m = self.marks().setdefault(self.key_of(what), {})
+        m['favori'] = not m.get('favori')
+        m.setdefault('nom', self.name_of_current())
+        m['quoi'] = list(what)
+        self.save_marks()
+        self.fill_tree(select=what)
+
+    def fingerprint_of(self, what):
+        """The fingerprint of a body the lab has registered (a world of a day that was sent and checked), or None."""
+        if what[0] != 'jour':
+            return None
+        try:
+            for line in json.loads((KIT / 'planeurs' / 'registre.json').read_text(encoding='utf-8')).get('lignes', []):
+                j = (line.get('entree') or {}).get('jour') or {}
+                if isinstance(j, dict) and j.get('date') == what[1] and j.get('numero') == what[2] and j.get('univers', 1) == what[3]:
+                    return line.get('empreinte')
+        except (OSError, ValueError):
+            pass
+        return None
+
+    def note_url(self, what, name, text):
+        """The GitHub page that sends this note to the lab: on a registered body, the note form (it goes to the body's
+        page after the daily run); otherwise a plain issue that says what it is about. Never a tournament entry."""
+        fp = self.fingerprint_of(what)
+        if fp and len(text) <= T.NOTE_MAX:
+            block = '```atelier-note\n' + json.dumps(dict(format=T.NOTE_FORMAT, corps=fp[:12], texte=text), ensure_ascii=False) + '\n```'
+            return f"{GH}/issues/new?template=note.yml&title={urllib.parse.quote('Note: ' + name)}&block={urllib.parse.quote(block)}"
+        about = dict(code=f'catalogue, world {what[1]}', piste=f'lead {what[1]}').get(what[0]) or f'day {what[1]}, universe {what[3]}, world {what[2]}'
+        from .. import VERSION
+        body = f'{text}\n\n---\nAbout: {name} ({about}). A note or a small issue, not a tournament entry. Kit {VERSION}.'
+        return f"{GH}/issues/new?title={urllib.parse.quote('Note: ' + name)}&body={urllib.parse.quote(body)}"
+
+    def edit_note(self):
+        from PySide6.QtWidgets import QDialog, QDialogButtonBox, QPlainTextEdit
+        what = self.current_what()
+        if not what:
+            self.say.setText(tr('lab.robustesse.choisir', 'Choisissez d’abord un planeur, une piste ou un de vos mondes.'))
+            return
+        name = self.name_of_current()
+        m = self.marks().get(self.key_of(what), {})
+        d = QDialog(self)
+        d.setWindowTitle(tr('lab.poste.note_titre', 'Note sur {n}').format(n=name))
+        lay = QVBoxLayout(d)
+        info = QLabel(tr('lab.poste.note_explique', 'Une note pour vous (une remarque, un petit problème, une idée). Elle reste sur cet ordinateur. '
+                                                    '« Garder et envoyer au labo » ouvre en plus GitHub avec la note déjà écrite : là, elle devient publique, '
+                                                    'sous votre nom GitHub, et c’est vous qui l’envoyez. Ce n’est pas une participation au tournoi.'))
+        info.setWordWrap(True)
+        lay.addWidget(info)
+        text = QPlainTextEdit(m.get('note', ''))
+        text.setMinimumSize(460, 160)
+        lay.addWidget(text)
+        box = QDialogButtonBox()
+        keep = box.addButton(tr('lab.poste.note_garder', 'Garder (privée)'), QDialogButtonBox.ButtonRole.AcceptRole)
+        send = box.addButton(tr('lab.poste.note_envoyer', 'Garder et envoyer au labo…'), QDialogButtonBox.ButtonRole.ActionRole)
+        box.addButton(QDialogButtonBox.StandardButton.Cancel)
+        lay.addWidget(box)
+        box.rejected.connect(d.reject)
+        keep.clicked.connect(d.accept)
+        send.clicked.connect(lambda: d.done(2))
+        got = d.exec()
+        if not got:
+            return
+        self.set_note(what, name, text.toPlainText().strip())
+        if got == 2 and text.toPlainText().strip():
+            QDesktopServices.openUrl(QUrl(self.note_url(what, name, text.toPlainText().strip())))
+
+    def set_note(self, what, name, text):
+        m = self.marks().setdefault(self.key_of(what), {})
+        m['note'], m['quoi'] = text, list(what)
+        m.setdefault('nom', name)
+        m['quand'] = time.strftime('%Y-%m-%d %H:%M')
+        self.save_marks()
+        self.fill_tree(select=what)
+
+    def show_note(self):
+        what = self.current_what()
+        m = self.marks().get(self.key_of(what), {}) if what else {}
+        self.star.setText(tr('lab.poste.favori_oui', '★ Favori (retirer)') if m.get('favori') else tr('lab.poste.favori', '★ Favori'))
+        self.note_shown.setText('✎ ' + m['note'] if m.get('note') else '')
+
     # ---------- the list
-    def fill_tree(self):
+    def fill_tree(self, select=None):
+        if select is None and self.tree.currentItem() is not None:
+            select = self.tree.currentItem().data(0, Qt.ItemDataRole.UserRole)
+        self.tree.blockSignals(True)
         self.tree.clear()
         groups = {}
+        marks = self.marks()
 
         def group(key, title):
             if key not in groups:
@@ -284,11 +418,41 @@ class Gliders(QWidget):
                 it = QTreeWidgetItem([r.get('nom', ''), f"{r.get('date', '')} · u{r.get('univers', 1)} · w{r.get('numero', '')}", state])
                 it.setData(0, Qt.ItemDataRole.UserRole, ('jour', r.get('date'), r.get('numero'), r.get('univers', 1), r.get('nom')))
                 g.addChild(it)
+        found = None
+        favourites = []
+        for gi in range(self.tree.topLevelItemCount()):          # ★ and ✎ on what you marked; your note on hover
+            top = self.tree.topLevelItem(gi)
+            for ci in range(top.childCount()):
+                it = top.child(ci)
+                what = it.data(0, Qt.ItemDataRole.UserRole)
+                m = marks.get(self.key_of(what), {}) if what else {}
+                if m.get('favori') or m.get('note'):
+                    it.setText(0, ('★ ' if m.get('favori') else '') + ('✎ ' if m.get('note') else '') + it.text(0))
+                    if m.get('note'):
+                        it.setToolTip(0, m['note'])
+                    if m.get('favori'):
+                        favourites.append(it)
+                if select is not None and what is not None and tuple(what) == tuple(select):
+                    found = it
+        if favourites:                                           # the favourites first, as a group of their own
+            fav = QTreeWidgetItem([tr('lab.poste.groupe_favoris', '★ Mes favoris')])
+            fav.setFirstColumnSpanned(True)
+            self.tree.insertTopLevelItem(0, fav)
+            for it in favourites:
+                c = it.clone()
+                fav.addChild(c)
+            self.tree.expandItem(fav)
         self.tree.expandItem(groups.get('cat'))
         if 'in' in groups:
             self.tree.expandItem(groups['in'])
         if 'mine' in groups:
             self.tree.expandItem(groups['mine'])
+        self.tree.blockSignals(False)
+        if found is not None:
+            self.tree.blockSignals(True)                         # the same one stays chosen, without playing it again
+            self.tree.setCurrentItem(found)
+            self.tree.blockSignals(False)
+        self.show_note()
 
     def preview_selected(self):
         """Play the glider or lead clicked in the list, as the check replays it."""

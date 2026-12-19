@@ -1617,5 +1617,15 @@
  "lab.mur.tout_rejouer": "▶ Tout rejouer",
  "lab.mur.vide": "Rien à montrer pour l’instant : lancez une boîte, le monde vivant, un test de robustesse, un nuage… chacun aura ici sa vue 3D et son accéléré.",
  "lab.mur.arrete": " (arrêté)",
- "lab.mur.agrandir": "Le voir en grand (ou le remettre avec les autres)"
+ "lab.mur.agrandir": "Le voir en grand (ou le remettre avec les autres)",
+ "lab.poste.favori": "★ Favori",
+ "lab.poste.favori_oui": "★ Favori (retirer)",
+ "lab.poste.favori_aide": "Garder ce planeur parmi vos favoris (pour vous seul, sur cet ordinateur)",
+ "lab.poste.note_bouton": "Note…",
+ "lab.poste.note_aide": "Une note privée sur ce planeur, ou un petit signalement à envoyer au labo : ce n’est pas une participation au tournoi",
+ "lab.poste.note_titre": "Note sur {n}",
+ "lab.poste.note_explique": "Une note pour vous (une remarque, un petit problème, une idée). Elle reste sur cet ordinateur. « Garder et envoyer au labo » ouvre en plus GitHub avec la note déjà écrite : là, elle devient publique, sous votre nom GitHub, et c’est vous qui l’envoyez. Ce n’est pas une participation au tournoi.",
+ "lab.poste.note_garder": "Garder (privée)",
+ "lab.poste.note_envoyer": "Garder et envoyer au labo…",
+ "lab.poste.groupe_favoris": "★ Mes favoris"
 }

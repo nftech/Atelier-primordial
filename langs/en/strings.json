@@ -1617,5 +1617,15 @@
  "lab.mur.tout_rejouer": "▶ Play all again",
  "lab.mur.vide": "Nothing to show yet: start a dish, the live world, a robustness test, a cloud… each will have its 3D view and its time-lapse here.",
  "lab.mur.arrete": " (stopped)",
- "lab.mur.agrandir": "See it big (or put it back with the others)"
+ "lab.mur.agrandir": "See it big (or put it back with the others)",
+ "lab.poste.favori": "★ Favourite",
+ "lab.poste.favori_oui": "★ Favourite (remove)",
+ "lab.poste.favori_aide": "Keep this glider among your favourites (for you only, on this computer)",
+ "lab.poste.note_bouton": "Note…",
+ "lab.poste.note_aide": "A private note on this glider, or a small issue to send to the lab: it is not a tournament entry",
+ "lab.poste.note_titre": "Note on {n}",
+ "lab.poste.note_explique": "A note for you (a remark, a small problem, an idea). It stays on this computer. « Keep and send to the lab » also opens GitHub with the note already written: there it becomes public, under your GitHub name, and you are the one who sends it. It is not a tournament entry.",
+ "lab.poste.note_garder": "Keep (private)",
+ "lab.poste.note_envoyer": "Keep and send to the lab…",
+ "lab.poste.groupe_favoris": "★ My favourites"
 }

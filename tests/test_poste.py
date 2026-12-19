@@ -167,6 +167,44 @@ class Window(unittest.TestCase):
         self.assertFalse(wall.painter.isRunning())
         self.assertTrue(v.closed)
 
+    def test_favourites_and_private_notes_on_gliders(self):
+        """1.25.7: a glider can be starred and carry a private note (kept in the data folder); sending the note to the
+        lab is a note or a plain issue, never a tournament entry."""
+        import json
+        import urllib.parse
+        from PySide6.QtCore import Qt
+        from primordial.app.poste import Poste
+        w = Poste(force_cpu=True)
+        try:
+            g = w.widgets['planeurs']
+            first = g.tree.topLevelItem(0).child(0)
+            g.tree.setCurrentItem(first)
+            what = first.data(0, Qt.ItemDataRole.UserRole)
+            name = g.name_of_current()
+            g.toggle_favourite()
+            self.assertIn('★', g.tree.topLevelItem(0).text(0))                  # the favourites, first
+            self.assertEqual(tuple(g.tree.topLevelItem(0).child(0).data(0, Qt.ItemDataRole.UserRole)), tuple(what))
+            self.assertEqual(tuple(g.current_what()), tuple(what))                # the same one is still chosen
+            g.set_note(what, name, 'it slows down after step 400')
+            self.assertIn('slows down', g.note_shown.text())
+            kept = json.loads((w.data_folder() / 'planeurs_marques.json').read_text(encoding='utf-8'))
+            self.assertEqual(kept[g.key_of(what)]['note'], 'it slows down after step 400')
+            self.assertTrue(kept[g.key_of(what)]['favori'])
+            self.assertEqual(g.name_of_current(), name)                           # the marks are not part of its name
+            url = urllib.parse.unquote(g.note_url(what, name, 'it slows down after step 400'))
+            self.assertIn('not a tournament entry', url)
+            self.assertNotIn('atelier-planeur', url)
+            sent = ('jour', '2026-12-19', 748, 1, 'Lumiix purpurula')            # a body the lab registered: the note form
+            url = urllib.parse.unquote(g.note_url(sent, 'Lumiix purpurula', 'a note'))
+            self.assertIn('template=note.yml', url)
+            self.assertIn('"corps": "0f5c4d9a5e09"', url)
+            g.toggle_favourite()
+            g.set_note(what, name, '')
+            self.assertEqual(json.loads((w.data_folder() / 'planeurs_marques.json').read_text(encoding='utf-8')), {})
+            self.assertNotIn('★', g.tree.topLevelItem(0).text(0))
+        finally:
+            w.close()
+
     def test_starts_with_gliders_dish_live_world_in_order(self):
         from primordial.app.poste import Poste, tools
         self.assertEqual(list(tools())[:3], ['planeurs', 'paillasse', 'vivant'])
