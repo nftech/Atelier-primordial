@@ -6,15 +6,16 @@ Two ways to feed it:
   watch(grab)    shows what grab() returns, every half second: (A, step, caption), A the matter (channels, n, n, n) of
                  a world being computed elsewhere (the miner's world, for the eye button of the running strip).
 Pictures are drawn on the processor (films.volume_picture), at a small size, then smoothed up. Nothing is written.
+Since 1.25.2 the view follows the matter and frames it (regard.framed: a small body fills the view, a big world shows
+whole); drag to turn it (it then stops turning by itself), the wheel to come closer, a double click to frame again.
 Nothing here is declared alive.
 """
-import math
 import time
 
 import numpy as np
-from PySide6.QtCore import QThread, QTimer, Qt, Signal
+from PySide6.QtCore import QThread, QTimer, Qt
 from PySide6.QtGui import QImage, QPixmap
-from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QPushButton, QSizePolicy, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from .. import films as F
 from ..i18n import tr
@@ -27,7 +28,8 @@ def rgba_of(A):
     opacity from the total matter. For worlds watched from outside (the engine's own colours need its universe)."""
     A = np.asarray(A, dtype=np.float32)
     T = A.sum(axis=0)
-    top = max(float(np.percentile(T[T > 1e-3], 99)) if (T > 1e-3).any() else 1., 1e-6)
+    top = T.max()
+    top = max(float(np.percentile(T[T > .1 * top], 90)), 1e-6) if top > 0 else 1.   # a haze stays faint (regard.level_of)
     rgb = np.zeros(T.shape + (3,), np.float32)
     for c in range(min(3, A.shape[0])):
         rgb[..., c] = A[c] / top
@@ -47,8 +49,10 @@ def to_image(rgb):
 class Player(QThread):
     """Replays a source and keeps the newest picture."""
 
-    def __init__(self, source, view):
+    def __init__(self, source, view, cam=None):
         super().__init__()
+        from .regard import Camera
+        self.cam = cam or Camera()
         self.source, self.view, self.stop, self.paused = source, view, False, False
         self.image, self.caption, self.t, self.ms, self.error = None, '', 0, None, None
 
@@ -57,16 +61,19 @@ class Player(QThread):
             t0 = drawn = time.time()
             drawn = 0.
             for t, fr in F.replay(self.source, every=2, views=[self.view], stop=lambda: self.stop):
-                while self.paused and not self.stop:
-                    time.sleep(.1)
+                vol, seen = fr['views'][self.view], None
+                while self.paused and not self.stop:                                  # paused: it can still be turned
+                    if self.cam.version != seen:
+                        seen = self.cam.version
+                        self.image = self.cam.draw(vol)
+                    time.sleep(.05)
                 if self.stop:
                     return
                 self.t, self.ms = t, (time.time() - t0) * 1000 / max(t, 1)
-                if time.time() - drawn < .25 and t < F.T.STEPS:                       # at most 4 pictures a second
+                if time.time() - drawn < (.08 if self.cam.dragging else .25) and t < F.T.STEPS:   # 4 pictures a second
                     continue
                 drawn = time.time()
-                yaw = .6 + 2 * math.pi * (time.time() - t0) / 24.                     # a turn every 24 s
-                self.image = to_image(F.volume_picture(fr['views'][self.view], SIDE, yaw=yaw))
+                self.image = self.cam.draw(vol)
                 self.caption = tr('lab.apercu.legende', '{nom} · pas {t} / {n} · {d:.1f} cases depuis le départ').format(
                     nom=self.source['nom'], t=t, n=F.T.STEPS, d=fr['distance'])
         except Exception as e:
@@ -76,23 +83,26 @@ class Player(QThread):
 class Watcher(QThread):
     """Draws what grab() returns, twice a second, until stopped or grab() returns None."""
 
-    def __init__(self, grab):
+    def __init__(self, grab, cam=None):
         super().__init__()
+        from .regard import Camera
+        self.cam = cam or Camera()
         self.grab, self.stop, self.image, self.caption, self.error = grab, False, None, '', None
 
     def run(self):
-        t0 = time.time()
         try:
+            vol, last = None, 0.
             while not self.stop:
-                got = self.grab()
-                if got is None:
-                    time.sleep(.3)
-                    continue
-                A, t, caption = got
-                yaw = .6 + 2 * math.pi * (time.time() - t0) / 24.
-                self.image = to_image(F.volume_picture(rgba_of(A), SIDE, yaw=yaw))
-                self.caption = caption
-                time.sleep(.4)
+                if time.time() - last > .4 or vol is None:                            # the world, twice a second
+                    got = self.grab()
+                    if got is None:
+                        time.sleep(.3)
+                        continue
+                    A, t, caption = got
+                    vol, last = rgba_of(A), time.time()
+                    self.caption = caption
+                self.image = self.cam.draw(vol)
+                time.sleep(.05 if self.cam.dragging else .35)
         except Exception as e:
             self.error = f'{type(e).__name__}: {e}'
 
@@ -112,17 +122,23 @@ class Preview(QWidget):
             self.view.addItem(F.labels()[k], k)
         self.view.currentIndexChanged.connect(lambda *_: self.source and self.play(self.source))
         row.addWidget(self.view)
+        from PySide6.QtWidgets import QCheckBox
+        self.follow = QCheckBox(tr('lab.regard.suivre_court', 'Suivre'))
+        self.follow.setChecked(True)
+        self.follow.setToolTip(tr('lab.regard.suivre_aide', 'Centre la vue sur la matière et la cadre ; décoché : tout le cube'))
+        self.follow.toggled.connect(self._follow)
+        row.addWidget(self.follow)
         self.pause = QPushButton('❚❚')
         self.pause.setFixedWidth(34)
         self.pause.setToolTip(tr('lab.poste.pause_aide', 'Mettre en pause ou reprendre'))
         self.pause.clicked.connect(self.toggle)
         row.addWidget(self.pause)
         lay.addLayout(row)
-        self.picture = QLabel(tr('lab.apercu.vide', 'Cliquez un planeur pour le voir voyager.'))
-        self.picture.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        from .regard import Camera, View3D
+        self.cam = Camera()
+        self.picture = View3D(self.cam)
+        self.picture.setText(tr('lab.apercu.vide', 'Cliquez un planeur pour le voir voyager.'))
         self.picture.setMinimumSize(220, 220)
-        self.picture.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-        self.picture.setStyleSheet('background:#0b0e14;border-radius:8px;color:#9aa5ad')
         lay.addWidget(self.picture, 1)
         self.caption = QLabel()
         self.caption.setWordWrap(True)
@@ -131,6 +147,10 @@ class Preview(QWidget):
         self.timer.timeout.connect(self.show_newest)
         self.timer.start()
         self._shown = None
+
+    def _follow(self, on):
+        self.cam.follow = on
+        self.cam.changed()
 
     def stop(self):
         w = self.worker
@@ -146,7 +166,7 @@ class Preview(QWidget):
         self.view.setEnabled(True)
         self.title.setText('<b>' + source['nom'] + '</b>')
         self.picture.setText(tr('lab.apercu.calcul', 'Le moteur calcule les premiers pas…'))
-        self.worker = Player(source, self.view.currentData())
+        self.worker = Player(source, self.view.currentData(), self.cam)
         self.worker.start(QThread.Priority.IdlePriority)   # only the time the computer has free
 
     def watch(self, grab, title):
@@ -156,7 +176,7 @@ class Preview(QWidget):
         self.view.setEnabled(False)
         self.title.setText('<b>' + title + '</b>')
         self.picture.setText(tr('lab.apercu.attente', 'En attente du monde…'))
-        self.worker = Watcher(grab)
+        self.worker = Watcher(grab, self.cam)
         self.worker.start(QThread.Priority.IdlePriority)   # only the time the computer has free
 
     def toggle(self):

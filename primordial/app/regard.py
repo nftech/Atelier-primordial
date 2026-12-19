@@ -1,0 +1,710 @@
+"""Regard (a look): one panel to see a 3D world well, for the Atelier's tools and the kits (dev kit 1.2.2).
+
+What it shows, side by side:
+  - the 3D view. By default it follows the matter: the world is turned round its wrapped edges so that the matter's
+    centre sits in the middle, then cut to the matter and a margin, so a small body fills the view instead of being a
+    dot in a big dark cube. Drag to turn it, the wheel to come closer, a double click to frame it again. It turns by
+    itself unless that is unticked. The box of the part shown is drawn, and the marks (a mirror plane) too;
+  - three flat views of the whole cube, seen through from above, the front and the side, so nothing is hidden behind
+    something else, with the marks and the part the 3D view shows as a frame;
+  - the curves of the measures over the steps (one scale each), with the moments where something happened;
+  - the moments kept: a small copy of the picture every `every` steps (for looking only, not to start again from),
+    and a slider to go back to one; « Live » comes back to now. Kept in `folder`/moments when a folder is given,
+    so a run can be looked at again later (open(folder));
+  - a button saving what is shown as a picture (PNG).
+
+A kit feeds it from its own thread:
+    look = Regard()                                   # in the tab
+    look.set_series([('corps', 'bodies', False), ('asymetrie', 'distance from its reflection', True)])
+    look.set_marks([dict(axis=1, at=47.5, label='mirror')])     # planes across the cube, in cells
+    look.start('A title', folder)                     # clears; moments and pictures go to folder (or None)
+    look.feed(t, rgba=u.rgba(level, show=look.view()), measures={...}, events=['two bodies meet'])
+    look.open(folder)                                 # look at a past run again
+The colouring list (look.view()) is the engine's: channels, energy, rotation, movement (set_views to change it). A
+kit that has only matter gives A= instead of rgba= (the channels as red, green and blue).
+Pictures are drawn on the processor (films.volume_picture), in a thread of low priority. Nothing is declared alive.
+"""
+import csv
+import math
+import threading
+import time
+from pathlib import Path
+
+import numpy as np
+from PySide6.QtCore import QPointF, QRectF, QThread, QTimer, Qt
+from PySide6.QtGui import QColor, QImage, QPainter, QPen, QPixmap, QPolygonF
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QGridLayout, QHBoxLayout, QLabel, QPushButton, QSizePolicy,
+                               QSlider, QVBoxLayout, QWidget)
+
+from .. import films as F
+from ..i18n import tr
+from .apercu import rgba_of
+
+SIDE, DRAG_SIDE, FLAT = 320, 150, 156   # the 3D picture, while dragging, a flat view (pixels, then smoothed up)
+TURN_S = 30.                            # a turn every 30 s when it turns by itself
+VIEWS = ('canaux', 'energie', 'rotation', 'mouvement')
+MARK = QColor(243, 227, 160)            # the marks (VIEW_COLOUR of the strip)
+FRAME = QColor(169, 201, 240)           # the part the 3D view shows, on the flat views
+EVENT = QColor(195, 166, 242)           # something happened (the strip's purple)
+CURVE = QColor(79, 209, 165)
+TEXT = QColor(154, 165, 173)
+
+
+# ---------- drawing, without Qt widgets (tested alone)
+def centre_of(T):
+    """Centre of the matter in a wrapped cube, axis by axis (circular mean, as robustesse.circ_com)."""
+    n = T.shape[0]
+    ang = 2 * np.pi * np.arange(n) / n
+    out = []
+    for ax in range(3):
+        p = T.sum(axis=tuple(i for i in range(3) if i != ax))
+        out.append(np.angle((p * np.exp(1j * ang)).sum()) * n / (2 * np.pi) % n)
+    return np.array(out)
+
+
+def framed(vol, follow=True, margin=6, low=.25):
+    """(volume, shift, start, m) the 3D view draws: with follow, `vol` (n, n, n, 4) rolled by `shift` so the matter's
+    centre is in the middle, then cut to the cells start..start+m on each axis (the matter above `low` of its top,
+    plus `margin`); without, the whole cube."""
+    n = vol.shape[0]
+    T = vol[..., 3].astype(np.float32)
+    if not follow or T.max() <= 0:
+        return vol, (0, 0, 0), 0, n
+    c = centre_of(T)
+    shift = tuple(int(round(n / 2 - x)) % n for x in c)
+    Tr = np.roll(T, shift, axis=(0, 1, 2))
+    idx = np.argwhere(Tr > low * Tr.max())
+    ext = float(np.abs(idx + .5 - n / 2).max()) if len(idx) else n / 4
+    m = int(min(n, max(16, math.ceil(2 * ext + 2 * margin))))
+    m += m % 2
+    a = n // 2 - m // 2
+    v = np.roll(vol, shift, axis=(0, 1, 2))[a:a + m, a:a + m, a:a + m]
+    return np.ascontiguousarray(v), shift, a, m
+
+
+def level_of(T):
+    """The matter that shows at full light: most cells of the dense parts, so a haze spread over the whole cube stays
+    faint instead of setting the scale (the 90th percentile of the cells above a tenth of the densest)."""
+    T = np.asarray(T)
+    top = float(T.max()) if T.size else 0.
+    if top <= 0:
+        return 1.
+    return max(float(np.percentile(T[T > .1 * top], 90)), 1e-6)
+
+
+def project(points, m, side, yaw, pitch, zoom):
+    """Picture coordinates (x, y, nearness) of points given in a drawn volume's cells (axes 0 up, 1, 2), as
+    volume_picture draws a volume of side m."""
+    R = F._rot(yaw, pitch)
+    half = m * .5 * math.sqrt(3) / zoom
+    p = np.asarray(points, float) - m / 2
+    cam = np.stack([p[:, 1], p[:, 0], p[:, 2]], axis=-1) @ R
+    return np.stack([(cam[:, 0] + half) / (2 * half) * side, (half - cam[:, 1]) / (2 * half) * side, cam[:, 2]], axis=-1)
+
+
+def flat(vol, axis):
+    """The cube seen through along `axis` (0: from above, 1: the front, 2: the side): an RGB picture (n, n, 3) uint8,
+    the light the densest cell the line crosses (so a thin haze spread everywhere does not add up into a fog), the
+    colour the mean of the colours met, weighed by the square of their matter (the dense ones count most).
+    Up (axis 0) is at the top of the front and side views."""
+    v = vol.astype(np.float32) / 255.
+    a = v[..., 3]
+    w = a * a
+    s = w.sum(axis=axis)
+    col = (v[..., :3] * w[..., None]).sum(axis=axis) / np.maximum(s, 1e-9)[..., None]
+    light = np.clip(a.max(axis=axis), 0, 1) ** .7
+    bg = np.array(F.BG, np.float32) / 255.
+    rgb = col * light[..., None] + bg * (1 - light[..., None])
+    if axis != 0:
+        rgb = rgb[::-1]
+    return np.ascontiguousarray((np.clip(rgb, 0, 1) * 255).astype(np.uint8))
+
+
+def spans(start, m, n):
+    """The cells start..start+m of a wrapped axis of n, as one or two intervals (a, b) inside 0..n."""
+    start %= n
+    if m >= n:
+        return [(0, n)]
+    if start + m <= n:
+        return [(start, start + m)]
+    return [(start, n), (0, start + m - n)]
+
+
+def image_of(rgb):
+    h, w = rgb.shape[:2]
+    rgb = np.ascontiguousarray(rgb)
+    return QImage(rgb.data, w, h, 3 * w, QImage.Format.Format_RGB888).copy()
+
+
+def flat_picture(vol, axis, marks, shown, side=FLAT):
+    """A flat view as a QImage of `side`, with the marks (planes) and the part the 3D view shows (shift, start, m)."""
+    n = vol.shape[0]
+    img = image_of(flat(vol, axis)).scaled(side, side, Qt.AspectRatioMode.IgnoreAspectRatio, Qt.TransformationMode.SmoothTransformation)
+    img = img.convertToFormat(QImage.Format.Format_RGB888)
+    k = side / n
+    rows, cols = [a for a in range(3) if a != axis]               # the picture's rows and columns are these axes
+
+    def row(x):                                                   # cell x of the rows' axis -> pixels
+        return (n - x) * k if axis != 0 else x * k
+
+    p = QPainter(img)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    for mk in marks:
+        a, at = mk['axis'], float(mk['at']) + .5
+        pen = QPen(MARK, 1.5, Qt.PenStyle.DashLine)
+        p.setPen(pen)
+        if a == rows:
+            y = row(at)
+            p.drawLine(QPointF(0, y), QPointF(side, y))
+        elif a == cols:
+            p.drawLine(QPointF(at * k, 0), QPointF(at * k, side))
+        w = float(mk.get('width', 0))
+        if w > 0 and a in (rows, cols):
+            c = QColor(MARK)
+            c.setAlpha(40)
+            if a == rows:
+                y0, y1 = sorted((row(at - w / 2), row(at + w / 2)))
+                p.fillRect(QRectF(0, y0, side, y1 - y0), c)
+            else:
+                p.fillRect(QRectF((at - w / 2) * k, 0, w * k, side), c)
+    shift, start, m = shown
+    if m < n:
+        p.setPen(QPen(FRAME, 1.2))
+        p.setBrush(Qt.BrushStyle.NoBrush)
+        for r0, r1 in spans(start - shift[rows], m, n):
+            for c0, c1 in spans(start - shift[cols], m, n):
+                y0, y1 = sorted((row(r0), row(r1)))
+                p.drawRect(QRectF(c0 * k, y0, (c1 - c0) * k, y1 - y0))
+    p.end()
+    return img
+
+
+def volume_image(vol, follow, yaw, pitch, zoom, side, marks):
+    """The 3D view as a QImage, and what part it shows (shift, start, m)."""
+    n = vol.shape[0]
+    v, shift, start, m = framed(vol, follow)
+    rgb = F.volume_picture(v, side, yaw=yaw, pitch=pitch, zoom=zoom)
+    img = image_of(rgb)
+    p = QPainter(img)
+    p.setRenderHint(QPainter.RenderHint.Antialiasing)
+    for (x0, y0), (x1, y1), near in F.cube_lines(m, side, yaw, pitch, zoom=zoom):
+        c = QColor(TEXT)
+        c.setAlpha(110 if near else 45)
+        p.setPen(QPen(c, 1))
+        p.drawLine(QPointF(x0, y0), QPointF(x1, y1))
+    for mk in marks:
+        a = mk['axis']
+        q = (float(mk['at']) + .5 + shift[a]) % n - start             # in the drawn part's cells
+        if not 0 <= q <= m:
+            continue
+        o = [b for b in range(3) if b != a]
+        corners = []
+        for u, w in ((0, 0), (m, 0), (m, m), (0, m)):
+            pt = [0., 0., 0.]
+            pt[a], pt[o[0]], pt[o[1]] = q, u, w
+            corners.append(pt)
+        xy = project(corners, m, side, yaw, pitch, zoom)
+        fill = QColor(MARK)
+        fill.setAlpha(28)
+        p.setPen(QPen(MARK, 1.2, Qt.PenStyle.DashLine))
+        p.setBrush(fill)
+        p.drawPolygon(QPolygonF([QPointF(x, y) for x, y, _ in xy]))
+    p.end()
+    return img, (shift, start, m)
+
+
+class Camera:
+    """Where a small 3D view looks from (for apercu.Preview): turned by hand, or turning by itself."""
+    TURN_S = 24.
+
+    def __init__(self):
+        self.yaw, self.pitch, self.zoom, self.follow, self.turning, self.dragging = .6, -.35, 1., True, True, False
+        self.t_turn, self.shown_yaw, self.version = time.time(), .6, 0
+
+    def changed(self):
+        self.version += 1
+
+    def hold(self):
+        if self.turning:
+            self.yaw, self.turning = self.shown_yaw, False
+        self.changed()
+
+    def fit(self):
+        self.zoom, self.pitch, self.turning, self.t_turn, self.yaw = 1., -.35, True, time.time(), self.shown_yaw
+        self.changed()
+
+    def draw(self, vol, side=SIDE):
+        """The picture of vol from here, as a QImage (smaller while dragged, to follow the hand)."""
+        turning = self.turning and not self.dragging
+        yaw = self.yaw + (2 * math.pi * (time.time() - self.t_turn) / self.TURN_S if turning else 0.)
+        self.shown_yaw = yaw
+        return volume_image(vol, self.follow, yaw, self.pitch, self.zoom, DRAG_SIDE if self.dragging else side, [])[0]
+
+
+# ---------- the moments kept
+class Moments:
+    """A small copy of the picture every `every` steps: on disk in folder/moments (npz, colours and matter as
+    0..255), or in memory (at most `cap`, every other one dropped when full)."""
+
+    def __init__(self, folder=None, every=50, cap=48):
+        self.folder = Path(folder) / 'moments' if folder else None
+        self.every, self.cap, self.items, self.last = every, cap, [], None
+        if self.folder:
+            self.folder.mkdir(parents=True, exist_ok=True)
+
+    def want(self, t):
+        return self.last is None or t - self.last >= self.every
+
+    def add(self, t, vol):
+        v = vol.copy()
+        v[v[..., 3] == 0, :3] = 0                                   # colour where there is no matter: nothing
+        self.last = t
+        if self.folder:
+            f = self.folder / f'pas_{t:07d}.npz'
+            np.savez_compressed(f, rgba=v, t=t)
+            self.items.append((t, f))
+        else:
+            self.items.append((t, v))
+            if len(self.items) > self.cap:                        # full: keep every other one, and space the next ones
+                keep = self.items[::2]
+                if keep[-1] is not self.items[-1]:
+                    keep.append(self.items[-1])
+                self.items, self.every = keep, self.every * 2
+
+    def get(self, i):
+        t, what = self.items[i]
+        if isinstance(what, Path):
+            with np.load(what) as z:
+                return t, z['rgba']
+        return t, what
+
+    @classmethod
+    def read(cls, folder):
+        m = cls()
+        d = Path(folder) / 'moments'
+        for f in sorted(d.glob('pas_*.npz')):
+            m.items.append((int(f.stem.split('_')[1]), f))
+        return m
+
+
+# ---------- the widgets
+class View3D(QLabel):
+    """The 3D picture: drag to turn, wheel to come closer, double click to frame again."""
+
+    def __init__(self, look):
+        super().__init__(tr('lab.regard.vide', 'Rien à regarder pour l’instant.'))
+        self.look, self._from = look, None
+        self.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.setMinimumSize(260, 260)
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        self.setStyleSheet('background:#0b0e14;border-radius:8px;color:#9aa5ad')
+        self.setToolTip(tr('lab.regard.aide_3d', 'Glisser : tourner · molette : s’approcher · double clic : recadrer'))
+        self.setCursor(Qt.CursorShape.OpenHandCursor)
+
+    def mousePressEvent(self, e):
+        self._from = e.position()
+        self.look.hold()                                           # turned by hand: it stops turning by itself
+        self.look.dragging = True
+        self.setCursor(Qt.CursorShape.ClosedHandCursor)
+
+    def mouseMoveEvent(self, e):
+        if self._from is None:
+            return
+        d = e.position() - self._from
+        self._from = e.position()
+        lk = self.look
+        lk.yaw += d.x() * .012
+        lk.pitch = max(-1.45, min(1.45, lk.pitch - d.y() * .012))
+        lk.changed()
+
+    def mouseReleaseEvent(self, e):
+        self._from = None
+        self.look.dragging = False
+        self.setCursor(Qt.CursorShape.OpenHandCursor)
+        self.look.changed()
+
+    def wheelEvent(self, e):
+        lk = self.look
+        lk.zoom = max(.6, min(6., lk.zoom * 1.15 ** (e.angleDelta().y() / 120)))
+        lk.changed()
+
+    def mouseDoubleClickEvent(self, e):
+        self.look.fit()
+
+
+class Curves(QWidget):
+    """The measures over the steps, one row each with its own scale, the moment looked at, and the events."""
+
+    def __init__(self, look):
+        super().__init__()
+        self.look = look
+        self.setMinimumHeight(40)
+
+    def sizeHint(self):
+        from PySide6.QtCore import QSize
+        return QSize(400, 18 + 34 * max(1, len(self.look.series)))
+
+    def paintEvent(self, e):
+        lk = self.look
+        with lk.lock:
+            rows = [(key, label, log, list(lk.values.get(key, []))) for key, label, log in lk.series]
+            events = list(lk.events)
+        if not rows:
+            return
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        W, H = self.width(), self.height()
+        fm = p.fontMetrics()
+        left = min(int(W * .45), 24 + max(fm.horizontalAdvance(f'{label}  -0.00e-00') for _, label, _, _ in rows))
+        right = 10
+        h = (H - 16) / len(rows)
+        ts = [t for *_, vals in rows for t, _ in vals]
+        t0, t1 = (min(ts), max(ts)) if ts else (0, 1)
+        t1 = max(t1, t0 + 1)
+        X = lambda t: left + (t - t0) / (t1 - t0) * (W - left - right)  # noqa: E731
+        cursor = lk.cursor_t()
+        for i, (key, label, log, vals) in enumerate(rows):
+            y0 = 4 + i * h
+            p.setPen(TEXT)
+            now = vals[-1][1] if vals else None
+            if cursor is not None and vals:
+                now = min(vals, key=lambda tv: abs(tv[0] - cursor))[1]
+            shown = '' if now is None else (f'{now:.2e}' if log else (f'{now:,.0f}' if abs(now) >= 100 else f'{now:.4g}'))
+            p.drawText(QRectF(4, y0, left - 10, h), Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft, f'{label}  {shown}')
+            grid = QColor(TEXT)
+            grid.setAlpha(40)
+            p.setPen(QPen(grid, 1))
+            p.drawLine(QPointF(left, y0 + h - 4), QPointF(W - right, y0 + h - 4))
+            if len(vals) < 2:
+                continue
+            ys = np.array([v for _, v in vals], float)
+            if log:
+                ys = np.log10(np.maximum(ys, 1e-16))
+            lo, hi = float(ys.min()), float(ys.max())
+            if hi - lo <= 1e-6 * max(abs(hi), abs(lo), 1e-12) or hi - lo < 1e-12:   # constant to rounding: a flat line
+                lo, hi = lo - 1, hi + 1
+            Y = lambda v: y0 + h - 6 - (v - lo) / (hi - lo) * (h - 12)  # noqa: E731
+            p.setPen(QPen(CURVE, 2))
+            pts = [QPointF(X(t), Y(v)) for (t, _), v in zip(vals, ys)]
+            p.drawPolyline(QPolygonF(pts))
+        p.setPen(QPen(EVENT, 1.5))
+        for t, _ in events:
+            p.drawLine(QPointF(X(t), 2), QPointF(X(t), H - 14))
+        if cursor is not None:
+            p.setPen(QPen(MARK, 1.5, Qt.PenStyle.DashLine))
+            p.drawLine(QPointF(X(cursor), 2), QPointF(X(cursor), H - 14))
+        p.setPen(TEXT)
+        p.drawText(QRectF(left, H - 14, W - left - right, 14), Qt.AlignmentFlag.AlignLeft, tr('lab.regard.pas', 'pas {t}').format(t=int(t0)))
+        p.drawText(QRectF(left, H - 14, W - left - right, 14), Qt.AlignmentFlag.AlignRight, tr('lab.regard.pas', 'pas {t}').format(t=int(t1)))
+        p.end()
+
+
+class Drawer(QThread):
+    """Draws the newest thing to see whenever it or the camera changed (at most 4 times a second while turning)."""
+
+    def __init__(self, look):
+        super().__init__()
+        self.look, self.stop = look, False
+
+    def run(self):
+        lk = self.look
+        last_key, last_turn = None, 0.
+        while not self.stop:
+            job = lk.job()
+            if job is None:
+                time.sleep(.04)
+                continue
+            key, vol, t, drag = job
+            turning = lk.turning and not drag and not lk.dragging
+            if key == last_key and not (turning and time.time() - last_turn > .25):
+                time.sleep(.04)
+                continue
+            last_key, last_turn = key, time.time()
+            try:
+                yaw = lk.yaw + (2 * math.pi * (time.time() - lk.t_turn) / TURN_S if turning else 0.)
+                if turning:
+                    lk.shown_yaw = yaw
+                img, shown = volume_image(vol, lk.follow, yaw, lk.pitch, lk.zoom, DRAG_SIDE if drag else SIDE, lk.marks)
+                lk.pictures['3d'] = img
+                if not drag:
+                    for a in range(3):
+                        lk.pictures[a] = flat_picture(vol, a, lk.marks, shown)
+                lk.pictures['t'] = t
+                lk.drawn += 1
+            except Exception as e:   # a picture that fails is said, never a crash
+                lk.error = f'{type(e).__name__}: {e}'
+                time.sleep(.5)
+
+
+class Regard(QWidget):
+    def __init__(self, views=VIEWS, every=50):
+        super().__init__()
+        self.lock = threading.Lock()
+        self.series, self.values, self.events, self.marks = [], {}, [], []
+        self.newest, self.moments, self.cursor, self.folder = None, Moments(every=every), None, None
+        self.every = every
+        self.yaw, self.pitch, self.zoom, self.follow, self.turning, self.dragging = .6, -.35, 1., True, True, False
+        self.t_turn, self.shown_yaw, self.version, self.pictures, self.drawn, self.error = time.time(), .6, 0, {}, 0, None
+        self.title_text = ''
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(0, 0, 0, 0)
+        top = QHBoxLayout()
+        self.title = QLabel()
+        top.addWidget(self.title, 1)
+        self.view_box = QComboBox()
+        self.set_views(views)
+        self.view_box.setToolTip(tr('lab.regard.couleurs_aide', 'Ce que disent les couleurs (pour les moments à venir)'))
+        top.addWidget(self.view_box)
+        self.follow_box = QCheckBox(tr('lab.regard.suivre', 'Suivre la matière'))
+        self.follow_box.setChecked(True)
+        self.follow_box.setToolTip(tr('lab.regard.suivre_aide', 'Centre la vue sur la matière et la cadre ; décoché : tout le cube'))
+        self.follow_box.toggled.connect(self._follow)
+        top.addWidget(self.follow_box)
+        self.turn_box = QCheckBox(tr('lab.regard.tourner', 'Tourner'))
+        self.turn_box.setChecked(True)
+        self.turn_box.toggled.connect(self._turn)
+        top.addWidget(self.turn_box)
+        fit = QPushButton(tr('lab.regard.recadrer', 'Recadrer'))
+        fit.clicked.connect(self.fit)
+        top.addWidget(fit)
+        shot = QPushButton(tr('lab.regard.photo', 'Image'))
+        shot.setToolTip(tr('lab.regard.photo_aide', 'Enregistre ce qui est montré (PNG)'))
+        shot.clicked.connect(self.save_picture)
+        top.addWidget(shot)
+        lay.addLayout(top)
+        mid = QHBoxLayout()
+        self.view3d = View3D(self)
+        mid.addWidget(self.view3d, 3)
+        flats = QGridLayout()
+        flats.setSpacing(4)
+        self.flats = []
+        for i, name in enumerate((tr('lab.regard.dessus', 'de dessus'), tr('lab.regard.face', 'de face'), tr('lab.regard.cote', 'de côté'))):
+            lab = QLabel()
+            lab.setFixedSize(FLAT, FLAT)
+            lab.setStyleSheet('background:#0b0e14;border-radius:4px')
+            cap = QLabel(name)
+            cap.setStyleSheet('color:#9aa5ad;font-size:11px')
+            flats.addWidget(cap, 2 * i, 0)
+            flats.addWidget(lab, 2 * i + 1, 0)
+            self.flats.append(lab)
+        flats.setRowStretch(6, 1)
+        flat_box = QWidget()
+        flat_box.setLayout(flats)
+        flat_box.setToolTip(tr('lab.regard.plats_aide', 'Tout le cube vu à travers ; le cadre bleu : la partie que montre la vue 3D'))
+        mid.addWidget(flat_box, 0)
+        lay.addLayout(mid, 1)
+        self.curves = Curves(self)
+        lay.addWidget(self.curves)
+        row = QHBoxLayout()
+        self.slider = QSlider(Qt.Orientation.Horizontal)
+        self.slider.setEnabled(False)
+        self.slider.valueChanged.connect(self._slide)
+        self.slider.setToolTip(tr('lab.regard.moments_aide', 'Revenir à un moment gardé'))
+        row.addWidget(QLabel(tr('lab.regard.moments', 'Moments')))
+        row.addWidget(self.slider, 1)
+        self.live = QPushButton(tr('lab.regard.direct', '● Direct'))
+        self.live.clicked.connect(self.go_live)
+        self.live.setEnabled(False)
+        row.addWidget(self.live)
+        lay.addLayout(row)
+        self.caption = QLabel()
+        self.caption.setWordWrap(True)
+        lay.addWidget(self.caption)
+        self._seen, self._moments = None, 0
+        self.drawer = Drawer(self)
+        self.drawer.start(QThread.Priority.LowPriority)
+        self.timer = QTimer(self, interval=80)
+        self.timer.timeout.connect(self._refresh)
+        self.timer.start()
+
+    # ----- what a kit calls
+    def set_views(self, views):
+        self.view_box.clear()
+        for k in views:
+            self.view_box.addItem(F.labels().get(k, k), k)
+
+    def view(self):
+        return self.view_box.currentData() or 'canaux'
+
+    def set_series(self, series):
+        with self.lock:
+            self.series = [tuple(s) for s in series]
+        self.curves.updateGeometry()
+
+    def set_marks(self, marks):
+        self.marks = [dict(m) for m in marks]
+        self.changed()
+
+    def start(self, title, folder=None, every=None):
+        with self.lock:
+            self.values, self.events, self.newest, self.cursor = {}, [], None, None
+            self.every = every or self.every
+            self.moments = Moments(folder, every=self.every)
+            self.folder = Path(folder) if folder else None
+            self.pictures = {}
+        self.title_text = title
+        self.changed()
+
+    def feed(self, t, rgba=None, A=None, measures=None, events=None):
+        """From any thread: what the world is at step t. rgba (n, n, n, 4) uint8 as the engine draws it, or A the
+        matter (channels, n, n, n); measures {key: value}; events: texts of what happened at that step."""
+        vol = rgba if rgba is not None else rgba_of(A)
+        with self.lock:
+            for k, v in (measures or {}).items():
+                self.values.setdefault(k, []).append((t, float(v)))
+            for e in events or []:
+                self.events.append((t, e))
+            self.newest = (t, vol)
+        if self.moments.want(t):
+            self.moments.add(t, vol)
+
+    def open(self, folder, title=None):
+        """Look again at a past run: its moments, and its serie.csv for the curves (first column: the step)."""
+        folder = Path(folder)
+        with self.lock:
+            self.moments = Moments.read(folder)
+            self.folder, self.values, self.events, self.newest = folder, {}, [], None
+            f = folder / 'serie.csv'
+            if f.exists():
+                with open(f, encoding='utf-8') as fh:
+                    rd = csv.reader(fh)
+                    head = next(rd, [])
+                    for r in rd:
+                        try:
+                            t = int(float(r[0]))
+                        except (ValueError, IndexError):
+                            continue
+                        for k, v in zip(head[1:], r[1:]):
+                            try:
+                                self.values.setdefault(k, []).append((t, float(v)))
+                            except ValueError:
+                                pass
+            if self.moments.items:
+                self.cursor = len(self.moments.items) - 1
+        self.title_text = title or folder.name
+        self.changed()
+        return len(self.moments.items)
+
+    def spotted(self, within=20.):
+        """The newest event if it came less than `within` seconds ago (for the strip's purple), else None."""
+        e = getattr(self, '_event_seen', None)
+        return e[1] if e and time.time() - e[0] < within else None
+
+    # ----- the camera
+    def changed(self):
+        self.version += 1
+
+    def fit(self):
+        self.zoom, self.pitch = 1., -.35
+        self.follow_box.setChecked(True)
+        self.turn_box.setChecked(True)
+        self.changed()
+
+    def hold(self):
+        self.turn_box.setChecked(False)
+
+    def _follow(self, on):
+        self.follow = on
+        self.changed()
+
+    def _turn(self, on):
+        if not on:
+            self.yaw = self.shown_yaw                          # stop where it is
+        else:
+            self.t_turn = time.time()
+        self.turning = on
+        self.changed()
+
+    def cursor_t(self):
+        if self.cursor is None or not self.moments.items:
+            return None
+        return self.moments.items[min(self.cursor, len(self.moments.items) - 1)][0]
+
+    def _slide(self, i):
+        if not self.slider.isEnabled() or self._moving:
+            return
+        n = len(self.moments.items)
+        self.cursor = None if (i >= n - 1 and self.newest is not None) else i
+        self.changed()
+
+    _moving = False
+
+    def go_live(self):
+        self.cursor = None
+        self.changed()
+
+    def job(self):
+        """(key, volume, step, dragging) of what to draw now, or None."""
+        with self.lock:
+            if self.cursor is not None and self.moments.items:
+                i = min(self.cursor, len(self.moments.items) - 1)
+                key = ('m', i)
+                if getattr(self, '_cache', (None,))[0] != key:
+                    self._cache = (key,) + self.moments.get(i)
+                _, t, vol = self._cache
+            elif self.newest is not None:
+                t, vol = self.newest
+            else:
+                return None
+            return ((self.version, self._cache[0] if self.cursor is not None else id(vol), self.dragging, self.follow), vol, t, self.dragging)
+
+    # ----- the screen
+    def _refresh(self):
+        if self.error:
+            self.caption.setText(tr('lab.regard.erreur', 'L’image n’a pas pu être dessinée : ') + self.error)
+        n = len(self.moments.items)
+        if n != self._moments:
+            self._moments = n
+            self._moving = True
+            self.slider.setEnabled(n > 1)
+            self.slider.setRange(0, max(n - 1, 0))
+            if self.cursor is None:
+                self.slider.setValue(max(n - 1, 0))
+            self._moving = False
+        self.live.setEnabled(self.cursor is not None and self.newest is not None)
+        if self.events and getattr(self, '_events_n', 0) != len(self.events):
+            self._events_n = len(self.events)
+            self._event_seen = (time.time(), self.events[-1][1])
+        live = self.cursor is None
+        state = tr('lab.regard.en_direct', 'en direct') if live and self.newest is not None else (
+            tr('lab.regard.moment', 'moment gardé {i} / {n}').format(i=(self.cursor or 0) + 1, n=n) if n else '')
+        self.title.setText(f'<b>{self.title_text}</b>' + (f' · {state}' if state else ''))
+        img = self.pictures.get('3d')
+        if img is not None and img is not self._seen:
+            self._seen = img
+            s = max(min(self.view3d.width(), self.view3d.height()) - 6, 100)
+            self.view3d.setPixmap(QPixmap.fromImage(img).scaled(s, s, Qt.AspectRatioMode.KeepAspectRatio,
+                                                               Qt.TransformationMode.SmoothTransformation))
+            for a, lab in enumerate(self.flats):
+                if a in self.pictures:
+                    lab.setPixmap(QPixmap.fromImage(self.pictures[a]))
+            t = self.pictures.get('t')
+            ev = [e for et, e in self.events if et == t]
+            self.caption.setText(tr('lab.regard.legende', 'pas {t}').format(t=t) + (' · ' + ' · '.join(ev) if ev else '')
+                                 + ('' if live else ' · ' + tr('lab.regard.couleurs_gardees', 'couleurs du moment gardé')))
+            self.curves.update()
+        elif self._moments != getattr(self, '_curves_n', None):
+            self._curves_n = self._moments
+            self.curves.update()
+
+    def save_picture(self):
+        """What is shown (the 3D view, the flat views, the curves) as one PNG in folder/images or the data folder."""
+        pix = self.grab()
+        base = self.folder or (Path.home() / 'Atelier primordial')
+        d = base / 'images'
+        d.mkdir(parents=True, exist_ok=True)
+        k = 1
+        while (d / f'regard_{k:03d}.png').exists():
+            k += 1
+        f = d / f'regard_{k:03d}.png'
+        pix.save(str(f))
+        self.caption.setText(tr('lab.regard.enregistre', 'Image enregistrée : {f}').format(f=f))
+        return f
+
+    def stop(self):
+        self.drawer.stop = True
+        self.drawer.wait(5000)
+
+    def closeEvent(self, e):
+        self.stop()
+        super().closeEvent(e)

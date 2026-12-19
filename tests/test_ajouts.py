@@ -83,6 +83,8 @@ class Mirrors(unittest.TestCase):
         w = M.make(Main())
         self.assertGreater(w.glider.count(), 10)                      # the catalogue and the leads in progress
         self.assertEqual(w.running(), [])
+        w.stop_all()                                                  # its viewer's drawing thread stops too
+        self.assertFalse(w.look.drawer.isRunning())
 
 
 if __name__ == '__main__':

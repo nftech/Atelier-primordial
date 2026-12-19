@@ -7149,6 +7149,174 @@
    "function": "paste",
    "kind": "lab"
   },
+  "lab.regard.aide_3d": {
+   "source": "Glisser : tourner · molette : s’approcher · double clic : recadrer",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "View3D.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.cote": {
+   "source": "de côté",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.couleurs_aide": {
+   "source": "Ce que disent les couleurs (pour les moments à venir)",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.couleurs_gardees": {
+   "source": "couleurs du moment gardé",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard._refresh",
+   "kind": "lab"
+  },
+  "lab.regard.dessus": {
+   "source": "de dessus",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.direct": {
+   "source": "● Direct",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.en_direct": {
+   "source": "en direct",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard._refresh",
+   "kind": "lab"
+  },
+  "lab.regard.enregistre": {
+   "source": "Image enregistrée : {f}",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.save_picture",
+   "kind": "lab"
+  },
+  "lab.regard.erreur": {
+   "source": "L’image n’a pas pu être dessinée : ",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard._refresh",
+   "kind": "lab"
+  },
+  "lab.regard.face": {
+   "source": "de face",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.legende": {
+   "source": "pas {t}",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard._refresh",
+   "kind": "lab"
+  },
+  "lab.regard.moment": {
+   "source": "moment gardé {i} / {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard._refresh",
+   "kind": "lab"
+  },
+  "lab.regard.moments": {
+   "source": "Moments",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.moments_aide": {
+   "source": "Revenir à un moment gardé",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.pas": {
+   "source": "pas {t}",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Curves.paintEvent",
+   "kind": "lab"
+  },
+  "lab.regard.photo": {
+   "source": "Image",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.photo_aide": {
+   "source": "Enregistre ce qui est montré (PNG)",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.plats_aide": {
+   "source": "Tout le cube vu à travers ; le cadre bleu : la partie que montre la vue 3D",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.recadrer": {
+   "source": "Recadrer",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.suivre": {
+   "source": "Suivre la matière",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.suivre_aide": {
+   "source": "Centre la vue sur la matière et la cadre ; décoché : tout le cube",
+   "source_lang": "fr",
+   "module": "primordial/app/apercu.py",
+   "function": "Preview.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.suivre_court": {
+   "source": "Suivre",
+   "source_lang": "fr",
+   "module": "primordial/app/apercu.py",
+   "function": "Preview.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.tourner": {
+   "source": "Tourner",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.vide": {
+   "source": "Rien à regarder pour l’instant.",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "View3D.__init__",
+   "kind": "lab"
+  },
   "lab.robustesse.bouton": {
    "source": "Tester sa robustesse",
    "source_lang": "fr",

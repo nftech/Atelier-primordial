@@ -24,6 +24,14 @@ study did not confirm that the targeting itself is the cause. Everything else is
 
 ![Four models from the same start](figures/four_models.png)
 
+**New in dev kit 1.2.2 (being tested, with kit 1.25.2):** seeing well. `primordial/app/regard.py` (Regard) is one panel
+a tool or a kit can drop in to show a 3D world: the 3D view follows the matter and frames it (drag to turn, wheel to
+come closer, double click to frame again), three flat views of the whole cube seen through (from above, the front, the
+side) with your marks (a plane, a slab) and the part the 3D view shows, curves of your measures with the moments where
+something happened (in purple), and kept moments with a slider to go back, even after the run. Feed it from your
+thread with `feed(t, rgba=..., measures=..., events=...)`; its docstring gives the rest. The Mirrors kit
+(`kits/miroirs/`) uses it. The glider preview and the 👁 views of the strip frame the matter the same way.
+
 **New in dev kit 1.2.1 (19 December 2026, with kit 1.25.1):** the tool template follows the 1.25.1 strip: a chip can carry
 a 3D view, a menu of actions, a progress fill and a state colour (`running()` returns up to seven items; see the
 template's docstring), and a tool can ask the window for an export, a film or a robustness test.

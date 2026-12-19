@@ -13,14 +13,27 @@ the mirror for both to cross. The cube's faces join, so they meet again across t
 3. Optional: a slab of matter in the mirror plane (its thickness, its matter a cell).
 4. Start. The glider first runs alone 300 steps to find its heading; the mirror is set across it.
 
-What is shown: the bodies, the largest, the matter (it stays the same), and how far the world is from its own
-reflection: 0 for a perfect mirror, as long as nothing breaks it. Saved in your data folder, under miroirs/: the start,
-the settings, the series, the video if asked. Exploratory: nothing here is a result, and nothing is declared alive.
+How to see it:
+- the 3D view follows the two bodies and frames them; the mirror is the yellow plane. Drag to turn it, the wheel to
+  come closer, a double click to frame again. The colours (channels, energy, rotation, movement) can be changed while
+  it runs;
+- the three flat views show the whole cube seen through, from above, the front and the side: the yellow line is the
+  mirror, the blue frame the part the 3D view shows;
+- the curves: the bodies, the largest, how far the world is from its own reflection (0 for a perfect mirror, as long as
+  nothing breaks it), the matter (it stays the same). A purple line where the number of bodies changes (they meet,
+  merge, split), and the strip's chip turns purple;
+- a small picture is kept every 50 steps: the slider goes back to one, « Live » comes back to now, and « Look at a
+  past run… » opens an earlier run again. « Picture » saves what is shown.
+Saved in your data folder, under miroirs/: the start, the settings, the series, the moments, what happened
+(evenements.txt), the video if asked (its size: Discord, Nitro, HD or 4K). Exploratory: nothing here is a result, and nothing is declared alive.
 
 **Français.** Un planeur et son image exacte dans un miroir, lancés l’un vers l’autre. Le moteur traite un monde et
 son reflet de la même façon : les deux restent le reflet l’un de l’autre au dernier chiffre près, et à la rencontre
 chacun se comporte comme devant un mur-miroir parfait. Décalez le reflet pour une rencontre en biais ; mettez une
 couche de matière dans le miroir pour que les deux la traversent. Les faces du cube se rejoignent : ils se
-rencontrent encore de l’autre côté. Exploratoire : rien ici n’est un résultat, et rien n’est déclaré vivant.
+rencontrent encore de l’autre côté. La vue 3D suit les deux corps et les cadre (glisser pour tourner, molette pour
+s’approcher, double clic pour recadrer) ; les trois vues plates montrent tout le cube vu à travers, le miroir en
+jaune ; les courbes marquent en violet le moment où le nombre de corps change ; une petite image est gardée tous les
+50 pas, et le curseur y revient, même après la course. Exploratoire : rien ici n’est un résultat, et rien n’est déclaré vivant.
 
 Lenia: Bert Chan. Flow-Lenia: Plantec et al. Rouxel Lenia+ is a model of the Flow-Lenia family.

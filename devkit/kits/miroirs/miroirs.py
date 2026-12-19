@@ -1,4 +1,4 @@
-"""Mirrors (kit 'miroirs', dev kit 1.2.1, for kit 1.25.1): a glider and its exact mirror image, sent at each other.
+"""Mirrors (kit 'miroirs', dev kit 1.2.2, for kit 1.25.2): a glider and its exact mirror image, sent at each other.
 
 The engine treats a world and its mirror image alike (its kernels have no left or right), so a glider and its mirror
 image, placed symmetrically about a plane, stay each other's reflection: where they meet, each behaves as if it met
@@ -13,7 +13,11 @@ How a run is set up (all from the glider's own Study 10 start, settings and seed
   3. optional: a slab of matter in the plane, `thickness` cells thick, `density` matter a cell (the same rule).
 Measured as it goes: the bodies (pieces of at least 20 cells above 0.1), the largest, the matter (conserved), and how
 far the world is from its own mirror image (0: perfect reflection; a shift or a slab breaks it on purpose).
-Saved in <data folder>/miroirs/: the start (npz), the settings (json), the series (csv), and the video if asked.
+Seen with the Atelier's Regard (app/regard.py): the 3D view follows the matter, the mirror plane (and the slab) is
+drawn in it and on the three flat views of the whole cube, the curves show the measures, and the moment the number of
+bodies changes (they meet, merge, split) is marked in purple. A small copy of the picture is kept every 50 steps, to go
+back with the slider, even after the run (« Look at a past run »).
+Saved in <data folder>/miroirs/: the start (npz), the settings (json), the series (csv), the moments, the video if asked.
 PROPOSALS: every number here. Nothing here is declared alive.
 """
 import json
@@ -22,10 +26,9 @@ import time
 from pathlib import Path
 
 import numpy as np
-from PySide6.QtCore import QThread, Qt, QTimer
-from PySide6.QtGui import QPixmap
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLabel, QLineEdit,
-                               QPushButton, QSpinBox, QVBoxLayout, QWidget)
+from PySide6.QtCore import QThread, QTimer
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDoubleSpinBox, QFileDialog, QFormLayout, QHBoxLayout, QLabel,
+                               QLineEdit, QPushButton, QSpinBox, QVBoxLayout, QWidget)
 
 def L(fr, en):
     """The kit's own words: French when the Atelier is in French, else English (an add-on is not in the catalogue)."""
@@ -121,10 +124,24 @@ def measure(u, axis):
                 matiere=float(T.sum()), asymetrie=round(asym, 6))
 
 
+SERIES = [('corps', L('corps', 'bodies'), False), ('plus_grand', L('le plus grand (cases)', 'the largest (cells)'), False),
+          ('asymetrie', L('écart à son reflet', 'distance from its reflection'), True), ('matiere', L('matière', 'matter'), False)]
+
+
+def events_of(before, now, perfect):
+    """What happened between two measures: the number of bodies changed, or a perfect mirror stopped being one."""
+    out = []
+    if before and before['corps'] != now['corps']:
+        out.append(L(f"{before['corps']} → {now['corps']} corps", f"{before['corps']} → {now['corps']} bodies"))
+    if perfect and before and before['asymetrie'] < 1e-6 <= now['asymetrie']:
+        out.append(L('la symétrie se casse', 'the symmetry breaks'))
+    return out
+
+
 class Run(QThread):
-    def __init__(self, source, how, folder, video=None):
+    def __init__(self, source, how, folder, video=None, look=None):
         super().__init__()
-        self.source, self.how, self.folder, self.video = source, how, folder, video
+        self.source, self.how, self.folder, self.video, self.look = source, how, folder, video, look
         self.stop, self.paused, self.t, self.ms, self.last, self.image, self.error, self.done_path = False, False, 0, None, {}, None, None, None
         self.steps = int(how.get('steps', 3000))
         self.phase = ''
@@ -132,7 +149,7 @@ class Run(QThread):
     def run(self):
         try:
             from primordial import films as F
-            from primordial.app.apercu import to_image
+            from primordial.app.regard import framed, level_of
             from primordial.app.travaux import frame, free, plain, SIZES
             self.phase = 'cap'
             u, W, info = build(self.source['entree'], self.how['n'], self.how['gap'], self.how['offset'], self.how['thickness'], self.how['density'])
@@ -148,6 +165,11 @@ class Run(QThread):
             np.savez_compressed(d / 'depart.npz', A=W)
             (d / 'reglages.json').write_text(json.dumps(dict(format='miroir/1', nom=self.source['nom'], code=self.source['code'],
                                                              entree=self.source['entree'], **info), ensure_ascii=False, indent=1), encoding='utf-8')
+            n, perfect = info['cote'], not self.how['offset'] and not self.how['thickness']
+            if self.look is not None:
+                self.look.start(f"{self.source['nom']} · " + L('miroir', 'mirror'), d, every=50)
+                self.look.set_marks([dict(axis=axis, at=(n - 1) / 2, width=self.how['thickness'], label=L('miroir', 'mirror'))])
+            self.events = []
             csv = open(d / 'serie.csv', 'w', encoding='utf-8')
             csv.write('pas,corps,plus_grand,matiere,asymetrie\n')
             enc = None
@@ -166,16 +188,23 @@ class Run(QThread):
                 self.t = t
                 self.ms = (time.time() - t0) * 1000 / max(t, 1)
                 if t % 10 == 0:
-                    self.last = measure(u, axis)
+                    before, self.last = self.last, measure(u, axis)
+                    happened = events_of(before, self.last, perfect)
+                    self.events += [(t, e) for e in happened]
                     csv.write(f"{t},{self.last['corps']},{self.last['plus_grand']},{self.last['matiere']:.9g},{self.last['asymetrie']}\n")
-                    Tm = u.A.sum(0)
-                    level = max(float(np.percentile(Tm[Tm > 1e-3], 99)) if (Tm > 1e-3).any() else 1., 1e-6)
-                    yaw = .6 + 2 * math.pi * t / 1200.
-                    rgb = F.volume_picture(u.rgba(level=level, show=self.how.get('colour', 'canaux')), 260, yaw=yaw, zoom=1.)
-                    self.image = to_image(rgb)
+                    level = level_of(u.A.sum(0))
+                    show = self.look.view() if self.look is not None else self.how.get('colour', 'canaux')
+                    vol = u.rgba(level=level, show=show)
+                    if self.look is not None:
+                        self.look.feed(t, rgba=vol, measures=self.last, events=happened)
                     if enc is not None:
+                        yaw = .6 + 2 * math.pi * t / 1200.
+                        rgb = F.volume_picture(framed(vol)[0], 360, yaw=yaw, zoom=1.)
                         enc.add(frame(rgb, enc.w, enc.h, f"{self.source['nom']} · " + L('miroir', 'mirror'), self.video.get('by'),
-                                      L(f"pas {t} · {self.last['corps']} corps", f"step {t} · {self.last['corps']} bodies")))
+                                      L(f"pas {t} · {self.last['corps']} corps", f"step {t} · {self.last['corps']} bodies")
+                                      + (' · ' + ' · '.join(happened) if happened else '')))
+            if self.events:
+                (d / 'evenements.txt').write_text(''.join(f'{t}\t{e}\n' for t, e in self.events), encoding='utf-8')
             csv.close()
             if enc is not None:
                 self.video_path = enc.close()
@@ -231,16 +260,17 @@ class Panel(QWidget):
         self.steps.setRange(100, 100000)
         self.steps.setSingleStep(500)
         self.steps.setValue(3000)
-        self.colour = QComboBox()
-        for k, text in (('canaux', L('canaux', 'channels')), ('energie', L('énergie', 'energy')), ('rotation', 'rotation'), ('mouvement', L('mouvement', 'movement'))):
-            self.colour.addItem(text, k)
-        self.record = QCheckBox(L('Enregistrer une vidéo (Discord, 720p)', 'Record a video (Discord, 720p)'))
+        self.record = QCheckBox(L('Enregistrer une vidéo', 'Record a video'))
+        self.size = QComboBox()
+        from primordial.app.travaux import size_names
+        for k, text in size_names():
+            self.size.addItem(text, k)
         self.by = QLineEdit(main.setting('pseudo', '') if hasattr(main, 'setting') else '')
         for label, w in ((L('Le planeur', 'The glider'), self.glider), (L('Le monde', 'The world'), self.side), (L('Écart au départ', 'Gap at the start'), self.gap),
                          (L('Décalage du reflet (0 : miroir parfait)', 'Shift of the reflection (0: a perfect mirror)'), self.offset),
                          (L('Couche de matière dans le miroir', 'Slab of matter in the mirror'), self.thick),
                          (L('Matière par case de la couche', 'Matter a cell in the slab'), self.density), (L('Pas', 'Steps'), self.steps),
-                         (L('Couleurs', 'Colours'), self.colour), ('', self.record), (L('Votre nom sur la vidéo', 'Your name on the video'), self.by)):
+                         ('', self.record), (L('Taille de la vidéo', 'Video size'), self.size), (L('Votre nom sur la vidéo', 'Your name on the video'), self.by)):
             form.addRow(label, w)
         left.addLayout(form)
         row = QHBoxLayout()
@@ -251,16 +281,32 @@ class Panel(QWidget):
         row.addWidget(self.go)
         row.addWidget(folder)
         left.addLayout(row)
+        past = QPushButton(L('Regarder une course passée…', 'Look at a past run…'))
+        past.setToolTip(L('Ses moments gardés et ses courbes, avec le curseur', 'Its kept moments and its curves, with the slider'))
+        past.clicked.connect(self.look_past)
+        left.addWidget(past)
+        how = QLabel(L('<small>Vue 3D : glisser pour tourner, molette pour s’approcher, double clic pour recadrer. '
+                       'Les vues plates montrent tout le cube vu à travers ; le cadre bleu est la partie montrée en 3D ; '
+                       'le trait jaune, le miroir. En violet : le nombre de corps change.</small>',
+                       '<small>3D view: drag to turn, wheel to come closer, double click to frame again. The flat views '
+                       'show the whole cube seen through; the blue frame is the part shown in 3D; the yellow line, the mirror. '
+                       'In purple: the number of bodies changes.</small>'))
+        how.setWordWrap(True)
+        how.setStyleSheet('color:#9aa5ad')
+        left.addWidget(how)
         self.say = QLabel()
         self.say.setWordWrap(True)
         left.addWidget(self.say)
         left.addStretch(1)
-        lay.addLayout(left, 1)
-        self.picture = QLabel(L('Choisissez un planeur, puis Lancer.', 'Choose a glider, then Start.'))
-        self.picture.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.picture.setMinimumSize(320, 320)
-        self.picture.setStyleSheet('background:#0b0e14;border-radius:8px;color:#9aa5ad')
-        lay.addWidget(self.picture, 2)
+        box = QWidget()
+        box.setLayout(left)
+        box.setMaximumWidth(460)
+        lay.addWidget(box, 0)
+        from primordial.app.regard import Regard
+        self.look = Regard()
+        self.look.set_series(SERIES)
+        self.look.start(L('Choisissez un planeur, puis Lancer.', 'Choose a glider, then Start.'))
+        lay.addWidget(self.look, 1)
         self.timer = QTimer(self, interval=300)
         self.timer.timeout.connect(self.tick)
         self.timer.start()
@@ -279,22 +325,42 @@ class Panel(QWidget):
             self.run_.stop = True
             return
         how = dict(n=self.side.currentData(), gap=self.gap.value(), offset=self.offset.value(), thickness=self.thick.value(),
-                   density=self.density.value(), steps=self.steps.value(), colour=self.colour.currentData())
-        video = dict(size='discord', by=self.by.text().strip() or None) if self.record.isChecked() else None
-        self.run_ = Run(self.source(), how, self.folder(), video)
+                   density=self.density.value(), steps=self.steps.value())
+        video = dict(size=self.size.currentData(), by=self.by.text().strip() or None) if self.record.isChecked() else None
+        self.run_ = Run(self.source(), how, self.folder(), video, self.look)
         self.main.with_workers(self.run_)
         self.run_.start()
         self.go.setText(L('Arrêter', 'Stop'))
+
+    def look_past(self, folder=None):
+        """Show a past run's moments and curves (a folder miroir_*), chosen in a dialog when not given."""
+        if not folder:
+            self.folder().mkdir(parents=True, exist_ok=True)
+            folder = QFileDialog.getExistingDirectory(self, L('Une course passée (dossier miroir_…)', 'A past run (folder miroir_…)'), str(self.folder()))
+        if not folder:
+            return 0
+        folder = Path(folder)
+        k = self.look.open(folder, folder.name)
+        try:
+            info = json.loads((folder / 'reglages.json').read_text(encoding='utf-8'))
+            self.look.set_marks([dict(axis=info['axe'], at=(info['cote'] - 1) / 2, width=info.get('epaisseur', 0))])
+            self.look.title_text = f"{info.get('nom', folder.name)} · " + L('miroir', 'mirror') + f' ({folder.name})'
+        except (OSError, ValueError, KeyError):
+            pass
+        ev = folder / 'evenements.txt'
+        if ev.exists():
+            with self.look.lock:
+                for line in ev.read_text(encoding='utf-8').splitlines():
+                    t, _, e = line.partition('\t')
+                    if t.isdigit():
+                        self.look.events.append((int(t), e))
+        self.say.setText(L(f'{k} moments gardés' if k else 'Aucun moment gardé dans ce dossier', f'{k} kept moments' if k else 'No kept moments in this folder'))
+        return k
 
     def tick(self):
         r = self.run_
         if r is None:
             return
-        if r.image is not None and self.picture.property('img') != id(r.image):
-            self.picture.setProperty('img', id(r.image))
-            side = max(min(self.picture.width(), self.picture.height()) - 8, 100)
-            self.picture.setPixmap(QPixmap.fromImage(r.image).scaled(side, side, Qt.AspectRatioMode.KeepAspectRatio,
-                                                                     Qt.TransformationMode.SmoothTransformation))
         if r.phase == 'cap':
             self.say.setText(L('Le planeur court seul 300 pas pour trouver son cap…', 'The glider runs alone for 300 steps to find its heading…'))
         elif r.last:
@@ -316,8 +382,10 @@ class Panel(QWidget):
     def running(self):
         r = self.run_
         if r and r.isRunning():
-            return [(L('Miroir : ', 'Mirror: ') + r.source['nom'], r.t, r.ms, r.paused, lambda: setattr(r, 'paused', not r.paused), lambda: None,
-                     dict(progress=r.t / max(r.steps, 1), actions=[(L('Arrêter', 'Stop'), lambda: setattr(r, 'stop', True)),
+            seen = self.look.spotted()
+            return [(L('Miroir : ', 'Mirror: ') + r.source['nom'] + (f' · {seen}' if seen else ''), r.t, r.ms, r.paused,
+                     lambda: setattr(r, 'paused', not r.paused), lambda: None,
+                     dict(progress=r.t / max(r.steps, 1), state='interesting' if seen else None, actions=[(L('Arrêter', 'Stop'), lambda: setattr(r, 'stop', True)),
                                                                     (L('Le dossier', 'The folder'), lambda: self.main.folder_of(self.folder()))]))]
         return []
 
@@ -325,6 +393,7 @@ class Panel(QWidget):
         if self.run_ and self.run_.isRunning():
             self.run_.stop = True
             self.run_.wait(30000)
+        self.look.stop()
 
 
 def make(main):

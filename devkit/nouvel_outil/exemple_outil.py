@@ -1,6 +1,11 @@
-"""A template for a new tool of the 1.25 window (dev kit 1.2.1, for kit 1.25.1). Copy this file into primordial/ajouts/ under a name of
+"""A template for a new tool of the 1.25 window (dev kit 1.2.2, for kit 1.25.2). Copy this file into primordial/ajouts/ under a name of
 its own (letters, digits and _), change TOOL, and build your panel in make(). The window opens it from the + menu;
 it can be pulled out into its own window like every tab.
+
+To show a 3D world well, use the Atelier's Regard (1.25.2): look = primordial.app.regard.Regard() in your panel,
+look.start(title, folder), then look.feed(t, rgba=universe.rgba(level, show=look.view()), measures={...}) from your
+thread; it follows and frames the matter, shows the whole cube from three sides, your curves, and kept moments. See
+devkit/kits/miroirs/miroirs.py for a whole tool built on it.
 
 The contract (all but make and TOOL are optional):
   TOOL = dict(key=..., nom=..., quoi=...)  key: unique, lower case; nom: the tab's name; quoi: one line for the menu
