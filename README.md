@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.25.6: the lab and the open kit in one
+# Atelier primordial 1.25.7: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046240.svg)](https://doi.org/10.5281/zenodo.25046240)
 
@@ -98,6 +98,29 @@ spot (`primordial/bases.py`).
   Generations are counted by lineage: a mature mushroom's spores carry a copy of its rule, recorded as its child, so
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
+
+## New in 1.25.7 (19 December 2026, a test build, not on the website): scaling up, and looking inside the bodies
+
+- **More stable.** A 3D window that is closed is now only hidden and shown again when asked: nothing is torn down and
+  built again (closing one then opening it again made the Atelier die on a tester's computer). If something does go
+  wrong, `atelier_journal.log` in your data folder keeps the error, and where each thread was if the program dies.
+- **See everything** (the tool « Tout voir »): everything that runs on one screen, each in a small 3D view with its
+  time-lapse (a slider, ▶ to play it again); ⤢ puts one in big. One thread draws them all: the views are centralised.
+- **The keys 1 to 9** show the first to ninth tab (each tab says its number); Ctrl+1 to Ctrl+9 do it from anywhere (in the live world the plain keys choose its worlds, as before). **★** keeps the layout: the tools open,
+  their order and the ones beside come back at the next start.
+- **Noise and speed** (`devkit/kits/bruit/`, a tab of the all-in-one): does a shaken glider travel faster? The same
+  body without noise, then with it, several draws; in all the channels or one.
+- **Measure this computer** (`raccourcis/MESURER_CET_ORDINATEUR.cmd`, `python -m primordial machine`, or the button of
+  the Clouds tab): the time of a step on YOUR machine for bigger and bigger cubes and several numbers of cores. It says
+  the fastest number of cores here, the biggest cube comfortable to watch, the biggest for a long run. The Clouds tab
+  then gives its estimates from your own numbers instead of the lab's small computer.
+- **The content first.** The Bodies kit says the size the content needs: a cube that holds the bodies it sees with
+  room to move (`machine.side_for`), and what a step of it costs on this computer. The world is fitted to the content.
+- **Inside the bodies** (`primordial/organites.py`, proposals of words and thresholds): a **membrane** (one channel
+  dominates the surface, another the inside), **organelles** (enclosed pieces where another channel dominates, smaller
+  than their host), hollow bodies, and the **turns** of the curves (a rise that starts to fall, a fall that starts to
+  rise), marked in purple as a run goes. The kit *Bodies of the live world* shows them, for the live world and for a
+  cloud of the Clouds tab.
 
 ## New in 1.25.6 (19 December 2026): the publishable version, archived on Zenodo
 
@@ -450,9 +473,15 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.25.6 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.25.7 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.25.7 (19 décembre 2026, version d'essai, pas sur le site) : passer à l'échelle, et regarder dans les
+corps.** « Mesurer cet ordinateur » (`raccourcis/MESURER_CET_ORDINATEUR.cmd`, ou le bouton de l'onglet Nuages) : le
+temps d'un pas sur VOTRE machine, pour des cubes de plus en plus grands et plusieurs nombres de cœurs. Le contenu
+d'abord : le kit Corps dit la taille de cube qu'il faut aux corps qu'il voit, et ce qu'elle coûte ici. Dans les corps
+(`primordial/organites.py`, des propositions) : membrane, organites, corps creux, et les tournants des courbes.
 
 **Nouveau en 1.25.6 (19 décembre 2026) : la version publiable, archivée sur Zenodo.** Le manuel refait
 (`docs/MANUEL_FR.pdf`, `docs/MANUAL_EN.pdf`), avec les chapitres de la fenêtre, de la bande du haut, des fenêtres 3D,

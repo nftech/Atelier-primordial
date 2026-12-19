@@ -9,6 +9,13 @@ finding: the thresholds below are proposals too. A change in the number of bodie
 for three looks, is marked in purple (a split, a merger, a vesicle that forms or bursts) and the strip's chip turns
 purple. The 3D view is the Atelier's Regard, coloured as the live world is; « Only the hollow ones » fades the rest.
 
+Since 1.25.7 it also looks INSIDE the bodies (primordial/organites.py, proposals too): a **membrane** (one channel
+dominates the surface, another the inside), **organelles** (enclosed pieces where another channel dominates, smaller
+than their host), and the **turns** of the curves (a rise that starts to fall, a fall that starts to rise), marked in
+purple. It watches a cloud of the Clouds tab as well as the live world. And it says the size the content needs: a cube
+that holds these bodies with room to move, and what a step of it costs on this computer once it has been measured
+(Clouds tab, « Measure this computer »): the world is fitted to the content, not the content to the machine.
+
 Saved in <data folder>/corps_vivant/: serie.csv, evenements.txt, the kept moments. Nothing here is declared alive.
 """
 import time
@@ -35,8 +42,12 @@ TOOL = dict(key='corps_vivant', nom=L('Corps du monde vivant', 'Bodies of the li
 MIN_CELLS = 30            # PROPOSAL: a body has at least this many cells
 HOLLOW = .15              # PROPOSAL: hollow when the filled holes add at least this share to its cells
 SERIES = [('corps', L('corps', 'bodies'), False), ('creux', L('corps creux (vésicules ?)', 'hollow bodies (vesicles?)'), False),
+          ('membranes', L('corps à membrane', 'bodies with a membrane'), False),
+          ('organites', L('organites (pièces enfermées)', 'organelles (enclosed pieces)'), False),
           ('plus_grand', L('le plus grand (cases)', 'the largest (cells)'), False),
           ('taille_moyenne', L('taille moyenne (cases)', 'mean size (cells)'), False)]
+TURNS = (('corps', L('le nombre de corps', 'the number of bodies')), ('organites', L('les organites', 'the organelles')),
+         ('plus_grand', L('le plus grand corps', 'the largest body')))
 
 
 def bodies(T, thr=.1, min_cells=MIN_CELLS, hollow=HOLLOW):
@@ -61,8 +72,25 @@ def bodies(T, thr=.1, min_cells=MIN_CELLS, hollow=HOLLOW):
 
 def summary(found):
     sizes = [b['cells'] for b in found]
-    return dict(corps=len(found), creux=sum(b['hollow'] for b in found), plus_grand=max(sizes) if sizes else 0,
+    return dict(corps=len(found), creux=sum(b['hollow'] for b in found), membranes=sum(b.get('membrane', False) for b in found),
+                organites=sum(b.get('organelles', 0) for b in found), plus_grand=max(sizes) if sizes else 0,
                 taille_moyenne=round(float(np.mean(sizes)), 1) if sizes else 0.)
+
+
+def look_inside(u, only_hollow=False, show='especes'):
+    """What a look gives: the picture, the step, the measures, and the size of the largest body across (cells)."""
+    from primordial import organites as O
+    from primordial.app.regard import level_of, shrink_rgba
+    T = u.A.sum(0)
+    lab, found = O.inside(T, u.A)
+    rgba = u.rgba(level_of(T), 1.2, show)
+    if only_hollow:
+        keep = np.isin(lab, [b['label'] for b in found if b['hollow'] or b['organelles'] or b['membrane']])
+        rgba = rgba.copy()
+        rgba[~keep, 3] = (rgba[~keep, 3] * .12).astype(np.uint8)
+    big = max((b['cells'] for b in found), default=0)
+    return dict(rgba=shrink_rgba(rgba), pas=int(u.tick), mesures=summary(found), cote=int(T.shape[0]),
+                travers=round((6 * big / np.pi) ** (1 / 3), 1) if big else 0.)
 
 
 class Held:
@@ -85,8 +113,12 @@ class Held:
         return (self.said if before is None else before), self.said
 
 
-def events(held, m):
+def events(held, m, turns=None):
     out = []
+    for key, name in (TURNS if turns is not None else ()):
+        way = turns.tell(key, m[key])
+        if way:
+            out.append(name + (L(' se met à monter', ' starts to rise') if way == 'rise' else L(' se met à baisser', ' starts to fall')))
     for key, fr, en in (('corps', 'corps', 'bodies'), ('creux', 'corps creux', 'hollow bodies')):
         a, b = held[key].tell(m[key])
         if a != b:
@@ -95,18 +127,8 @@ def events(held, m):
 
 
 def ask_bodies(only_hollow, show='especes'):
-    """The job given to the live world: its picture and its bodies, computed between two of its steps."""
-    def fn(u):
-        from primordial.app.regard import level_of
-        T = u.A.sum(0)
-        lab, found = bodies(T)
-        rgba = u.rgba(level_of(T), 1.2, show)
-        if only_hollow:
-            keep = np.isin(lab, [b['label'] for b in found if b['hollow']])
-            rgba = rgba.copy()
-            rgba[~keep, 3] = (rgba[~keep, 3] * .12).astype(np.uint8)
-        return dict(rgba=rgba, pas=int(u.tick), mesures=summary(found))
-    return fn
+    """The job given to a running world: computed between two of its steps."""
+    return lambda u: look_inside(u, only_hollow, show)
 
 
 class Panel(QWidget):
@@ -115,6 +137,7 @@ class Panel(QWidget):
         from primordial.app.regard import Regard
         self.main, self.job, self.on, self.last, self.t0 = main, None, False, None, 0.
         self.held = dict(corps=Held(), creux=Held())
+        self.turns, self.cloud_job = None, None
         self.csv, self.folder_now, self.state = None, None, None
         lay = QHBoxLayout(self)
         left = QVBoxLayout()
@@ -132,12 +155,12 @@ class Panel(QWidget):
         self.every.setSuffix(' s')
         left.addWidget(QLabel(L('Regarder toutes les', 'Look every')))
         left.addWidget(self.every)
-        self.only = QCheckBox(L('Seulement les creux (les autres pâlis)', 'Only the hollow ones (the rest faded)'))
+        self.only = QCheckBox(L('Seulement les creux, à membrane ou à organites (les autres pâlis)', 'Only the hollow ones, with a membrane or organelles (the rest faded)'))
         left.addWidget(self.only)
         self.go = QPushButton(L('Regarder', 'Watch'))
         self.go.clicked.connect(self.toggle)
         left.addWidget(self.go)
-        self.say = QLabel(L('Ouvrez le monde vivant, puis Regarder.', 'Open the live world, then Watch.'))
+        self.say = QLabel(L('Ouvrez le monde vivant, ou lancez un nuage, puis Regarder.', 'Open the live world, or start a cloud, then Watch.'))
         self.say.setWordWrap(True)
         left.addWidget(self.say)
         left.addStretch(1)
@@ -157,6 +180,43 @@ class Panel(QWidget):
         st = getattr(live, 'stepper', None)
         return st if st is not None and st.isRunning() else None
 
+    def cloud(self):
+        """The cloud running in the Clouds tab, or None (it is read, never stepped)."""
+        tab = getattr(self.main, 'widgets', {}).get('nuages')
+        st = getattr(tab, 'stepper', None)
+        return st.run_ if st is not None and st.isRunning() and st.run_ is not None else None
+
+    def look_at_cloud(self, run):
+        """A cloud has no ask(): its state is copied between two looks and looked at in a thread of our own."""
+        import threading
+        from primordial import chambres
+
+        class Copy:
+            A, G, tick, rgba = run.u.A.copy(), run.u.G.copy(), run.t, run.u.rgba
+        job = chambres.Job(ask_bodies(self.only.isChecked(), self.look.view()), 'bodies')
+        threading.Thread(target=lambda: job.run(Copy), daemon=True).start()
+        return job
+
+    def needs(self, res):
+        """The size the content asks for, and what it costs here when this computer has been measured."""
+        if not res.get('travers'):
+            return ''
+        try:
+            from primordial import machine
+            n = machine.side_for(res['travers'], max(res['mesures']['corps'], 1))
+            text = L(f"Pour ces {res['mesures']['corps']} corps (le plus grand : {res['travers']:.0f} cases de travers) avec de la place : un cube de {n}",
+                     f"For these {res['mesures']['corps']} bodies (the largest: {res['travers']:.0f} cells across) with room: a cube of {n}")
+            text += L(f" (le monde regardé : {res['cote']})", f" (the world watched: {res['cote']})")
+            m = machine.newest(self.main.data_folder())
+            if m:
+                ms, cores = machine.cost(m, n)
+                text += L(f" ; sur cet ordinateur, environ {ms:,.0f} ms par pas avec {cores} cœur(s)", f"; on this computer, about {ms:,.0f} ms a step with {cores} core(s)")
+            else:
+                text += L(' ; mesurez cet ordinateur (onglet Nuages) pour savoir ce que cela coûte ici', '; measure this computer (Clouds tab) to know what it costs here')
+            return '<br>' + text + '.'
+        except Exception:
+            return ''
+
     def toggle(self):
         if self.on:
             self.on = False
@@ -165,10 +225,10 @@ class Panel(QWidget):
                 self.csv.close()
                 self.csv = None
             return
-        st = self.stepper()
-        if st is None:
-            self.say.setText(L('Le monde vivant ne tourne pas : ouvrez-le d\'abord (onglet Monde vivant).',
-                               'The live world is not running: open it first (Live world tab).'))
+        st, cl = self.stepper(), self.cloud()
+        if st is None and cl is None:
+            self.say.setText(L('Rien à regarder : ouvrez le monde vivant ou lancez un nuage.',
+                               'Nothing to watch: open the live world or start a cloud.'))
             return
         base = Path(self.main.data_folder()) / 'corps_vivant'
         k = 1
@@ -176,7 +236,9 @@ class Panel(QWidget):
             k += 1
         self.folder_now = base / f'regard_{k:03d}'
         self.folder_now.mkdir(parents=True)
-        self.look.start(L('Corps de ', 'Bodies of ') + str(getattr(st, 'name', '')), self.folder_now, every=1)
+        from primordial.organites import Inflexions
+        self.turns = Inflexions()
+        self.look.start(L('Corps de ', 'Bodies of ') + (L('nuage', 'cloud') if cl is not None else str(getattr(st, 'name', ''))), self.folder_now, every=1)
         self.csv = open(self.folder_now / 'serie.csv', 'w', encoding='utf-8')
         self.csv.write('pas,' + ','.join(k for k, _, _ in SERIES) + '\n')
         self.held = dict(corps=Held(), creux=Held())
@@ -195,7 +257,7 @@ class Panel(QWidget):
                 self.say.setText(job.error or L('pas de réponse', 'no answer'))
                 return
             t, m = res['pas'], res['mesures']
-            happened = events(self.held, m)
+            happened = events(self.held, m, self.turns)
             self.look.feed(t, rgba=res['rgba'], measures=m, events=happened)
             self.csv.write(f'{t},' + ','.join(str(m[k]) for k, _, _ in SERIES) + '\n')
             self.csv.flush()
@@ -203,26 +265,27 @@ class Panel(QWidget):
                 with open(self.folder_now / 'evenements.txt', 'a', encoding='utf-8') as f:
                     f.write(''.join(f'{t}\t{e}\n' for e in happened))
             self.last = (t, m)
-            self.say.setText(L(f"pas {t} · {m['corps']} corps, dont {m['creux']} creux · le plus grand {m['plus_grand']} cases",
-                               f"step {t} · {m['corps']} bodies, {m['creux']} hollow · the largest {m['plus_grand']} cells"))
+            self.say.setText(L(f"pas {t} · {m['corps']} corps : {m['creux']} creux, {m['membranes']} à membrane, {m['organites']} organites · le plus grand {m['plus_grand']} cases",
+                               f"step {t} · {m['corps']} bodies: {m['creux']} hollow, {m['membranes']} with a membrane, {m['organites']} organelles · the largest {m['plus_grand']} cells")
+                             + self.needs(res))
             return
         if time.time() - self.t0 < self.every.value():
             return
-        st = self.stepper()
-        if st is None:
-            self.say.setText(L('Le monde vivant s\'est arrêté.', 'The live world stopped.'))
+        cl, st = self.cloud(), self.stepper()
+        if st is None and cl is None:
+            self.say.setText(L('Le monde regardé s\'est arrêté.', 'The world watched stopped.'))
             self.toggle()
             return
         self.t0 = time.time()
-        self.job = st.ask(ask_bodies(self.only.isChecked(), self.look.view()), L('corps', 'bodies'))
+        self.job = self.look_at_cloud(cl) if cl is not None else st.ask(ask_bodies(self.only.isChecked(), self.look.view()), L('corps', 'bodies'))
 
     def running(self):
         if not self.on or self.last is None:
             return []
         t, m = self.last
         seen = self.look.spotted()
-        return [(L('Corps : ', 'Bodies: ') + f"{m['corps']} ({m['creux']} " + L('creux', 'hollow') + ')' + (f' · {seen}' if seen else ''),
-                 t, None, False, None, None, dict(state='interesting' if seen else None, slow_ok=True,
+        return [(L('Corps : ', 'Bodies: ') + f"{m['corps']} ({m['organites']} " + L('organites', 'organelles') + ')' + (f' · {seen}' if seen else ''),
+                 t, None, False, None, None, dict(grab=self.look.newest_picture, state='interesting' if seen else None, slow_ok=True,
                                                    actions=[(L('Arrêter de regarder', 'Stop watching'), self.toggle)]))]
 
     def stop_all(self):

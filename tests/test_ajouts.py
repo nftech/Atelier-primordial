@@ -111,6 +111,46 @@ class Mirrors(unittest.TestCase):
         self.assertAlmostEqual(w.run_.last['matiere'], 700., places=4)   # the engine conserves matter
         w.stop_all()
 
+    def test_kit_noise_and_speed(self):
+        """1.25.7: the noise keeps each channel's matter and the empty cells; no noise gives the reference exactly."""
+        import tempfile
+        import time
+        import numpy as np
+        from PySide6.QtWidgets import QApplication
+        app = QApplication.instance() or QApplication([])
+        M = self.kit('bruit')
+        rng = np.random.default_rng(1)
+        A = np.zeros((3, 8, 8, 8))
+        A[:, 2:5, 2:5, 2:5] = rng.random((3, 3, 3, 3))
+        B = M.shake(A, .5, np.random.default_rng(2))
+        self.assertTrue(np.allclose(B.sum(axis=(1, 2, 3)), A.sum(axis=(1, 2, 3))))
+        self.assertTrue((B[A == 0] == 0).all() and (B >= 0).all())
+        self.assertFalse(np.allclose(B, A))
+        C = M.shake(A, .5, np.random.default_rng(2), channels=[1])
+        self.assertTrue(np.array_equal(C[0], A[0]) and not np.allclose(C[1], A[1]))
+        self.assertAlmostEqual(M.settled_speed([[0, 0, 0, 0], [50, 1, 0, 0], [100, 2, 0, 0], [150, 3, 0, 0]]), 2.)
+        v = M.verdict([dict(tirage=0, vitesse=1.), dict(tirage=1, vitesse=1.2), dict(tirage=2, vitesse=.9)])
+        self.assertEqual((v['plus_vite'], v['tirages']), (1, 2))
+
+        class Main(FakeWindow):
+            def data_folder(self):
+                return Path(tempfile.mkdtemp())
+        w = M.make(Main())
+        w.noise.setValue(0.)                                           # no noise: the draw must equal the reference
+        w.draws.setValue(1)
+        w.warm.setValue(20)
+        w.steps.setValue(100)
+        w.toggle()
+        t0 = time.time()
+        while w.run_.isRunning() and time.time() - t0 < 120:
+            app.processEvents()
+            time.sleep(.05)
+        self.assertIsNone(w.run_.error)
+        self.assertEqual(len(w.run_.results), 2)
+        self.assertEqual(w.run_.results[0]['vitesse'], w.run_.results[1]['vitesse'])
+        self.assertLess(w.run_.results[1]['derive'], 1e-9)
+        w.stop_all()
+
     def test_example_bodies_of_the_live_world(self):
         """Dev kit example 2 (1.25.6): a shell is hollow and a ball is not; a count is said once it holds; the job
         a live world would run gives its picture and its measures."""

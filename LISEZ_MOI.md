@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.6)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.7)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -428,6 +428,16 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
   sous Windows ce sera celui du système (H.264 demandé) : **pas essayé**.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
+
+### 1.25.7 — passer à l'échelle, regarder dans les corps (19 décembre 2026, version d'essai)
+
+Seb : « il faut passer à l'échelle, pour trouver des organites et des points d'inflexion », et « ajuster à la taille du
+contenu, pas l'inverse ». `primordial/machine.py` (mesure : `measure`, `advice`, `cost`, `side_for`), bouton de
+l'onglet Nuages. `primordial/organites.py` : `inside` (creux, membrane, organites), `Inflexions`. Le kit
+`corps_vivant` les montre, regarde aussi un nuage, et dit la taille que demande le contenu. `app/mur.py` : l'outil « Tout voir » (une cellule par simulation, un seul fil qui dessine, accéléré, ⤢) ; touches 1 à 9
+et ★ (`poste.eventFilter`, `keep_layout`) ; `regard.Window3D` se cache au lieu de se détruire (`end()` pour de bon) ;
+`poste.crash_log` (`atelier_journal.log`) ; kit `devkit/kits/bruit/` (bruit et vitesse). Dessin de Seb du 19
+décembre : contour jaune, treillis violet, petite pièce verte. Le site reste à 1.25.6 : rien de plus récent n'y va.
 
 ### 1.25.6 — la version publiable, archivée sur Zenodo (19 décembre 2026)
 

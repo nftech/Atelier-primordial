@@ -152,6 +152,11 @@ class Robustness(QWidget):
             if self.queue:
                 self.test(self.queue.pop(0))
 
+    def matter_of(self, r):
+        st = (getattr(r.test, 'settings', None) or {}).get('ref') if r.test else None
+        u = getattr(st, 'u', None)
+        return None if u is None else (int(u.tick), u.A.copy())
+
     def see(self, r, name):
         """The reference world of the test running, in 3D (1.25.5)."""
         def grab():
@@ -167,7 +172,7 @@ class Robustness(QWidget):
             name = r.source['nom']
             out.append((tr('lab.robustesse.chip', 'Robustesse : {n}').format(n=name), None, None, r.paused,
                         lambda: setattr(r, 'paused', not r.paused), lambda r=r, name=name: self.see(r, name),
-                        dict(progress=r.test.progress() if r.test else 0.,
+                        dict(grab=lambda r=r: self.matter_of(r), progress=r.test.progress() if r.test else 0.,
                              actions=[(tr('lab.robustesse.menu_arreter', 'Arrêter ce test'), lambda: setattr(r, 'stop', True)),
                                       (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda: self.main.folder_of(self.folder())),
                                       (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda: self.main.export(self.folder(), 'robustesse'))])))

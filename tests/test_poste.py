@@ -80,6 +80,93 @@ class Window(unittest.TestCase):
             del w.running
             w.close()
 
+    def test_keys_layout_and_the_wall_of_everything(self):
+        """1.25.7: the keys 1 to 9 show the tabs (not while typing); ★ keeps the layout; the tool « See everything »
+        gives each running thing a cell with its 3D picture and time-lapse, one in big when asked; a closed 3D window
+        is only hidden."""
+        import time
+        import numpy as np
+        from PySide6.QtCore import Qt
+        from PySide6.QtWidgets import QApplication
+        from primordial.app.poste import Poste
+        w = Poste(force_cpu=True)
+        try:
+            w.resize(1300, 800)
+            w.show()
+            w.refresh()
+            self.assertTrue(w.tabs.tabText(0).startswith('1 · ') and w.tabs.tabText(1).startswith('2 · '))
+            from PySide6.QtCore import QEvent
+            from PySide6.QtGui import QKeyEvent
+            from PySide6.QtWidgets import QSpinBox
+            w.isActiveWindow = lambda: True                                     # a test window is not always the active one
+            key = lambda k: w.eventFilter(w, QKeyEvent(QEvent.Type.KeyPress, k, Qt.KeyboardModifier.NoModifier))
+            self.assertTrue(key(Qt.Key.Key_2))
+            self.assertEqual(w.tabs.currentIndex(), 1)
+            self.assertTrue(key(Qt.Key.Key_1))
+            self.assertEqual(w.tabs.currentIndex(), 0)
+            box = QSpinBox(w)                                                   # typing a number is left alone
+            box.show()
+            box.setFocus()
+            if QApplication.focusWidget() is box:
+                self.assertFalse(key(Qt.Key.Key_2))
+                self.assertEqual(w.tabs.currentIndex(), 0)
+                ctrl = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_2, Qt.KeyboardModifier.ControlModifier)
+                self.assertTrue(w.eventFilter(w, ctrl))                         # Ctrl+2 works from anywhere
+                self.assertEqual(w.tabs.currentIndex(), 1)
+                w.tabs.setCurrentIndex(0)
+            box.deleteLater()
+            w.setFocus()
+            if w._live is not None:                                             # in the live world, 1 to 9 are its worlds
+                w._live.setFocus()
+                if QApplication.focusWidget() is w._live:
+                    self.assertFalse(key(Qt.Key.Key_2))
+            w.setFocus()
+            del w.isActiveWindow
+            wall = w.show_tool('mur')
+            A = np.zeros((2, 24, 24, 24), np.float32)
+            A[:, 8:14, 8:14, 8:14] = 1.
+            ticks = [0]
+
+            def grab():
+                ticks[0] += 1
+                return ticks[0], A
+            real = w.running
+            w.running = lambda: [('etudes', 'A made-up run', 5, 40., False, None, None, dict(grab=grab)),
+                                 ('etudes', 'One without a picture', 5, 40., False, None, None, {})]
+            wall.every = .05
+            t0 = time.time()
+            while time.time() - t0 < 30 and not (wall.cells and next(iter(wall.cells.values())).image is not None
+                                                 and len(next(iter(wall.cells.values())).moments.items) >= 3):
+                QApplication.processEvents()
+                time.sleep(.05)
+            self.assertEqual(list(wall.cells), ['etudes#1'])                    # only what offers a picture
+            c = wall.cells['etudes#1']
+            self.assertIsNotNone(c.image)
+            self.assertGreaterEqual(len(c.moments.items), 3)                    # its time-lapse fills
+            wall.focus('etudes#1')
+            self.assertEqual((wall.focused, c.side > 300), ('etudes#1', True))
+            wall.focus(None)
+            self.assertEqual(c.side, 230)
+            w.running = lambda: []
+            wall._last_sync = 0
+            wall.refresh()
+            self.assertTrue(c.gone)                                             # stopped: kept, greyed, with its time-lapse
+            del w.running
+            self.assertEqual(real.__func__, type(w).running)
+            w.move_beside(w.widgets['mur'])
+            w.keep_layout()
+            self.assertEqual(w.settings['a_cote'], ['mur'])
+            self.assertIn('mur', w.settings['depart'])
+            v = w.window3d('essai', 'a test', lambda: (1, A))
+            v.close()
+            self.assertFalse(v.closed)                                          # hidden, not torn down
+            self.assertIs(w.window3d('essai', 'a test', lambda: (1, A)), v)
+            self.assertTrue(v.isVisible())
+        finally:
+            w.close()
+        self.assertFalse(wall.painter.isRunning())
+        self.assertTrue(v.closed)
+
     def test_starts_with_gliders_dish_live_world_in_order(self):
         from primordial.app.poste import Poste, tools
         self.assertEqual(list(tools())[:3], ['planeurs', 'paillasse', 'vivant'])

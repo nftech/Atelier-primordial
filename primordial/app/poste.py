@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, 
                                QListWidget, QListWidgetItem, QMainWindow, QMenu, QMessageBox, QPushButton, QScrollArea,
                                QSpinBox, QTabWidget, QToolButton, QVBoxLayout, QWidget)
 
+from PySide6.QtWidgets import QApplication
 from .flow import Flow
 from .. import VERSION
 from ..i18n import tr
@@ -49,6 +50,7 @@ def tools():
         'planeurs': (tr('lab.poste.t_planeurs', 'Planeurs'), tr('lab.poste.q_planeurs', 'Les planeurs, les pistes et les trouvailles ; miner l’espace du jour')),
         'paillasse': (tr('lab.poste.t_paillasse', 'Boîte de Petri'), tr('lab.poste.q_paillasse', 'La paillasse : boîtes avec ou sans murs, points de reprise, carte des chemins')),
         'vivant': (tr('lab.poste.t_vivant', 'Monde vivant'), tr('lab.poste.q_vivant', 'Rouxel Lenia+ en 3D, ses paramètres, la pipette')),
+        'mur': (tr('lab.poste.t_mur', 'Tout voir'), tr('lab.poste.q_mur', 'Tout ce qui tourne sur un seul écran : la vue 3D et l’accéléré de chacun')),
         'etudes': (tr('lab.poste.t_etudes', 'Études'), tr('lab.poste.q_etudes', 'Les études 1 à 10 : protocoles, sceaux, résultats, et ce que le kit peut refaire')),
         'robustesse': (tr('lab.poste.t_robustesse', 'Robustesse'), tr('lab.poste.q_robustesse', 'Le test du labo : référence, pas de temps divisé par deux, grille plus fine, côte à côte')),
         'nuages': (tr('lab.poste.t_nuages', 'Nuages'), tr('lab.poste.q_nuages', 'Un monde immense parti d’un nuage de matière, pour les grosses machines')),
@@ -312,6 +314,10 @@ class Poste(QMainWindow):
         out.setToolTip(tr('lab.poste.sortir_aide', 'Sortir cet onglet dans sa propre fenêtre'))
         out.clicked.connect(lambda: self.pull_out(self.tabs.currentIndex()))
         cl.addWidget(out)
+        star = QToolButton(text='★')
+        star.setToolTip(tr('lab.poste.garder_aide', 'Garder cette disposition : les outils ouverts, leur ordre et ceux mis à côté reviendront au prochain démarrage'))
+        star.clicked.connect(self.keep_layout)
+        cl.addWidget(star)
         gear = QPushButton(tr('lab.poste.reglages', 'Réglages'))
         gear.clicked.connect(self.edit_settings)
         cl.addWidget(gear)
@@ -341,14 +347,60 @@ class Poste(QMainWindow):
         for k in self.settings.get('depart', default_start()):
             if k in tools():
                 self.open_tool(k)
+        for k in self.settings.get('a_cote', []):                 # the layout kept with ★ (1.25.7)
+            if k in self.widgets and self.pane_of(self.widgets[k]) is self.tabs and self.tabs.count() > 1:
+                self.move_beside(self.widgets[k])
         if self.tabs.count():
             self.tabs.setCurrentIndex(0)
+        QApplication.instance().installEventFilter(self)          # the keys 1 to 9 show the tabs
         self.timer = QTimer(self, interval=500)
         self.timer.timeout.connect(self.refresh)
         self.timer.start()
         self.refresh()
 
     # ---------- settings
+    def keep_layout(self):
+        """★: the tools open now, in their order, and the ones beside, become the start of the next sessions."""
+        main = [getattr(self.tabs.widget(i), '_poste_key', None) for i in range(self.tabs.count())]
+        side = [getattr(self.side_tabs.widget(i), '_poste_key', None) for i in range(self.side_tabs.count())]
+        self.settings['depart'] = [k for k in main + side if k]
+        self.settings['a_cote'] = [k for k in side if k]
+        save_settings(poste=self.settings)
+        self.statusBar().showMessage(tr('lab.poste.garde', 'Disposition gardée : {n} outils au démarrage, dont {c} à côté.').format(
+            n=len(self.settings['depart']), c=len(self.settings['a_cote'])), 6000)
+
+    def eventFilter(self, obj, e):
+        """The keys 1 to 9 show the first to ninth tab (1.25.7). Ctrl+1 to Ctrl+9 always do. The plain keys are left
+        alone while something is typed into, and inside the live world, where 1 to 9 choose its worlds."""
+        from PySide6.QtCore import QEvent
+        if e.type() == QEvent.Type.KeyPress and self.isActiveWindow():
+            mods = e.modifiers() & ~Qt.KeyboardModifier.KeypadModifier
+            ctrl = mods == Qt.KeyboardModifier.ControlModifier
+            k = e.key() - Qt.Key.Key_1
+            if 0 <= k <= 8 and (ctrl or not mods):
+                from PySide6.QtWidgets import QAbstractSpinBox, QLineEdit, QPlainTextEdit, QTextEdit
+                f = QApplication.focusWidget()
+                typing = isinstance(f, (QAbstractSpinBox, QLineEdit, QPlainTextEdit, QTextEdit)) or (isinstance(f, QComboBox) and f.isEditable())
+                live = self._live
+                in_live = live is not None and f is not None and (f is live or live.isAncestorOf(f))
+                if (ctrl or not (typing or in_live)) and k < self.tabs.count():
+                    self.tabs.setCurrentIndex(k)
+                    return True
+        return super().eventFilter(obj, e)
+
+    def number_tabs(self):
+        """Each tab of the main pane says its key: « 1 · Gliders » (the key 1, or Ctrl+1 from anywhere)."""
+        import re
+        for i in range(self.tabs.count()):
+            bare = re.sub(r'^\d · ', '', self.tabs.tabText(i))
+            want = f'{i + 1} · {bare}' if i < 9 else bare
+            if self.tabs.tabText(i) != want:
+                self.tabs.setTabText(i, want)
+        for i in range(self.side_tabs.count()):
+            bare = re.sub(r'^\d · ', '', self.side_tabs.tabText(i))
+            if self.side_tabs.tabText(i) != bare:
+                self.side_tabs.setTabText(i, bare)
+
     def setting(self, key, default=None):
         return self.settings.get(key, default)
 
@@ -440,6 +492,9 @@ class Poste(QMainWindow):
         return b
 
     def make(self, key):
+        if key == 'mur':
+            from .mur import Wall
+            return Wall(self)
         if key == 'planeurs':
             from .onglet_planeurs import Gliders
             return Gliders(self)
@@ -619,7 +674,7 @@ class Poste(QMainWindow):
                 if r is not None and r.isRunning():
                     out.append(('paillasse', tr('lab.poste.chip_boite', 'Petri : {n}').format(n=p.name()), r.tick, r.ms, r.paused,
                                 lambda p=p: p.pause.setChecked(not p.pause.isChecked()), lambda p=p, b=b: self.see_dish(b, p),
-                                dict(actions=[(tr('lab.poste.menu_reprise', 'Point de reprise (garder son état)'), lambda p=p, b=b: b.checkpoint(p)),
+                                dict(grab=lambda r=r: self.picture_of(r), actions=[(tr('lab.poste.menu_reprise', 'Point de reprise (garder son état)'), lambda p=p, b=b: b.checkpoint(p)),
                                               (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda r=r: self.folder_of(r.folder)),
                                               (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda r=r, p=p: self.export(r.folder, p.name())),
                                               (tr('lab.poste.menu_video_boite2', 'Une vidéo… (tour en 3D ou ce qu’elle a enregistré)'), lambda r=r, p=p: self.dish_video(r.folder, p.name(), panel=p)),
@@ -635,7 +690,7 @@ class Poste(QMainWindow):
         if st is not None and st.isRunning():
             out.append(('vivant', tr('lab.poste.chip_vivant', 'Monde vivant : {n}').format(n=st.name), getattr(st, 'serial', None), st.ms, st.paused,
                         lambda st=st: setattr(st, 'paused', not st.paused), self.see_live,   # 1.25.5: its own 3D window
-                        dict(actions=[(tr('lab.poste.menu_5min', 'Garder les 5 dernières minutes'), lambda live=live: live.save_states('5min')),
+                        dict(grab=lambda st=st: self.picture_of(st), actions=[(tr('lab.poste.menu_5min', 'Garder les 5 dernières minutes'), lambda live=live: live.save_states('5min')),
                                       (tr('lab.poste.menu_tout', 'Tout sauvegarder'), lambda live=live: live.save_states('tout')),
                                       (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda live=live: self.folder_of(live.base_folder)),
                                       (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda live=live, st=st: self.export(live.base_folder, st.name))])))
@@ -742,6 +797,11 @@ class Poste(QMainWindow):
             P(path).mkdir(parents=True, exist_ok=True)
             QDesktopServices.openUrl(QUrl.fromLocalFile(str(path)))
 
+    def picture_of(self, runner, show='especes'):
+        """A job that gives a running dish's or live world's 3D picture (for the wall of everything, mur.py)."""
+        from .regard import ask_picture
+        return ask_picture(runner.ask, show, getattr(runner, 'focus', None)) if runner.isRunning() else None
+
     def see_dish(self, bench, panel):
         """The 3D button of a dish: the dish chosen on the bench, and its 3D view opened in front (1.25.3: one button,
         and it shows the 3D; before, the strip's button only chose the dish and a second menu line opened the view)."""
@@ -786,6 +846,7 @@ class Poste(QMainWindow):
         menu = getattr(self, '_menu', None)
         if menu is not None and menu.isVisible():                # a chip's menu is open: the strip waits
             return
+        self.number_tabs()
         runs = self.running()
         self.crowd = len(runs)
         text = (tr('lab.poste.en_cours', 'En cours ({n})').format(n=len(runs)) if runs
@@ -861,8 +922,9 @@ class Poste(QMainWindow):
                 e.ignore()
                 return
         self.timer.stop()
+        QApplication.instance().removeEventFilter(self)
         for w3 in list(getattr(self, 'views3d', {}).values()):        # the 3D windows first: their drawing threads stop
-            w3.close()
+            w3.end()
         for key, w in list(self.widgets.items()):
             self._stop(key, w)
         for h in list(self.windows.values()):
@@ -887,6 +949,35 @@ class Holder(QMainWindow):
         super().closeEvent(e)
 
 
+def crash_log():
+    """Keep a trace when something goes wrong (1.25.7): <data folder>/atelier_journal.log gets every error a button or
+    a thread raises (the Atelier goes on), and, if the program itself dies, where each thread was (faulthandler).
+    Send that file with a report. Nothing else is written there."""
+    import datetime
+    import faulthandler
+    import sys
+    import threading
+    import traceback
+    from .. import VERSION, langues
+    try:
+        folder = Path(langues.settings().get('dossier') or Path.home() / 'Atelier primordial')
+        folder.mkdir(parents=True, exist_ok=True)
+        log = open(folder / 'atelier_journal.log', 'a', encoding='utf-8', buffering=1)
+    except OSError:
+        return None
+    log.write(f'\n--- Atelier primordial {VERSION}, {datetime.datetime.now().isoformat(timespec="seconds")}\n')
+    faulthandler.enable(file=log, all_threads=True)
+
+    def keep(kind, value, tb, where=''):
+        text = ''.join(traceback.format_exception(kind, value, tb))
+        log.write(f'{datetime.datetime.now().isoformat(timespec="seconds")} {where}\n{text}\n')
+        sys.__stderr__ and sys.__stderr__.write(text)
+    sys.excepthook = keep
+    threading.excepthook = lambda a: keep(a.exc_type, a.exc_value, a.exc_traceback, f'(thread {a.thread.name if a.thread else "?"})')
+    main._log = log                                              # kept open as long as the program runs
+    return log
+
+
 def main(force_cpu=False):
     import sys
     from PySide6.QtGui import QSurfaceFormat
@@ -896,6 +987,7 @@ def main(force_cpu=False):
     fmt.setProfile(QSurfaceFormat.OpenGLContextProfile.CoreProfile)
     QSurfaceFormat.setDefaultFormat(fmt)
     app = QApplication.instance() or QApplication(sys.argv)
+    crash_log()
     from .. import icone, theme
     from ..bienvenue import ask
     from ..presse import install

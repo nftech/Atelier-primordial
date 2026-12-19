@@ -616,7 +616,7 @@ class Panel(QWidget):
             seen = self.look.spotted()
             return [((getattr(r, 'title', None) or L('Miroir : ', 'Mirror: ') + r.source['nom']) + (f' · {seen}' if seen else ''), r.t, r.ms, r.paused,
                      lambda: setattr(r, 'paused', not r.paused), lambda: None,
-                     dict(progress=r.t / max(r.steps, 1), state='interesting' if seen else None, actions=[(L('Arrêter', 'Stop'), lambda: setattr(r, 'stop', True)),
+                     dict(grab=self.look.newest_picture, progress=r.t / max(r.steps, 1), state='interesting' if seen else None, actions=[(L('Arrêter', 'Stop'), lambda: setattr(r, 'stop', True)),
                                                                     (L('Le dossier', 'The folder'), lambda: self.main.folder_of(self.folder()))]))]
         return []
 

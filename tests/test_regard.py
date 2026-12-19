@@ -217,7 +217,7 @@ class Window(unittest.TestCase):
             self.assertEqual(w.look.pictures['t'], 7)
             self.assertIn(2, w.look.pictures)                  # the three flat views come with the 3D one
         finally:
-            w.close()
+            w.end()
         self.assertFalse(w.look.drawer.isRunning())
 
     def test_fed_by_matter_and_a_failure_is_said(self):
@@ -227,7 +227,7 @@ class Window(unittest.TestCase):
         try:
             self.assertGreater(w.look.drawn, 0)
         finally:
-            w.close()
+            w.end()
 
         def broken():
             raise RuntimeError('no world')
@@ -235,7 +235,7 @@ class Window(unittest.TestCase):
         try:
             self.assertIn('no world', w.said.text())
         finally:
-            w.close()
+            w.end()
 
 
 if __name__ == '__main__':

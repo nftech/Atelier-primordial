@@ -93,8 +93,13 @@ class Clouds(QWidget):
         self.go.clicked.connect(self.toggle)
         folder = QPushButton(tr('lab.poste.dossier', 'Le dossier'))
         folder.clicked.connect(lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.folder()))))
+        self.bench = QPushButton(tr('lab.nuages.mesurer', 'Mesurer cet ordinateur'))
+        self.bench.setToolTip(tr('lab.nuages.mesurer_aide', 'Quelques minutes : le temps d’un pas pour des cubes de plus en plus grands et plusieurs nombres de cœurs, sur cette machine'))
+        self.bench.clicked.connect(self.measure)
+        self.measurer, self.lines = None, []
         row.addWidget(self.go)
         row.addWidget(folder)
+        row.addWidget(self.bench)
         row.addStretch(1)
         lay.addLayout(row)
         self.say = QLabel()
@@ -110,8 +115,47 @@ class Clouds(QWidget):
         f.mkdir(parents=True, exist_ok=True)
         return f
 
+    def measure(self):
+        """Measure this computer (machine.py) in a thread; the lines are shown as they come, the result kept."""
+        from .. import machine
+        m = self.measurer
+        if m is not None and m.isRunning():
+            m.stop = True
+            return
+        tab = self
+
+        class Measurer(QThread):
+            stop, result = False, None
+
+            def run(self):
+                try:
+                    self.result = machine.measure(say=tab.lines.append, stop=lambda: self.stop)
+                    if self.result:
+                        machine.save(self.result, tab.main.data_folder())
+                except Exception as e:
+                    tab.lines.append(f'{type(e).__name__}: {e}')
+        self.lines = []
+        self.measurer = Measurer()
+        self.measurer.start(QThread.Priority.LowPriority)
+        self.bench.setText(tr('lab.nuages.mesure_arreter', 'Arrêter la mesure'))
+
+    def measured(self):
+        from .. import machine
+        if getattr(self, '_measure', None) is None:
+            self._measure = machine.newest(self.main.data_folder())
+        return self._measure
+
     def estimate(self):
         b, s = N.estimate(self.side.value())
+        res = self.measured()
+        if res:                                                  # this computer was measured: its own numbers
+            from .. import machine
+            ms, cores = machine.cost(res, self.side.value())
+            mem = res.get('memoire')
+            self.guess.setText(tr('lab.nuages.estimation_mesuree', 'Cube de {n} : environ {g:.1f} Go de mémoire{m} ; sur cet ordinateur (mesuré), environ {ms:,.0f} ms par pas avec {c} cœur(s), soit {h:.1f} h pour {p} pas. À l’aise pour regarder jusqu’à {a} ; pour une longue série, {l}.').format(
+                n=self.side.value(), g=b / 1e9, m=(tr('lab.nuages.sur_memoire', ' sur {t:.0f}').format(t=mem / 1e9) if mem else ''), ms=ms, c=cores,
+                h=ms / 1000 * self.steps.value() / 3600, p=self.steps.value(), a=res['conseil']['confort'], l=res['conseil']['long']))
+            return
         self.guess.setText(tr('lab.nuages.estimation', 'Cube de {n} : environ {g:.1f} Go de mémoire ; environ {s:.1f} s par pas sur le petit ordinateur du labo (2 cœurs), soit {h:.1f} h pour {p} pas. Une machine plus grosse va plus vite.').format(
             n=self.side.value(), g=b / 1e9, s=s, h=s * self.steps.value() / 3600, p=self.steps.value()))
 
@@ -127,6 +171,14 @@ class Clouds(QWidget):
         self.go.setText(tr('lab.poste.arreter', 'Arrêter'))
 
     def tick(self):
+        m = self.measurer
+        if m is not None:
+            if self.lines:
+                self.say.setText('<br>'.join(self.lines[-12:]))
+            if not m.isRunning():
+                self.measurer, self._measure = None, m.result or getattr(self, '_measure', None)
+                self.bench.setText(tr('lab.nuages.mesurer', 'Mesurer cet ordinateur'))
+                self.estimate()
         st = self.stepper
         if st is None:
             return
@@ -152,7 +204,7 @@ class Clouds(QWidget):
             r = st.run_
             return [(tr('lab.nuages.chip', 'Nuage de {n}').format(n=r.n), r.t, r.ms, st.paused, lambda: setattr(st, 'paused', not st.paused),
                      lambda r=r: self.main.window3d('nuages', tr('lab.nuages.chip', 'Nuage de {n}').format(n=r.n), lambda: (r.t, r.u.A)),
-                     dict(progress=r.t / max(r.steps, 1),
+                     dict(grab=lambda r=r: (r.t, r.u.A.copy()), progress=r.t / max(r.steps, 1),
                           actions=[(tr('lab.nuages.menu_reprise', 'Point de reprise maintenant'), lambda: setattr(r, 'save_now', True)),
                                    (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda: self.main.folder_of(r.folder)),
                                    (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda: self.main.export(r.folder, r.folder.name)),
@@ -162,6 +214,9 @@ class Clouds(QWidget):
         return []
 
     def stop_all(self):
+        if self.measurer is not None and self.measurer.isRunning():
+            self.measurer.stop = True
+            self.measurer.wait(60000)
         if self.stepper and self.stepper.isRunning():
             self.stepper.stop = True
             self.stepper.wait(120000)

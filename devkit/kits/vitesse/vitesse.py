@@ -167,7 +167,7 @@ class Panel(QWidget):
         if r is None or not r.isRunning():
             return []
         return [(L('Vitesse : ', 'Speed: ') + r.code, r.t, r.ms, r.paused, lambda: setattr(r, 'paused', not r.paused), None,
-                 dict(progress=r.t / max(r.steps, 1), actions=[(L('Arrêter', 'Stop'), lambda: setattr(r, 'stop', True))]))]
+                 dict(grab=self.look.newest_picture, progress=r.t / max(r.steps, 1), actions=[(L('Arrêter', 'Stop'), lambda: setattr(r, 'stop', True))]))]
 
     def stop_all(self):
         if self.run_ and self.run_.isRunning():

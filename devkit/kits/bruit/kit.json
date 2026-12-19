@@ -1,0 +1,14 @@
+{
+ "nom": "bruit",
+ "ajouts": [
+  "devkit/kits/bruit/bruit.py"
+ ],
+ "depart": [
+  "planeurs",
+  "bruit",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/bruit/LISEZ_MOI_BRUIT.md"
+}

@@ -10,6 +10,13 @@ finding. The thresholds are proposals too (a body has at least 30 cells; hollow 
 A change in the number of bodies or of hollow ones that holds for three looks is marked in purple: a split, a
 merger, a vesicle that forms or bursts. « Only the hollow ones » fades the rest of the world.
 
+**Since 1.25.7** it also looks inside the bodies (`primordial/organites.py`; proposals of words and thresholds):
+a **membrane** (one channel dominates a body's surface, another its inside), **organelles** (enclosed pieces where
+another channel dominates, of 8 cells or more and at most 40 % of their host), and the **turns** of the curves (a rise
+that starts to fall, a fall that starts to rise), in purple. It watches a cloud of the Clouds tab as well as the live
+world. Under the numbers it says the size the content needs: a cube that holds these bodies with room to move, and what
+a step of it costs on this computer once measured (Clouds tab, « Measure this computer »).
+
 Saved in `corps_vivant/` of your data folder: `serie.csv`, `evenements.txt`, the kept moments. It is step 2 of the
 guide `devkit/BUILD_ON_TOP.md`, and a first step towards finding cells in large vesicles. Nothing here is declared alive.
 

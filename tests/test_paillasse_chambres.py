@@ -144,10 +144,19 @@ class BigBench(unittest.TestCase):
         self.assertIn('pas', v.said.text())
         self.assertIsNone(v.look.error)
         self.assertIs(self.bench.view3d(p), v)
-        v.close()
-        w = self.bench.view3d(p)                            # closed, then asked again: a new window
-        self.assertIsNot(w, v)
-        w.close()
+        v.close()                                           # 1.25.7: closing hides it, nothing is torn down
+        self.assertFalse(v.isVisible() or v.closed)
+        self.assertTrue(v.look.drawer.isRunning())
+        w = self.bench.view3d(p)                            # asked again: the same window, shown again
+        self.assertIs(w, v)
+        self.assertTrue(v.isVisible())
+        drawn = v.look.drawn
+        self.wait(lambda: v.look.pictures.get('t', 0) >= 0 and v.job is None)
+        v.end()                                             # for good
+        self.assertTrue(v.closed)
+        self.assertFalse(v.look.drawer.isRunning())
+        self.assertIsNot(self.bench.view3d(p), v)
+        self.assertGreaterEqual(drawn, 1)
 
     def test_sterilize_keep_a_crystal_and_lay_it_in_a_printed_dish(self):
         p = self.bench.add(self.dish(), 'nu', 'riche')

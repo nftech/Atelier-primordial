@@ -5350,6 +5350,69 @@
    "function": "DimToggles.__init__",
    "kind": "lab"
   },
+  "lab.mur.agrandir": {
+   "source": "Le voir en grand (ou le remettre avec les autres)",
+   "source_lang": "fr",
+   "module": "primordial/app/mur.py",
+   "function": "Cell.__init__",
+   "kind": "lab"
+  },
+  "lab.mur.arrete": {
+   "source": " (arrêté)",
+   "source_lang": "fr",
+   "module": "primordial/app/mur.py",
+   "function": "Wall.sync",
+   "kind": "lab"
+  },
+  "lab.mur.rejouer": {
+   "source": "Rejouer son accéléré",
+   "source_lang": "fr",
+   "module": "primordial/app/mur.py",
+   "function": "Cell.__init__",
+   "kind": "lab"
+  },
+  "lab.mur.titre": {
+   "source": "Tout ce qui tourne, d’un coup d’œil",
+   "source_lang": "fr",
+   "module": "primordial/app/mur.py",
+   "function": "Wall.__init__",
+   "kind": "lab"
+  },
+  "lab.mur.tourner": {
+   "source": "Tourner : oui",
+   "source_lang": "fr",
+   "module": "primordial/app/mur.py",
+   "function": "Wall.__init__",
+   "kind": "lab"
+  },
+  "lab.mur.tourner_non": {
+   "source": "Tourner : non",
+   "source_lang": "fr",
+   "module": "primordial/app/mur.py",
+   "function": "Wall.toggle_turn",
+   "kind": "lab"
+  },
+  "lab.mur.tout_rejouer": {
+   "source": "▶ Tout rejouer",
+   "source_lang": "fr",
+   "module": "primordial/app/mur.py",
+   "function": "Wall.__init__",
+   "kind": "lab"
+  },
+  "lab.mur.vers_outil": {
+   "source": "Montrer son outil",
+   "source_lang": "fr",
+   "module": "primordial/app/mur.py",
+   "function": "Cell.__init__",
+   "kind": "lab"
+  },
+  "lab.mur.vide": {
+   "source": "Rien à montrer pour l’instant : lancez une boîte, le monde vivant, un test de robustesse, un nuage… chacun aura ici sa vue 3D et son accéléré.",
+   "source_lang": "fr",
+   "module": "primordial/app/mur.py",
+   "function": "Wall.__init__",
+   "kind": "lab"
+  },
   "lab.nuages.chip": {
    "source": "Nuage de {n}",
    "source_lang": "fr",
@@ -5380,6 +5443,13 @@
   },
   "lab.nuages.estimation": {
    "source": "Cube de {n} : environ {g:.1f} Go de mémoire ; environ {s:.1f} s par pas sur le petit ordinateur du labo (2 cœurs), soit {h:.1f} h pour {p} pas. Une machine plus grosse va plus vite.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.estimate",
+   "kind": "lab"
+  },
+  "lab.nuages.estimation_mesuree": {
+   "source": "Cube de {n} : environ {g:.1f} Go de mémoire{m} ; sur cet ordinateur (mesuré), environ {ms:,.0f} ms par pas avec {c} cœur(s), soit {h:.1f} h pour {p} pas. À l’aise pour regarder jusqu’à {a} ; pour une longue série, {l}.",
    "source_lang": "fr",
    "module": "primordial/app/onglet_nuages.py",
    "function": "Clouds.estimate",
@@ -5434,6 +5504,27 @@
    "function": "Clouds.running",
    "kind": "lab"
   },
+  "lab.nuages.mesure_arreter": {
+   "source": "Arrêter la mesure",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.measure",
+   "kind": "lab"
+  },
+  "lab.nuages.mesurer": {
+   "source": "Mesurer cet ordinateur",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.__init__",
+   "kind": "lab"
+  },
+  "lab.nuages.mesurer_aide": {
+   "source": "Quelques minutes : le temps d’un pas pour des cubes de plus en plus grands et plusieurs nombres de cœurs, sur cette machine",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.__init__",
+   "kind": "lab"
+  },
   "lab.nuages.monde_de": {
    "source": "Le monde de {n} ({c})",
    "source_lang": "fr",
@@ -5460,6 +5551,13 @@
    "source_lang": "fr",
    "module": "primordial/app/onglet_nuages.py",
    "function": "Clouds.__init__",
+   "kind": "lab"
+  },
+  "lab.nuages.sur_memoire": {
+   "source": " sur {t:.0f}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_nuages.py",
+   "function": "Clouds.estimate",
    "kind": "lab"
   },
   "lab.nuages.tirage": {
@@ -6680,6 +6778,20 @@
    "function": "Poste.closeEvent",
    "kind": "lab"
   },
+  "lab.poste.garde": {
+   "source": "Disposition gardée : {n} outils au démarrage, dont {c} à côté.",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.keep_layout",
+   "kind": "lab"
+  },
+  "lab.poste.garder_aide": {
+   "source": "Garder cette disposition : les outils ouverts, leur ordre et ceux mis à côté reviendront au prochain démarrage",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.__init__",
+   "kind": "lab"
+  },
   "lab.poste.groupe_catalogue": {
    "source": "Le catalogue de l’étude 10",
    "source_lang": "fr",
@@ -7030,6 +7142,13 @@
    "function": "tools",
    "kind": "lab"
   },
+  "lab.poste.q_mur": {
+   "source": "Tout ce qui tourne sur un seul écran : la vue 3D et l’accéléré de chacun",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
   "lab.poste.q_nuages": {
    "source": "Un monde immense parti d’un nuage de matière, pour les grosses machines",
    "source_lang": "fr",
@@ -7158,6 +7277,13 @@
   },
   "lab.poste.t_modeles": {
    "source": "Modèles des chercheurs",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_mur": {
+   "source": "Tout voir",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "tools",
@@ -7397,8 +7523,8 @@
   "lab.regard.pas": {
    "source": "pas {t}",
    "source_lang": "fr",
-   "module": "primordial/app/regard.py",
-   "function": "Curves.paintEvent",
+   "module": "primordial/app/mur.py",
+   "function": "Wall.refresh",
    "kind": "lab"
   },
   "lab.regard.pas_tourner": {

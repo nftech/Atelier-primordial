@@ -98,6 +98,8 @@ if job.done:
 `devkit/kits/corps_vivant/corps_vivant.py` asks every few seconds for the bodies (`primordial.corps.label`, walls
 wrapping), tells which are **hollow** (a closed cavity: `scipy.ndimage.binary_fill_holes`), and marks in purple a
 change in their number once it has held for three looks (`Held`): a split, a merger, a vesicle forming or bursting.
+Since 1.25.7 it also looks inside each body (`primordial.organites.inside`: hollow, membrane, organelles), marks the
+turns of its curves (`organites.Inflexions`), and says the cube size the content needs (`machine.side_for`, `machine.cost`).
 For a 3D window of any running world, one line: `main.window3d('key', 'title', lambda: ask_picture(st.ask))`
 (`regard.ask_picture`).
 

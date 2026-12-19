@@ -1146,7 +1146,7 @@ class Paillasse(QWidget):
         panel.halt()
         v = self.views.pop(id(panel), None)
         if v:
-            v.close()
+            v.end() if hasattr(v, 'end') else v.close()        # the dish is gone: its 3D window too, for good
         self.panels.remove(panel)
         self.grid.removeWidget(panel)
         self.inspector.removeWidget(panel.controls)
@@ -1190,7 +1190,7 @@ class Paillasse(QWidget):
 
     def closeEvent(self, e):
         for t in self.tables + list(self.views.values()) + self.dialogs:
-            t.close()
+            t.end() if hasattr(t, 'end') else t.close()
         for p in self.panels:
             p.runner.stop = True
         for p in self.panels:

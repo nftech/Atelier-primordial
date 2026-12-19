@@ -703,6 +703,11 @@ class Regard(QWidget):
         self.changed()
         return len(self.moments.items)
 
+    def newest_picture(self):                             # not « grab »: that is Qt's own (a picture of the widget)
+        """The newest picture fed, as (step, rgba): what a tool gives the wall of everything (`grab` in running())."""
+        with self.lock:
+            return self.newest
+
     def spotted(self, within=20.):
         """The newest event if it came less than `within` seconds ago (for the strip's purple), else None."""
         e = getattr(self, '_event_seen', None)
@@ -919,13 +924,26 @@ class Window3D(QWidget):
 
     def bring(self):
         """Show it in front, unfolded."""
+        self.last = 0.                                          # a fresh picture at once
         self.showNormal() if self.isMinimized() else self.show()
         self.raise_()
         self.activateWindow()
         return self
 
     def closeEvent(self, e):
-        self.closed = True
-        self.timer.stop()
-        self.look.stop()
-        super().closeEvent(e)
+        """Closing only hides it (1.25.7): the window, its view and its drawing thread are kept and shown again when
+        asked, so nothing is torn down and built again each time (a close then an open made the Atelier die on a
+        tester's computer). Hidden, it draws nothing and asks nothing. end() closes it for good."""
+        if getattr(self, '_ending', False):
+            self.closed = True
+            self.timer.stop()
+            self.look.stop()
+            super().closeEvent(e)
+        else:
+            e.ignore()
+            self.hide()
+
+    def end(self):
+        """Close for good: when the Atelier closes, or what it showed is gone."""
+        self._ending = True
+        self.close()
