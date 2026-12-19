@@ -66,6 +66,24 @@ class Mirrors(unittest.TestCase):
         u2, _, _ = M.build(e, n=48, gap=32, offset=5, thickness=4, density=.05, head=head)
         self.assertGreater(M.measure(u2, 1)['asymetrie'], .1)        # a shift breaks it, on purpose
 
+    @unittest.skipUnless(MIRRORS.exists(), 'the dev kit is not in this download')
+    def test_the_mirrors_tab_opens(self):
+        spec = importlib.util.spec_from_file_location('miroirs', MIRRORS)
+        M = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(M)
+
+        class Main(FakeWindow):
+            def data_folder(self):
+                from pathlib import Path as P
+                import tempfile
+                return P(tempfile.mkdtemp())
+
+            def setting(self, k, d=None):
+                return d
+        w = M.make(Main())
+        self.assertGreater(w.glider.count(), 10)                      # the catalogue and the leads in progress
+        self.assertEqual(w.running(), [])
+
 
 if __name__ == '__main__':
     unittest.main()

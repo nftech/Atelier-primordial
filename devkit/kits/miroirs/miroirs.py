@@ -206,9 +206,9 @@ class Panel(QWidget):
         kit = Path(__file__).resolve().parent.parent.parent
         reg = kit / 'pistes' / 'pistes.json'
         if reg.exists():
-            for L in json.loads(reg.read_text(encoding='utf-8')).get('pistes', []):
-                if L.get('statut') == 'en cours' and 'rencontre' not in L:
-                    self.glider.addItem(f"{L['id']} · {L.get('nom', '')}", ('piste', L['id']))
+            for lead in json.loads(reg.read_text(encoding='utf-8')).get('pistes', []):    # not « L »: that is the words
+                if lead.get('statut') == 'en cours' and 'rencontre' not in lead:
+                    self.glider.addItem(f"{lead['id']} · {lead.get('nom', '')}", ('piste', lead['id']))
         self.side = QComboBox()
         for n in (64, 80, 96, 128):
             self.side.addItem(L(f'cube de {n}', f'cube of {n}'), n)
