@@ -6,16 +6,18 @@ tool puts two clocks on it. Each glider ticked starts from its own ball, in the 
 (robustesse.Setting, a cube of 32: the ball, the seed and the rules of the tournament), and every 5 steps two things
 are measured:
 
-  the shape   how much of the matter changed place around the body's centre in 5 steps (the body is brought back to
-              its centre first, so travelling alone does not count), in % of the matter;
+  the shape   how much the shape changed in 5 steps, in %. It is measured on the body's spectrum (the size of each
+              wave it is made of), which does not see WHERE the body is: travelling, even by a fraction of a cell,
+              does not count as a change of shape;
   the speed   cells per 100 steps, over the last 10 steps.
 
-From them, two times (PROPOSALS of tests):
-  shape taken    the first step from which the shape changes no more than TWICE what it does at the end of the run
-                 (its level over the last third), for good;
+From them, three times (PROPOSALS of tests):
+  shape taken    the ball has relaxed: the first step from which the shape changes no more than TWICE what it does
+                 at the end of the run (its level over the last third), for good;
+  take-off       the first step from which the body travels (TRAVEL, 0.5 cell per 100 steps, or more), for good;
   speed settled  the first step from which the speed stays at SHARE (80 %) or more of its settled value (the mean
                  over the last third), for good.
-And the settled speed itself. A body that does not travel (less than TRAVEL cells per 100 steps) has no speed clock.
+And the settled speed itself. A body that does not travel has no take-off and no speed clock.
 
 Saved in <data folder>/naissance/<run>/: reglages.json, a csv per glider, naissances.csv, the moments.
 One ball, one seed a species: the time of this birth, not of every birth. Nothing here is declared alive.
@@ -47,18 +49,15 @@ SERIES = [('forme', L('la forme change (% de la matière en 5 pas)', 'the shape 
           ('vitesse', L('vitesse (cases par 100 pas)', 'speed (cells per 100 steps)'), False)]
 
 
-def centred(A):
-    """The body brought to the middle of its cube (faces joining), to a fraction of a cell: travelling does not count."""
-    from scipy import ndimage
-    from primordial.app.regard import centre_of
-    n = A.shape[1]
-    c = centre_of(A.sum(axis=0))
-    return np.stack([ndimage.shift(a, [n / 2 - x for x in c], order=1, mode='grid-wrap') for a in A])
+def spectrum(A):
+    """The size of each wave the body is made of, channel by channel. Moving the body round its cube (faces joining)
+    changes only the phases, never these sizes: the spectrum sees the shape and not the place."""
+    return np.abs(np.fft.rfftn(np.asarray(A, float), axes=(1, 2, 3)))
 
 
 def shape_change(before, now):
-    """% of the matter that changed place between two centred bodies (half the sum of the differences)."""
-    return 50. * float(np.abs(now - before).sum()) / max(float(now.sum()), 1e-12)
+    """How much the shape changed between two spectra, in % (the size of the difference over the size of the shape)."""
+    return 100. * float(np.linalg.norm(now - before)) / max(float(np.linalg.norm(now)), 1e-12)
 
 
 def smooth(values, w=3):
@@ -82,12 +81,13 @@ def for_good(ok, steps):
 
 
 def clocks(steps, shape, speed):
-    """dict(forme_prise, vitesse_etablie, vitesse, niveau_forme, voyage) from the three series (same length)."""
+    """dict(forme_prise, decollage, vitesse_etablie, vitesse, niveau_forme, voyage) from the three series (same length)."""
     k = max(1, len(steps) // 3)
     floor = float(np.median(shape[-k:]))
     v_end = float(np.mean(speed[-k:]))
     travels = v_end >= TRAVEL
     return dict(forme_prise=for_good(smooth(shape) <= TWICE * max(floor, 1e-9), steps),
+                decollage=for_good(smooth(speed) >= TRAVEL, steps) if travels else None,
                 vitesse_etablie=for_good(smooth(speed) >= SHARE * v_end, steps) if travels else None,
                 vitesse=round(v_end, 3), niveau_forme=round(floor, 3), voyage=bool(travels))
 
@@ -107,7 +107,7 @@ class Run(QThread):
         self.now = code
         self.look.start(L(f'{code}, depuis sa boule de départ', f'{code}, from its starting ball'), d / code, every=LOOK)
         steps, shape, speed = [], [], []
-        before, t0 = centred(s.u.A), time.time()
+        before, t0 = spectrum(s.u.A), time.time()
         with open(d / f'{code}.csv', 'w', encoding='utf-8') as f:
             f.write('pas,forme_pct_en_5_pas,vitesse_cases_par_100_pas,x,y,z\n')
             while not self.stop and not s.done():
@@ -116,7 +116,7 @@ class Run(QThread):
                     continue
                 s.advance(s.t + LOOK)
                 self.t, self.ms = s.t, (time.time() - t0) * 1000 / max(s.t, 1)
-                now = centred(s.u.A)
+                now = spectrum(s.u.A)
                 rows = s.rows
                 back = rows[-3] if len(rows) >= 3 else rows[0]
                 dt = rows[-1][0] - back[0]
@@ -141,7 +141,7 @@ class Run(QThread):
             self.where = d
             (d / 'reglages.json').write_text(json.dumps(dict(format='naissance/1', codes=self.codes, TWICE=TWICE, SHARE=SHARE, TRAVEL=TRAVEL, **self.how),
                                                         ensure_ascii=False, indent=1), encoding='utf-8')
-            cols = ['code', 'forme_prise', 'vitesse_etablie', 'vitesse', 'niveau_forme', 'voyage']
+            cols = ['code', 'forme_prise', 'decollage', 'vitesse_etablie', 'vitesse', 'niveau_forme', 'voyage']
             for i, code in enumerate(self.codes):
                 if self.stop:
                     break
@@ -158,12 +158,12 @@ class Run(QThread):
 
 
 def table(results, names):
-    head = ''.join(f'<th align="right">&nbsp;{h}&nbsp;</th>' for h in ('', L('forme prise (pas)', 'shape taken (step)'), L('vitesse établie (pas)', 'speed settled (step)'),
+    head = ''.join(f'<th align="right">&nbsp;{h}&nbsp;</th>' for h in ('', L('forme prise (pas)', 'shape taken (step)'), L('décollage (pas)', 'take-off (step)'), L('vitesse établie (pas)', 'speed settled (step)'),
                                                                      L('vitesse (cases / 100 pas)', 'speed (cells / 100 steps)')))
     dash = lambda v: '—' if v is None else v
-    body = ''.join(f"<tr><td>{names.get(r['code'], r['code'])}</td><td align='right'>{dash(r['forme_prise'])}</td><td align='right'>{dash(r['vitesse_etablie'])}</td>"
+    body = ''.join(f"<tr><td>{names.get(r['code'], r['code'])}</td><td align='right'>{dash(r['forme_prise'])}</td><td align='right'>{dash(r['decollage'])}</td><td align='right'>{dash(r['vitesse_etablie'])}</td>"
                    f"<td align='right'>{r['vitesse']:.2f}{'' if r['voyage'] else ' ' + L('(ne voyage pas)', '(does not travel)')}</td></tr>"
-                   for r in sorted(results, key=lambda r: (r['vitesse_etablie'] is None, r['vitesse_etablie'] or 0)))
+                   for r in sorted(results, key=lambda r: (r['decollage'] is None, r['decollage'] or 0)))
     return f'<table cellspacing="0"><tr>{head}</tr>{body}</table>'
 
 
@@ -175,12 +175,12 @@ class Panel(QWidget):
         self.main, self.run_ = main, None
         lay = QHBoxLayout(self)
         left = QVBoxLayout()
-        note = QLabel(L('<b>Horloge des naissances</b><br>Chaque planeur coché part de sa boule de départ. Deux horloges : quand la forme est '
-                        'prise (elle ne change plus qu’à son niveau de fin de course) et quand la vitesse est établie (80 % de sa valeur '
-                        'finale, pour de bon). Une boule, une graine par espèce. Les tests sont des propositions.',
-                        '<b>Birth clock</b><br>Each glider ticked starts from its starting ball. Two clocks: when the shape is taken (it '
-                        'changes no more than at the end of the run) and when the speed has settled (80 % of its final value, for good). '
-                        'One ball, one seed a species. The tests are proposals.'))
+        note = QLabel(L('<b>Horloge des naissances</b><br>Chaque planeur coché part de sa boule de départ. Trois horloges : la forme est '
+                        'prise (elle ne change plus qu’à son niveau de fin de course), le décollage (il voyage, pour de bon), la vitesse '
+                        'établie (80 % de sa valeur finale). Une boule, une graine par espèce. Les tests sont des propositions.',
+                        '<b>Birth clock</b><br>Each glider ticked starts from its starting ball. Three clocks: the shape is taken (it '
+                        'changes no more than at the end of the run), take-off (it travels, for good), the speed has settled (80 % of '
+                        'its final value). One ball, one seed a species. The tests are proposals.'))
         note.setWordWrap(True)
         left.addWidget(note)
         self.names = dict(gliders())
@@ -249,10 +249,10 @@ class Panel(QWidget):
             head = L(f'{r.now} : pas {r.t} ({r.k + 1} sur {len(r.codes)})', f'{r.now}: step {r.t} ({r.k + 1} of {len(r.codes)})') if r.isRunning() else \
                 L('Fini.', 'Done.') if r.finished else L('Arrêté.', 'Stopped.')
             text = head + ('<br>' + table(r.results, self.names) if r.results else '')
-            done = [x['forme_prise'] for x in r.results if x['forme_prise'] is not None]
+            done = [x['decollage'] for x in r.results if x['decollage'] is not None]
             if done and not r.isRunning():
-                text += '<br>' + L(f'Forme prise : de {min(done)} à {max(done)} pas, médiane {int(np.median(done))}.',
-                                   f'Shape taken: from {min(done)} to {max(done)} steps, median {int(np.median(done))}.')
+                text += '<br>' + L(f'Décollage : de {min(done)} à {max(done)} pas, médiane {int(np.median(done))} ({len(done)} sur {len(r.results)} voyagent).',
+                                   f'Take-off: from {min(done)} to {max(done)} steps, median {int(np.median(done))} ({len(done)} of {len(r.results)} travel).')
             self.say.setText(text)
         if not r.isRunning():
             self.go.setText(L('Lancer les horloges', 'Start the clocks'))
