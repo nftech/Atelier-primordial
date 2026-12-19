@@ -57,6 +57,37 @@ class Jobs(unittest.TestCase):
             finish(j)
             self.assertIsNotNone(j.error)
 
+    def test_dish_video_has_the_chosen_size_and_name(self):
+        from primordial.especes import png_bytes
+        with tempfile.TemporaryDirectory() as d:
+            images = Path(d) / 'boite' / 'images'
+            images.mkdir(parents=True)
+            for t in range(6):
+                (images / f'pas_{t * 5:07d}.png').write_bytes(png_bytes(np.full((40, 40, 3), 90 + t * 20, np.uint8)))
+            j = travaux.DishVideo(images, Path(d) / 'films', 'Xanous cyanoides', size='hd', by='nftech')
+            finish(j)
+            self.assertIsNone(j.error)
+            self.assertIn('Xanous_cyanoides', Path(j.result).name)
+
+    def test_frame_carries_title_and_name(self):
+        f = travaux.frame(np.zeros((30, 30, 3), np.uint8), 640, 360, 'Titre', 'nftech', 'pas 5')
+        self.assertEqual(f.shape, (360, 640, 3))
+        self.assertGreater(int(f[:30].max()), 150)                       # the title is drawn at the top
+
+    def test_tour_of_a_running_dish(self):
+        from primordial import films as F
+        from primordial.app.paillasse import Paillasse
+        with tempfile.TemporaryDirectory() as d:
+            bench = Paillasse(Path(d) / 'boites', Path(d) / 'banque', worlds=Path(d) / 'mondes')
+            panel = bench.add_glider('Y015', 48)
+            j = travaux.DishTour(panel, Path(d) / 'films', 'Thalia', size='discord', colour='energie', seconds=1, by='nftech')
+            finish(j, 120)
+            self.assertIsNone(j.error)
+            self.assertEqual(j.done, 30)
+            self.assertTrue(Path(j.result).exists())
+            bench.remove(panel)
+            bench.close()
+
 
 if __name__ == '__main__':
     unittest.main()

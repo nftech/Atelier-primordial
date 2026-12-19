@@ -321,7 +321,7 @@ def plan(sources, steps, seconds_each, fps=FPS):
 
 
 def make(sources, folder, preset='discord', views=DEFAULT_VIEWS, steps=T.STEPS, seconds_each=15., turn=True, mb=None,
-         stem='planeurs', progress=None, stop=None, prefer_qt=False, size=None, big=True):
+         stem='planeurs', progress=None, stop=None, prefer_qt=False, size=None, big=True, by=None):
     """Film the sources one after another into one MP4 in `folder`. progress(done, total, text) is called often.
     Returns dict(path, how, seconds, pictures, sources)."""
     from PySide6.QtGui import QColor, QFont, QImage, QPainter, QPen
@@ -381,7 +381,7 @@ def make(sources, folder, preset='discord', views=DEFAULT_VIEWS, steps=T.STEPS, 
         if v:
             sub += tr('lab.films.carte_verifie', ' · vérifié : {d:g} cases en {p} pas, rectitude {r:g}').format(d=v['distance'], p=v['pas'], r=v['rectitude'])
         text(q, 0, H * .48, sub, H * .032, (170, 178, 196), align=Qt.AlignmentFlag.AlignHCenter)
-        text(q, 0, H * .9, f'{k} / {len(sources)}', H * .025, (120, 128, 146), align=Qt.AlignmentFlag.AlignHCenter)
+        text(q, 0, H * .9, f'{k} / {len(sources)}' + (' · ' + tr('lab.films.par', 'film : {n}').format(n=by) if by else ''), H * .025, (120, 128, 146), align=Qt.AlignmentFlag.AlignHCenter)
         q.end()
         for _ in range(int(CARD_S * FPS)):
             emit(img)
@@ -443,7 +443,7 @@ def make(sources, folder, preset='discord', views=DEFAULT_VIEWS, steps=T.STEPS, 
             text(q, W * .02, head * .2, src['nom'], head * .42, bold=True)
             text(q, W * .02, head * .2, tr('lab.films.entete', 'pas {t} / {n} · {d:.1f} cases depuis le départ · {c} cases').format(t=t, n=steps, d=fr['distance'], c=fr['cases']),
                  head * .3, (170, 178, 196), align=Qt.AlignmentFlag.AlignRight, w=W * .96)
-            text(q, W * .02, H - H * .04, CREDIT, H * .018, (110, 118, 136), w=W * .96)
+            text(q, W * .02, H - H * .04, (tr('lab.films.par', 'film : {n}').format(n=by) + ' · ' if by else '') + CREDIT, H * .018, (110, 118, 136), w=W * .96)
             text(q, W * .02, H - H * .04, src['code'], H * .018, (110, 118, 136), align=Qt.AlignmentFlag.AlignRight, w=W * .96)
             q.end()
             emit(img)

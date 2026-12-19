@@ -119,6 +119,11 @@ class Films(QWidget):
         self.turn = QCheckBox(tr('lab.films.tourne', 'La caméra tourne autour du corps'))
         self.turn.setChecked(True)
         form.addRow(self.turn)
+        from PySide6.QtWidgets import QLineEdit
+        self.by = QLineEdit(self.main.setting('pseudo', '') if hasattr(self.main, 'setting') else '')
+        self.by.setMaxLength(40)
+        self.by.setPlaceholderText(tr('lab.films.nom_aide', 'votre nom ou pseudo, montré sur le film (facultatif)'))
+        form.addRow(tr('lab.films.nom', 'Votre nom sur le film'), self.by)
         self.big = QCheckBox(tr('lab.films.grande', 'La première vue en grand, les autres en petit, chacune dans sa boîte'))
         self.big.setChecked(True)
         form.addRow(self.big)
@@ -293,7 +298,8 @@ class Films(QWidget):
         q = self.quality.currentData()
         return dict(preset=q, views=self.chosen_views() or list(F.DEFAULT_VIEWS), steps=self.steps.value(),
                     seconds_each=float(self.seconds.value()), turn=self.turn.isChecked(), big=self.big.isChecked(),
-                    mb=float(self.mb.value()) if F.PRESETS[q]['mb'] else None, stem='planeurs_' + self.date)
+                    mb=float(self.mb.value()) if F.PRESETS[q]['mb'] else None, stem='planeurs_' + self.date,
+                    by=self.by.text().strip() or None)
 
     def start_film(self, src):
         self.maker = Maker(src, self.folder(), self.how())

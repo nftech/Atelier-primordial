@@ -597,7 +597,7 @@ class Poste(QMainWindow):
                                               (tr('lab.poste.menu_reprise', 'Point de reprise (garder son état)'), lambda p=p, b=b: b.checkpoint(p)),
                                               (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda r=r: self.folder_of(r.folder)),
                                               (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda r=r, p=p: self.export(r.folder, p.name())),
-                                              (tr('lab.poste.menu_video_boite', 'Une vidéo de ce qu’elle a enregistré'), lambda r=r, p=p: self.dish_video(r.folder, p.name())),
+                                              (tr('lab.poste.menu_video_boite2', 'Une vidéo… (tour en 3D ou ce qu’elle a enregistré)'), lambda r=r, p=p: self.dish_video(r.folder, p.name(), panel=p)),
                                               (tr('lab.poste.menu_retirer', 'Arrêter et retirer'), lambda p=p, b=b: b.remove(p))])))
                 elif r is not None and r.error:
                     out.append(('paillasse', tr('lab.poste.chip_erreur', '{n} : arrêtée sur une erreur').format(n=p.name()), r.tick, None, False,
@@ -671,12 +671,19 @@ class Poste(QMainWindow):
             return None
         return self._job(Export(folder, self.data_folder() / 'exports', name))
 
-    def dish_video(self, folder, name):
-        """A video of a dish from the pictures it recorded, in <data folder>/films/, in the background."""
-        from .travaux import DishVideo
+    def dish_video(self, folder, name, panel=None, options=None):
+        """A video of a dish, in <data folder>/films/, in the background: its options asked first (what, size, colours,
+        length, title, the name on it); a 3D tour of it now, or the pictures it recorded."""
+        from .travaux import DishTour, DishVideo, ask_options
+        o = options or ask_options(self, name, self.setting('pseudo', '') if hasattr(self, 'setting') else '',
+                                   can_record=bool(folder))
+        if not o:
+            return None
+        if o['kind'] == 'tour' and panel is not None:
+            return self._job(DishTour(panel, self.data_folder() / 'films', o['title'], o['size'], o['colour'], o['seconds'], o['by']))
         if not folder:
             return None
-        return self._job(DishVideo(Path(folder) / 'images', self.data_folder() / 'films', name))
+        return self._job(DishVideo(Path(folder) / 'images', self.data_folder() / 'films', o['title'], size=o['size'], by=o['by']))
 
     def _job(self, job):
         self.jobs = getattr(self, 'jobs', [])

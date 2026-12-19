@@ -1,0 +1,6 @@
+{
+ "nom": "miroirs",
+ "ajouts": ["devkit/kits/miroirs/miroirs.py"],
+ "depart": ["planeurs", "miroirs", "lanceur", "paillasse", "vivant"],
+ "note": "devkit/kits/miroirs/LISEZ_MOI_MIROIRS.md"
+}

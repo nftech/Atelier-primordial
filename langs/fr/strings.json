@@ -1508,7 +1508,6 @@
  "lab.poste.menu_vu": "Vu : retirer de la barre",
  "lab.films.chip_nom": "Film : {n}",
  "lab.poste.menu_export": "Exporter ses données (un zip)",
- "lab.poste.menu_video_boite": "Une vidéo de ce qu’elle a enregistré",
  "lab.poste.q_robustesse": "Le test du labo : référence, pas de temps divisé par deux, grille plus fine, côte à côte",
  "lab.poste.t_robustesse": "Robustesse",
  "lab.robustesse.bouton": "Tester sa robustesse",
@@ -1540,5 +1539,18 @@
  "lab.travaux.ouvrir_dossier": "Ouvrir le dossier",
  "lab.travaux.pas_d_images": "Cette boîte n’a pas encore enregistré d’images.",
  "lab.travaux.pret": "{l} : prêt",
- "lab.travaux.video": "Vidéo : {n}"
+ "lab.travaux.video": "Vidéo : {n}",
+ "lab.films.nom": "Votre nom sur le film",
+ "lab.films.nom_aide": "votre nom ou pseudo, montré sur le film (facultatif)",
+ "lab.films.par": "film : {n}",
+ "lab.poste.menu_video_boite2": "Une vidéo… (tour en 3D ou ce qu’elle a enregistré)",
+ "lab.travaux.couleurs": "Couleurs du tour",
+ "lab.travaux.duree": "Durée du tour",
+ "lab.travaux.enregistre": "Ce qu’elle a enregistré depuis le début (ses images)",
+ "lab.travaux.options": "La vidéo",
+ "lab.travaux.pas": "pas {t}",
+ "lab.travaux.pas_de_reponse": "la boîte ne répond pas",
+ "lab.travaux.quoi": "Quoi",
+ "lab.travaux.titre": "Titre",
+ "lab.travaux.tour": "Un tour en 3D, maintenant : la caméra tourne pendant que la boîte continue"
 }

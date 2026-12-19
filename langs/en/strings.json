@@ -1508,7 +1508,6 @@
  "lab.poste.menu_vu": "Seen: remove from the strip",
  "lab.films.chip_nom": "Film: {n}",
  "lab.poste.menu_export": "Export its data (a zip)",
- "lab.poste.menu_video_boite": "A video of what it recorded",
  "lab.poste.q_robustesse": "The lab's test: reference, half the time step, a finer grid, side by side",
  "lab.poste.t_robustesse": "Robustness",
  "lab.robustesse.bouton": "Test its robustness",
@@ -1540,5 +1539,18 @@
  "lab.travaux.ouvrir_dossier": "Open the folder",
  "lab.travaux.pas_d_images": "This dish has not recorded any pictures yet.",
  "lab.travaux.pret": "{l}: ready",
- "lab.travaux.video": "Video: {n}"
+ "lab.travaux.video": "Video: {n}",
+ "lab.films.nom": "Your name on the film",
+ "lab.films.nom_aide": "your name or nickname, shown on the film (optional)",
+ "lab.films.par": "film: {n}",
+ "lab.poste.menu_video_boite2": "A video… (a 3D tour, or what it recorded)",
+ "lab.travaux.couleurs": "Colours of the tour",
+ "lab.travaux.duree": "Length of the tour",
+ "lab.travaux.enregistre": "What it recorded since the start (its pictures)",
+ "lab.travaux.options": "The video",
+ "lab.travaux.pas": "step {t}",
+ "lab.travaux.pas_de_reponse": "the dish does not answer",
+ "lab.travaux.quoi": "What",
+ "lab.travaux.titre": "Title",
+ "lab.travaux.tour": "A 3D tour, now: the camera turns while the dish goes on"
 }

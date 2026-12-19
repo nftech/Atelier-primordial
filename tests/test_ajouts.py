@@ -40,5 +40,32 @@ class Template(unittest.TestCase):
         self.assertNotIn('exemple', tools())
 
 
+MIRRORS = Path(__file__).resolve().parent.parent / 'devkit' / 'kits' / 'miroirs' / 'miroirs.py'
+
+
+class Mirrors(unittest.TestCase):
+    @unittest.skipUnless(MIRRORS.exists(), 'the dev kit is not in this download')
+    def test_a_glider_and_its_reflection_stay_reflections(self):
+        import numpy as np
+        from primordial import films as F
+        spec = importlib.util.spec_from_file_location('miroirs', MIRRORS)
+        M = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(M)
+        self.assertTrue({'key', 'nom', 'quoi'} <= set(M.TOOL))
+        e = F.source_code('Y015')['entree']
+        head = (np.array([0., 1., 0.]), 10.)
+        u, W, info = M.build(e, n=48, gap=32, head=head)
+        self.assertEqual(info['axe'], 1)
+        self.assertEqual(M.measure(u, 1)['asymetrie'], 0.)
+        m0 = float(u.A.sum())
+        for _ in range(20):
+            u.step()
+        m = M.measure(u, 1)
+        self.assertLess(m['asymetrie'], 1e-12)                       # a perfect mirror stays one
+        self.assertLess(abs(m['matiere'] / m0 - 1), 1e-9)
+        u2, _, _ = M.build(e, n=48, gap=32, offset=5, thickness=4, density=.05, head=head)
+        self.assertGreater(M.measure(u2, 1)['asymetrie'], .1)        # a shift breaks it, on purpose
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -3124,6 +3124,20 @@
    "function": "Films.running",
    "kind": "lab"
   },
+  "lab.films.nom": {
+   "source": "Votre nom sur le film",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.nom_aide": {
+   "source": "votre nom ou pseudo, montré sur le film (facultatif)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_films.py",
+   "function": "Films.__init__",
+   "kind": "lab"
+  },
   "lab.films.note": {
    "source": "Chaque planeur est rejoué comme le contrôle du tournoi le rejoue (espace ouvert, boîte de 48). Avec ffmpeg sur l’ordinateur, la taille est visée puis vérifiée ; sans lui, le codeur de Qt la vise sans la garantir.",
    "source_lang": "fr",
@@ -3136,6 +3150,13 @@
    "source_lang": "fr",
    "module": "primordial/app/onglet_films.py",
    "function": "Films.__init__",
+   "kind": "lab"
+  },
+  "lab.films.par": {
+   "source": "film : {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "frame",
    "kind": "lab"
   },
   "lab.films.pas": {
@@ -6694,8 +6715,8 @@
    "function": "Gliders.running",
    "kind": "lab"
   },
-  "lab.poste.menu_video_boite": {
-   "source": "Une vidéo de ce qu’elle a enregistré",
+  "lab.poste.menu_video_boite2": {
+   "source": "Une vidéo… (tour en 3D ou ce qu’elle a enregistré)",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "Poste.running",
@@ -7527,11 +7548,39 @@
    "function": "Poste._jobs_running",
    "kind": "lab"
   },
+  "lab.travaux.couleurs": {
+   "source": "Couleurs du tour",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "ask_options",
+   "kind": "lab"
+  },
+  "lab.travaux.duree": {
+   "source": "Durée du tour",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "ask_options",
+   "kind": "lab"
+  },
+  "lab.travaux.enregistre": {
+   "source": "Ce qu’elle a enregistré depuis le début (ses images)",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "ask_options",
+   "kind": "lab"
+  },
   "lab.travaux.export": {
    "source": "Export : {n}",
    "source_lang": "fr",
    "module": "primordial/app/travaux.py",
    "function": "Export.label",
+   "kind": "lab"
+  },
+  "lab.travaux.options": {
+   "source": "La vidéo",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "ask_options",
    "kind": "lab"
   },
   "lab.travaux.ouvrir": {
@@ -7548,6 +7597,13 @@
    "function": "Poste._jobs_running",
    "kind": "lab"
   },
+  "lab.travaux.pas": {
+   "source": "pas {t}",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "DishVideo.run",
+   "kind": "lab"
+  },
   "lab.travaux.pas_d_images": {
    "source": "Cette boîte n’a pas encore enregistré d’images.",
    "source_lang": "fr",
@@ -7555,11 +7611,39 @@
    "function": "DishVideo.run",
    "kind": "lab"
   },
+  "lab.travaux.pas_de_reponse": {
+   "source": "la boîte ne répond pas",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "DishTour.run",
+   "kind": "lab"
+  },
   "lab.travaux.pret": {
    "source": "{l} : prêt",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "Poste._jobs_running",
+   "kind": "lab"
+  },
+  "lab.travaux.quoi": {
+   "source": "Quoi",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "ask_options",
+   "kind": "lab"
+  },
+  "lab.travaux.titre": {
+   "source": "Titre",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "ask_options",
+   "kind": "lab"
+  },
+  "lab.travaux.tour": {
+   "source": "Un tour en 3D, maintenant : la caméra tourne pendant que la boîte continue",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "ask_options",
    "kind": "lab"
   },
   "lab.travaux.video": {
