@@ -34,7 +34,7 @@ def L(fr, en):
     return fr if _chosen() == 'fr' else en
 
 
-TOOL = dict(key='bruit', nom=L('Bruit et vitesse', 'Noise and speed'),
+TOOL = dict(key='bruit', prise='planeur', nom=L('Bruit et vitesse', 'Noise and speed'),
             quoi=L('Un planeur secoué va-t-il plus vite ? Le même corps, sans bruit puis avec, plusieurs tirages',
                    'Does a shaken glider travel faster? The same body, without noise then with it, several draws'))
 SERIES = [('distance', L('distance depuis le bruit (cases)', 'distance since the noise (cells)'), False),

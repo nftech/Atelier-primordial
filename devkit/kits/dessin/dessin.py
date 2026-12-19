@@ -42,7 +42,7 @@ def L(fr, en):
     return fr if _chosen() == 'fr' else en
 
 
-TOOL = dict(key='dessin', nom=L('Le dessin', 'The drawing'),
+TOOL = dict(key='dessin', prise='recette', nom=L('Le dessin', 'The drawing'),
             quoi=L('Peindre un corps comme sur le dessin (un contour, un treillis dedans, une petite pièce) et voir ce qu’il devient',
                    'Paint a body as in the drawing (an outline, a lattice inside, a small piece) and see what becomes of it'))
 YELLOW, PURPLE, GREEN = (245, 205, 70), (175, 95, 235), (95, 215, 125)      # the drawing's own colours

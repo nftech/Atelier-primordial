@@ -1,0 +1,14 @@
+{
+ "nom": "gaz",
+ "ajouts": [
+  "devkit/kits/gaz/gaz.py"
+ ],
+ "depart": [
+  "planeurs",
+  "gaz",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/gaz/LISEZ_MOI_GAZ.md"
+}

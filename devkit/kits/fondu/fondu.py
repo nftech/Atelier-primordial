@@ -40,7 +40,7 @@ def L(fr, en):
     return fr if _chosen() == 'fr' else en
 
 
-TOOL = dict(key='fondu', nom=L('Fondu vers la boule', 'Blend to a ball'),
+TOOL = dict(key='fondu', prise='planeur', nom=L('Fondu vers la boule', 'Blend to a ball'),
             quoi=L('Pousser un corps voyageur vers une simple boule : où cesse-t-il de voyager, d’un coup ou peu à peu ?',
                    'Push a travelling body towards a plain ball: where does it stop travelling, suddenly or little by little?'))
 HALF, SUDDEN = .5, .1                                   # PROPOSALS

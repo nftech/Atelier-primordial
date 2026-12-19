@@ -6631,6 +6631,27 @@
    "function": "Poste.__init__",
    "kind": "lab"
   },
+  "lab.poste.demander_kit": {
+   "source": "Demander à un kit…",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.demander_kit_aide": {
+   "source": "Ouvrir un kit avec ce planeur déjà choisi (les kits qui se branchent sur un planeur du catalogue)",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.demander_kit_non": {
+   "source": "Choisissez un planeur du catalogue ; les kits viennent avec le téléchargement « tout en un ».",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_planeurs.py",
+   "function": "Gliders.ask_kit",
+   "kind": "lab"
+  },
   "lab.poste.depart": {
    "source": "Outils ouverts au départ (glisser pour l’ordre)",
    "source_lang": "fr",
@@ -7198,6 +7219,13 @@
    "function": "tools",
    "kind": "lab"
   },
+  "lab.poste.q_kits": {
+   "source": "Tous les kits de ce téléchargement, par ce sur quoi ils se branchent, avec leurs règles",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
   "lab.poste.q_lanceur": {
    "source": "Le lanceur de 1.24, pour toutes les commandes",
    "source_lang": "fr",
@@ -7333,6 +7361,13 @@
   },
   "lab.poste.t_films": {
    "source": "Films",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_kits": {
+   "source": "Kits",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "tools",

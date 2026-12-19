@@ -37,7 +37,7 @@ def L(fr, en):
     return fr if _chosen() == 'fr' else en
 
 
-TOOL = dict(key='vesicule', nom=L('Vésicule en boîte', 'Vesicle to dish'),
+TOOL = dict(key='vesicule', prise='monde', nom=L('Vésicule en boîte', 'Vesicle to dish'),
             quoi=L('Trouver un corps à membrane dans un monde qui tourne, le découper, le laisser grandir seul dans une boîte',
                    'Find a body with a membrane in a running world, cut it out, let it grow alone in a dish'))
 MARGIN = 2                # PROPOSAL: cells taken around the body (its thin edge, under the threshold)

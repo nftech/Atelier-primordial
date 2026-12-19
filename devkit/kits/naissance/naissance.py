@@ -43,7 +43,7 @@ def L(fr, en):
     return fr if _chosen() == 'fr' else en
 
 
-TOOL = dict(key='naissance', nom=L('Horloge des naissances', 'Birth clock'),
+TOOL = dict(key='naissance', prise='planeur', nom=L('Horloge des naissances', 'Birth clock'),
             quoi=L('De la boule de départ au corps qui voyage : en combien de pas la forme se prend, puis la vitesse, espèce par espèce',
                    'From the starting ball to the travelling body: how many steps for the shape, then for the speed, species by species'))
 SHARE, TRAVEL, LOOK = .8, .5, 5                # PROPOSALS (and a look every 5 steps)

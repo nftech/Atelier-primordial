@@ -1,0 +1,14 @@
+{
+ "nom": "pouls",
+ "ajouts": [
+  "devkit/kits/pouls/pouls.py"
+ ],
+ "depart": [
+  "planeurs",
+  "pouls",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/pouls/LISEZ_MOI_POULS.md"
+}

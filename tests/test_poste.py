@@ -205,6 +205,33 @@ class Window(unittest.TestCase):
         finally:
             w.close()
 
+    def test_the_kits_tab_and_the_glider_socket(self):
+        """1.25.9: the tab Kits opens (with or without kits in the download); « Ask a kit… » offers the kits that plug
+        into a glider, for a glider of the catalogue."""
+        from PySide6.QtCore import Qt
+        from primordial.app import prises
+        from primordial.app.poste import Poste, tools
+        self.assertIn('kits', tools())
+        w = Poste(force_cpu=True)
+        try:
+            hub = w.show_tool('kits') or w.widgets['kits']
+            self.assertEqual(set(w.widgets['kits'].buttons), set(prises.kits()))
+            g = w.widgets['planeurs']
+            first = g.tree.topLevelItem(0).child(0)
+            g.tree.setCurrentItem(first)
+            menu = g.ask_kit()
+            offered = prises.kits_for('planeur')
+            if offered and first.data(0, Qt.ItemDataRole.UserRole)[0] == 'code':
+                self.assertEqual(len(menu.actions()), len(offered))
+                menu.close()
+                key = offered[0][0]
+                self.assertIs(prises.plug(w, key, ('planeur', first.data(0, Qt.ItemDataRole.UserRole)[1])), w.widgets[key])
+            else:
+                self.assertIsNone(menu)
+            del hub
+        finally:
+            w.close()
+
     def test_starts_with_gliders_dish_live_world_in_order(self):
         from primordial.app.poste import Poste, tools
         self.assertEqual(list(tools())[:3], ['planeurs', 'paillasse', 'vivant'])

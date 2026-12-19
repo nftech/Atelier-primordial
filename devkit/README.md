@@ -26,6 +26,13 @@ study did not confirm that the targeting itself is the cause. Everything else is
 
 **Start here: `BUILD_ON_TOP.md`**, the guide to building on the Atelier, in steps, each with a complete example kit that runs: `kits/vitesse/` (Speed and path), `kits/corps_vivant/` (Bodies of the live world), `kits/miroirs/` (Mirrors and mixes).
 
+**New in dev kit 1.2.4 (19 December 2026, with the test build 1.25.9):** where a kit plugs in, and the kit bench.
+A kit's `TOOL` now says its socket, `prise`: `'planeur'` (a glider), `'monde'` (a world that runs), `'recette'` (a
+recipe) or `'essai'` (another kit's run). The tab « Kits » lists it there with its rules: every name in capitals of
+your module that holds a number. Give your panel a `take(what)` to receive what is plugged in. And
+`primordial/app/banc_kit.py` carries what small kits share: with it a kit is `TOOL`, `jobs(how, mode='ref')`, a
+`Panel` of a few lines and `VERDICT`; see `kits/masse/` (60 lines) first, then `kits/blessure/`, `kits/invite/`.
+
 **New in dev kit 1.2.3 (19 December 2026, with the test build 1.25.8):** six more kits, to read as examples of
 questions put to the engine: `kits/vesicule/` (cut a body out of a running world into a dish cut for it),
 `kits/echelle/` (one recipe at several sizes, with a control and a guard against counting noise), `kits/dessin/`

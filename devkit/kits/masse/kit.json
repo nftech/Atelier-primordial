@@ -1,0 +1,14 @@
+{
+ "nom": "masse",
+ "ajouts": [
+  "devkit/kits/masse/masse.py"
+ ],
+ "depart": [
+  "planeurs",
+  "masse",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/masse/LISEZ_MOI_MASSE.md"
+}

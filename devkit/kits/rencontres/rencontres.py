@@ -53,7 +53,7 @@ def L(fr, en):
     return fr if _chosen() == 'fr' else en
 
 
-TOOL = dict(key='rencontres', nom=L('Table des rencontres', 'Table of meetings'),
+TOOL = dict(key='rencontres', prise='planeur', nom=L('Table des rencontres', 'Table of meetings'),
             quoi=L('Chaque paire de planeurs, dans les quatre rencontres, et un mot pour ce qui en sort : la table du jeu',
                    'Every pair of gliders, in the four meetings, and a word for what comes out: the table of the game'))
 TURN, KEEP, STUCK, WHOLE, NEW = 15., .05, 2., .75, .20        # PROPOSALS (degrees, shares, cells, share, share)

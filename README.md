@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.25.8: the lab and the open kit in one
+# Atelier primordial 1.25.9: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046240.svg)](https://doi.org/10.5281/zenodo.25046240)
 
@@ -99,7 +99,34 @@ spot (`primordial/bases.py`).
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
 
-## New in 1.25.8 (19 December 2026, a test build, not on the website): six kits to ask questions with
+## New in 1.25.9 (19 December 2026, a test build, not on the website): where the kits plug in, and nine more
+
+**Where the kits plug in.** There are many kits now, each with its own rules. A kit says what it plugs into
+(`prise` in its `TOOL`): a glider, a world that runs, a recipe, or another kit's run. The new tab **Kits**
+(`primordial/app/prises.py`) lists every kit of the download under its socket, with its question, **its rules** (the
+numbers it decides with, read from the kit itself; each is a proposal) and a button to open it. In the Gliders tab,
+**« Ask a kit… »** opens a kit with the chosen glider already in it.
+
+**The kit bench** (`primordial/app/banc_kit.py`): what the small kits share (grow a glider at the reference, at dt/2
+or on the finer grid; follow a body; a batch of jobs in a thread; the tab around it), so that a kit is its question
+and little else: the nine below are 60 to 150 lines each.
+
+- **Guest alone** (`invite`): each glider alone in every other's world: the control for the table of meetings.
+- **Noise baseline** (`temoin`): a world's membranes and organelles counted against noise copies of itself.
+- **Heartbeat** (`pouls`): the period of a travelling body's changes of shape.
+- **Steer the birth** (`coup_de_pouce`): the smallest nudge that makes a round ball take off, and where it goes.
+- **Wound and heal** (`blessure`): cut a share off the front, the back or the side.
+- **Mass limits** (`masse`): the same glider with less or more matter.
+- **Family tree** (`lignee`): follow a dish; when it splits, a dish a daughter, and who came from whom.
+- **Gas of gliders** (`gaz`): many copies in one world, and the crowding at which they merge.
+- **Confirm this lead** (`confirmer`): run a kit's result again at dt/2 and on the finer grid: holds, time, space,
+  artefact.
+
+First runs, all exploratory (one glider, one short run each): a nudge of 1 % made Y015's round ball take off exactly
+away from its heavier side; with 30 % cut off, Y015 kept 84 % of its speed cut at the back and 27 % cut at the front;
+it travels at half its matter and not at twice; Y140 alone in Y015's world turned by only 28°.
+
+## New in 1.25.8 (19 December 2026, a test build that was not published): six kits to ask questions with
 
 Each is a tab of the all-in-one, lives in `devkit/kits/<name>/` with its note, and saves what it does in your data
 folder. The words they use and their thresholds are proposals; what a first run gave is a lead, not a result.
@@ -504,9 +531,16 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.25.8 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.25.9 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.25.9 (19 décembre 2026, version d'essai, pas sur le site) : où se branchent les kits, et neuf de
+plus.** Chaque kit dit sur quoi il se branche (un planeur, un monde qui tourne, une recette, l'essai d'un autre kit).
+Le nouvel onglet **Kits** les liste par prise, avec leur question et **leurs règles** (les nombres avec lesquels ils
+décident : des propositions). Dans l'onglet Planeurs, **« Demander à un kit… »** ouvre un kit avec le planeur choisi.
+Neuf kits bâtis sur l'établi des kits (`primordial/app/banc_kit.py`) : *Invité seul*, *Témoin de bruit*, *Pouls*,
+*Coup de pouce*, *Blessure*, *Limites de masse*, *Lignée*, *Gaz de planeurs*, *Confirmer cette piste*.
 
 **Nouveau en 1.25.8 (19 décembre 2026, version d'essai, pas sur le site) : six kits pour poser des questions.**
 *Vésicule en boîte* (trouver un corps à membrane dans un monde qui tourne, l'envoyer seul dans une boîte taillée pour

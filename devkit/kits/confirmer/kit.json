@@ -1,0 +1,18 @@
+{
+ "nom": "confirmer",
+ "ajouts": [
+  "devkit/kits/masse/masse.py",
+  "devkit/kits/blessure/blessure.py",
+  "devkit/kits/coup_de_pouce/coup_de_pouce.py",
+  "devkit/kits/pouls/pouls.py",
+  "devkit/kits/confirmer/confirmer.py"
+ ],
+ "depart": [
+  "planeurs",
+  "confirmer",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/confirmer/LISEZ_MOI_CONFIRMER.md"
+}

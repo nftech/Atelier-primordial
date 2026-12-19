@@ -1,0 +1,14 @@
+{
+ "nom": "invite",
+ "ajouts": [
+  "devkit/kits/invite/invite.py"
+ ],
+ "depart": [
+  "planeurs",
+  "invite",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/invite/LISEZ_MOI_INVITE.md"
+}

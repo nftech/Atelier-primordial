@@ -50,6 +50,7 @@ def tools():
         'planeurs': (tr('lab.poste.t_planeurs', 'Planeurs'), tr('lab.poste.q_planeurs', 'Les planeurs, les pistes et les trouvailles ; miner l’espace du jour')),
         'paillasse': (tr('lab.poste.t_paillasse', 'Boîte de Petri'), tr('lab.poste.q_paillasse', 'La paillasse : boîtes avec ou sans murs, points de reprise, carte des chemins')),
         'vivant': (tr('lab.poste.t_vivant', 'Monde vivant'), tr('lab.poste.q_vivant', 'Rouxel Lenia+ en 3D, ses paramètres, la pipette')),
+        'kits': (tr('lab.poste.t_kits', 'Kits'), tr('lab.poste.q_kits', 'Tous les kits de ce téléchargement, par ce sur quoi ils se branchent, avec leurs règles')),
         'mur': (tr('lab.poste.t_mur', 'Tout voir'), tr('lab.poste.q_mur', 'Tout ce qui tourne sur un seul écran : la vue 3D et l’accéléré de chacun')),
         'etudes': (tr('lab.poste.t_etudes', 'Études'), tr('lab.poste.q_etudes', 'Les études 1 à 10 : protocoles, sceaux, résultats, et ce que le kit peut refaire')),
         'robustesse': (tr('lab.poste.t_robustesse', 'Robustesse'), tr('lab.poste.q_robustesse', 'Le test du labo : référence, pas de temps divisé par deux, grille plus fine, côte à côte')),
@@ -495,6 +496,9 @@ class Poste(QMainWindow):
         if key == 'mur':
             from .mur import Wall
             return Wall(self)
+        if key == 'kits':
+            from .prises import Hub
+            return Hub(self)
         if key == 'planeurs':
             from .onglet_planeurs import Gliders
             return Gliders(self)

@@ -36,7 +36,7 @@ def L(fr, en):
     return fr if _chosen() == 'fr' else en
 
 
-TOOL = dict(key='corps_vivant', nom=L('Corps du monde vivant', 'Bodies of the live world'),
+TOOL = dict(key='corps_vivant', prise='monde', nom=L('Corps du monde vivant', 'Bodies of the live world'),
             quoi=L('Compte les corps du monde vivant, repère les creux (des vésicules ?), les divisions et les fusions',
                    'Counts the live world\'s bodies, spots the hollow ones (vesicles?), splits and mergers'))
 MIN_CELLS = 30            # PROPOSAL: a body has at least this many cells

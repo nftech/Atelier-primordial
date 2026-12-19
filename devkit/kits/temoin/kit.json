@@ -1,0 +1,14 @@
+{
+ "nom": "temoin",
+ "ajouts": [
+  "devkit/kits/temoin/temoin.py"
+ ],
+ "depart": [
+  "planeurs",
+  "temoin",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/temoin/LISEZ_MOI_TEMOIN.md"
+}

@@ -1,0 +1,14 @@
+{
+ "nom": "lignee",
+ "ajouts": [
+  "devkit/kits/lignee/lignee.py"
+ ],
+ "depart": [
+  "planeurs",
+  "lignee",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/lignee/LISEZ_MOI_LIGNEE.md"
+}

@@ -1627,5 +1627,10 @@
  "lab.poste.note_explique": "Une note pour vous (une remarque, un petit problème, une idée). Elle reste sur cet ordinateur. « Garder et envoyer au labo » ouvre en plus GitHub avec la note déjà écrite : là, elle devient publique, sous votre nom GitHub, et c’est vous qui l’envoyez. Ce n’est pas une participation au tournoi.",
  "lab.poste.note_garder": "Garder (privée)",
  "lab.poste.note_envoyer": "Garder et envoyer au labo…",
- "lab.poste.groupe_favoris": "★ Mes favoris"
+ "lab.poste.groupe_favoris": "★ Mes favoris",
+ "lab.poste.t_kits": "Kits",
+ "lab.poste.q_kits": "Tous les kits de ce téléchargement, par ce sur quoi ils se branchent, avec leurs règles",
+ "lab.poste.demander_kit": "Demander à un kit…",
+ "lab.poste.demander_kit_aide": "Ouvrir un kit avec ce planeur déjà choisi (les kits qui se branchent sur un planeur du catalogue)",
+ "lab.poste.demander_kit_non": "Choisissez un planeur du catalogue ; les kits viennent avec le téléchargement « tout en un »."
 }

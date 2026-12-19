@@ -1627,5 +1627,10 @@
  "lab.poste.note_explique": "A note for you (a remark, a small problem, an idea). It stays on this computer. « Keep and send to the lab » also opens GitHub with the note already written: there it becomes public, under your GitHub name, and you are the one who sends it. It is not a tournament entry.",
  "lab.poste.note_garder": "Keep (private)",
  "lab.poste.note_envoyer": "Keep and send to the lab…",
- "lab.poste.groupe_favoris": "★ My favourites"
+ "lab.poste.groupe_favoris": "★ My favourites",
+ "lab.poste.t_kits": "Kits",
+ "lab.poste.q_kits": "Every kit of this download, by what it plugs into, with its rules",
+ "lab.poste.demander_kit": "Ask a kit…",
+ "lab.poste.demander_kit_aide": "Open a kit with this glider already chosen (the kits that plug into a glider of the catalogue)",
+ "lab.poste.demander_kit_non": "Choose a glider of the catalogue; the kits come with the all-in-one download."
 }

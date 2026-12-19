@@ -39,7 +39,7 @@ def L(fr, en):
         return fr
 
 
-TOOL = dict(key='miroirs', nom=L('Miroirs et mélanges', 'Mirrors and mixes'),
+TOOL = dict(key='miroirs', prise='planeur', nom=L('Miroirs et mélanges', 'Mirrors and mixes'),
             quoi=L('Un planeur rencontre son reflet exact, ou un autre planeur : de face, par derrière, en croix, côte à côte',
                    'A glider meets its exact reflection, or another glider: head-on, from behind, crossing, side by side'))
 

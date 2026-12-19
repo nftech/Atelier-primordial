@@ -1,0 +1,14 @@
+{
+ "nom": "coup_de_pouce",
+ "ajouts": [
+  "devkit/kits/coup_de_pouce/coup_de_pouce.py"
+ ],
+ "depart": [
+  "planeurs",
+  "coup_de_pouce",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/coup_de_pouce/LISEZ_MOI_COUP_DE_POUCE.md"
+}

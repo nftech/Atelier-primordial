@@ -43,7 +43,7 @@ def L(fr, en):
     return fr if _chosen() == 'fr' else en
 
 
-TOOL = dict(key='echelle', nom=L('Échelle des tailles', 'Scale ladder'),
+TOOL = dict(key='echelle', prise='recette', nom=L('Échelle des tailles', 'Scale ladder'),
             quoi=L('La même recette à plusieurs tailles : où apparaissent les organites, où les courbes tournent',
                    'The same recipe at several sizes: where organelles appear, where the curves turn'))
 MOST_DRAWS = 27           # PROPOSAL: at most this many small worlds for one large (27 cubes of 32 make one of 96)

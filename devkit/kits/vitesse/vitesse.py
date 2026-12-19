@@ -29,7 +29,7 @@ def L(fr, en):
     return fr if _chosen() == 'fr' else en
 
 
-TOOL = dict(key='vitesse', nom=L('Vitesse et chemin', 'Speed and path'),
+TOOL = dict(key='vitesse', prise='planeur', nom=L('Vitesse et chemin', 'Speed and path'),
             quoi=L('Un planeur seul : sa vitesse, son chemin, sa droiture (exemple du kit de développement)',
                    'One glider alone: its speed, its path, how straight it goes (a dev kit example)'))
 

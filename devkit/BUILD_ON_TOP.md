@@ -18,6 +18,11 @@ running world), `echelle` (a ladder of sizes, with its control), `dessin` (a pai
 with one word a run, built on `miroirs`), `fondu` and `naissance` (sweeps on one glider). Each has its note and its
 test.
 
+**The shortest way to a kit (dev kit 1.2.4)** is the kit bench, `primordial/app/banc_kit.py`: read
+`devkit/kits/masse/masse.py`, 60 lines, whole. It gives `TOOL` (with `prise`, what it plugs into), `jobs(how, mode)`
+(one job a line of results), `VERDICT` (its yes-or-no, so « Confirm this lead » can run it again at dt/2 and on the
+finer grid) and a `Panel` that names its controls and writes its report. Nine kits are built that way.
+
 ## The rules that never bend
 
 1. **The engine is sealed.** `primordial/univers3d.py` is the engine Study 6 ran (its SHA-256 is checked by

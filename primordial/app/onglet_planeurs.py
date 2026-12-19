@@ -175,6 +175,10 @@ class Gliders(QWidget):
         note_b.setToolTip(tr('lab.poste.note_aide', 'Une note privée sur ce planeur, ou un petit signalement à envoyer au labo : ce n’est pas une participation au tournoi'))
         note_b.clicked.connect(self.edit_note)
         row2.addWidget(note_b)
+        self.kit_b = QPushButton(tr('lab.poste.demander_kit', 'Demander à un kit…'))       # 1.25.9: the glider socket
+        self.kit_b.setToolTip(tr('lab.poste.demander_kit_aide', 'Ouvrir un kit avec ce planeur déjà choisi (les kits qui se branchent sur un planeur du catalogue)'))
+        self.kit_b.clicked.connect(self.ask_kit)
+        row2.addWidget(self.kit_b)
         self.note_shown = QLabel()
         self.note_shown.setWordWrap(True)
         self.note_shown.setStyleSheet('color: #8a92a8;')
@@ -361,6 +365,22 @@ class Gliders(QWidget):
         m['quand'] = time.strftime('%Y-%m-%d %H:%M')
         self.save_marks()
         self.fill_tree(select=what)
+
+    def ask_kit(self):
+        """The kits that plug into a glider, as a menu; the one chosen opens with this glider in it."""
+        from PySide6.QtWidgets import QMenu
+        from .prises import kits_for, plug
+        what = self.current_what()
+        found = kits_for('planeur')
+        if not what or what[0] != 'code' or not found:
+            self.say.setText(tr('lab.poste.demander_kit_non', 'Choisissez un planeur du catalogue ; les kits viennent avec le téléchargement « tout en un ».'))
+            return None
+        menu = QMenu(self)
+        for key, name in found:
+            menu.addAction(name, lambda key=key: plug(self.main, key, ('planeur', what[1])))
+        menu.popup(self.kit_b.mapToGlobal(self.kit_b.rect().bottomLeft()))
+        self._kit_menu = menu
+        return menu
 
     def show_note(self):
         what = self.current_what()

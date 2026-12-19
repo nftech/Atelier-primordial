@@ -1,0 +1,14 @@
+{
+ "nom": "blessure",
+ "ajouts": [
+  "devkit/kits/blessure/blessure.py"
+ ],
+ "depart": [
+  "planeurs",
+  "blessure",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/blessure/LISEZ_MOI_BLESSURE.md"
+}
