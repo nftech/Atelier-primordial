@@ -429,7 +429,7 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
 
-### 1.25.11 — publier une version, écrit et outillé (19 décembre 2026, version d'essai)
+### 1.25.11 — publier une version, écrit et outillé (19 décembre 2026, pré-version sur le site)
 
 Seb : « improve all the atelier primordial workflow and details ». `PUBLIER.md` ; `outils/version.py` (`changes`,
 `apply` ; `--ecrire`, `--publiee`) ; `outils/tests.py` (`share` : les fichiers de tests répartis par durée sur les

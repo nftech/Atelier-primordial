@@ -99,7 +99,7 @@ spot (`primordial/bases.py`).
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
 
-## New in 1.25.11 (19 December 2026, a test build, not on the website): the release workflow in the repo, and details
+## New in 1.25.11 (19 December 2026, a pre-release: on the website to try; 1.25.7 stays the version to use and cite): nothing opens elsewhere, the release workflow in the repo, and details
 
 **How a version is made, checked and published** is now written down and carried by tools in the repository, so
 anyone can do it the same way: `PUBLIER.md` (the steps, and who does what), `outils/version.py` (the version set
@@ -573,7 +573,7 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
 
-**Nouveau en 1.25.11 (19 décembre 2026, version d'essai, pas sur le site) : publier une version, écrit et outillé.**
+**Nouveau en 1.25.11 (19 décembre 2026, pré-version : sur le site pour l'essayer ; la 1.25.7 reste celle à utiliser et à citer) : rien ne s'ouvre ailleurs, publier une version écrit et outillé.**
 `PUBLIER.md` dit les étapes et qui fait quoi ; `outils/version.py` met la version partout où elle est écrite ;
 `outils/tests.py` lance tous les tests sur tous les cœurs ; `outils/tout_en_un.py` fait le zip tout en un ;
 `outils/avant_publication.py` vérifie que tout dit la même chose, zip compris ; `outils/notes_de_version.py` prépare
