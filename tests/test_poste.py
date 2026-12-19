@@ -40,13 +40,16 @@ class Window(unittest.TestCase):
         from primordial.app.poste import Poste, tools
         self.assertEqual(list(tools())[:3], ['planeurs', 'paillasse', 'vivant'])
         from primordial.app.poste import default_start
-        self.assertEqual(default_start(), ['planeurs', 'lanceur', 'paillasse', 'vivant'])
+        import json
+        kit = Path(__file__).resolve().parent.parent / 'primordial' / 'ajouts' / '_kit.json'     # a kit sets its own start
+        start = json.loads(kit.read_text(encoding='utf-8'))['depart'] if kit.exists() else ['planeurs', 'lanceur', 'paillasse', 'vivant']
+        self.assertEqual(default_start(), start)
         self.assertIn('films', tools())
         self.assertIn('etudes', tools())
         w = Poste(force_cpu=True)
         try:
             pump(1)
-            self.assertEqual(self.keys(w), ['planeurs', 'lanceur', 'paillasse', 'vivant'])
+            self.assertEqual(self.keys(w), start)
             self.assertIsInstance(w.running(), list)
         finally:
             w.close()

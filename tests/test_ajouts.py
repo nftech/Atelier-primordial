@@ -34,9 +34,12 @@ class Template(unittest.TestCase):
         w.stop_all()
         self.assertFalse(w.runner.isRunning())
 
-    def test_the_window_finds_no_add_on_by_default(self):
+    def test_the_window_finds_only_the_add_ons_of_its_kit(self):
+        import json
         from primordial.app.poste import add_ons, tools
-        self.assertEqual(add_ons(), {})
+        kit = Path(__file__).resolve().parent.parent / 'primordial' / 'ajouts' / '_kit.json'     # none in the plain kit
+        named = [Path(f).stem for f in json.loads(kit.read_text(encoding='utf-8'))['ajouts']] if kit.exists() else []
+        self.assertEqual(sorted(add_ons()), sorted(named))
         self.assertNotIn('exemple', tools())
 
 
