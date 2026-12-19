@@ -39,9 +39,9 @@ def L(fr, en):
         return fr
 
 
-TOOL = dict(key='miroirs', nom=L('Miroirs', 'Mirrors'),
-            quoi=L('Un planeur et son image dans un miroir, lancés l’un vers l’autre : reflet, réfraction, traversée',
-                   'A glider and its mirror image, sent at each other: reflection, refraction, crossing'))
+TOOL = dict(key='miroirs', nom=L('Miroirs et mélanges', 'Mirrors and mixes'),
+            quoi=L('Un planeur rencontre son reflet exact, ou un autre planeur : de face, par derrière, en croix, côte à côte',
+                   'A glider meets its exact reflection, or another glider: head-on, from behind, crossing, side by side'))
 
 
 # ---------- the world
@@ -112,6 +112,130 @@ def build(entry, n=96, gap=40, offset=0, thickness=0, density=.05, head=None):
     return u, W, info
 
 
+# ---------- mixing two different gliders (1.25.3)
+MEETINGS = [('face', L('de face', 'head-on')), ('poursuite', L('B derrière A, même sens', 'B behind A, same way')),
+            ('croix', L('en croix (à angle droit)', 'crossing (at a right angle)')), ('voisins', L('nés côte à côte', 'born side by side'))]
+HOST_COLOUR, GUEST_COLOUR = (79, 209, 165), (242, 166, 90)        # the host's rule, the guest's rule
+
+
+def grown(entry, steps=300):
+    """A glider grown alone in its own world (Study 10's cube of 32, robustesse.Setting): (its matter (C, 32, 32, 32)
+    turned round the wrapped edges so its centre is in the middle, its heading, how far it went). This is the smart
+    pipette: the body is taken formed, from its own physics, whole."""
+    from primordial import robustesse as R
+    from primordial.app.regard import centre_of
+    s = R.Setting(entry, 'ref')
+    s.end = steps
+    s.advance(steps)
+    d = np.array(s.rows[-1][1:4]) - np.array(s.rows[0][1:4])
+    run = float(np.linalg.norm(d))
+    A = np.array(s.u.A, float)
+    n = A.shape[1]
+    c = centre_of(A.sum(0))
+    A = np.roll(A, [int(round(n / 2 - x)) for x in c], axis=(1, 2, 3))
+    return A, (d / run if run > 1e-6 else np.array([1., 0., 0.])), run
+
+
+def turned(field, h, axis_to, sign_to):
+    """The body turned so that its heading `h` points along `axis_to` with the sign `sign_to`: two axes swapped, and a
+    flip when needed. The engine treats a world and such an image of it alike (its kernels are round)."""
+    a = int(np.argmax(np.abs(h)))
+    f = np.swapaxes(field, a + 1, axis_to + 1) if a != axis_to else field
+    if (1. if h[a] >= 0 else -1.) != sign_to:
+        f = np.flip(f, axis=axis_to + 1)
+    return np.ascontiguousarray(f)
+
+
+def build_mix(entry_a, entry_b, host='a', meeting='face', n=96, gap=40, offset=0, warm=300):
+    """(universe, start matter, info) of a world where glider A meets glider B.
+
+    One world has one physics: its kernels and laws are the HOST's (A's or B's world, your choice). The guest comes
+    with its formed body and, when both worlds have the same number of kernels, its own rule (its weights P and Q, a
+    second rule row: the engine lets each cell carry its rule, univers3d.plant). So the guest is not in its home
+    physics: seeing what it does in the other's world is the comparison. Each body is first grown alone `warm` steps in
+    its own world, then placed. info['regle_invitee'] says whether the guest kept its rule ('la sienne') or brought
+    only its matter ('matiere seule')."""
+    from primordial import univers3d as U
+    from primordial.bases import universe
+    from primordial.robustesse import parts
+    fa, ha, run_a = grown(entry_a, warm)
+    fb, hb, run_b = grown(entry_b, warm)
+    axis = int(np.argmax(np.abs(ha)))
+    sign = 1. if ha[axis] >= 0 else -1.
+    side, third = (axis + 1) % 3, (axis + 2) % 3
+    mid = (n - 1) / 2
+    ca, cb = [mid] * 3, [mid] * 3
+    if meeting == 'face':
+        ca[axis], cb[axis] = mid - sign * gap / 2, mid + sign * gap / 2
+        fb = turned(fb, hb, axis, -sign)
+        cb[side] += offset
+    elif meeting == 'poursuite':
+        ca[axis], cb[axis] = mid + sign * gap / 2, mid - sign * gap / 2
+        fb = turned(fb, hb, axis, sign)
+        cb[side] += offset
+    elif meeting == 'croix':
+        ca[axis], cb[side] = mid - sign * gap / 2, mid - gap / 2
+        fb = turned(fb, hb, side, 1.)
+        cb[third] += offset
+    else:                                                     # born side by side: each keeps its own heading
+        ca[side], cb[side] = mid - gap / 2, mid + gap / 2
+        cb[axis] += offset
+    bodies = dict(a=(entry_a, fa, ca), b=(entry_b, fb, cb))
+    (eh, fh, ch), (eg, fg, cg) = bodies[host], bodies['b' if host == 'a' else 'a']
+    sh, sg = U.from_json(dict(parts(eh)[0], rate=0.)), U.from_json(dict(parts(eg)[0], rate=0.))
+    sh['murs'] = [0, 0, 0]
+    u = universe(sh, n=n, channels=fh.shape[0])
+    u.A[:] = place(fh, n, ch)
+    u.G[:] = 0
+    own = len(sg['r']) == u.K
+    P, Q = (np.array(sg['P'], float)[0], np.array(sg['Q'], float)[0]) if own else (u.P[0], u.Q[0])
+    rule, added = u.plant(P, Q, cg, block=fg)
+    info = dict(axe=axis, sens=sign, cote=n, ecart=gap, decalage=offset, rencontre=meeting, hote=host, regle=int(rule),
+                regle_invitee='la sienne' if own else 'matiere seule', course_a=round(run_a, 2), course_b=round(run_b, 2),
+                canaux_hote=int(fh.shape[0]), canaux_invite=int(fg.shape[0]), matiere_invitee=round(added, 6))
+    return u, u.A.copy(), info
+
+
+def measure_mix(u, rule):
+    from primordial import corps
+    T = u.A.sum(0)
+    lab = corps.label(T > corps.THR)
+    cells = np.bincount(lab.ravel())
+    cells[0] = 0
+    total = max(float(T.sum()), 1e-12)
+    guest = float(T[u.G == rule].sum()) / total
+    return dict(corps=int((cells >= corps.MIN_CELLS).sum()), plus_grand=int(cells.max()) if len(cells) else 0,
+                matiere=float(T.sum()), part_invite=round(guest, 6), part_hote=round(1 - guest, 6))
+
+
+def colours_mix(u, rule, level):
+    """The picture where the colour says whose rule the matter carries: the host's in green, the guest's in orange."""
+    v = u.rgba(level=level, show='canaux').copy()
+    g = u.G == rule
+    v[..., :3] = np.where(g[..., None], np.array(GUEST_COLOUR, np.uint8), np.array(HOST_COLOUR, np.uint8))
+    return v
+
+
+def events_mix(before, now, guest_name):
+    out = []
+    if before and before['corps'] != now['corps']:
+        out.append(L(f"{before['corps']} → {now['corps']} corps", f"{before['corps']} → {now['corps']} bodies"))
+    if before:
+        for lim, fr, en in ((.01, 'n’a plus de matière', 'has no matter left'), (.5, 'porte plus de la moitié', 'carries more than half')):
+            if (before['part_invite'] < lim) != (now['part_invite'] < lim):
+                gone = now['part_invite'] < lim
+                if lim == .01 and gone:
+                    out.append(L(f'la règle de {guest_name} {fr}', f"{guest_name}'s rule {en}"))
+                elif lim == .5 and not gone:
+                    out.append(L(f'la règle de {guest_name} {fr}', f"{guest_name}'s rule {en}"))
+    return out
+
+
+SERIES_MIX = [('corps', L('corps', 'bodies'), False), ('plus_grand', L('le plus grand (cases)', 'the largest (cells)'), False),
+              ('part_hote', L('part sous la règle de l’hôte', 'share under the host’s rule'), False),
+              ('part_invite', L('part sous la règle de l’invité', 'share under the guest’s rule'), False), ('matiere', L('matière', 'matter'), False)]
+
+
 def measure(u, axis):
     from primordial import corps
     A = u.A
@@ -138,6 +262,28 @@ def events_of(before, now, perfect):
     return out
 
 
+class Steady:
+    """The number of bodies, said only once it has held for `hold` measures in a row: a body that flickers round the
+    size threshold is not an event (a mix can change its count every ten steps)."""
+
+    def __init__(self, hold=3):
+        self.hold, self.said, self.maybe, self.streak = hold, None, None, 0
+
+    def tell(self, n):
+        """(count before, count now) as they are to be said."""
+        before = self.said
+        if self.said is None:
+            self.said = n
+        elif n == self.said:
+            self.maybe, self.streak = None, 0
+        else:
+            self.streak = self.streak + 1 if n == self.maybe else 1
+            self.maybe = n
+            if self.streak >= self.hold:
+                self.said, self.maybe, self.streak = n, None, 0
+        return (self.said if before is None else before), self.said
+
+
 class Run(QThread):
     def __init__(self, source, how, folder, video=None, look=None):
         super().__init__()
@@ -152,26 +298,38 @@ class Run(QThread):
             from primordial.app.regard import framed, level_of
             from primordial.app.travaux import frame, free, plain, SIZES
             self.phase = 'cap'
-            u, W, info = build(self.source['entree'], self.how['n'], self.how['gap'], self.how['offset'], self.how['thickness'], self.how['density'])
-            self.info, axis = info, info['axe']
+            other = self.how.get('other')                          # another glider to mix with, or None: its mirror image
+            if other:
+                u, W, info = build_mix(self.source['entree'], other['entree'], self.how['host'], self.how['meeting'], self.how['n'],
+                                       self.how['gap'], self.how['offset'])
+                rule = info['regle']
+                host, guest = (self.source, other) if info['hote'] == 'a' else (other, self.source)
+                info.update(nom_b=other['nom'], code_b=other['code'], entree_b=other['entree'], nom_hote=host['nom'], nom_invite=guest['nom'])
+                title, stem = f"{self.source['nom']} × {other['nom']}", f"melange_{plain(self.source['code'])}_{plain(other['code'])}"
+            else:
+                u, W, info = build(self.source['entree'], self.how['n'], self.how['gap'], self.how['offset'], self.how['thickness'], self.how['density'])
+                title, stem = f"{self.source['nom']} · " + L('miroir', 'mirror'), f"miroir_{plain(self.source['code'])}"
+            self.info, axis, self.title = info, info['axe'], title
             base = Path(self.folder)
             base.mkdir(parents=True, exist_ok=True)
             k = 1
-            while (base / f"miroir_{plain(self.source['code'])}_{k:03d}").exists():
+            while (base / f"{stem}_{k:03d}").exists():
                 k += 1
-            d = base / f"miroir_{plain(self.source['code'])}_{k:03d}"
+            d = base / f"{stem}_{k:03d}"
             d.mkdir()
             self.done_path = d
-            np.savez_compressed(d / 'depart.npz', A=W)
-            (d / 'reglages.json').write_text(json.dumps(dict(format='miroir/1', nom=self.source['nom'], code=self.source['code'],
+            np.savez_compressed(d / 'depart.npz', A=W, **({'G': u.G} if other else {}))
+            (d / 'reglages.json').write_text(json.dumps(dict(format='melange/1' if other else 'miroir/1', titre=title, nom=self.source['nom'], code=self.source['code'],
                                                              entree=self.source['entree'], **info), ensure_ascii=False, indent=1), encoding='utf-8')
-            n, perfect = info['cote'], not self.how['offset'] and not self.how['thickness']
+            n, perfect = info['cote'], not other and not self.how['offset'] and not self.how['thickness']
+            keys = ['corps', 'plus_grand', 'matiere'] + (['part_hote', 'part_invite'] if other else ['asymetrie'])
             if self.look is not None:
-                self.look.start(f"{self.source['nom']} · " + L('miroir', 'mirror'), d, every=50)
-                self.look.set_marks([dict(axis=axis, at=(n - 1) / 2, width=self.how['thickness'], label=L('miroir', 'mirror'))])
-            self.events = []
+                self.look.set_series(SERIES_MIX if other else SERIES)
+                self.look.start(title, d, every=50)
+                self.look.set_marks([] if other else [dict(axis=axis, at=(n - 1) / 2, width=self.how['thickness'], label=L('miroir', 'mirror'))])
+            self.events, steady = [], Steady()
             csv = open(d / 'serie.csv', 'w', encoding='utf-8')
-            csv.write('pas,corps,plus_grand,matiere,asymetrie\n')
+            csv.write('pas,' + ','.join(keys) + '\n')
             enc = None
             if self.video:
                 Wv, Hv, mb = SIZES[self.video['size']]
@@ -188,19 +346,21 @@ class Run(QThread):
                 self.t = t
                 self.ms = (time.time() - t0) * 1000 / max(t, 1)
                 if t % 10 == 0:
-                    before, self.last = self.last, measure(u, axis)
-                    happened = events_of(before, self.last, perfect)
+                    before, self.last = self.last, (measure_mix(u, rule) if other else measure(u, axis))
+                    was, now = steady.tell(self.last['corps'])
+                    b_, n_ = (dict(before, corps=was) if before else before), dict(self.last, corps=now)
+                    happened = events_mix(b_, n_, info['nom_invite']) if other else events_of(b_, n_, perfect)
                     self.events += [(t, e) for e in happened]
-                    csv.write(f"{t},{self.last['corps']},{self.last['plus_grand']},{self.last['matiere']:.9g},{self.last['asymetrie']}\n")
+                    csv.write(f'{t},' + ','.join(f'{self.last[k]:.9g}' for k in keys) + '\n')
                     level = level_of(u.A.sum(0))
                     show = self.look.view() if self.look is not None else self.how.get('colour', 'canaux')
-                    vol = u.rgba(level=level, show=show)
+                    vol = colours_mix(u, rule, level) if other and show == 'especes' else u.rgba(level=level, show='canaux' if show == 'especes' else show)
                     if self.look is not None:
                         self.look.feed(t, rgba=vol, measures=self.last, events=happened)
                     if enc is not None:
                         yaw = .6 + 2 * math.pi * t / 1200.
                         rgb = F.volume_picture(framed(vol)[0], 360, yaw=yaw, zoom=1.)
-                        enc.add(frame(rgb, enc.w, enc.h, f"{self.source['nom']} · " + L('miroir', 'mirror'), self.video.get('by'),
+                        enc.add(frame(rgb, enc.w, enc.h, title, self.video.get('by'),
                                       L(f"pas {t} · {self.last['corps']} corps", f"step {t} · {self.last['corps']} bodies")
                                       + (' · ' + ' · '.join(happened) if happened else '')))
             if self.events:
@@ -219,25 +379,29 @@ class Panel(QWidget):
         self.main, self.run_ = main, None
         lay = QHBoxLayout(self)
         left = QVBoxLayout()
-        note = QLabel(L('<b>Miroirs</b><br>Un planeur et son image exacte dans un miroir, lancés l’un vers l’autre. Le moteur '
-                      'traite un monde et son reflet de la même façon : à la rencontre, chacun se comporte comme devant un '
-                      'mur-miroir parfait. Décalez-en un, ou mettez une couche de matière entre eux, pour casser la symétrie.',
-                      '<b>Mirrors</b><br>A glider and its exact mirror image, sent at each other. The engine treats a world '
-                      'and its reflection alike: where they meet, each behaves as if it met a perfect mirror wall. Shift one, '
-                      'or put a slab of matter between them, to break the symmetry.'))
+        note = QLabel(L('<b>Miroirs et mélanges</b><br>Un planeur A rencontre <b>son reflet exact</b> (chacun se comporte comme '
+                      'devant un mur-miroir parfait), ou <b>un autre planeur B</b>. Pour un mélange, chaque corps grandit d’abord '
+                      'seul dans son propre monde, puis il est prélevé entier et posé dans le monde de l’hôte : un monde n’a '
+                      'qu’une physique, celle de l’hôte ; l’invité garde sa règle (ses poids). Vert : la matière sous la règle '
+                      'de l’hôte ; orange : sous celle de l’invité. Exploratoire.',
+                      '<b>Mirrors and mixes</b><br>A glider A meets <b>its exact reflection</b> (each behaves as if it met a '
+                      'perfect mirror wall), or <b>another glider B</b>. For a mix, each body first grows alone in its own world, '
+                      'then it is picked up whole and put in the host’s world: a world has one physics, the host’s; the guest '
+                      'keeps its rule (its weights). Green: the matter under the host’s rule; orange: under the guest’s. Exploratory.'))
         note.setWordWrap(True)
         left.addWidget(note)
         form = QFormLayout()
-        self.glider = QComboBox()
-        from primordial.espace_ouvert import gliders
-        for code, name in gliders():
-            self.glider.addItem(f'{name} ({code})', ('code', code))
-        kit = Path(__file__).resolve().parent.parent.parent
-        reg = kit / 'pistes' / 'pistes.json'
-        if reg.exists():
-            for lead in json.loads(reg.read_text(encoding='utf-8')).get('pistes', []):    # not « L »: that is the words
-                if lead.get('statut') == 'en cours' and 'rencontre' not in lead:
-                    self.glider.addItem(f"{lead['id']} · {lead.get('nom', '')}", ('piste', lead['id']))
+        self.glider, self.second = QComboBox(), QComboBox()
+        self.second.addItem(L('son reflet exact (miroir)', 'its exact reflection (mirror)'), None)
+        self.second.insertSeparator(1)
+        self.fill_gliders()
+        self.host = QComboBox()
+        self.host.addItem(L('celui de A (B est l’invité)', 'A’s (B is the guest)'), 'a')
+        self.host.addItem(L('celui de B (A est l’invité)', 'B’s (A is the guest)'), 'b')
+        self.meeting = QComboBox()
+        for k, text in MEETINGS:
+            self.meeting.addItem(text, k)
+        self.second.currentIndexChanged.connect(self.mode_changed)
         self.side = QComboBox()
         for n in (64, 80, 96, 128):
             self.side.addItem(L(f'cube de {n}', f'cube of {n}'), n)
@@ -266,8 +430,10 @@ class Panel(QWidget):
         for k, text in size_names():
             self.size.addItem(text, k)
         self.by = QLineEdit(main.setting('pseudo', '') if hasattr(main, 'setting') else '')
-        for label, w in ((L('Le planeur', 'The glider'), self.glider), (L('Le monde', 'The world'), self.side), (L('Écart au départ', 'Gap at the start'), self.gap),
-                         (L('Décalage du reflet (0 : miroir parfait)', 'Shift of the reflection (0: a perfect mirror)'), self.offset),
+        for label, w in ((L('Le planeur A', 'Glider A'), self.glider), (L('Il rencontre', 'It meets'), self.second),
+                         (L('Dans le monde de', 'In the world of'), self.host), (L('La rencontre', 'The meeting'), self.meeting),
+                         (L('La taille du monde', 'The size of the world'), self.side), (L('Écart au départ', 'Gap at the start'), self.gap),
+                         (L('Décalage de côté (0 : bien en face)', 'Shift sideways (0: straight on)'), self.offset),
                          (L('Couche de matière dans le miroir', 'Slab of matter in the mirror'), self.thick),
                          (L('Matière par case de la couche', 'Matter a cell in the slab'), self.density), (L('Pas', 'Steps'), self.steps),
                          ('', self.record), (L('Taille de la vidéo', 'Video size'), self.size), (L('Votre nom sur la vidéo', 'Your name on the video'), self.by)):
@@ -307,6 +473,7 @@ class Panel(QWidget):
         self.look.set_series(SERIES)
         self.look.start(L('Choisissez un planeur, puis Lancer.', 'Choose a glider, then Start.'))
         lay.addWidget(self.look, 1)
+        self.mode_changed()
         self.timer = QTimer(self, interval=300)
         self.timer.timeout.connect(self.tick)
         self.timer.start()
@@ -314,11 +481,54 @@ class Panel(QWidget):
     def folder(self):
         return self.main.data_folder() / 'miroirs'
 
-    def source(self):
-        from primordial import films as F
-        kind, code = self.glider.currentData()
+    def fill_gliders(self):
+        """Both lists: the catalogue, the leads in progress, and the worlds this computer has mined that travel."""
+        from primordial.espace_ouvert import gliders
+        items = [(f'{name} ({code})', ('code', code)) for code, name in gliders()]
         kit = Path(__file__).resolve().parent.parent.parent
-        return F.source_code(code) if kind == 'code' else F.source_lead(kit / 'pistes' / code)
+        reg = kit / 'pistes' / 'pistes.json'
+        leads = []
+        if reg.exists():
+            for lead in json.loads(reg.read_text(encoding='utf-8')).get('pistes', []):    # not « L »: that is the words
+                if lead.get('statut') == 'en cours' and 'rencontre' not in lead:
+                    leads.append((f"{lead['id']} · {lead.get('nom', '')}", ('piste', lead['id'])))
+        mine = []
+        try:
+            for f in sorted((self.main.data_folder() / 'tournoi').glob('jour_*/u*_w*/resultat.json'), reverse=True):
+                r = json.loads(f.read_text(encoding='utf-8'))
+                if r.get('voyage'):
+                    mine.append((L('à moi : ', 'mine: ') + f"{r.get('nom', '')} ({r.get('date', '')} w{r.get('numero', '')})",
+                                 ('jour', r.get('date'), r.get('numero'), r.get('univers', 1), r.get('nom'))))
+        except (OSError, ValueError):
+            pass
+        for box in (self.glider, self.second):
+            for group in (items, leads, mine):
+                if group and box.count() and box.itemData(box.count() - 1) is not None:
+                    box.insertSeparator(box.count())
+                for text, data in group:
+                    box.addItem(text, data)
+
+    def mode_changed(self, *_):
+        mix = self.second.currentData() is not None
+        for w in (self.host, self.meeting):
+            w.setEnabled(mix)
+        for w in (self.thick, self.density):
+            w.setEnabled(not mix)
+        from primordial.app.regard import VIEWS
+        want = (('especes',) + VIEWS) if mix else VIEWS
+        if [self.look.view_box.itemData(i) for i in range(self.look.view_box.count())] != list(want):
+            self.look.set_views(want)
+            if mix:
+                self.look.view_box.setItemText(0, L('À qui est la règle : hôte vert, invité orange', 'Whose rule: host green, guest orange'))
+
+    def source_of(self, data):
+        from primordial import films as F
+        kit = Path(__file__).resolve().parent.parent.parent
+        return (F.source_code(data[1]) if data[0] == 'code' else F.source_day(*data[1:]) if data[0] == 'jour'
+                else F.source_lead(kit / 'pistes' / data[1]))
+
+    def source(self):
+        return self.source_of(self.glider.currentData())
 
     def toggle(self):
         if self.run_ and self.run_.isRunning():
@@ -326,8 +536,16 @@ class Panel(QWidget):
             return
         how = dict(n=self.side.currentData(), gap=self.gap.value(), offset=self.offset.value(), thickness=self.thick.value(),
                    density=self.density.value(), steps=self.steps.value())
+        try:
+            b = self.second.currentData()
+            if b is not None:
+                how.update(other=self.source_of(b), host=self.host.currentData(), meeting=self.meeting.currentData())
+            source = self.source()
+        except Exception as e:                                   # a world that cannot be read is said, never a crash
+            self.say.setText(f'{type(e).__name__}: {e}')
+            return
         video = dict(size=self.size.currentData(), by=self.by.text().strip() or None) if self.record.isChecked() else None
-        self.run_ = Run(self.source(), how, self.folder(), video, self.look)
+        self.run_ = Run(source, how, self.folder(), video, self.look)
         self.main.with_workers(self.run_)
         self.run_.start()
         self.go.setText(L('Arrêter', 'Stop'))
@@ -336,15 +554,17 @@ class Panel(QWidget):
         """Show a past run's moments and curves (a folder miroir_*), chosen in a dialog when not given."""
         if not folder:
             self.folder().mkdir(parents=True, exist_ok=True)
-            folder = QFileDialog.getExistingDirectory(self, L('Une course passée (dossier miroir_…)', 'A past run (folder miroir_…)'), str(self.folder()))
+            folder = QFileDialog.getExistingDirectory(self, L('Une course passée (dossier miroir_… ou melange_…)', 'A past run (folder miroir_… or melange_…)'), str(self.folder()))
         if not folder:
             return 0
         folder = Path(folder)
         k = self.look.open(folder, folder.name)
         try:
             info = json.loads((folder / 'reglages.json').read_text(encoding='utf-8'))
-            self.look.set_marks([dict(axis=info['axe'], at=(info['cote'] - 1) / 2, width=info.get('epaisseur', 0))])
-            self.look.title_text = f"{info.get('nom', folder.name)} · " + L('miroir', 'mirror') + f' ({folder.name})'
+            mix = info.get('format') == 'melange/1'
+            self.look.set_series(SERIES_MIX if mix else SERIES)
+            self.look.set_marks([] if mix else [dict(axis=info['axe'], at=(info['cote'] - 1) / 2, width=info.get('epaisseur', 0))])
+            self.look.title_text = info.get('titre') or (f"{info.get('nom', folder.name)} · " + L('miroir', 'mirror')) + f' ({folder.name})'
         except (OSError, ValueError, KeyError):
             pass
         ev = folder / 'evenements.txt'
@@ -362,7 +582,18 @@ class Panel(QWidget):
         if r is None:
             return
         if r.phase == 'cap':
-            self.say.setText(L('Le planeur court seul 300 pas pour trouver son cap…', 'The glider runs alone for 300 steps to find its heading…'))
+            self.say.setText(L('Chaque planeur court seul 300 pas dans son monde, pour se former et trouver son cap…',
+                               'Each glider runs alone for 300 steps in its own world, to form and find its heading…'))
+        elif r.last and 'part_invite' in r.last:
+            m, i = r.last, r.info
+            kept = L('l’invité garde sa règle', 'the guest keeps its rule') if i['regle_invitee'] == 'la sienne' else L(
+                'l’invité n’apporte que sa matière (nombre de noyaux différent)', 'the guest brings only its matter (a different number of kernels)')
+            self.say.setText(L(f"pas {r.t} / {r.steps} · {m['corps']} corps · le plus grand {m['plus_grand']} cases · matière {m['matiere']:.4f}<br>"
+                               f"<span style='color:#4fd1a5'>■</span> hôte {i['nom_hote']} : {m['part_hote']:.0%} · "
+                               f"<span style='color:#f2a65a'>■</span> invité {i['nom_invite']} : {m['part_invite']:.0%} · {kept}",
+                               f"step {r.t} / {r.steps} · {m['corps']} bodies · the largest {m['plus_grand']} cells · matter {m['matiere']:.4f}<br>"
+                               f"<span style='color:#4fd1a5'>■</span> host {i['nom_hote']}: {m['part_hote']:.0%} · "
+                               f"<span style='color:#f2a65a'>■</span> guest {i['nom_invite']}: {m['part_invite']:.0%} · {kept}"))
         elif r.last:
             m = r.last
             self.say.setText(L(f"pas {r.t} / {r.steps} · {m['corps']} corps · le plus grand {m['plus_grand']} cases · "
@@ -383,7 +614,7 @@ class Panel(QWidget):
         r = self.run_
         if r and r.isRunning():
             seen = self.look.spotted()
-            return [(L('Miroir : ', 'Mirror: ') + r.source['nom'] + (f' · {seen}' if seen else ''), r.t, r.ms, r.paused,
+            return [((getattr(r, 'title', None) or L('Miroir : ', 'Mirror: ') + r.source['nom']) + (f' · {seen}' if seen else ''), r.t, r.ms, r.paused,
                      lambda: setattr(r, 'paused', not r.paused), lambda: None,
                      dict(progress=r.t / max(r.steps, 1), state='interesting' if seen else None, actions=[(L('Arrêter', 'Stop'), lambda: setattr(r, 'stop', True)),
                                                                     (L('Le dossier', 'The folder'), lambda: self.main.folder_of(self.folder()))]))]

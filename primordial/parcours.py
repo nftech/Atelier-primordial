@@ -22,7 +22,7 @@ from pathlib import Path
 
 KIT = Path(__file__).resolve().parent.parent
 SEAL = '286c84e6f444d9f42d0dd2628f9b40ebafc67df948b32caf10704f0a6475cd67'     # primordial/univers3d.py, since Study 6
-WINDOW_TESTS = ('test_poste', 'test_apercu', 'test_regard', 'test_travaux', 'test_robustesse', 'test_ajouts')
+WINDOW_TESTS = ('test_poste', 'test_apercu', 'test_regard', 'test_travaux', 'test_robustesse', 'test_ajouts', 'test_bibliotheque')
 
 
 class Walk:

@@ -1255,6 +1255,34 @@
    "function": "Bibliotheque.show_species",
    "kind": "lab"
   },
+  "lab.bibliotheque.astuce_gardee": {
+   "source": "★ déjà dans votre banque",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.fill",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.astuce_la": {
+   "source": "encore là à la fin",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.fill",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.astuce_partie": {
+   "source": "partie avant la fin",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.fill",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.astuce_potentiel": {
+   "source": "Potentiel de mélange {p} / 100 (proposition) : sa plus grande part ({a:.1f} %), {r} espèces dans son monde, {f}. Dit ce qui s’est passé dans son monde, pas ce qu’elle fera ailleurs.",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.fill",
+   "kind": "lab"
+  },
   "lab.bibliotheque.au_pas": {
    "source": "{pct} au pas {n}",
    "source_lang": "fr",
@@ -1295,6 +1323,27 @@
    "source_lang": "fr",
    "module": "primordial/app/bibliotheque.py",
    "function": "Bibliotheque.__init__",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.carte_partie": {
+   "source": " · partie à la fin",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.fill",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.carte_potentiel": {
+   "source": "potentiel {p}",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.fill",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.carte_sans_monde": {
+   "source": "monde d’origine absent",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.fill",
    "kind": "lab"
   },
   "lab.bibliotheque.chercher_un_nom_un_genre_une_couleur_vir": {
@@ -1367,6 +1416,41 @@
    "function": "Bibliotheque.show_species",
    "kind": "lab"
   },
+  "lab.bibliotheque.f_gardees": {
+   "source": "★ Déjà dans ma banque",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.__init__",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.f_la_fin": {
+   "source": "Encore là à la fin de leur monde",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.__init__",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.f_pas_gardees": {
+   "source": "Pas encore dans ma banque",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.__init__",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.f_potentiel": {
+   "source": "Fort potentiel, pas encore gardées",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.__init__",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.f_toutes": {
+   "source": "Toutes",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.__init__",
+   "kind": "lab"
+  },
   "lab.bibliotheque.garder_cette_espece_dans_la_banque": {
    "source": "Garder cette espèce dans la banque",
    "source_lang": "fr",
@@ -1416,6 +1500,13 @@
    "function": "Bibliotheque.show_species",
    "kind": "lab"
   },
+  "lab.bibliotheque.legende": {
+   "source": "★ sur fond vert : déjà dans votre banque · en violet : fort potentiel de mélange (une proposition : grande part de matière, dans un monde à plusieurs espèces, encore là à la fin). Survolez une carte pour le détail.",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.__init__",
+   "kind": "lab"
+  },
   "lab.bibliotheque.les_noyaux_de_son_monde_qu_elle_emporte": {
    "source": "{get} : les noyaux de son monde, qu'elle emporte",
    "source_lang": "fr",
@@ -1460,6 +1551,13 @@
   },
   "lab.bibliotheque.par_part_la_plus_haute": {
    "source": "Par part la plus haute",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.__init__",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.par_potentiel": {
+   "source": "Par potentiel de mélange (proposition)",
    "source_lang": "fr",
    "module": "primordial/app/bibliotheque.py",
    "function": "Bibliotheque.__init__",
@@ -6498,13 +6596,6 @@
    "function": "Films.tick",
    "kind": "lab"
   },
-  "lab.poste.et_plus": {
-   "source": "et {n} de plus",
-   "source_lang": "fr",
-   "module": "primordial/app/poste.py",
-   "function": "Poste.refresh",
-   "kind": "lab"
-  },
   "lab.poste.etape": {
    "source": "étape {n}",
    "source_lang": "fr",
@@ -6622,13 +6713,6 @@
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "Poste.chip_menu",
-   "kind": "lab"
-  },
-  "lab.poste.menu_3d_boite": {
-   "source": "Sa vue 3D",
-   "source_lang": "fr",
-   "module": "primordial/app/poste.py",
-   "function": "Poste.running",
    "kind": "lab"
   },
   "lab.poste.menu_5min": {
@@ -6776,6 +6860,34 @@
    "source_lang": "fr",
    "module": "primordial/espace_ouvert.py",
    "function": "gliders",
+   "kind": "lab"
+  },
+  "lab.poste.n_a_voir": {
+   "source": "{n} à regarder",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.n_erreur": {
+   "source": "{n} en erreur",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.n_lent": {
+   "source": "{n} très lent",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
+   "kind": "lab"
+  },
+  "lab.poste.n_pause": {
+   "source": "{n} en pause",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.refresh",
    "kind": "lab"
   },
   "lab.poste.non": {

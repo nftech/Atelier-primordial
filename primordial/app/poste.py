@@ -15,11 +15,11 @@ import json
 import os
 from pathlib import Path
 
-from PySide6.QtCore import QTimer, Qt
+from PySide6.QtCore import QPoint, QRect, QSize, QTimer, Qt
 from PySide6.QtGui import QAction
 from PySide6.QtCore import QThread, QUrl
 from PySide6.QtGui import QDesktopServices
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel,
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout, QLabel, QLayout,
                                QListWidget, QListWidgetItem, QMainWindow, QMenu, QMessageBox, QPushButton, QScrollArea,
                                QSpinBox, QTabWidget, QToolButton, QVBoxLayout, QWidget)
 
@@ -142,6 +142,70 @@ class Chip(QToolButton):
     """One running simulation in the strip: a click shows its tool; the small button pauses it."""
 
 
+class Flow(QLayout):
+    """A layout that wraps: the chips fill a line, then go on to the next, so every one stays in sight however many
+    run (1.25.3; before, a single line pushed them out of the window)."""
+
+    def __init__(self, parent=None, gap=6):
+        super().__init__(parent)
+        self.items, self.gap = [], gap
+        self.setContentsMargins(0, 0, 0, 0)
+
+    def addItem(self, item):
+        self.items.append(item)
+
+    def count(self):
+        return len(self.items)
+
+    def itemAt(self, i):
+        return self.items[i] if 0 <= i < len(self.items) else None
+
+    def takeAt(self, i):
+        return self.items.pop(i) if 0 <= i < len(self.items) else None
+
+    def expandingDirections(self):
+        return Qt.Orientation(0)
+
+    def hasHeightForWidth(self):
+        return True
+
+    def heightForWidth(self, width):
+        return self._place(QRect(0, 0, width, 0), False)
+
+    def setGeometry(self, rect):
+        super().setGeometry(rect)
+        self._place(rect, True)
+
+    def sizeHint(self):
+        return self.minimumSize()
+
+    def minimumSize(self):
+        size = QSize(0, 0)
+        for it in self.items:
+            if not it.isEmpty():
+                size = size.expandedTo(it.sizeHint())
+        return size
+
+    def _place(self, rect, really):
+        x, y, line = rect.x(), rect.y(), 0
+        for it in self.items:
+            if it.isEmpty():                                   # a hidden chip takes no room
+                continue
+            hint = it.sizeHint()
+            if x > rect.x() and x + hint.width() > rect.right() + 1:
+                x, y, line = rect.x(), y + line + self.gap, 0
+            if really:
+                it.setGeometry(QRect(QPoint(x, y), hint))
+            x += hint.width() + self.gap
+            line = max(line, hint.height())
+        return y + line - rect.y()
+
+
+def short(text, n):
+    """A label cut to n characters with an ellipsis in the middle, so its start (what it is) and end (which one) stay."""
+    return text if len(text) <= n else text[:n - n // 3 - 1] + '…' + text[-(n // 3):]
+
+
 # The strip's colours (1.25): a chip's state at a glance. PROPOSALS for the shades; the meaning is fixed.
 STATE_COLOURS = {
     'running': '#4fd1a5',       # green: running
@@ -187,7 +251,7 @@ class ChipRow(QWidget):
         self.pb.setToolTip(tr('lab.poste.pause_aide', 'Mettre en pause ou reprendre'))
         for w in (self.chip, self.eye, self.pb):
             lay.addWidget(w)
-        self.entry, self._style, self._text = None, None, None
+        self.entry, self._style, self._text, self._tip = None, None, None, None
         self.chip.clicked.connect(self._chip)
         self.eye.clicked.connect(lambda: self.entry and self.window_.look_at(self.entry['key'], self.entry['view']))
         self.pb.clicked.connect(lambda: self.entry and self.entry['toggle'] and self.entry['toggle']())
@@ -204,11 +268,18 @@ class ChipRow(QWidget):
         colour = STATE_COLOURS[state]
         progress = extra.get('progress')
         self.entry = dict(key=key, view=view, toggle=toggle, actions=extra.get('actions', []), paused=paused)
-        text = label + (tr('lab.poste.pas_n', ' · pas {n}').format(n=step) if step is not None else '')
+        full = label + (tr('lab.poste.pas_n', ' · pas {n}').format(n=step) if step is not None else '')
         if ms:
-            text += f' · {ms:.0f} ms'
+            full += f' · {ms:.0f} ms'
         if paused:
-            text += tr('lab.poste.en_pause', ' · en pause')
+            full += tr('lab.poste.en_pause', ' · en pause')
+        crowd = getattr(self.window_, 'crowd', 0)              # many running: short chips, the whole text on hover
+        if crowd > 6:
+            text = short(label, 30 if crowd <= 12 else 22)
+            if progress is None and step is not None and crowd <= 12:
+                text += f' · {step}'
+        else:
+            text = short(label, 60) + full[len(label):]
         r_, g_, b_ = (int(colour[i:i + 2], 16) for i in (1, 3, 5))
         fill = f'rgba({r_},{g_},{b_},0.22)'                     # Qt reads #RRGGBBAA as #AARRGGBB: rgba() it is
         if progress is not None:                               # the chip fills up as the work goes, by whole percents
@@ -216,17 +287,23 @@ class ChipRow(QWidget):
             fill = (f'qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 rgba({r_},{g_},{b_},0.55), stop:{p_:.2f} rgba({r_},{g_},{b_},0.55), '
                     f'stop:{min(p_ + .001, 1.):.3f} rgba({r_},{g_},{b_},0.12), stop:1 rgba({r_},{g_},{b_},0.12))')
             text += f' · {int(p_ * 100)} %'
+            full += f' · {int(p_ * 100)} %'
         style = f'QToolButton {{ border: 2px solid {colour}; border-radius: 11px; padding: 2px 10px; background: {fill}; }}'
         if text != self._text:
             self._text = text
             self.chip.setText(text)
+        tip_state = {'running': tr('lab.poste.etat_tourne', 'Tourne'), 'paused': tr('lab.poste.etat_pause', 'En pause'),
+                                  'warning': tr('lab.poste.etat_attention', 'Attention : très lent'),
+                                  'error': tr('lab.poste.etat_erreur', 'Arrêté sur une erreur : cliquez pour voir'),
+                                  'interesting': tr('lab.poste.etat_interessant', 'Quelque chose à regarder')}[state]
         if style != self._style:                               # restyling repaints: only when the colour or fill moves
             self._style = style
             self.chip.setStyleSheet(style)
-            self.chip.setToolTip({'running': tr('lab.poste.etat_tourne', 'Tourne'), 'paused': tr('lab.poste.etat_pause', 'En pause'),
-                                  'warning': tr('lab.poste.etat_attention', 'Attention : très lent'),
-                                  'error': tr('lab.poste.etat_erreur', 'Arrêté sur une erreur : cliquez pour voir'),
-                                  'interesting': tr('lab.poste.etat_interessant', 'Quelque chose à regarder')}[state])
+        tip = f'{full}\n{tip_state}'
+        if tip != self._tip:
+            self._tip = tip
+            self.chip.setToolTip(tip)
+        self.chip.setProperty('full', full)
         self.chip.setProperty('progress', progress)
         self.chip.setProperty('state', state)
         if self.eye.isVisibleTo(self) != (view is not None):
@@ -260,11 +337,18 @@ class Poste(QMainWindow):
         sl.setContentsMargins(10, 6, 10, 6)
         self.strip_label = QLabel()
         self.strip_label.setStyleSheet('font-weight: 600;')
-        sl.addWidget(self.strip_label)
-        self.chips = QHBoxLayout()
-        self.chips.setSpacing(6)
-        sl.addLayout(self.chips)
-        sl.addStretch(1)
+        sl.addWidget(self.strip_label, 0, Qt.AlignmentFlag.AlignTop)
+        self.chip_box = QWidget()                              # the chips wrap over as many lines as they need;
+        self.chips = Flow(self.chip_box)                       # past three lines the strip scrolls (1.25.3)
+        self.chip_scroll = QScrollArea()
+        self.chip_scroll.setWidget(self.chip_box)
+        self.chip_scroll.setWidgetResizable(True)
+        self.chip_scroll.setFrameShape(QScrollArea.Shape.NoFrame)
+        self.chip_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.chip_scroll.setStyleSheet('QScrollArea, QScrollArea > QWidget > QWidget { background: transparent; }')
+        self.chip_scroll.setFixedHeight(28)
+        sl.addWidget(self.chip_scroll, 1)
+        self.crowd = 0
         lay.addWidget(self.strip)
         # the tabs
         self.tabs = QTabWidget()
@@ -592,9 +676,8 @@ class Poste(QMainWindow):
                 r = getattr(p, 'runner', None)
                 if r is not None and r.isRunning():
                     out.append(('paillasse', tr('lab.poste.chip_boite', 'Petri : {n}').format(n=p.name()), r.tick, r.ms, r.paused,
-                                lambda p=p: p.pause.setChecked(not p.pause.isChecked()), lambda p=p, b=b: b.choose(p) if hasattr(b, 'choose') else None,
-                                dict(actions=[(tr('lab.poste.menu_3d_boite', 'Sa vue 3D'), lambda p=p, b=b: b.view3d(p)),
-                                              (tr('lab.poste.menu_reprise', 'Point de reprise (garder son état)'), lambda p=p, b=b: b.checkpoint(p)),
+                                lambda p=p: p.pause.setChecked(not p.pause.isChecked()), lambda p=p, b=b: self.see_dish(b, p),
+                                dict(actions=[(tr('lab.poste.menu_reprise', 'Point de reprise (garder son état)'), lambda p=p, b=b: b.checkpoint(p)),
                                               (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda r=r: self.folder_of(r.folder)),
                                               (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda r=r, p=p: self.export(r.folder, p.name())),
                                               (tr('lab.poste.menu_video_boite2', 'Une vidéo… (tour en 3D ou ce qu’elle a enregistré)'), lambda r=r, p=p: self.dish_video(r.folder, p.name(), panel=p)),
@@ -717,6 +800,13 @@ class Poste(QMainWindow):
             P(path).mkdir(parents=True, exist_ok=True)
             QDesktopServices.openUrl(QUrl.fromLocalFile(str(path)))
 
+    def see_dish(self, bench, panel):
+        """The 3D button of a dish: the dish chosen on the bench, and its 3D view opened in front (1.25.3: one button,
+        and it shows the 3D; before, the strip's button only chose the dish and a second menu line opened the view)."""
+        if hasattr(bench, 'choose'):
+            bench.choose(panel)
+        return bench.view3d(panel)
+
     def look_at(self, key, view=None):
         """The eye of a chip: bring its tool forward, then show the simulation itself when the tool can."""
         self.show_tool(key)
@@ -728,30 +818,48 @@ class Poste(QMainWindow):
         if menu is not None and menu.isVisible():                # a chip's menu is open: the strip waits
             return
         runs = self.running()
+        self.crowd = len(runs)
         text = (tr('lab.poste.en_cours', 'En cours ({n})').format(n=len(runs)) if runs
                 else tr('lab.poste.rien', 'Rien ne tourne pour l’instant'))
-        if self.strip_label.text() != text:
+        if not runs and self.strip_label.text() != text:
             self.strip_label.setText(text)
         rows = getattr(self, '_rows', None)
         if rows is None:
             rows = self._rows = []
-            self._more = QLabel()
-            self._more.hide()
-            self.chips.addWidget(self._more)
-        while len(rows) < min(len(runs), 12):                     # the strip keeps its buttons: no flicker (1.25)
+        while len(rows) < min(len(runs), 200):                    # the strip keeps its buttons: no flicker (1.25)
             r = ChipRow(self)
             rows.append(r)
-            self.chips.insertWidget(len(rows) - 1, r)
+            self.chips.addWidget(r)
+        moved = False
         for i, row in enumerate(rows):
             if i < len(runs):
+                before = row.sizeHint()
                 row.set(*runs[i])
-                row.setVisible(True)
-            elif row.isVisible():
+                if not row.isVisibleTo(self.chip_box):
+                    row.setVisible(True)
+                    moved = True
+                moved = moved or row.sizeHint() != before
+            elif row.isVisibleTo(self.chip_box):
                 row.hide()
-        more = tr('lab.poste.et_plus', 'et {n} de plus').format(n=len(runs) - 12) if len(runs) > 12 else ''
-        if self._more.text() != more:
-            self._more.setText(more)
-        self._more.setVisible(bool(more))
+                moved = True
+        if runs:                                                  # what needs a look is counted beside the total
+            states = [r.chip.property('state') for r in rows[:len(runs)]]
+            for st, word in (('error', tr('lab.poste.n_erreur', '{n} en erreur')), ('interesting', tr('lab.poste.n_a_voir', '{n} à regarder')),
+                             ('warning', tr('lab.poste.n_lent', '{n} très lent')), ('paused', tr('lab.poste.n_pause', '{n} en pause'))):
+                if states.count(st):
+                    text += '\n' + word.format(n=states.count(st))
+            if self.strip_label.text() != text:
+                self.strip_label.setText(text)
+        width = self.chip_scroll.viewport().width()
+        if moved or width != getattr(self, '_strip_width', None):   # lines are counted again only when something moved
+            self._strip_width = width
+            self.chips.invalidate()
+            need = self.chips.heightForWidth(max(width, 100)) if runs else 0
+            line = rows[0].sizeHint().height() if rows else 26
+            tall = max(min(need, 3 * line + 2 * self.chips.gap), line)
+            self.chip_box.setMinimumHeight(need)
+            if self.chip_scroll.height() != tall:
+                self.chip_scroll.setFixedHeight(tall)
         for key in ('planeurs', 'films', 'nuages', *add_ons()):
             w = self.widgets.get(key)
             if w is not None and hasattr(w, 'tick'):

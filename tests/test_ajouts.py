@@ -70,6 +70,38 @@ class Mirrors(unittest.TestCase):
         self.assertGreater(M.measure(u2, 1)['asymetrie'], .1)        # a shift breaks it, on purpose
 
     @unittest.skipUnless(MIRRORS.exists(), 'the dev kit is not in this download')
+    def test_two_different_gliders_mixed(self):
+        """1.25.3: A meets B in the host's world; the guest keeps its rule; matter is conserved; a body turned keeps
+        its matter and points where asked; a count of bodies is said only once it holds."""
+        import numpy as np
+        from primordial import tournoi as T
+        spec = importlib.util.spec_from_file_location('miroirs', MIRRORS)
+        M = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(M)
+        a, b = T.entry_of('Y015'), T.entry_of('Y140')
+        f = np.zeros((2, 8, 8, 8))
+        f[0, 1, 2, 3] = 1.
+        g = M.turned(f, np.array([0., .9, .1]), 2, -1.)                  # heading +axis 1 -> -axis 2
+        self.assertEqual(g.sum(), 1.)
+        self.assertEqual(tuple(np.argwhere(g[0])[0]), (1, 3, 8 - 1 - 2))
+        for host in ('a', 'b'):
+            u, W, info = M.build_mix(a, b, host=host, meeting='croix', n=48, gap=20, warm=20)
+            self.assertEqual(info['regle_invitee'], 'la sienne')
+            m0 = M.measure_mix(u, info['regle'])
+            self.assertAlmostEqual(m0['matiere'], 1400., places=6)
+            self.assertAlmostEqual(m0['part_invite'] + m0['part_hote'], 1., places=5)
+            self.assertGreater(m0['part_invite'], .3)
+            for _ in range(5):
+                u.step()
+            self.assertAlmostEqual(M.measure_mix(u, info['regle'])['matiere'], 1400., places=6)
+            v = M.colours_mix(u, info['regle'], 1.)
+            self.assertEqual(v.shape, (48, 48, 48, 4))
+        s = M.Steady(hold=3)
+        said = [s.tell(n)[1] for n in (2, 2, 5, 2, 5, 5, 5, 5)]
+        self.assertEqual(said, [2, 2, 2, 2, 2, 2, 5, 5])
+        self.assertEqual(len(M.events_mix(dict(corps=2, part_invite=.4), dict(corps=1, part_invite=.6), 'B')), 2)
+
+    @unittest.skipUnless(MIRRORS.exists(), 'the dev kit is not in this download')
     def test_the_mirrors_tab_opens(self):
         spec = importlib.util.spec_from_file_location('miroirs', MIRRORS)
         M = importlib.util.module_from_spec(spec)
@@ -85,6 +117,12 @@ class Mirrors(unittest.TestCase):
                 return d
         w = M.make(Main())
         self.assertGreater(w.glider.count(), 10)                      # the catalogue and the leads in progress
+        self.assertIsNone(w.second.itemData(0))                       # first choice: its exact reflection
+        self.assertEqual(w.second.count(), w.glider.count() + 2)      # then the same gliders, after a separator
+        self.assertFalse(w.meeting.isEnabled())
+        w.second.setCurrentIndex(2)
+        self.assertTrue(w.meeting.isEnabled() and w.host.isEnabled() and not w.thick.isEnabled())
+        self.assertEqual(w.look.view(), 'especes')                    # whose rule, by default, in a mix
         self.assertEqual(w.running(), [])
         w.stop_all()                                                  # its viewer's drawing thread stops too
         self.assertFalse(w.look.drawer.isRunning())

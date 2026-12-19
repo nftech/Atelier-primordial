@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.25.3: the lab and the open kit in one
+# Atelier primordial 1.25.4: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046241.svg)](https://doi.org/10.5281/zenodo.25046241)
 
@@ -98,6 +98,23 @@ spot (`primordial/bases.py`).
   Generations are counted by lineage: a mature mushroom's spores carry a copy of its rule, recorded as its child, so
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
+
+## New in 1.25.4, pre-release (19 December 2026): mixing gliders, a strip that shows everything, a library that sorts
+
+- **Mirrors and mixes.** The Mirrors tab now also sends a glider A at **another glider B**: head-on, B behind A,
+  crossing at a right angle, or born side by side. Each body first grows alone in its own world, then is picked up
+  whole (a smart pipette) and put in the host's world, A's or B's as you choose: a world has one physics, the host's;
+  the guest keeps its own rule (its weights). Green is the matter under the host's rule, orange under the guest's;
+  the curves follow each share; purple marks a change that holds. Your own mined worlds that travel are in the lists.
+  Exploratory: nothing here is a result yet.
+- **The strip at the top shows every process.** Chips wrap over lines (three in sight, then it scrolls), shorten when
+  many run (the whole text on hover), and the label counts what needs a look: errors, things spotted, slow, paused.
+- **One 3D button, and it works.** A dish's `👁 3D` opens its 3D view (before, it only chose the dish and a second
+  menu line opened the view).
+- **The library sorts.** A card shows ★ on green when the species is already in your bank, and in purple when its
+  « mixing potential » is high: a proposal, from what it did in its own world (its biggest share of matter, how many
+  species it faced, whether it was still there at the end). Filters: not yet in my bank, already in my bank, still
+  there at the end, high potential not kept yet; and an order by potential.
 
 ## New in 1.25.2 and 1.25.3, pre-release (19 December 2026): seeing well, and a kit that checks itself
 
@@ -399,9 +416,17 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.25.3 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.25.4 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.25.4, pré-version (19 décembre 2026) : mélanger des planeurs, une bande qui montre tout, une
+bibliothèque qui trie.** L'onglet Miroirs envoie aussi un planeur A vers un autre planeur B (de face, par derrière, en
+croix, côte à côte) : chaque corps grandit seul dans son monde, puis il est prélevé entier et posé dans le monde de
+l'hôte ; l'invité garde sa règle ; vert pour la règle de l'hôte, orange pour celle de l'invité. La bande du haut passe à
+la ligne (trois lignes visibles, puis elle défile) et compte ce qui demande un regard. Le bouton 3D d'une boîte ouvre sa
+vue 3D. La bibliothèque marque d'une ★ ce qui est déjà dans votre banque et en violet les espèces à fort potentiel de
+mélange (une proposition), avec des filtres et un tri.
 
 **Nouveau en 1.25.2 et 1.25.3, pré-version (19 décembre 2026) : bien voir, et un kit qui se vérifie lui-même.** 1.25.3 est 1.25.2 en un seul téléchargement tout-en-un : le kit, le kit de développement 1.2.2 et l'onglet Miroirs. Le parcours
 (`raccourcis/VERIFIER_CE_KIT.cmd` sous Windows, `./atelier-primordial.sh parcours` ailleurs) : le kit vérifie sa propre fenêtre sur votre

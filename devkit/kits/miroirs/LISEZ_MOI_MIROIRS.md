@@ -13,6 +13,15 @@ the mirror for both to cross. The cube's faces join, so they meet again across t
 3. Optional: a slab of matter in the mirror plane (its thickness, its matter a cell).
 4. Start. The glider first runs alone 300 steps to find its heading; the mirror is set across it.
 
+**Mixing two different gliders (1.25.4).** « It meets »: choose another glider B instead of the reflection. Each body
+first grows alone for 300 steps in its own world, then is picked up whole and put in one world. A world has one
+physics: choose whose (« In the world of »). The other is the guest: it keeps its own rule (its weights) but lives
+under the host's kernels and laws, so it is not at home; what it does there is the comparison. Meetings: head-on,
+B behind A, crossing at a right angle, born side by side. Green: matter under the host's rule; orange: under the
+guest's. The curves follow each share; purple marks a change in the number of bodies that holds for 30 steps, the
+guest's rule passing half the matter, or running out. Your own mined worlds that travel are in both lists.
+Run the pair both ways (in A's world, then in B's) before saying anything about it.
+
 How to see it:
 - the 3D view follows the two bodies and frames them; the mirror is the yellow plane. Drag to turn it, the wheel to
   come closer, a double click to frame again. The colours (channels, energy, rotation, movement) can be changed while

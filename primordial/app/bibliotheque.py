@@ -15,6 +15,18 @@ from .. import voxels as V
 from .voxels import two_views
 
 ROLE = Qt.ItemDataRole.UserRole
+HIGH = 50                                                # potential from which a card is shown in purple (a proposal)
+
+
+def potential(s, rivals):
+    """A PROPOSAL of a number from 0 to 100 for « worth trying in a mix », from what the species did in its own world
+    and nothing else: the biggest share of matter it carried (or its final share when the peak was not recorded),
+    counted fully when it was still there at the end (1 % or more) and at 40 % when it was gone, and scaled by how
+    many species its world had (5 or more: fully; alone: a fifth), since a share won against rivals says more than a
+    share held alone. It says what happened there; nothing says what the species will do in another world."""
+    peak = max(float(s.get('apogee') or 0), float(s.get('part_finale') or 0))
+    there = float(s.get('part_finale') or 0) >= .01
+    return int(round(100 * peak ** .5 * (1. if there else .4) * min(max(rivals, 1), 5) / 5))
 
 
 def pixmap(rgb, width):
@@ -99,11 +111,18 @@ class Bibliotheque(QWidget):
         self.find = QLineEdit(placeholderText=tr('lab.bibliotheque.chercher_un_nom_un_genre_une_couleur_vir', 'Chercher un nom, un genre, une couleur (viridis, rubr…)'))
         self.find.textChanged.connect(lambda _: self.fill())
         self.order = QComboBox()
-        self.order.addItems([tr('lab.bibliotheque.par_lignee', 'Par lignée'), tr('lab.bibliotheque.par_part_la_plus_haute', 'Par part la plus haute'), tr('lab.bibliotheque.par_apparition', 'Par apparition')])
+        self.order.addItems([tr('lab.bibliotheque.par_lignee', 'Par lignée'), tr('lab.bibliotheque.par_part_la_plus_haute', 'Par part la plus haute'), tr('lab.bibliotheque.par_apparition', 'Par apparition'),
+                             tr('lab.bibliotheque.par_potentiel', 'Par potentiel de mélange (proposition)')])
         self.order.currentIndexChanged.connect(lambda _: self.fill())
+        self.only = QComboBox()                                  # 1.25.3: tell apart what is already yours from what is worth a try
+        for text, key in ((tr('lab.bibliotheque.f_toutes', 'Toutes'), None), (tr('lab.bibliotheque.f_pas_gardees', 'Pas encore dans ma banque'), 'new'),
+                          (tr('lab.bibliotheque.f_gardees', '★ Déjà dans ma banque'), 'kept'), (tr('lab.bibliotheque.f_la_fin', 'Encore là à la fin de leur monde'), 'there'),
+                          (tr('lab.bibliotheque.f_potentiel', 'Fort potentiel, pas encore gardées'), 'try')):
+            self.only.addItem(text, key)
+        self.only.currentIndexChanged.connect(lambda _: self.fill())
         again = QPushButton(tr('lab.bibliotheque.relire_les_dossiers', 'Relire les dossiers'))
         again.clicked.connect(self.reload)
-        for w, stretch in ((self.which, 2), (self.find, 3), (self.order, 1), (again, 0)):
+        for w, stretch in ((self.which, 2), (self.find, 3), (self.only, 1), (self.order, 1), (again, 0)):
             bar.addWidget(w, stretch)
         lay.addLayout(bar)
         self.count = QLabel()
@@ -114,7 +133,7 @@ class Bibliotheque(QWidget):
         self.cards = QListWidget()
         self.cards.setViewMode(QListWidget.ViewMode.IconMode)
         self.cards.setIconSize(QSize(240, 80))
-        self.cards.setGridSize(QSize(262, 128))
+        self.cards.setGridSize(QSize(262, 146))
         self.cards.setResizeMode(QListWidget.ResizeMode.Adjust)
         self.cards.setMovement(QListWidget.Movement.Static)
         self.cards.setWordWrap(True)
@@ -146,6 +165,11 @@ class Bibliotheque(QWidget):
         self.tree.setHeaderLabels(['Lignée dans ce monde', 'Mutations depuis la fondatrice', 'Part la plus haute'])
         self.tree.setMinimumHeight(220)
         self.tree.itemClicked.connect(lambda item, _: self.select(item.data(0, ROLE)))
+        legend = QLabel(tr('lab.bibliotheque.legende', '★ sur fond vert : déjà dans votre banque · en violet : fort potentiel de mélange (une proposition : '
+                           'grande part de matière, dans un monde à plusieurs espèces, encore là à la fin). Survolez une carte pour le détail.'))
+        legend.setStyleSheet('color: #8a92a8;')
+        legend.setWordWrap(True)
+        lay.insertWidget(2, legend)
         note = QLabel(tr('lab.bibliotheque.une_espece_une_regle_qui_a_porte_au_moin', 'Une espèce : une règle qui a porté au moins 1 % de la matière de son monde. Les noms sont faits par une '
                       'recette fixe (genre : la fondatrice de la lignée ; épithète : la couleur et les nombres de la règle). '
                       'Rien ici n\'est déclaré vivant.'))
@@ -191,6 +215,20 @@ class Bibliotheque(QWidget):
                                      mutations_depuis_la_fondatrice=e['origine'].get('mutations_depuis_la_fondatrice'),
                                      espece_parente=None, fondatrice=None, apparition=None, apogee=None, part_finale=None,
                                      courbe=[], corps=E.bank_body(e), gardee_le=e.get('gardee_le'), empreinte=e['empreinte']))
+        mine = {(e['origine'].get('dossier'), e['origine'].get('numero')): e for e in self.banked}
+        rivals = {w['dossier']: w.get('n_especes', 1) for w in self.worlds}
+        by_key = {}
+        for sp in self.species:                                  # what each card says at a glance
+            if sp['dossier'] != '__banque__':
+                sp['en_banque'] = (sp['dossier'], sp['numero']) in mine
+                sp['rivales'] = rivals.get(sp['dossier'], 1)
+                sp['potentiel'] = potential(sp, sp['rivales'])
+                by_key[(sp['dossier'], sp['numero'])] = sp
+        for sp, e in zip([x for x in self.species if x['dossier'] == '__banque__'], self.banked):
+            o = by_key.get((e['origine'].get('dossier'), e['origine'].get('numero')))   # its world is still on this computer?
+            sp['en_banque'], sp['potentiel'], sp['rivales'] = True, (o['potentiel'] if o else None), (o['rivales'] if o else None)
+            if o:
+                sp.update(apogee=o.get('apogee'), part_finale=o.get('part_finale'))
         keep = self.which.currentData()
         self.which.blockSignals(True)
         self.which.clear()
@@ -249,8 +287,14 @@ class Bibliotheque(QWidget):
         world, text = self.which.currentData(), self.find.text().strip().lower()
         out = [s for s in self.species if ((world is None and s['dossier'] != '__banque__') or s['dossier'] == world)
                and (not text or text in s['nom'].lower() or text in s.get('monde', '').lower())]
+        only = self.only.currentData()
+        if only:
+            out = [s for s in out if dict(new=not s.get('en_banque'), kept=bool(s.get('en_banque')), there=(s.get('part_finale') or 0) >= .01,
+                                          **{'try': not s.get('en_banque') and (s.get('potentiel') or 0) >= HIGH})[only]]
         o = self.order.currentIndex()
-        if o == 0:
+        if o == 3:
+            out.sort(key=lambda s: (-(s.get('potentiel') if s.get('potentiel') is not None else -1), s['nom']))
+        elif o == 0:
             out.sort(key=lambda s: (s['dossier'], s['genre'], s.get('mutations_depuis_la_fondatrice', 0), s['numero']))
         elif o == 1:
             out.sort(key=lambda s: -(s.get('apogee') or s.get('part_finale') or 0))
@@ -264,12 +308,27 @@ class Bibliotheque(QWidget):
         shown = self.shown()
         for s in shown:
             share = s.get('apogee') or s.get('part_finale') or 0
-            item = QListWidgetItem(f"{s['nom']}\n{s.get('monde', '')}" if s['dossier'] == '__banque__'
-                                   else f"{s['nom']}\n{share * 100:.1f} % · {s.get('monde', '')}")
+            star = '★ ' if s.get('en_banque') else ''
+            pot = s.get('potentiel')
+            line = (tr('lab.bibliotheque.carte_potentiel', 'potentiel {p}').format(p=pot) if pot is not None else tr('lab.bibliotheque.carte_sans_monde', 'monde d’origine absent'))
+            if s['dossier'] == '__banque__':
+                item = QListWidgetItem(f"{star}{s['nom']}\n{line} · {s.get('gardee_le', '')[:10]}\n{s.get('monde', '')}")
+            else:
+                gone = '' if (s.get('part_finale') or 0) >= .01 else tr('lab.bibliotheque.carte_partie', ' · partie à la fin')
+                item = QListWidgetItem(f"{star}{s['nom']}\n{line} · {share * 100:.1f} %{gone}\n{s.get('monde', '')}")
+            if pot is not None and pot >= HIGH:
+                item.setForeground(QColor('#c3a6f2'))               # the strip's purple: something to look at
+            if s.get('en_banque') and s['dossier'] != '__banque__':
+                item.setBackground(QColor(79, 209, 165, 36))        # already yours
             pm = self._picture(s)
             item.setIcon(QIcon(pm.scaled(240, 80, Qt.AspectRatioMode.KeepAspectRatio) if pm is not None else swatch(s['couleur'])))
             item.setData(ROLE, s)
-            item.setToolTip(tr('lab.bibliotheque.regle', '{nom} · règle {numero} · {dossier}').format(nom=s['nom'], numero=s['numero'], dossier=s['dossier']))
+            item.setToolTip(tr('lab.bibliotheque.regle', '{nom} · règle {numero} · {dossier}').format(nom=s['nom'], numero=s['numero'], dossier=s['dossier'])
+                            + ('\n' + tr('lab.bibliotheque.astuce_gardee', '★ déjà dans votre banque') if s.get('en_banque') else '')
+                            + ('\n' + tr('lab.bibliotheque.astuce_potentiel', 'Potentiel de mélange {p} / 100 (proposition) : sa plus grande part ({a:.1f} %), {r} espèces dans son monde, {f}. '
+                                         'Dit ce qui s’est passé dans son monde, pas ce qu’elle fera ailleurs.').format(
+                                p=pot, a=max(s.get('apogee') or 0, s.get('part_finale') or 0) * 100, r=s.get('rivales'),
+                                f=tr('lab.bibliotheque.astuce_la', 'encore là à la fin') if (s.get('part_finale') or 0) >= .01 else tr('lab.bibliotheque.astuce_partie', 'partie avant la fin')) if pot is not None else ''))
             self.cards.addItem(item)
         n_worlds = len({s['dossier'] for s in shown})
         self.count.setText(tr('lab.bibliotheque.especes_dans_mondes_dossier_lu', '{len} espèces dans {n_worlds} mondes · dossier lu : {base}').format(len=len(shown), n_worlds=n_worlds, base=self.base) if self.species

@@ -1,6 +1,6 @@
-# Atelier primordial 1.25.3 pre-release — for testers / pour les testeurs
+# Atelier primordial 1.25.4 pre-release — for testers / pour les testeurs
 
-*English first, français ensuite. 1.25.3 pre-release, 19 December 2026 (all in one: the kit, the dev kit 1.2.2 and the
+*English first, français ensuite. 1.25.4 pre-release, 19 December 2026 (all in one: the kit, the dev kit 1.2.2 and the
 Mirrors tab; one file to start: `Atelier primordial.cmd` on Windows, `./atelier-primordial.sh` elsewhere). It follows 1.25.1 (the 1.25 window, fixed);
 1.25.0 (18 December) did not work properly and is archived as an example of what not to push.*
 

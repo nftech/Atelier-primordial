@@ -36,6 +36,50 @@ class Window(unittest.TestCase):
     def keys(self, w):
         return [getattr(w.tabs.widget(i), '_poste_key', None) for i in range(w.tabs.count())]
 
+    def test_many_processes_all_stay_in_sight(self):
+        """1.25.3: the chips wrap over lines (three at most, then the strip scrolls); none is dropped or pushed out;
+        what needs a look is counted; a dish's 3D button opens its 3D view (one button, and it works)."""
+        from PySide6.QtWidgets import QApplication
+        from primordial.app.poste import Poste, short
+        self.assertEqual(len(short('Petri: Thalia indigans var. cyanescens in open space 12', 22)), 22)
+        w = Poste(force_cpu=True)
+        try:
+            w.resize(1400, 800)
+            w.show()
+            fake = [('films', f'Film: a long name of a glider number {i}', 100 + i, 50., i % 5 == 0, (lambda: None), (lambda: None),
+                     dict(progress=.5, state='interesting' if i % 7 == 0 else None)) for i in range(40)]
+            w.running = lambda: fake
+            for _ in range(3):
+                w.refresh()
+                QApplication.processEvents()
+            rows = [r for r in w._rows if r.isVisibleTo(w.chip_box)]
+            self.assertEqual(len(rows), 40)
+            width = w.chip_box.width()
+            self.assertTrue(all(r.geometry().right() <= width for r in rows))
+            self.assertGreater(len({r.y() for r in rows}), 3)                       # wrapped over more than three lines
+            line = rows[0].sizeHint().height()
+            self.assertLessEqual(w.chip_scroll.height(), 3 * line + 2 * w.chips.gap)   # three in sight, the rest scrolls
+            self.assertGreaterEqual(w.chip_box.minimumHeight(), w.chip_scroll.height())
+            self.assertIn('40', w.strip_label.text())
+            self.assertGreater(len(w.strip_label.text().splitlines()), 1)          # « n to look at », « n paused »
+            self.assertIn('number 39', rows[39].chip.toolTip())                    # the whole text on hover
+
+            class Bench:
+                chosen, opened = None, None
+
+                def choose(self, p):
+                    self.chosen = p
+
+                def view3d(self, p):
+                    self.opened = p
+                    return 'view'
+            b = Bench()
+            self.assertEqual(w.see_dish(b, 'dish'), 'view')
+            self.assertEqual((b.chosen, b.opened), ('dish', 'dish'))
+        finally:
+            del w.running
+            w.close()
+
     def test_starts_with_gliders_dish_live_world_in_order(self):
         from primordial.app.poste import Poste, tools
         self.assertEqual(list(tools())[:3], ['planeurs', 'paillasse', 'vivant'])
