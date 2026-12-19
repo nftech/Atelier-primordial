@@ -429,7 +429,7 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
 
-### 1.25.7 — passer à l'échelle, regarder dans les corps (19 décembre 2026, version d'essai)
+### 1.25.7 — passer à l'échelle, regarder dans les corps (19 décembre 2026 ; publiée le soir même : elle corrige 1.25.6)
 
 Seb : « il faut passer à l'échelle, pour trouver des organites et des points d'inflexion », et « ajuster à la taille du
 contenu, pas l'inverse ». `primordial/machine.py` (mesure : `measure`, `advice`, `cost`, `side_for`), bouton de

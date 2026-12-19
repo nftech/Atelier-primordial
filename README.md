@@ -99,7 +99,11 @@ spot (`primordial/bases.py`).
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
 
-## New in 1.25.7 (19 December 2026, a test build, not on the website): scaling up, and looking inside the bodies
+## New in 1.25.7 (19 December 2026): the fix for 1.25.6, scaling up, and looking inside the bodies
+
+**1.25.7 replaces 1.25.6**, where closing a 3D window then opening it again could make the Atelier quit. Tested on
+the computer where it happened before it was published. The user manual is still the one of 1.25.6: what is below is
+not in it yet.
 
 - **More stable.** A 3D window that is closed is now only hidden and shown again when asked: nothing is torn down and
   built again (closing one then opening it again made the Atelier die on a tester's computer). If something does go
@@ -458,7 +462,7 @@ All results will be put side by side, including the ones that disagree.
 
 ## How to cite
 
-The software: S. Rouxel (2026). *Atelier primordial* (version 1.25.6). Zenodo. [doi:10.5281/zenodo.25046240](https://doi.org/10.5281/zenodo.25046240)
+The software: S. Rouxel (2026). *Atelier primordial* (version 1.25.7). Zenodo. [doi:10.5281/zenodo.25046240](https://doi.org/10.5281/zenodo.25046240)
 (this DOI covers every version; it opens the newest). It carries the glider register and the leads with their seeds.
 To reproduce the paper and the sealed Studies 6 to 10 exactly, cite and use version 1.22.0:
 [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). The engine is the same in both (`verifier.py`).
@@ -481,8 +485,9 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
 
-**Nouveau en 1.25.7 (19 décembre 2026, version d'essai, pas sur le site) : passer à l'échelle, et regarder dans les
-corps.** « Mesurer cet ordinateur » (`raccourcis/MESURER_CET_ORDINATEUR.cmd`, ou le bouton de l'onglet Nuages) : le
+**Nouveau en 1.25.7 (19 décembre 2026) : le correctif de 1.25.6, passer à l'échelle, et regarder dans les corps.**
+Fermer une fenêtre 3D puis la rouvrir pouvait faire quitter l'Atelier en 1.25.6 : c'est corrigé (la fenêtre est
+seulement cachée), et testé sur l'ordinateur où cela arrivait. Le manuel est encore celui de 1.25.6. « Mesurer cet ordinateur » (`raccourcis/MESURER_CET_ORDINATEUR.cmd`, ou le bouton de l'onglet Nuages) : le
 temps d'un pas sur VOTRE machine, pour des cubes de plus en plus grands et plusieurs nombres de cœurs. Le contenu
 d'abord : le kit Corps dit la taille de cube qu'il faut aux corps qu'il voit, et ce qu'elle coûte ici. Dans les corps
 (`primordial/organites.py`, des propositions) : membrane, organites, corps creux, et les tournants des courbes.
