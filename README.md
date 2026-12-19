@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.25.1: the lab and the open kit in one
+# Atelier primordial 1.25.2: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046241.svg)](https://doi.org/10.5281/zenodo.25046241)
 
@@ -98,6 +98,23 @@ spot (`primordial/bases.py`).
   Generations are counted by lineage: a mature mushroom's spores carry a copy of its rule, recorded as its child, so
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
+
+## New in 1.25.2, pre-release (19 December 2026): seeing well, and a kit that checks itself
+
+- **The walk.** `raccourcis/VERIFIER_CE_KIT.cmd` on Windows, `./atelier-primordial.sh parcours` elsewhere: the kit checks its own window on
+  your computer. It opens every tool in turn with a temporary data folder, catches any error, then runs the window's
+  own checks (a glider previewed, a lead in open space, a dish past its first save, the live world closed with dishes
+  running, an export, a video, the robustness test). It ends with « The walk went well » or the list of what failed,
+  kept in `parcours_dernier.txt` to send us. This is the answer to 1.25.0: a download you can check before trusting it.
+- **Seeing well.** The 3D views follow the matter and frame it: a small body fills the view. Drag to turn, the wheel
+  to come closer, a double click to frame again, also while paused. A thin haze of matter no longer fogs the picture.
+- **Regard** (`primordial/app/regard.py`): one panel for tools and kits: the 3D view, three flat views of the whole
+  cube seen through, curves of the measures with what happened in purple, and kept moments with a slider.
+- **Videos with their options**: from a dish's chip, « A video… » asks first: a 3D tour of the dish as it runs or what
+  it recorded, the size (Discord, Nitro, HD, 4K), the colours, the length, the title, and the name of who made it.
+- **The Mirrors kit** (its own download, made with the dev kit): a glider and its exact mirror image sent at each
+  other; shift one or put a slab of matter between them.
+The engine is unchanged (the same SHA-256 as in 1.22.0); 1.22.0 stays the version to cite.
 
 ## New in 1.25.1 (19 December 2026): the 1.25 window, fixed and finished
 
@@ -380,9 +397,18 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.25.1 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.25.2 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.25.2, pré-version (19 décembre 2026) : bien voir, et un kit qui se vérifie lui-même.** Le parcours
+(`raccourcis/VERIFIER_CE_KIT.cmd` sous Windows, `./atelier-primordial.sh parcours` ailleurs) : le kit vérifie sa propre fenêtre sur votre
+ordinateur, outil par outil, avec un dossier de données temporaire, et dit « Le parcours s'est bien passé » ou ce qui a
+échoué (`parcours_dernier.txt`, à nous envoyer). Les vues 3D suivent la matière et la cadrent (glisser pour tourner,
+molette pour s'approcher, double clic pour recadrer). Regard : la vue 3D, trois vues plates de tout le cube, les
+courbes et les moments gardés, pour les outils et les kits. Les vidéos demandent leurs options (visite 3D ou images
+enregistrées, taille, couleurs, durée, titre, nom). Le kit Miroirs : un planeur et son reflet lancés l'un vers l'autre.
+Le moteur n'a pas changé.
 
 **Nouveau en 1.25.1 (19 décembre 2026) : la fenêtre de 1.25, corrigée et terminée.** 1.25.0, la pré-version du
 18 décembre, ne fonctionnait pas correctement ; elle reste sur le site comme exemple de ce qu'il ne faut pas publier.

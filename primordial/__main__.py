@@ -1,4 +1,4 @@
-"""python -m primordial [command]           Atelier primordial 1.25.1: the lab and the open kit in one
+"""python -m primordial [command]           Atelier primordial 1.25.2: the lab and the open kit in one
 
 The 1.25 window (the default):
   poste              every tool as a tab, every running simulation at the top; gliders, Petri dish, live world first
@@ -21,6 +21,7 @@ In the console, no window:
   etude8             Study 8, fungal transit: a DRAFT protocol, not sealed (several hours)
   replication        one batch of the sealed replication
   banc [points]      the Petri bench in double blind
+  parcours           the walk: the kit checks its own window on your computer, tool by tool (1.25.2; --vite: shorter)
   essai              a few minutes: Study 6 in miniature, to check the kit computes as it should
   film               frames for a film: worlds that move and the views of the jar (about an hour)
   images             the pictures of the paper's capture run
@@ -159,6 +160,9 @@ def main():
         serve(rest)
     elif what == 'robustesse':
         from .robustesse import main as m
+        return m(args[1:])
+    elif what == 'parcours':
+        from .parcours import main as m
         return m(args[1:])
     elif what == 'nuage':
         from .nuages import main as m

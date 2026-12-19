@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.1)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.2)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -428,6 +428,15 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
   sous Windows ce sera celui du système (H.264 demandé) : **pas essayé**.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
+
+### 1.25.2 pré-version — bien voir, et un kit qui se vérifie lui-même (19 décembre 2026)
+
+La leçon de 1.25.0 : une fenêtre peut passer ses tests chez celui qui la fait et échouer chez vous. Le kit porte donc
+son parcours (`primordial/parcours.py`, `raccourcis/VERIFIER_CE_KIT.cmd`, `./atelier-primordial.sh parcours`) : le sceau du moteur, la
+fenêtre, chaque outil ouvert tour à tour avec un dossier temporaire, puis les vérifications de la fenêtre ; le texte est
+gardé dans `parcours_dernier.txt`. Les vues 3D suivent et cadrent la matière et se tournent à la main
+(`app/regard.py` : vue 3D, trois vues plates, courbes, moments gardés). Les vidéos demandent leurs options. Le kit
+Miroirs (`devkit/kits/miroirs/`) est le premier kit bâti sur Regard. Le moteur n'a pas changé.
 
 ### 1.25.1 — la fenêtre de 1.25, corrigée et terminée (19 décembre 2026)
 

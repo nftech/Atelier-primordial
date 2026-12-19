@@ -1,11 +1,15 @@
-# Atelier primordial 1.25.1 — for testers / pour les testeurs
+# Atelier primordial 1.25.2 pre-release — for testers / pour les testeurs
 
-*English first, français ensuite. 1.25.1, 19 December 2026: it replaces 1.25.0 (18 December, the 18:00 France time
-update), which did not work properly. / 1.25.1 remplace 1.25.0, qui ne fonctionnait pas correctement.*
+*English first, français ensuite. 1.25.2 pre-release, 19 December 2026. It follows 1.25.1 (the 1.25 window, fixed);
+1.25.0 (18 December) did not work properly and is archived as an example of what not to push.*
 
-*1.25.0: Runs made earlier today keep their
-results: this update changes none of them. / Mise à jour de 18 h, heure de France : les essais faits plus tôt dans la
-journée gardent leurs résultats, cette mise à jour n'en change aucun.*
+**First, the walk.** Before anything else, let the kit check itself on your computer: double-click
+`raccourcis/VERIFIER_CE_KIT.cmd` (Windows) or run `./atelier-primordial.sh parcours` (macOS, Linux). It opens every tool in turn with a
+temporary data folder (nothing of yours is touched), then runs the window's own checks; a few minutes. It ends with
+« The walk went well » or the list of what failed. Either way the text is in `parcours_dernier.txt`: if something
+failed, send it to us and you have already helped. / **D'abord, le parcours** : double-cliquez
+`raccourcis/VERIFIER_CE_KIT.cmd` (Windows) ou lancez `./atelier-primordial.sh parcours` ; le kit vérifie sa fenêtre outil par outil, sans toucher à vos données, et
+garde le texte dans `parcours_dernier.txt`. Si quelque chose échoue, envoyez-le-nous.
 
 **An invitation to bigger machines.** This pre-release was made on a small computer. Long runs, many dishes at once
 and 4K films want more cores and memory than it has: if you have a strong rig, this is for you to push. It should
@@ -15,7 +19,7 @@ work; tell us how far it goes (the cores setting, a 4K film of the day's best, s
 
 1. Unzip, then open `Atelier primordial.cmd` (Windows) or `./atelier-primordial.sh` (macOS, Linux). The first start
    installs what Python needs.
-2. The window opens with three tabs: **Gliders**, **Petri dish**, **Live world**. Everything that is running is listed
+2. The window opens with four tabs: **Gliders**, **Classic launcher**, **Petri dish**, **Live world**. Everything that is running is listed
    at the top, with a pause button for each.
 3. **+** (top right) opens any other tool: Studies, Films, Researchers' models, Library, Situations, Voxel workshop,
    Watch and play, the classic launcher. **⧉** pulls a tab out into its own window; closing that window puts it back.
@@ -53,7 +57,7 @@ puissante, c'est pour vous. Ça devrait marcher ; dites-nous jusqu'où ça va.
 
 1. Dézippez, puis ouvrez `Atelier primordial.cmd` (Windows) ou `./atelier-primordial.sh` (macOS, Linux). Le premier
    lancement installe ce qu'il faut à Python.
-2. La fenêtre s'ouvre sur trois onglets : **Planeurs**, **Boîte de Petri**, **Monde vivant**. Tout ce qui tourne est
+2. La fenêtre s'ouvre sur quatre onglets : **Planeurs**, **Lanceur classique**, **Boîte de Petri**, **Monde vivant**. Tout ce qui tourne est
    en haut, avec un bouton pause pour chacun.
 3. **+** (en haut à droite) ouvre les autres outils : Études, Films, Modèles des chercheurs, Bibliothèque, Situations,
    Atelier des voxels, Regarder et jouer, le lanceur classique. **⧉** sort un onglet dans sa propre fenêtre ; fermer

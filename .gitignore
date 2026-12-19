@@ -6,3 +6,4 @@ atelier_erreurs.log
 installation.log
 .pytest_cache/
 .film_essaye
+parcours_dernier.txt

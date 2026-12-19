@@ -413,7 +413,7 @@ class Launcher(unittest.TestCase):
         known = set(re.findall(r"what (?:==|in) \(?'(\w+)'", main)) | set(re.findall(r"'(\w+)'", main[main.index('def main'):]))
         self.assertTrue(set(windows) <= known, set(windows) - known)
         shortcuts = sorted((root / 'raccourcis').glob('*.cmd'))
-        self.assertEqual(len(shortcuts), 18)                            # 1.23.0: ESPACE_OUVERT.cmd; 1.24.0: the tournament's two
+        self.assertEqual(len(shortcuts), 19)                            # 1.23.0: ESPACE_OUVERT.cmd; 1.24.0: the tournament's two; 1.25.2: the walk
         for f in shortcuts:
             raw = f.read_bytes()
             text = raw.decode('ascii')
