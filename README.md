@@ -99,7 +99,7 @@ spot (`primordial/bases.py`).
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
 
-## New in 1.25.4, pre-release (19 December 2026): mixing gliders, a strip that shows everything, a library that sorts
+## New in 1.25.4 (19 December 2026): mixing gliders, a strip that shows everything, a library that sorts
 
 - **Mirrors and mixes.** The Mirrors tab now also sends a glider A at **another glider B**: head-on, B behind A,
   crossing at a right angle, or born side by side. Each body first grows alone in its own world, then is picked up
@@ -116,7 +116,7 @@ spot (`primordial/bases.py`).
   species it faced, whether it was still there at the end). Filters: not yet in my bank, already in my bank, still
   there at the end, high potential not kept yet; and an order by potential.
 
-## New in 1.25.2 and 1.25.3, pre-release (19 December 2026): seeing well, and a kit that checks itself
+## New in 1.25.4, from its test builds 1.25.2 and 1.25.3 (not published): seeing well, and a kit that checks itself
 
 1.25.3 is 1.25.2 as one all-in-one download: the kit, the dev kit 1.2.2 and the Mirrors tab, one file to start.
 
@@ -420,7 +420,7 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
 
-**Nouveau en 1.25.4, pré-version (19 décembre 2026) : mélanger des planeurs, une bande qui montre tout, une
+**Nouveau en 1.25.4 (19 décembre 2026) : mélanger des planeurs, une bande qui montre tout, une
 bibliothèque qui trie.** L'onglet Miroirs envoie aussi un planeur A vers un autre planeur B (de face, par derrière, en
 croix, côte à côte) : chaque corps grandit seul dans son monde, puis il est prélevé entier et posé dans le monde de
 l'hôte ; l'invité garde sa règle ; vert pour la règle de l'hôte, orange pour celle de l'invité. La bande du haut passe à
@@ -428,7 +428,7 @@ la ligne (trois lignes visibles, puis elle défile) et compte ce qui demande un 
 vue 3D. La bibliothèque marque d'une ★ ce qui est déjà dans votre banque et en violet les espèces à fort potentiel de
 mélange (une proposition), avec des filtres et un tri.
 
-**Nouveau en 1.25.2 et 1.25.3, pré-version (19 décembre 2026) : bien voir, et un kit qui se vérifie lui-même.** 1.25.3 est 1.25.2 en un seul téléchargement tout-en-un : le kit, le kit de développement 1.2.2 et l'onglet Miroirs. Le parcours
+**Nouveau en 1.25.4, venu de ses versions d'essai 1.25.2 et 1.25.3 (non publiées) : bien voir, et un kit qui se vérifie lui-même.** 1.25.3 est 1.25.2 en un seul téléchargement tout-en-un : le kit, le kit de développement 1.2.2 et l'onglet Miroirs. Le parcours
 (`raccourcis/VERIFIER_CE_KIT.cmd` sous Windows, `./atelier-primordial.sh parcours` ailleurs) : le kit vérifie sa propre fenêtre sur votre
 ordinateur, outil par outil, avec un dossier de données temporaire, et dit « Le parcours s'est bien passé » ou ce qui a
 échoué (`parcours_dernier.txt`, à nous envoyer). Les vues 3D suivent la matière et la cadrent (glisser pour tourner,

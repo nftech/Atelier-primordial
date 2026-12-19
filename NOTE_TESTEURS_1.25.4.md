@@ -1,6 +1,6 @@
-# Atelier primordial 1.25.4 pre-release — for testers / pour les testeurs
+# Atelier primordial 1.25.4 — for testers / pour les testeurs
 
-*English first, français ensuite. 1.25.4 pre-release, 19 December 2026 (all in one: the kit, the dev kit 1.2.2 and the
+*English first, français ensuite. 1.25.4, 19 December 2026 (all in one: the kit, the dev kit 1.2.2 and the
 Mirrors tab; one file to start: `Atelier primordial.cmd` on Windows, `./atelier-primordial.sh` elsewhere). It follows 1.25.1 (the 1.25 window, fixed);
 1.25.0 (18 December) did not work properly and is archived as an example of what not to push.*
 
@@ -12,7 +12,7 @@ failed, send it to us and you have already helped. / **D'abord, le parcours** : 
 `raccourcis/VERIFIER_CE_KIT.cmd` (Windows) ou lancez `./atelier-primordial.sh parcours` ; le kit vérifie sa fenêtre outil par outil, sans toucher à vos données, et
 garde le texte dans `parcours_dernier.txt`. Si quelque chose échoue, envoyez-le-nous.
 
-**An invitation to bigger machines.** This pre-release was made on a small computer. Long runs, many dishes at once
+**An invitation to bigger machines.** This version was made on a small computer. Long runs, many dishes at once
 and 4K films want more cores and memory than it has: if you have a strong rig, this is for you to push. It should
 work; tell us how far it goes (the cores setting, a 4K film of the day's best, several miners at once).
 
@@ -50,7 +50,7 @@ Lenia is Bert Chan's work; Flow-Lenia is Plantec et al.'s. Rouxel Lenia+ is a mo
 
 ---
 
-**Une invitation aux grosses machines.** Cette pré-version a été faite sur un petit ordinateur. Les longues séries,
+**Une invitation aux grosses machines.** Cette version a été faite sur un petit ordinateur. Les longues séries,
 plusieurs boîtes à la fois et les films en 4K demandent plus de cœurs et de mémoire : si vous avez une machine
 puissante, c'est pour vous. Ça devrait marcher ; dites-nous jusqu'où ça va.
 

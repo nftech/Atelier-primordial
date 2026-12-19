@@ -1,4 +1,4 @@
-"""A template for a new tool of the 1.25 window (dev kit 1.2.2, for kit 1.25.2). Copy this file into primordial/ajouts/ under a name of
+"""A template for a new tool of the 1.25 window (dev kit 1.2.2, for kit 1.25.4). Copy this file into primordial/ajouts/ under a name of
 its own (letters, digits and _), change TOOL, and build your panel in make(). The window opens it from the + menu;
 it can be pulled out into its own window like every tab.
 

@@ -429,7 +429,7 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
 
-### 1.25.4 pré-version — mélanger des planeurs, une bande qui montre tout, une bibliothèque qui trie (19 décembre 2026)
+### 1.25.4 — mélanger des planeurs, une bande qui montre tout, une bibliothèque qui trie (19 décembre 2026)
 
 Retours de Seb sur 1.25.3 : on ne pouvait pas mélanger deux planeurs, la bande cachait les processus dès qu'il y en
 avait plus de quelques-uns, deux boutons 3D dont un seul marchait, la bibliothèque ne distinguait pas le déjà-gardé du
@@ -438,7 +438,7 @@ prometteur. `devkit/kits/miroirs/miroirs.py` : `grown` (la pipette : le corps fo
 `app/poste.py` : `Flow` (les pastilles passent à la ligne), `see_dish`. `app/bibliotheque.py` : `potential` (une
 proposition), filtres et tri. Le moteur n'a pas changé.
 
-### 1.25.2 et 1.25.3 pré-version — bien voir, et un kit qui se vérifie lui-même (19 décembre 2026)
+### 1.25.2 et 1.25.3, versions d'essai non publiées — bien voir, et un kit qui se vérifie lui-même (19 décembre 2026)
 
 1.25.3 : la même chose en un seul téléchargement tout-en-un (kit, kit de développement 1.2.2, onglet Miroirs).
 
