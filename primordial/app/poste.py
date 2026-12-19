@@ -241,7 +241,7 @@ class ChipRow(QWidget):
 class Poste(QMainWindow):
     def __init__(self, force_cpu=False):
         super().__init__()
-        self.setWindowTitle(tr('lab.poste.titre', 'Atelier primordial {v} · pré-version').format(v=VERSION))
+        self.setWindowTitle(tr('lab.poste.titre', 'Atelier primordial {v}').format(v=VERSION))
         self.settings = dict(settings().get('poste') or {})
         if force_cpu:
             self.settings['dessin'] = 'cpu'

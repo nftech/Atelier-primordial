@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.0 pré-version)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.1)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -428,6 +428,14 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
   sous Windows ce sera celui du système (H.264 demandé) : **pas essayé**.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
+
+### 1.25.1 — la fenêtre de 1.25, corrigée et terminée (19 décembre 2026)
+
+1.25.0 ne fonctionnait pas correctement (l'espace ouvert ne s'ouvrait pas pour les pistes, une boîte en espace ouvert
+s'arrêtait, fermer le monde vivant arrêtait les boîtes, la barre scintillait) : elle reste sur le site comme exemple de ce
+qu'il ne faut pas publier. 1.25.1 corrige tout et ajoute l'aperçu 3D, l'espace ouvert à côté de la liste, « Mes mondes
+minés », la barre en couleurs avec ses menus, les préréglages de robustesse (`primordial/robustesse.py`), l'export en zip
+et les vidéos de boîtes. Le moteur n'a pas changé.
 
 ### 1.25.0 pré-version — une fenêtre, tous les outils en onglets (18 décembre 2026, mise à jour de 18 h, heure de France)
 

@@ -4,17 +4,17 @@
   "monde": 1,
   "planeur": 25
  },
- "mise_a_jour": "2026-12-18",
+ "mise_a_jour": "2026-12-19",
  "joueurs": [
   {
    "par": "nftech",
    "pseudo": "nftech",
-   "mondes": 4,
-   "planeurs": 1,
+   "mondes": 6,
+   "planeurs": 2,
    "plus_loin": 64.12,
-   "plus_gros": 620,
-   "jours": 1,
-   "points": 29
+   "plus_gros": 1122,
+   "jours": 2,
+   "points": 56
   }
  ]
 }

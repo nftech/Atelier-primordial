@@ -7066,7 +7066,7 @@
    "kind": "lab"
   },
   "lab.poste.titre": {
-   "source": "Atelier primordial {v} · pré-version",
+   "source": "Atelier primordial {v}",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "Poste.__init__",

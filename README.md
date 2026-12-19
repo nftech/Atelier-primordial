@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.25.0 pre-release: the lab and the open kit in one
+# Atelier primordial 1.25.1: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046241.svg)](https://doi.org/10.5281/zenodo.25046241)
 
@@ -98,6 +98,29 @@ spot (`primordial/bases.py`).
   Generations are counted by lineage: a mature mushroom's spores carry a copy of its rule, recorded as its child, so
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
+
+## New in 1.25.1 (19 December 2026): the 1.25 window, fixed and finished
+
+1.25.0, the pre-release of 18 December, did not work properly and is kept on the website as an example of what not to
+push: opening a lead or a mined world in open space did nothing, a glider in open space stopped on its first saved
+path point, closing the live world stopped every Petri dish, and the top strip flickered. 1.25.1 fixes them all, and
+finishes what 1.25 began. The engine is unchanged (the same SHA-256 as in 1.22.0); 1.22.0 stays the version to cite.
+
+- **See the gliders.** A 3D viewer under the glider list: click a glider, a lead or one of your mined worlds and it
+  travels, replayed as the tournament's check replays it. It uses only the computer's free time.
+- **Open space beside the list**, in a second pane, not a tab behind it (⫼ moves any tab beside, or back).
+- **My mined worlds**: every world this computer has mined, every day, kept to try again.
+- **The top strip in colours**: green running, pastel blue paused, orange a warning, red an error (a dish stopped on an
+  error stays there), purple something to look at (a world that travels); a pastel yellow 👁 3D button on each. A click
+  on a chip opens its menu: show, 3D view, pause, save point, its data, export as a zip, a video, stop. Long work fills
+  its chip as it goes. The strip keeps its buttons: it no longer flickers.
+- **Robustness presets** (`primordial/robustesse.py`, the Robustness tab, `python -m primordial robustesse CODE`): the
+  lab's refinement test for any glider, lead or mined world, the reference, half the time step and a grid 1.5 times
+  finer side by side in the same physical time, with the verdict in colour. It gives the lab's numbers to the last
+  digit (Heloara aurantalis, reference: 63.87 cells, straightness 0.978).
+- **Background jobs**: a run's data exported as one zip; a video of any dish from the pictures it recorded; films asked
+  from anywhere wait their turn in the strip. Simulations and their saves come first.
+- Start tabs: Gliders, the classic launcher, Petri dish, live world. Closing a tab with work running asks first.
 
 ## New in 1.25.0 pre-release: one window, every tool in a tab (18 December 2026, the 18:00 France time update)
 
@@ -357,9 +380,17 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.25.0 pré-version : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.25.1 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.25.1 (19 décembre 2026) : la fenêtre de 1.25, corrigée et terminée.** 1.25.0, la pré-version du
+18 décembre, ne fonctionnait pas correctement ; elle reste sur le site comme exemple de ce qu'il ne faut pas publier.
+1.25.1 corrige tout : l'espace ouvert pour les pistes et les mondes minés, les boîtes qui s'arrêtaient, les boîtes
+arrêtées en fermant le monde vivant, le scintillement de la barre. En plus : un aperçu 3D sous la liste des planeurs,
+l'espace ouvert à côté de la liste, « Mes mondes minés », la barre du haut en couleurs avec un menu sur chaque pastille,
+les préréglages de robustesse (le test du labo, côte à côte), l'export en zip et les vidéos de boîtes. Le moteur n'a pas
+changé ; la version à citer reste 1.22.0.
 
 **Nouveau en 1.25.0 pré-version : une seule fenêtre, chaque outil dans un onglet (18 décembre 2026).** Pour les
 testeurs, pas archivée ; le moteur n'a pas changé. `Atelier primordial.cmd` ouvre maintenant cette fenêtre : les

@@ -1,6 +1,9 @@
-# Atelier primordial 1.25.0 — pre-release for testers / pré-version pour les testeurs
+# Atelier primordial 1.25.1 — for testers / pour les testeurs
 
-*English first, français ensuite. 18 December 2026, the 18:00 France time update. Runs made earlier today keep their
+*English first, français ensuite. 1.25.1, 19 December 2026: it replaces 1.25.0 (18 December, the 18:00 France time
+update), which did not work properly. / 1.25.1 remplace 1.25.0, qui ne fonctionnait pas correctement.*
+
+*1.25.0: Runs made earlier today keep their
 results: this update changes none of them. / Mise à jour de 18 h, heure de France : les essais faits plus tôt dans la
 journée gardent leurs résultats, cette mise à jour n'en change aucun.*
 
@@ -34,7 +37,7 @@ back, a pause that does not pause: all of it helps.
 
 ## What this is not
 
-A pre-release: not archived on Zenodo, and it can change. The engine (`primordial/univers3d.py`) is the sealed one,
+Not archived on Zenodo, and it can change. The engine (`primordial/univers3d.py`) is the sealed one,
 unchanged since 1.22.0. The version to cite stays 1.22.0 (doi:10.5281/zenodo.25046241). A world mined or filmed on
 your computer is a preview: the lab's daily check is the one that counts. Nothing here is declared alive.
 
@@ -72,6 +75,6 @@ vous attendiez, ce qui s'est passé, et une capture si quelque chose cloche.
 
 ## Ce que ce n'est pas
 
-Une pré-version : pas archivée sur Zenodo, elle peut changer. Le moteur est celui qui est scellé, inchangé depuis
+Pas archivée sur Zenodo, elle peut changer. Le moteur est celui qui est scellé, inchangé depuis
 1.22.0 ; la version à citer reste 1.22.0. Un monde miné ou filmé sur votre ordinateur est un aperçu : seule la
 vérification quotidienne du labo compte. Rien ici n'est déclaré vivant.

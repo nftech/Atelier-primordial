@@ -2,5 +2,5 @@
  "nom": "exemple",
  "ajouts": ["devkit/nouvel_outil/exemple_outil.py"],
  "depart": ["planeurs", "exemple", "paillasse", "vivant"],
- "note": "NOTE_TESTEURS_1.25.md"
+ "note": "NOTE_TESTEURS_1.25.1.md"
 }
