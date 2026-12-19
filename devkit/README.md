@@ -24,6 +24,10 @@ study did not confirm that the targeting itself is the cause. Everything else is
 
 ![Four models from the same start](figures/four_models.png)
 
+**New in dev kit 1.2.1 (19 December 2026, with kit 1.25.1):** the tool template follows the 1.25.1 strip: a chip can carry
+a 3D view, a menu of actions, a progress fill and a state colour (`running()` returns up to seven items; see the
+template's docstring), and a tool can ask the window for an export, a film or a robustness test.
+
 **New in dev kit 1.2 (18 December 2026, with the kit 1.25 pre-release): your own tools and your own kits.**
 - `nouvel_outil/exemple_outil.py`: a template for a tool of the 1.25 window. Copy it into `primordial/ajouts/` under
   its own name; it becomes a tab in the **+** menu, shows what it runs in the strip at the top, and can be pulled out
