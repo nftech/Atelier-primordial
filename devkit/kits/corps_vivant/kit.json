@@ -1,0 +1,14 @@
+{
+ "nom": "corps_vivant",
+ "ajouts": [
+  "devkit/kits/corps_vivant/corps_vivant.py"
+ ],
+ "depart": [
+  "planeurs",
+  "corps_vivant",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/corps_vivant/LISEZ_MOI_CORPS_VIVANT.md"
+}

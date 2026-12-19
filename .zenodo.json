@@ -1,7 +1,7 @@
 {
-  "title": "Atelier primordial 1.22.0: a 3D artificial-life lab (Rouxel Lenia+), with the models of other researchers",
+  "title": "Atelier primordial 1.25.6: a 3D artificial-life lab (Rouxel Lenia+), its gliders with their seeds, and the models of other researchers",
   "upload_type": "software",
-  "version": "1.22.0",
+  "version": "1.25.6",
   "license": "MIT",
   "creators": [
     {
@@ -9,12 +9,14 @@
       "orcid": "0009-0001-4877-6225"
     }
   ],
-  "description": "<p>A three-dimensional artificial-life laboratory in Python (NumPy, PySide6): Rouxel Lenia+, the model of the paper doi:10.5281/zenodo.24926102, with food, heat, terrain, light, kingdoms, simulated CRISPR and gravity; Petri dishes and a pipette; a voxel editor; the published models of other researchers (Lenia, asymptotic Lenia, Flow-Lenia, MaCE, Gray-Scott) written from their equations, run side by side in 1D, 2D and 3D, and combined in one rule (the metaordial model); a shared world with meeting rules to compare; an example bank of species; a 43-page user manual with every screen. The engine sealed by Study 6 is included unchanged and checked by verifier.py. These are our implementations of the published equations, not the authors' code; no author has reviewed them. Nothing here is declared alive.</p>",
+  "description": "<p>A three-dimensional artificial-life laboratory in Python (NumPy, PySide6): Rouxel Lenia+, the model of the paper doi:10.5281/zenodo.24926102, a 3D mass-conserving model of the Flow-Lenia family, with the published models of other researchers (Lenia, asymptotic Lenia, Flow-Lenia, MaCE, Gray-Scott) written from their equations, Petri dishes, a live world and a voxel editor.</p><p><b>The gliders, with their seeds.</b> This version carries the register of the bodies that travel on their own, found in random worlds: 29 as of 19 December 2026, of which 3 hold when both time and space are refined (half the time step; a grid 1.5 times finer): <i>Thalia indigans</i> var. <i>cyanescens</i>, <i>Itheoma chlorula</i> and <i>Heloara aurantalis</i>. To our knowledge, they may be the first documented gliders that hold under refinement in a 3D mass-conserving model of the Flow-Lenia family. The register (<code>planeurs/</code>) and the leads P001 to P021 (<code>pistes/</code>) give each body's world settings and seed, so that anyone can run it again, with its tests and the reason a lead was set aside (a grid artefact, or holding only when time is refined). Study 10's fourteen travellers are archived with their data at doi:10.5281/zenodo.25317469; <i>Heloara aurantalis</i> (18 December 2026) and the leads found since are archived here for the first time.</p><p><b>New since 1.22.0</b>: one window with every tool in a tab and everything that runs listed at the top; the gliders tab (catalogue, leads, the day's seed space mined on your computer, the crowd search and its daily check); the lab's robustness test in one click; open space; « Mirrors and mixes », where a glider meets its mirror image or another glider; 3D views that follow the matter, drawn on the processor; films for Discord, HD or 4K; clouds for big worlds; a library that sorts species; the walk, by which the kit checks its own window on the user's computer; and dev kit 1.2.2 (an add-on template, a kit maker, tools to seal a study), with a guide to building on top (devkit/BUILD_ON_TOP.md) and three complete example kits: Speed and path, Bodies of the live world (hollow bodies, splits, mergers) and Mirrors and mixes. The user manual (English and French, 55 and 58 pages) is redone on this version, every screen captured again.</p><p>The engine sealed by Study 6 (<code>primordial/univers3d.py</code>, SHA-256 286c84e6…cd67) is included unchanged and checked by verifier.py. To reproduce the paper and Studies 6 to 10 exactly, use version 1.22.0 (doi:10.5281/zenodo.25046241). These are our implementations of the published equations, not the authors' code; no author has reviewed them. Nothing here is declared alive.</p>",
   "keywords": [
     "artificial life",
     "Lenia",
     "Flow-Lenia",
     "cellular automata",
+    "gliders",
+    "solitons",
     "open science",
     "pre-registration"
   ],
@@ -23,7 +25,32 @@
       "identifier": "10.5281/zenodo.24926102",
       "relation": "isSupplementTo",
       "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25046241",
+      "relation": "isNewVersionOf",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25317469",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25197973",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25181084",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://nftech.github.io/Atelier-primordial/gliders.html",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
     }
   ],
-  "notes": "Builds on Lenia (B. W.-C. Chan) and Flow-Lenia (E. Plantec, G. Hamon, M. Etcheverry, P.-Y. Oudeyer, C. Moulin-Frier, B. W.-C. Chan); also asymptotic Lenia (T. Kawaguchi, R. Suzuki, T. Arita, B. Chan), MaCE (V. Papadopoulos, E. Guichard), Gray-Scott (J. E. Pearson). Code written with Claude (Anthropic) under rules set by the author."
+  "notes": "Builds on Lenia (B. W.-C. Chan) and Flow-Lenia (E. Plantec, G. Hamon, M. Etcheverry, P.-Y. Oudeyer, C. Moulin-Frier, B. W.-C. Chan); also asymptotic Lenia (T. Kawaguchi, R. Suzuki, T. Arita, B. Chan), MaCE (V. Papadopoulos, E. Guichard), Gray-Scott (J. E. Pearson). Code written with Claude (Anthropic) under rules set by the author. The glider register and the leads come from the lab's own searches and from the crowd search (nickname nftech, the author)."
 }

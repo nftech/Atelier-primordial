@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Atelier primordial 1.22.0 · User manual</title>
+<title>Atelier primordial 1.25.6 · User manual</title>
 <style>
 @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
 :root { --ink: #1d2230; --soft: #5b6275; --line: #d9dce4; --teal: #0e7c74; --pale: #f3f5f8; }
@@ -48,12 +48,13 @@ kbd { border: 1px solid #b9bfcc; border-bottom-width: 2px; border-radius: 3px; p
 .grid4 figure { margin: 0; }
 .grid4 figure img { max-height: 38mm; }
 .grid4 figcaption { font-size: 7.6pt; line-height: 1.25; }
+pre { background: #f2f3f5; border-radius: 6px; padding: 8px 10px; font-size: 8pt; line-height: 1.35; white-space: pre-wrap; }
 </style>
 </head>
 <body>
 
 <section class="cover">
-<div class="brand"><img src="img/icone.png" alt=""><h1>Atelier primordial 1.22.0</h1></div>
+<div class="brand"><img src="img/icone.png" alt=""><h1>Atelier primordial 1.25.6</h1></div>
 <div class="sub">User manual · how to use the lab, step by step, with every screen and every setting</div>
 <img src="img/live_main.png" alt="The live world: the 3D view and its three cuts">
 <div class="meta">Rouxel Lenia+, the model of S. Rouxel, <i>A three-dimensional Flow-Lenia laboratory with sealed protocols</i>, Version 3, Zenodo (2026), doi:10.5281/zenodo.24926102, beside Lenia (B. W.-C. Chan), asymptotic Lenia (Kawaguchi, Suzuki, Arita, Chan), Flow-Lenia (Plantec, Hamon, Etcheverry, Oudeyer, Moulin-Frier, Chan), MaCE (Papadopoulos, Guichard) and Gray-Scott (Pearson).<br>
@@ -64,7 +65,14 @@ Code under the MIT licence, texts under CC BY 4.0. Nothing here is declared aliv
 <ol class="toc" style="list-style:none;margin-left:0">
 <li><a href="#about">What the Atelier is</a></li>
 <li><a href="#start">Installing and starting</a></li>
-<li><a href="#launcher">The launcher</a></li>
+<li><a href="#window">The window: tabs, the strip at the top, 3D windows</a></li>
+<li><a href="#gliders">Gliders, leads and open space</a></li>
+<li><a href="#robust">The robustness test</a></li>
+<li><a href="#mirrors">Mirrors and mixes: when two gliders meet</a></li>
+<li><a href="#films">Films and videos</a></li>
+<li><a href="#clouds">Clouds and big worlds; the studies tab</a></li>
+<li><a href="#walk">The walk: the kit checks itself</a></li>
+<li><a href="#launcher">The classic launcher</a></li>
 <li><a href="#live">The live world: the window</a></li>
 <li><a href="#create">Choosing or creating a world</a></li>
 <li><a href="#settings">Every setting of the live world</a></li>
@@ -107,7 +115,7 @@ Code under the MIT licence, texts under CC BY 4.0. Nothing here is declared aliv
 <h3>On Windows, one click</h3>
 <ol class="steps">
 <li>Unzip the kit anywhere (for example in <code>Documents</code>).</li>
-<li>Double-click <code>Atelier primordial.cmd</code>, at the top of the kit's folder: the launcher. The first time, it finds Python (and offers to install it with winget if it is missing) and prepares the libraries (NumPy, PySide6) in a <code>.venv</code> folder inside the kit, which takes a few minutes; the next times it opens at once, without a console window.</li>
+<li>Double-click <code>Atelier primordial.cmd</code>, at the top of the kit's folder: the Atelier's window (chapter 3). The first time, it finds Python (and offers to install it with winget if it is missing) and prepares the libraries (NumPy, PySide6) in a <code>.venv</code> folder inside the kit, which takes a few minutes; the next times it opens at once, without a console window.</li>
 <li>For a shortcut with the Atelier's icon on the desktop: in the launcher, <b>File → Shortcut on the desktop</b>.</li>
 <li>The folder <code>raccourcis</code> holds shortcuts that open one window or task directly, with the same preparation: <code>MONDE_VIVANT.cmd</code> (the live world), <code>ATELIER.cmd</code> (the voxel lab), <code>MODELES.cmd</code> (the models of other researchers), <code>REGARDER.cmd</code> and <code>JOUER.cmd</code> (look and play, the game), <code>BIBLIOTHEQUE.cmd</code>, <code>SITUATIONS.cmd</code>, and the studies (<code>ESSAI.cmd</code>, <code>ETUDE_6.cmd</code>, <code>RELANCE_6.cmd</code>, <code>ETUDE_8.cmd</code>…). A study writes its lines in its own window and waits for a key at the end.</li>
 </ol>
@@ -120,8 +128,79 @@ Code under the MIT licence, texts under CC BY 4.0. Nothing here is declared aliv
 <div class="note">A graphics card with OpenGL 3.3 draws the 3D views. Without one, the Atelier draws them on the processor: plainer, but everything works.</div>
 
 <!-- ============================================================ -->
-<h2 id="launcher">3 · The launcher</h2>
-<p>The launcher is the door to every window. Each line is a button and what it does. Windows open in their own process: the launcher stays free, and its log (at the bottom) shows the command each button ran.</p>
+<h2 id="window">3 · The window: tabs, the strip at the top, 3D windows</h2>
+<p>Since 1.25 the Atelier opens one window. Every tool is a <b>tab</b>; it opens on <b>Gliders</b>, the <b>Classic launcher</b>, the <b>Petri dish</b> and the <b>Live world</b> (the tools open at start are a setting). The <b>+</b> button opens any other tool, so nothing runs that you did not ask for. A tab can be pulled out into its own window (⧉), or put <b>beside</b> another one in a second pane (⫼): a glider opened in open space goes beside the list it came from, not into a tab behind it.</p>
+<figure><img src="img/poste_gliders.png"><figcaption>The window, on the Gliders tab: the catalogue and the leads on the left, the day's seed space on the right, and under the list the selected glider travelling in 3D. At the top, the strip: everything that runs.</figcaption></figure>
+<h3>The strip at the top: everything that runs</h3>
+<p>Each live world, Petri dish, preview, film, robustness test or cloud that runs has a <b>chip</b> in the strip: its name, its step and its time per step, with a pause button beside it. The colour says its state: <b>green</b> runs, <b>pastel blue</b> is paused, <b>orange</b> is very slow or warns, <b>red</b> stopped on an error, <b>purple</b> has something to look at (two bodies met, a lead was spotted). Long work fills its chip as it goes. When many run, the chips wrap over lines (three in sight, then the strip scrolls), shorten their names (the whole text on hover), and the label counts what needs a look.</p>
+<figure><img src="img/poste_strip.png"><figcaption>The strip with a dish in open space, the live world and the 3D preview of a glider. The yellow 👁 3D button of a chip opens its 3D window.</figcaption></figure>
+<figure><img src="img/poste_strip_crowded.png"><figcaption>Twenty-two at once: every chip stays in sight, and the label on the left counts the paused ones, the ones to look at and the one in error.</figcaption></figure>
+<div class="two">
+<figure><img src="img/poste_chip_menu.png"><figcaption>A click on a chip: show its tool, its 3D view, pause, keep its state (a save point), its folder, export its data as a zip, make a video, stop it.</figcaption></figure>
+<figure><img src="img/poste_settings.png"><figcaption>Settings: drawing on the graphics card or the processor, how many cores the engine may use (the numbers stay the same, bit for bit), the tools open at start, what a trial keeps.</figcaption></figure>
+</div>
+<h3>3D windows</h3>
+<p>The <b>👁 3D</b> button of a chip opens that simulation in its own window, above the Atelier's: a dish, the live world, a robustness test, a cloud. It is drawn on the processor, so no graphics card is needed. Pressing the button again brings the same window back. The view <b>follows the matter</b> and frames it, so a small body fills the view: <b>drag</b> to turn it, the <b>wheel</b> to come closer, a <b>double click</b> to frame it again. Beside it, three <b>flat views</b> show the whole cube seen through, from above, the front and the side; the blue frame is the part the 3D view shows. The <b>Moments</b> slider goes back to any picture seen since the window opened; <b>Live</b> comes back to now; <b>Picture</b> saves what is shown as a PNG. A view hidden behind another tab, or a folded window, draws nothing; a view turning by itself rests between pictures, so the simulations come first.</p>
+<figure><img src="img/window3d_live.png"><figcaption>The live world in its 3D window, coloured by the rule each cell's matter carries.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="gliders">3b · Gliders, leads and open space</h2>
+<p>A <b>glider</b> is a body that travels on its own. The Gliders tab lists the <b>catalogue</b> (the fourteen travellers of Study 10), the <b>leads</b> found since (each with the reason it is kept or set aside), and <b>my mined worlds</b>: every world this computer has mined that travels. A click on one plays it in 3D under the list, replayed as the lab's check replays it. The checkbox <b>Follow</b> keeps the view on the body.</p>
+<p>On the right, <b>Mine today's seed space</b>: each day has 100 universes of 1,000 worlds drawn by the code from the date, the same for everyone. <b>Mine</b> tries them one by one on your computer; <b>See the mined world</b> shows the one being tried. A world that travels can be sent to the tournament under a nickname; the lab's daily check is the one that counts.</p>
+<p><b>Open in open space</b> puts the selected glider in a Petri dish with no walls: the box follows the body, so it can travel as far as it goes. The dish opens beside the list. <b>Test its robustness</b> runs the lab's test on it (chapter 3c).</p>
+<figure><img src="img/poste_open_space.png"><figcaption>A lead (P021, Lumiix purpurula) opened in open space: the Petri dish beside the list, with its picture, its numbers and its controls.</figcaption></figure>
+<figure><img src="img/window3d_dish.png"><figcaption>The same dish in its 3D window (👁 3D on its chip, or the 3D button of the dish).</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="robust">3c · The robustness test</h2>
+<p>A body can travel only because of the grid: then it is an artefact, not a glider. The lab's test runs the same world in three settings, side by side, over the same physical time: the <b>reference</b> (a cube of 32, the world's time step), <b>half the time step</b>, and <b>a grid 1.5 times finer</b> (kernels 1.5 times wider, the start zoomed 1.5 times). A glider <b>holds</b> when it travels the same way in all three. The verdict says <b>holds</b>, <b>time only</b> (it holds when time is refined, not space), <b>space only</b>, <b>artefact</b> or <b>still</b>. The kit gives the lab's numbers to the last digit. Results go to the folder <code>robustesse_&lt;code&gt;_NNN</code>; from a terminal: <code>python -m primordial robustesse CODE</code>.</p>
+<figure><img src="img/poste_robustness.png"><figcaption>The robustness test of Thalia indigans var. cyanescens, the three settings running side by side, the Petri dish still beside it.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="mirrors">3d · Mirrors and mixes: when two gliders meet</h2>
+<p>The tab <b>Mirrors and mixes</b> comes with the kit as a worked example of the dev kit (<code>devkit/kits/miroirs/</code>; step 3 of the guide <code>devkit/BUILD_ON_TOP.md</code>, beside two smaller example kits, <i>Speed and path</i> and <i>Bodies of the live world</i>). It sends a glider A at something and watches what happens:</p>
+<ul>
+<li><b>Its exact reflection.</b> The engine treats a world and its mirror image alike, so where they meet each behaves as if it met a perfect mirror wall. The yellow plane is the mirror. <b>Shift sideways</b> one of them, or put a <b>slab of matter</b> in the mirror, to break the symmetry. The curve <i>distance from its reflection</i> stays 0 while the mirror is perfect.</li>
+<li><b>Another glider B.</b> Each body first grows alone for 300 steps in its own world, then is picked up whole (a smart pipette) and put in one world. A world has one physics: choose whose, A's or B's (<b>In the world of</b>). The other is the guest: it keeps its own rule (its weights) but lives under the host's kernels and laws, so it is not at home; what it does there is the comparison. The meetings: <b>head-on</b>, <b>B behind A</b>, <b>crossing</b> at a right angle, or <b>born side by side</b>.</li>
+</ul>
+<p>The colour <i>Whose rule</i> shows the host's rule in green and the guest's in orange; the curves follow each share, the bodies, the largest body and the matter (it stays the same). A purple line marks a change in the number of bodies that held for 30 steps, the guest's rule passing half the matter, or running out. Everything is kept in <code>miroirs/</code> of the data folder; <b>Look at a past run…</b> opens one again. Exploratory: run a pair both ways, in A's world then in B's, before saying anything about it.</p>
+<figure><img src="img/mirrors_reflection.png"><figcaption>Thalia meets its reflection: the yellow mirror plane in the 3D view and on the flat views; the curves below (the distance from its reflection stays 0).</figcaption></figure>
+<figure><img src="img/mirrors_mix.png"><figcaption>Thalia (the guest, orange) meets Riliome head-on in Riliome's world (the host, green); on the left the settings and the shares under each rule.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="films">3e · Films and videos</h2>
+<p>The <b>Films</b> tab films one glider, or the day's best checked movers, in one MP4: each glider replayed as the tournament's check replays it, the views side by side (channels, energy, rotation, movement, the rule, the path), the first one big. The quality: <b>Discord</b> (1280×720, 20 MB at most), <b>Discord Nitro Basic</b> (1920×1080, 50 MB at most), <b>HD</b> or <b>4K</b>. Your name goes on the title card and the credits. Films run at the lowest priority: the simulations come first.</p>
+<p>From a dish's chip, <b>A video…</b> asks first: a <b>3D tour</b> of the dish as it runs, or <b>what it recorded</b>; the size, the colours, the length, the title and your name.</p>
+<div class="two">
+<figure><img src="img/poste_films.png"><figcaption>The Films tab.</figcaption></figure>
+<figure><img src="img/video_options.png"><figcaption>A dish's video: what to film and how.</figcaption></figure>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="clouds">3f · Clouds and big worlds; the studies tab</h2>
+<p>The <b>Clouds</b> tab fills a cube of any size with a diffuse cloud of matter drawn from a seed, where bodies can condense: one strain or several side by side. It says how much memory a size needs (about 790 bytes a cell: a cube of 128 about 1.7 GB, 256 about 13 GB) and writes save points, so a long run can stop and go on. Its 👁 3D window shrinks a big cube before drawing it, without losing a thin body. The <b>Studies</b> tab lists Studies 1 to 10 with their protocols, seals and DOIs, and runs again the ones the kit can (6, 8, 9, 10).</p>
+<div class="two">
+<figure><img src="img/poste_clouds.png"><figcaption>Clouds.</figcaption></figure>
+<figure><img src="img/poste_studies.png"><figcaption>Studies.</figcaption></figure>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="walk">3g · The walk: the kit checks itself</h2>
+<p>Before trusting a download, let it check itself on your computer: double-click <code>raccourcis/VERIFIER_CE_KIT.cmd</code> (Windows) or run <code>./atelier-primordial.sh parcours</code>. It checks the engine's seal, opens the window with a temporary data folder (nothing of yours is read or written), opens every tool in turn, catches any error (even one inside a button or a thread), then runs the window's own checks (a glider previewed, a lead in open space, a dish past its first save, the live world closed with dishes running, an export, a video, the robustness test, the 3D views). A few minutes. The text is kept in <code>parcours_dernier.txt</code>: if something failed, send it on Discord or in a GitHub issue. <code>parcours --vite</code> skips the deeper checks.</p>
+<pre>ok    the sealed engine
+ok    the window opens
+ok    tool: Gliders — 1 running at the top
+ok    tool: Petri dish — 1 running at the top
+ok    tool: Live world — 1 running at the top
+…
+ok    the window closes, everything stopped
+ok    deeper checks: test_poste (9 checks, 34 s)
+…
+The walk went well: every step passed.</pre>
+
+<!-- ============================================================ -->
+<h2 id="launcher">3h · The classic launcher</h2>
+<p>The classic launcher is the second tab, for those who like a list of words. It is the door to every older window. Each line is a button and what it does. Windows open in their own process: the launcher stays free, and its log (at the bottom) shows the command each button ran.</p>
 <figure><img src="img/launcher.png"><figcaption>The launcher. The cover picture at the top left is drawn from one of the worlds.</figcaption></figure>
 <table>
 <tr><th>Button</th><th>What it opens or runs</th></tr>
@@ -457,6 +536,9 @@ __EXAMPLE_TABLE__
 <h2 id="library">15 · The library of species</h2>
 <figure><img src="img/library.png"><figcaption>The library of species (here before any world was saved: it fills as worlds are recorded).</figcaption></figure>
 <p>Every species of every saved world, as cards to browse: its portraits, its numbers, its share over time and its family tree. Choose a world at the top, or search a name, a genus or a colour (viridis, rubr…). Reading only: nothing is written. A species can be kept in the <b>bank</b>, to plant it in a world later (Species bank group of the live world).</p>
+
+<p><b>Since 1.25.4 the library sorts.</b> A card marked <b>★ on green</b> is a species already in your bank. A card in <b>purple</b> has a high <b>mixing potential</b>: a proposal, from what the species did in its own world (its biggest share of matter, how many species it faced, whether it was still there at the end); it says nothing of what it will do elsewhere, which is what Mirrors and mixes is for. Hover a card for the detail. The filters: <i>not yet in my bank</i>, <i>already in my bank</i>, <i>still there at the end of their world</i>, <i>high potential, not kept yet</i>; and an order <i>by mixing potential</i>.</p>
+<figure><img src="img/library_bank.png"><figcaption>The bank's shelf, here the example bank that comes with the kit: every card is ★, already kept. A species whose home world is not on this computer says so instead of a potential.</figcaption></figure>
 
 <!-- ============================================================ -->
 <h2 id="situations">16 · Situations</h2>

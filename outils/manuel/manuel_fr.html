@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Atelier primordial 1.22.0 · Manuel d’utilisation</title>
+<title>Atelier primordial 1.25.6 · Manuel d’utilisation</title>
 <style>
 @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
 :root { --ink: #1d2230; --soft: #5b6275; --line: #d9dce4; --teal: #0e7c74; --pale: #f3f5f8; }
@@ -48,12 +48,13 @@ kbd { border: 1px solid #b9bfcc; border-bottom-width: 2px; border-radius: 3px; p
 .grid4 figure { margin: 0; }
 .grid4 figure img { max-height: 38mm; }
 .grid4 figcaption { font-size: 7.6pt; line-height: 1.25; }
+pre { background: #f2f3f5; border-radius: 6px; padding: 8px 10px; font-size: 8pt; line-height: 1.35; white-space: pre-wrap; }
 </style>
 </head>
 <body>
 
 <section class="cover">
-<div class="brand"><img src="img/icone.png" alt=""><h1>Atelier primordial 1.22.0</h1></div>
+<div class="brand"><img src="img/icone.png" alt=""><h1>Atelier primordial 1.25.6</h1></div>
 <div class="sub">Manuel d’utilisation · comment se servir du laboratoire, pas à pas, avec chaque écran et chaque réglage</div>
 <img src="img/live_main.png" alt="Le monde vivant : la vue 3D et ses trois coupes">
 <div class="meta">Rouxel Lenia+, le modèle de S. Rouxel, <i>A three-dimensional Flow-Lenia laboratory with sealed protocols</i>, version 3, Zenodo (2026), doi:10.5281/zenodo.24926102, à côté de Lenia (B. W.-C. Chan), Lenia asymptotique (Kawaguchi, Suzuki, Arita, Chan), Flow-Lenia (Plantec, Hamon, Etcheverry, Oudeyer, Moulin-Frier, Chan), MaCE (Papadopoulos, Guichard) et Gray-Scott (Pearson).<br>
@@ -64,7 +65,14 @@ Code sous licence MIT, textes sous CC BY 4.0. Rien ici n’est déclaré vivant.
 <ol class="toc" style="list-style:none;margin-left:0">
 <li><a href="#about">Ce qu’est l’Atelier</a></li>
 <li><a href="#start">Installer et lancer</a></li>
-<li><a href="#launcher">Le lanceur</a></li>
+<li><a href="#window">La fenêtre : les onglets, la bande du haut, les fenêtres 3D</a></li>
+<li><a href="#gliders">Planeurs, pistes et espace ouvert</a></li>
+<li><a href="#robust">Le test de robustesse</a></li>
+<li><a href="#mirrors">Miroirs et mélanges : quand deux planeurs se rencontrent</a></li>
+<li><a href="#films">Films et vidéos</a></li>
+<li><a href="#clouds">Nuages et grands mondes ; l’onglet des études</a></li>
+<li><a href="#walk">Le parcours : le kit se vérifie lui-même</a></li>
+<li><a href="#launcher">Le lanceur classique</a></li>
 <li><a href="#live">Le monde vivant : la fenêtre</a></li>
 <li><a href="#create">Choisir ou créer un monde</a></li>
 <li><a href="#settings">Tous les réglages du monde vivant</a></li>
@@ -107,7 +115,7 @@ Code sous licence MIT, textes sous CC BY 4.0. Rien ici n’est déclaré vivant.
 <h3>Sous Windows, en un clic</h3>
 <ol class="steps">
 <li>Décompressez le kit où vous voulez (par exemple dans <code>Documents</code>).</li>
-<li>Double-cliquez sur <code>Atelier primordial.cmd</code>, en haut du dossier du kit : c’est le lanceur. La première fois, il trouve Python (et propose de l’installer avec winget s’il manque) et prépare les bibliothèques (NumPy, PySide6) dans un dossier <code>.venv</code> à l’intérieur du kit, ce qui prend quelques minutes ; les fois suivantes il s’ouvre tout de suite, sans fenêtre de console.</li>
+<li>Double-cliquez sur <code>Atelier primordial.cmd</code>, en haut du dossier du kit : c’est la fenêtre de l’Atelier (chapitre 3). La première fois, il trouve Python (et propose de l’installer avec winget s’il manque) et prépare les bibliothèques (NumPy, PySide6) dans un dossier <code>.venv</code> à l’intérieur du kit, ce qui prend quelques minutes ; les fois suivantes il s’ouvre tout de suite, sans fenêtre de console.</li>
 <li>Pour un raccourci sur le bureau avec l’icône de l’Atelier : dans le lanceur, <b>Fichier → Raccourci sur le bureau</b>.</li>
 <li>Le dossier <code>raccourcis</code> contient des raccourcis qui ouvrent directement une fenêtre ou une tâche, avec la même préparation : <code>MONDE_VIVANT.cmd</code> (le monde vivant), <code>ATELIER.cmd</code> (l’atelier des voxels), <code>MODELES.cmd</code> (les modèles des autres chercheurs), <code>REGARDER.cmd</code> et <code>JOUER.cmd</code> (regarder et jouer, le jeu), <code>BIBLIOTHEQUE.cmd</code>, <code>SITUATIONS.cmd</code>, et les études (<code>ESSAI.cmd</code>, <code>ETUDE_6.cmd</code>, <code>RELANCE_6.cmd</code>, <code>ETUDE_8.cmd</code>…). Une étude écrit ses lignes dans sa propre fenêtre et attend une touche à la fin.</li>
 </ol>
@@ -120,7 +128,75 @@ Code sous licence MIT, textes sous CC BY 4.0. Rien ici n’est déclaré vivant.
 <div class="note">Une carte graphique avec OpenGL 3.3 dessine les vues 3D. Sans elle, l’Atelier les dessine sur le processeur : c’est plus simple à l’œil, mais tout fonctionne.</div>
 
 <!-- ============================================================ -->
-<h2 id="launcher">3 · Le lanceur</h2>
+<h2 id="window">3 · La fenêtre : les onglets, la bande du haut, les fenêtres 3D</h2>
+<p>Depuis 1.25, l’Atelier ouvre une seule fenêtre. Chaque outil est un <b>onglet</b> ; elle s’ouvre sur <b>Planeurs</b>, le <b>Lanceur classique</b>, la <b>Boîte de Petri</b> et le <b>Monde vivant</b> (les outils ouverts au départ sont un réglage). Le bouton <b>+</b> ouvre n’importe quel autre outil : rien ne tourne que vous n’ayez demandé. Un onglet peut sortir dans sa propre fenêtre (⧉), ou se mettre <b>à côté</b> d’un autre dans un second volet (⫼) : un planeur ouvert en espace ouvert se met à côté de la liste d’où il vient, pas dans un onglet derrière.</p>
+<figure><img src="img/poste_gliders.png"><figcaption>La fenêtre, sur l’onglet Planeurs : le catalogue et les pistes à gauche, l’espace de graines du jour à droite, et sous la liste le planeur choisi qui voyage en 3D. En haut, la bande : tout ce qui tourne.</figcaption></figure>
+<h3>La bande du haut : tout ce qui tourne</h3>
+<p>Chaque monde vivant, boîte de Petri, aperçu, film, test de robustesse ou nuage qui tourne a sa <b>pastille</b> dans la bande : son nom, son pas et son temps par pas, avec un bouton pause à côté. La couleur dit son état : <b>vert</b>, il tourne ; <b>bleu pastel</b>, en pause ; <b>orange</b>, très lent ou un avertissement ; <b>rouge</b>, arrêté sur une erreur ; <b>violet</b>, quelque chose à regarder (deux corps se sont rencontrés, une piste repérée). Un long travail remplit sa pastille à mesure. Quand beaucoup tournent, les pastilles passent à la ligne (trois lignes visibles, puis la bande défile), raccourcissent leur nom (le texte entier au survol), et l’étiquette compte ce qui demande un regard.</p>
+<figure><img src="img/poste_strip.png"><figcaption>La bande avec une boîte en espace ouvert, le monde vivant et l’aperçu 3D d’un planeur. Le bouton jaune 👁 3D d’une pastille ouvre sa fenêtre 3D.</figcaption></figure>
+<figure><img src="img/poste_strip_crowded.png"><figcaption>Vingt-deux à la fois : chaque pastille reste visible, et l’étiquette à gauche compte celles en pause, celles à regarder et celle en erreur.</figcaption></figure>
+<div class="two">
+<figure><img src="img/poste_chip_menu.png"><figcaption>Un clic sur une pastille : montrer son outil, sa vue 3D, pause, garder son état (point de reprise), son dossier, exporter ses données en zip, faire une vidéo, l’arrêter.</figcaption></figure>
+<figure><img src="img/poste_settings.png"><figcaption>Réglages : dessiner sur la carte graphique ou le processeur, combien de cœurs le moteur peut prendre (les nombres restent les mêmes, au bit près), les outils ouverts au départ, ce qu’un essai garde.</figcaption></figure>
+</div>
+<h3>Les fenêtres 3D</h3>
+<p>Le bouton <b>👁 3D</b> d’une pastille ouvre cette simulation dans sa propre fenêtre, au-dessus de celle de l’Atelier : une boîte, le monde vivant, un test de robustesse, un nuage. Elle est dessinée sur le processeur : pas besoin de carte graphique. Appuyer de nouveau ramène la même fenêtre. La vue <b>suit la matière</b> et la cadre, si bien qu’un petit corps remplit la vue : <b>glisser</b> pour la tourner, la <b>molette</b> pour s’approcher, un <b>double clic</b> pour recadrer. À côté, trois <b>vues plates</b> montrent tout le cube vu à travers, de dessus, de face et de côté ; le cadre bleu est la partie que montre la vue 3D. Le curseur <b>Moments</b> revient à n’importe quelle image vue depuis l’ouverture ; <b>Direct</b> revient à maintenant ; <b>Image</b> enregistre ce qui est montré en PNG. Une vue cachée derrière un autre onglet, ou une fenêtre réduite, ne dessine rien ; une vue qui tourne seule se repose entre deux images : les simulations passent d’abord.</p>
+<figure><img src="img/window3d_live.png"><figcaption>Le monde vivant dans sa fenêtre 3D, coloré par la règle que porte la matière de chaque case.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="gliders">3b · Planeurs, pistes et espace ouvert</h2>
+<p>Un <b>planeur</b> est un corps qui voyage tout seul. L’onglet Planeurs liste le <b>catalogue</b> (les quatorze voyageurs de l’étude 10), les <b>pistes</b> trouvées depuis (chacune avec la raison pour laquelle elle est gardée ou écartée), et <b>mes mondes minés</b> : chaque monde miné par cet ordinateur qui voyage. Un clic sur l’un le joue en 3D sous la liste, rejoué comme le contrôle du labo le rejoue. La case <b>Suivre</b> garde la vue sur le corps.</p>
+<p>À droite, <b>Miner l’espace de graines du jour</b> : chaque jour a 100 univers de 1 000 mondes tirés par le code à partir de la date, les mêmes pour tous. <b>Miner</b> les essaie un par un sur votre ordinateur ; <b>Voir le monde miné</b> montre celui qui est essayé. Un monde qui voyage peut être envoyé au tournoi sous un pseudo ; seule la vérification quotidienne du labo compte.</p>
+<p><b>Ouvrir en espace ouvert</b> met le planeur choisi dans une boîte de Petri sans murs : la boîte suit le corps, qui peut voyager aussi loin qu’il va. La boîte s’ouvre à côté de la liste. <b>Tester sa robustesse</b> lance le test du labo sur lui (chapitre 3c).</p>
+<figure><img src="img/poste_open_space.png"><figcaption>Une piste (P021, Lumiix purpurula) ouverte en espace ouvert : la boîte de Petri à côté de la liste, avec son image, ses nombres et ses commandes.</figcaption></figure>
+<figure><img src="img/window3d_dish.png"><figcaption>La même boîte dans sa fenêtre 3D (👁 3D sur sa pastille, ou le bouton 3D de la boîte).</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="robust">3c · Le test de robustesse</h2>
+<p>Un corps peut voyager seulement à cause de la grille : c’est alors un artefact, pas un planeur. Le test du labo fait tourner le même monde dans trois réglages, côte à côte, sur le même temps physique : la <b>référence</b> (un cube de 32, le pas de temps du monde), <b>la moitié du pas de temps</b>, et <b>une grille 1,5 fois plus fine</b> (noyaux 1,5 fois plus larges, le départ agrandi 1,5 fois). Un planeur <b>tient</b> quand il voyage de la même façon dans les trois. Le verdict dit <b>tient</b>, <b>temps seulement</b> (il tient quand le temps est affiné, pas l’espace), <b>espace seulement</b>, <b>artefact</b> ou <b>immobile</b>. Le kit donne les nombres du labo au dernier chiffre près. Les résultats vont dans le dossier <code>robustesse_&lt;code&gt;_NNN</code> ; depuis un terminal : <code>python -m primordial robustesse CODE</code>.</p>
+<figure><img src="img/poste_robustness.png"><figcaption>Le test de robustesse de Thalia indigans var. cyanescens, les trois réglages côte à côte, la boîte de Petri toujours à côté.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="mirrors">3d · Miroirs et mélanges : quand deux planeurs se rencontrent</h2>
+<p>L’onglet <b>Miroirs et mélanges</b> vient avec le kit comme exemple complet du kit de développement (<code>devkit/kits/miroirs/</code> ; marche 3 du guide <code>devkit/BUILD_ON_TOP.md</code>, à côté de deux kits d’exemple plus petits, <i>Vitesse et chemin</i> et <i>Corps du monde vivant</i>). Il envoie un planeur A vers quelque chose et regarde ce qui se passe :</p>
+<ul>
+<li><b>Son reflet exact.</b> Le moteur traite un monde et son image dans un miroir de la même façon : là où ils se rencontrent, chacun se comporte comme devant un mur-miroir parfait. Le plan jaune est le miroir. <b>Décalez de côté</b> l’un d’eux, ou mettez une <b>couche de matière</b> dans le miroir, pour casser la symétrie. La courbe <i>écart à son reflet</i> reste à 0 tant que le miroir est parfait.</li>
+<li><b>Un autre planeur B.</b> Chaque corps grandit d’abord seul 300 pas dans son propre monde, puis il est prélevé entier (une pipette intelligente) et posé dans un seul monde. Un monde n’a qu’une physique : choisissez laquelle, celle de A ou de B (<b>Dans le monde de</b>). L’autre est l’invité : il garde sa propre règle (ses poids) mais vit sous les noyaux et les lois de l’hôte ; il n’est pas chez lui, et ce qu’il y fait est la comparaison. Les rencontres : <b>de face</b>, <b>B derrière A</b>, <b>en croix</b> à angle droit, ou <b>nés côte à côte</b>.</li>
+</ul>
+<p>La couleur <i>À qui est la règle</i> montre la règle de l’hôte en vert et celle de l’invité en orange ; les courbes suivent la part de chacune, les corps, le plus grand corps et la matière (elle reste la même). Un trait violet marque un changement du nombre de corps qui a tenu 30 pas, la règle de l’invité qui passe la moitié de la matière, ou qui s’épuise. Tout est gardé dans <code>miroirs/</code> du dossier de données ; <b>Regarder une course passée…</b> en rouvre une. Exploratoire : faites tourner une paire dans les deux sens, dans le monde de A puis dans celui de B, avant d’en dire quoi que ce soit.</p>
+<figure><img src="img/mirrors_reflection.png"><figcaption>Thalia rencontre son reflet : le plan-miroir jaune dans la vue 3D et sur les vues plates ; les courbes en dessous (l’écart à son reflet reste à 0).</figcaption></figure>
+<figure><img src="img/mirrors_mix.png"><figcaption>Thalia (l’invité, orange) rencontre Riliome de face dans le monde de Riliome (l’hôte, vert) ; à gauche les réglages et la part sous chaque règle.</figcaption></figure>
+
+<!-- ============================================================ -->
+<h2 id="films">3e · Films et vidéos</h2>
+<p>L’onglet <b>Films</b> filme un planeur, ou les meilleurs du jour vérifiés, dans un seul MP4 : chaque planeur rejoué comme le contrôle du tournoi le rejoue, les vues côte à côte (canaux, énergie, rotation, mouvement, la règle, le chemin), la première en grand. La qualité : <b>Discord</b> (1280×720, 20 Mo au plus), <b>Discord Nitro Basic</b> (1920×1080, 50 Mo au plus), <b>HD</b> ou <b>4K</b>. Votre nom va sur le titre et le générique. Les films tournent à la plus basse priorité : les simulations passent d’abord.</p>
+<p>Depuis la pastille d’une boîte, <b>Une vidéo…</b> demande d’abord : une <b>visite en 3D</b> de la boîte qui tourne, ou <b>ce qu’elle a enregistré</b> ; la taille, les couleurs, la durée, le titre et votre nom.</p>
+<div class="two">
+<figure><img src="img/poste_films.png"><figcaption>L’onglet Films.</figcaption></figure>
+<figure><img src="img/video_options.png"><figcaption>La vidéo d’une boîte : quoi filmer, et comment.</figcaption></figure>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="clouds">3f · Nuages et grands mondes ; l’onglet des études</h2>
+<p>L’onglet <b>Nuages</b> remplit un cube de n’importe quelle taille d’un nuage diffus de matière tiré d’une graine, où des corps peuvent se condenser : une souche ou plusieurs côte à côte. Il dit la mémoire qu’une taille demande (environ 790 octets par case : un cube de 128 environ 1,7 Go, 256 environ 13 Go) et écrit des points de reprise, pour qu’une longue série puisse s’arrêter et repartir. Sa fenêtre 👁 3D réduit un grand cube avant de le dessiner, sans perdre un corps fin. L’onglet <b>Études</b> liste les études 1 à 10 avec leurs protocoles, sceaux et DOI, et relance celles que le kit peut relancer (6, 8, 9, 10).</p>
+<div class="two">
+<figure><img src="img/poste_clouds.png"><figcaption>Nuages.</figcaption></figure>
+<figure><img src="img/poste_studies.png"><figcaption>Études.</figcaption></figure>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="walk">3g · Le parcours : le kit se vérifie lui-même</h2>
+<p>Avant de faire confiance à un téléchargement, laissez-le se vérifier sur votre ordinateur : double-cliquez <code>raccourcis/VERIFIER_CE_KIT.cmd</code> (Windows) ou lancez <code>./atelier-primordial.sh parcours</code>. Il vérifie le sceau du moteur, ouvre la fenêtre avec un dossier de données temporaire (rien de vos données n’est lu ni écrit), ouvre chaque outil tour à tour, attrape toute erreur (même dans un bouton ou un fil), puis lance les vérifications de la fenêtre (un planeur en aperçu, une piste en espace ouvert, une boîte après son premier enregistrement, le monde vivant fermé avec des boîtes qui tournent, un export, une vidéo, le test de robustesse, les vues 3D). Quelques minutes. Le texte est gardé dans <code>parcours_dernier.txt</code> : si quelque chose a échoué, envoyez-le sur Discord ou dans un ticket GitHub. <code>parcours --vite</code> saute les vérifications profondes.</p>
+<pre>ok    le moteur scellé
+ok    la fenêtre s’ouvre
+ok    outil : Planeurs — 1 en cours en haut
+…
+ok    la fenêtre se ferme, tout est arrêté
+The walk went well: every step passed.</pre>
+<p class="note">Le parcours écrit ses lignes en anglais, pour qu’elles se lisent pareil partout quand on les envoie.</p>
+
+<!-- ============================================================ -->
+<h2 id="launcher">3h · Le lanceur classique</h2>
 <p>Le lanceur est la porte de toutes les fenêtres. Chaque ligne est un bouton, suivi de ce qu’il fait. Les fenêtres s’ouvrent dans leur propre processus : le lanceur reste libre, et son journal (en bas) montre la commande que chaque bouton a lancée.</p>
 <figure><img src="img/launcher.png"><figcaption>Le lanceur. L’image de couverture, en haut à gauche, est tirée de l’un des mondes.</figcaption></figure>
 <table>
@@ -457,6 +533,9 @@ __EXAMPLE_TABLE__
 <h2 id="library">15 · La bibliothèque des espèces</h2>
 <figure><img src="img/library.png"><figcaption>La bibliothèque des espèces (ici avant qu’un monde soit enregistré : elle se remplit à mesure que des mondes sont enregistrés).</figcaption></figure>
 <p>Toutes les espèces de tous les mondes enregistrés, en fiches à feuilleter : leurs portraits, leurs nombres, leur part au fil du temps et leur arbre de famille. Choisissez un monde en haut, ou cherchez un nom, un genre ou une couleur (viridis, rubr…). Lecture seule : rien n’est écrit. Une espèce peut être gardée dans la <b>banque</b>, pour la planter plus tard dans un monde (groupe Banque d’espèces du monde vivant).</p>
+
+<p><b>Depuis 1.25.4, la bibliothèque trie.</b> Une carte marquée <b>★ sur fond vert</b> est une espèce déjà dans votre banque. Une carte en <b>violet</b> a un fort <b>potentiel de mélange</b> : une proposition, tirée de ce que l’espèce a fait dans son propre monde (sa plus grande part de matière, combien d’espèces elle a eu en face, si elle était encore là à la fin) ; elle ne dit rien de ce qu’elle fera ailleurs, et c’est à cela que sert Miroirs et mélanges. Survolez une carte pour le détail. Les filtres : <i>pas encore dans ma banque</i>, <i>déjà dans ma banque</i>, <i>encore là à la fin de leur monde</i>, <i>fort potentiel, pas encore gardées</i> ; et un ordre <i>par potentiel de mélange</i>.</p>
+<figure><img src="img/library_bank.png"><figcaption>Le rayon de la banque, ici la banque d’exemple fournie avec le kit : chaque carte est ★, déjà gardée. Une espèce dont le monde d’origine n’est pas sur cet ordinateur le dit, au lieu d’un potentiel.</figcaption></figure>
 
 <!-- ============================================================ -->
 <h2 id="situations">16 · Situations</h2>

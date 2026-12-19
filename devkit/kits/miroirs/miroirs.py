@@ -1,4 +1,4 @@
-"""Mirrors (kit 'miroirs', dev kit 1.2.2, for kit 1.25.4): a glider and its exact mirror image, sent at each other.
+"""Mirrors (kit 'miroirs', dev kit 1.2.2, for kit 1.25.6; devkit/BUILD_ON_TOP.md, step 3): a glider and its exact mirror image, sent at each other.
 
 The engine treats a world and its mirror image alike (its kernels have no left or right), so a glider and its mirror
 image, placed symmetrically about a plane, stay each other's reflection: where they meet, each behaves as if it met

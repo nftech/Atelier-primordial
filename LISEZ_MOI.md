@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.5)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.6)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -429,7 +429,21 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
 
+### 1.25.6 — la version publiable, archivée sur Zenodo (19 décembre 2026)
+
+**Archivée sur Zenodo**, nouvelle version de la fiche de 1.22.0, avec tout le kit et le kit de développement 1.2.2 : le
+registre des planeurs (`planeurs/`) et les pistes P001 à P021 (`pistes/`), chacun avec sa graine, y sont datés.
+Pour citer le logiciel : S. Rouxel (2026). *Atelier primordial* (version 1.25.6). Zenodo. doi:10.5281/zenodo.25046240
+(ce DOI couvre toutes les versions). Pour reproduire exactement l'article et les études scellées 6 à 10 : la version
+1.22.0, doi:10.5281/zenodo.25046241. Le moteur est le même dans les deux.
+Le manuel refait en anglais et en français (`outils/captures_manuel.py` prend maintenant les écrans de la fenêtre de
+1.25, de ses outils et du kit Miroirs, dans la langue choisie ; `outils/manuel/build_manual.py ... --fr`). Le guide
+`devkit/BUILD_ON_TOP.md` et deux nouveaux kits d'exemple : `devkit/kits/vitesse/` et `devkit/kits/corps_vivant/`
+(corps creux par `binary_fill_holes`, seuils proposés). `app/flow.py` : la mise en page qui passe à la ligne, pour la
+bande du haut et la rangée d'outils de la paillasse. `outils/empreintes.py` : `EMPREINTES.txt`.
+
 ### 1.25.5 — chaque bouton 3D ouvre une vue 3D, dessinée plus vite (19 décembre 2026)
+
 
 Retour de Seb sur 1.25.4 : appuyer sur 3D n'ouvrait pas de vue 3D. `app/regard.py` : `picture` (même image que
 `films.volume_picture`, à un ton près sur 255, 3 à 5 fois plus vite : seuls les rayons qui traversent la matière et les

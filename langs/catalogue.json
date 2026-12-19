@@ -1318,6 +1318,13 @@
    "function": "Bibliotheque.reload",
    "kind": "lab"
   },
+  "lab.bibliotheque.banque_de": {
+   "source": "banque · de « {m} »",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.reload",
+   "kind": "lab"
+  },
   "lab.bibliotheque.bibliotheque_des_especes_atelier_primord": {
    "source": "Bibliothèque des espèces · Atelier primordial",
    "source_lang": "fr",
@@ -1355,6 +1362,13 @@
   },
   "lab.bibliotheque.corps": {
    "source": "Corps",
+   "source_lang": "fr",
+   "module": "primordial/app/bibliotheque.py",
+   "function": "Bibliotheque.show_species",
+   "kind": "lab"
+  },
+  "lab.bibliotheque.corps_taille": {
+   "source": "{n} cases de côté, {m:.1f} de matière",
    "source_lang": "fr",
    "module": "primordial/app/bibliotheque.py",
    "function": "Bibliotheque.show_species",

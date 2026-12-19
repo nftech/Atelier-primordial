@@ -13,7 +13,9 @@ Each line below can be checked by anyone: a Zenodo record carries its own date, 
 | Study 6 pre-registration, deposited before any of its worlds ran | Zenodo record | [doi:10.5281/zenodo.24856157](https://doi.org/10.5281/zenodo.24856157) |
 | Study 6 sealed: the fingerprints of its protocol, scripts and key, written before the first world | `SCEAU_ETUDE_6.txt`, 2026-12-07 03:32:57 (the author's computer, local time) | this kit; checked by `verifier.py` |
 | Paper, version 3 (English and French), technical addendum, data | Zenodo record, 7 December 2026 | [doi:10.5281/zenodo.24926102](https://doi.org/10.5281/zenodo.24926102) |
-| This kit, 1.22.0 (MIT), with its user manual and example bank | its GitHub release, archived by Zenodo (`.zenodo.json`), 10 December 2026 | the software DOI Zenodo gives that release |
+| This kit, 1.22.0 (MIT), with its user manual and example bank: the version the paper and Studies 6 to 10 ran | its GitHub release, archived by Zenodo (`.zenodo.json`), 10 December 2026 | [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241) |
+| Study 10: data, seeds, method and videos | Zenodo record, 17 December 2026 | [doi:10.5281/zenodo.25317469](https://doi.org/10.5281/zenodo.25317469) |
+| This kit, 1.25.6 (MIT), with dev kit 1.2.2, its user manual, the glider register and the leads P001 to P021 with their seeds | Zenodo record, a new version of 1.22.0's, 19 December 2026 | [doi:10.5281/zenodo.25046240](https://doi.org/10.5281/zenodo.25046240) (all versions) |
 
 ## The fingerprints of this kit
 

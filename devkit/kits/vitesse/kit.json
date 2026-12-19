@@ -1,0 +1,14 @@
+{
+ "nom": "vitesse",
+ "ajouts": [
+  "devkit/kits/vitesse/vitesse.py"
+ ],
+ "depart": [
+  "planeurs",
+  "vitesse",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/vitesse/LISEZ_MOI_VITESSE.md"
+}

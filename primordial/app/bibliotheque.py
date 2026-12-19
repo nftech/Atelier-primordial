@@ -211,7 +211,7 @@ class Bibliotheque(QWidget):
         for e in self.banked:                          # the bank as one more shelf of cards
             self.species.append(dict(numero=e['origine']['numero'], nom=e['nom'], genre=e['genre'], epithete=e['epithete'],
                                      couleur=e['couleur'], P=e['P'], Q=e['Q'], dossier='__banque__', fichier=e['fichier'],
-                                     monde=f"banque · de « {e['origine'].get('monde')} »", source='banque',
+                                     monde=tr('lab.bibliotheque.banque_de', 'banque · de « {m} »').format(m=e['origine'].get('monde')), origine_monde=e['origine'].get('monde'), source='banque',
                                      mutations_depuis_la_fondatrice=e['origine'].get('mutations_depuis_la_fondatrice'),
                                      espece_parente=None, fondatrice=None, apparition=None, apogee=None, part_finale=None,
                                      courbe=[], corps=E.bank_body(e), gardee_le=e.get('gardee_le'), empreinte=e['empreinte']))
@@ -392,12 +392,12 @@ class Bibliotheque(QWidget):
         self.curve_label.setVisible(not in_bank)
         if in_bank:
             body = s.get('corps')
-            for label, value in ((tr('lab.bibliotheque.venue_de', 'Venue de'), s.get('monde', '').replace('banque · de ', '')),
+            for label, value in ((tr('lab.bibliotheque.venue_de', 'Venue de'), (f"« {s['origine_monde']} »" if s.get('origine_monde') else s.get('monde', ''))),
                                  (tr('lab.bibliotheque.sa_regle_dans_son_monde', 'Sa règle dans son monde'), str(s['numero'])),
                                  (tr('lab.bibliotheque.mutations_depuis_sa_fondatrice', 'Mutations depuis sa fondatrice'), tr('lab.bibliotheque.dans_son_monde', '{get} (dans son monde)').format(get=s.get('mutations_depuis_la_fondatrice', '?'))),
                                  (tr('lab.bibliotheque.physique', 'Physique'), tr('lab.bibliotheque.les_noyaux_de_son_monde_qu_elle_emporte', "{get} : les noyaux de son monde, qu'elle emporte").format(get=s.get('empreinte'))),
                                  (tr('lab.bibliotheque.corps', 'Corps'), 'aucun : elle sera plantée comme un cube de matière au hasard' if body is None
-                                  else f'{body.shape[1]} cases de côté, {body.sum():.1f} de matière')):
+                                  else tr('lab.bibliotheque.corps_taille', '{n} cases de côté, {m:.1f} de matière').format(n=body.shape[1], m=float(body.sum())))):
                 v = QLabel(value)
                 v.setWordWrap(True)
                 self.facts.addRow(label, v)

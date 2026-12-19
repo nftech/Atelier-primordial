@@ -69,6 +69,78 @@ class Mirrors(unittest.TestCase):
         u2, _, _ = M.build(e, n=48, gap=32, offset=5, thickness=4, density=.05, head=head)
         self.assertGreater(M.measure(u2, 1)['asymetrie'], .1)        # a shift breaks it, on purpose
 
+    def kit(self, name):
+        import importlib.util
+        path = Path(__file__).resolve().parent.parent / 'devkit' / 'kits' / name / f'{name}.py'
+        if not path.exists():
+            self.skipTest('the dev kit is not in this download')
+        spec = importlib.util.spec_from_file_location(name, path)
+        M = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(M)
+        return M
+
+    def test_example_speed_and_path(self):
+        """Dev kit example 1 (1.25.6): the measures of a path, then a short real run through its thread."""
+        import tempfile
+        import time
+        from PySide6.QtWidgets import QApplication
+        app = QApplication.instance() or QApplication([])
+        M = self.kit('vitesse')
+        rows = [[0, 0, 0, 0], [10, 3, 4, 0], [20, 6, 8, 0]]
+        m = M.measures(rows, 700.)
+        self.assertAlmostEqual(m['distance'], 10.)
+        self.assertAlmostEqual(m['droiture'], 1.)
+        self.assertAlmostEqual(m['vitesse'], 50.)                     # 5 cells in 10 steps
+
+        class Main(FakeWindow):
+            def data_folder(self):
+                return Path(tempfile.mkdtemp())
+
+            def with_workers(self, t):
+                pass
+        w = M.make(Main())
+        w.steps.setValue(100)
+        w.toggle()
+        t0 = time.time()
+        while w.run_.isRunning() and time.time() - t0 < 120:
+            app.processEvents()
+            time.sleep(.05)
+        self.assertIsNone(w.run_.error)
+        self.assertIsNotNone(w.run_.last)
+        self.assertTrue((w.run_.folder_done / 'serie.csv').exists())
+        self.assertAlmostEqual(w.run_.last['matiere'], 700., places=4)   # the engine conserves matter
+        w.stop_all()
+
+    def test_example_bodies_of_the_live_world(self):
+        """Dev kit example 2 (1.25.6): a shell is hollow and a ball is not; a count is said once it holds; the job
+        a live world would run gives its picture and its measures."""
+        import numpy as np
+        from primordial import chambres
+        M = self.kit('corps_vivant')
+        n = 48
+        g = np.indices((n, n, n)).astype(float)
+        r = np.sqrt(((g - 20) ** 2).sum(0))
+        T = np.where((r > 5) & (r < 8), 1., 0.) + np.where(np.sqrt(((g - np.array([38, 38, 10])[:, None, None, None]) ** 2).sum(0)) < 5, 1., 0.)
+        lab, found = M.bodies(T)
+        self.assertEqual(sorted(b['hollow'] for b in found), [False, True])
+        self.assertEqual(M.summary(found)['creux'], 1)
+        h = M.Held(3)
+        self.assertEqual([h.tell(x)[1] for x in (2, 3, 2, 3, 3, 3)], [2, 2, 2, 2, 2, 3])
+
+        class World:
+            tick = 12
+            A = np.stack([T, T * 0, T * 0])
+
+            def rgba(self, level, gamma, show):
+                v = np.zeros((n, n, n, 4), np.uint8)
+                v[..., 3] = (T * 200).astype(np.uint8)
+                return v
+        j = chambres.Job(M.ask_bodies(True))
+        j.run(World())
+        self.assertIsNone(j.error)
+        self.assertEqual(j.result['mesures']['corps'], 2)
+        self.assertLess(int(j.result['rgba'][38, 38, 10, 3]), 200)      # the solid ball faded: only the hollow one shows
+
     @unittest.skipUnless(MIRRORS.exists(), 'the dev kit is not in this download')
     def test_two_different_gliders_mixed(self):
         """1.25.3: A meets B in the host's world; the guest keeps its rule; matter is conserved; a body turned keeps

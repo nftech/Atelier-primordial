@@ -798,7 +798,8 @@ class Paillasse(QWidget):
         top.addWidget(self.status, 1)
         top.addWidget(self.memory_facts)
         lay.addLayout(top)
-        tools = QHBoxLayout()
+        from .flow import Flow, pair
+        tools = Flow()                                       # 1.25.6: the row wraps; it no longer widens the window
         self.pipette = QPushButton(tr('lab.paillasse.pipette', 'Pipette'))
         self.pipette.setCheckable(True)
         self.pipette.setToolTip(tr('lab.paillasse.clique_la_boite_ou_prelever_puis_la_boit', 'Clique la boîte où prélever, puis la boîte où déposer. Rien ne passe d\'une boîte à l\'autre autrement.'))
@@ -833,8 +834,7 @@ class Paillasse(QWidget):
         buttons.insert(2, self.pause_all)
         for b in buttons:
             tools.addWidget(b)
-        tools.addStretch(1)
-        tools.addWidget(QLabel(tr('lab.paillasse.taille_boite', 'Taille des prochaines boîtes')))
+        side_label = QLabel(tr('lab.paillasse.taille_boite', 'Taille des prochaines boîtes'))
         self.dish_side = QComboBox()                         # 1.22.0: automatic, or a chosen side (more room: the way to jars)
         self.dish_side.addItem(tr('lab.paillasse.taille_auto', 'automatique (juste ce qu’il faut au corps)'), None)
         for n in B.CHOICES:
@@ -843,14 +843,14 @@ class Paillasse(QWidget):
         self.dish_side.setToolTip(tr('lab.paillasse.taille_aide', 'Le côté du cube fermé des boîtes faites ensuite. Jamais plus petit que '
                                                                  'ce que le corps demande ; plus grand, il lui laisse de la place pour grandir.'))
         self.dish_side.activated.connect(lambda _=0: setattr(B, 'CHOSEN_SIDE', self.dish_side.currentData()))
-        tools.addWidget(self.dish_side)
-        tools.addWidget(QLabel(tr('lab.espace.cote_espace_ouvert', 'Espace ouvert')))
+        tools.addWidget(pair(side_label, self.dish_side))
+        open_label = QLabel(tr('lab.espace.cote_espace_ouvert', 'Espace ouvert'))
         self.open_side = QComboBox()                         # 1.23.0: one side for every open box made next: the same zoom
         for n in EO.SIDES:
             self.open_side.addItem(f'{n} × {n} × {n}', n)
         self.open_side.setCurrentIndex(max(0, self.open_side.findData(EO.SIDE)))
         self.open_side.setToolTip(tr('lab.espace.cote_aide', 'Le côté des boîtes en espace ouvert faites ensuite. Le même pour toutes : elles sont toutes au même zoom.'))
-        tools.addWidget(self.open_side)
+        tools.addWidget(pair(open_label, self.open_side))
         lay.addLayout(tools)
         split = QSplitter(Qt.Orientation.Horizontal)
         self.scroll = QScrollArea()

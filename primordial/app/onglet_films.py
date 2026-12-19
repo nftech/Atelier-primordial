@@ -162,7 +162,9 @@ class Films(QWidget):
         row.addWidget(folder)
         row.addStretch(1)
         rl.addLayout(row)
-        rl.addWidget(QLabel('<small>' + tr('lab.films.note', 'Chaque planeur est rejoué comme le contrôle du tournoi le rejoue (espace ouvert, boîte de 48). Avec ffmpeg sur l’ordinateur, la taille est visée puis vérifiée ; sans lui, le codeur de Qt la vise sans la garantir.') + '</small>'))
+        note = QLabel('<small>' + tr('lab.films.note', 'Chaque planeur est rejoué comme le contrôle du tournoi le rejoue (espace ouvert, boîte de 48). Avec ffmpeg sur l’ordinateur, la taille est visée puis vérifiée ; sans lui, le codeur de Qt la vise sans la garantir.') + '</small>')
+        note.setWordWrap(True)                               # 1.25.6: a long line no longer widens the window
+        rl.addWidget(note)
         rl.addStretch(1)
         split.addWidget(right)
         split.setSizes([520, 520])

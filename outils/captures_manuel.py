@@ -30,7 +30,7 @@ QSurfaceFormat.setDefaultFormat(_fmt)
 APP = QApplication.instance() or QApplication(sys.argv)
 from primordial import i18n, theme                                            # noqa: E402
 
-i18n.reset('en')
+i18n.reset(os.environ['ATELIER_VARIANT'])   # en, or fr for the French manual (1.25.5)
 theme.apply(APP, True)
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else 'captures_manuel')
 OUT.mkdir(parents=True, exist_ok=True)
@@ -130,7 +130,7 @@ def live():
         p.refresh()
         p.find.setCurrentIndex(max(0, p.find.findData(top[0][0])))
         shot(w, 'live_locate')
-        box = next(b for b in p.findChildren(QGroupBox) if 'Species' in b.title() or 'species' in b.title())
+        box = next(b for b in p.findChildren(QGroupBox) if any(w in b.title().lower() for w in ('species', 'espèce')))
         box.grab().save(str(OUT / 'live_locate_box.png'))
         SHOTS.append('live_locate_box')
         w.locate(None)
@@ -224,6 +224,13 @@ def library():
     pump(2.)
     shot(lib, 'library', (1200, 800))
     lib.close()
+    from primordial.app.bibliotheque import Bibliotheque          # 1.25.6: the example bank as a shelf, with its marks
+    b = Bibliotheque(TMP / 'aucun_monde', ROOT / 'primordial' / 'data' / 'banque_exemple')
+    b.which.setCurrentIndex(1)
+    pump(1.5)
+    shot(b, 'library_bank', (1300, 820))
+    b.timer.stop()
+    b.close()
 
 
 def lab():
@@ -294,7 +301,160 @@ def models():
     w.close()
 
 
-SCREENS = [launcher, welcome, live, live_views, live_worlds, bench, chambers, library, lab, look, situations, models]
+# ---------------------------------------------------------------- the 1.25 window (1.25.6)
+POSTE = {}
+
+
+def wait(cond, most=60):
+    end = time.time() + most
+    while time.time() < end and not cond():
+        pump(.2)
+
+
+def poste():
+    """The one window: its tabs, the strip at the top, a lead opened in open space beside the list, the 3D window of a
+    dish, the strip crowded, a chip's menu, the settings."""
+    from primordial import langues
+    from PySide6.QtWidgets import QMessageBox
+    langues.CONFIG = TMP / 'config.json'
+    langues.save_settings(dossier=str(TMP / 'donnees'), langue=os.environ['ATELIER_VARIANT'], poste=dict(depart=['planeurs', 'lanceur', 'paillasse', 'vivant'], dessin='cpu'))
+    QMessageBox.question = staticmethod(lambda *a, **k: QMessageBox.StandardButton.Yes)
+    from primordial.app.poste import Poste, Settings
+    w = Poste(force_cpu=True)
+    POSTE['w'] = w
+    w.resize(1500, 900)
+    w.show()
+    pump(2)
+    g = w.widgets['planeurs']
+    g.tree.setCurrentItem(g.tree.topLevelItem(0).child(0))         # the first glider of the catalogue: its 3D preview
+    wait(lambda: g.preview.worker is not None and g.preview.worker.image is not None, 60)
+    pump(3)
+    shot(w, 'poste_gliders')
+    leads = g.tree.topLevelItem(1)
+    g.tree.setCurrentItem(leads.child(0))
+    g.open_selected()                                              # open space, beside the list
+    b = w.bench()
+    wait(lambda: b.panels and b.panels[0].runner.tick >= 20, 90)
+    w.refresh()
+    pump(1)
+    shot(w, 'poste_open_space')
+    v = b.view3d(b.panels[0])                                      # the dish's 3D window
+    v.resize(980, 720)
+    wait(lambda: v.look.drawn > 0, 60)
+    pump(1.5)
+    shot(v, 'window3d_dish')
+    v.close()
+    strip = w.strip
+    shot(strip, 'poste_strip', (1500, strip.height()))
+    real = w.running
+    names = ['Thalia indigans var. cyanescens', 'Itheoma chlorula', 'Heloara aurantalis', 'Lumiix purpurula', 'Xanous cyanoides']
+    fake = []
+    for i in range(22):
+        kind, nm = i % 5, names[i % 5]
+        state = 'interesting' if kind == 3 else ('error' if i == 9 else None)
+        fake.append(('paillasse', f'Petri: {nm} {i}', 1200 + 37 * i, 80. + i, i % 6 == 0, (lambda: None), (lambda: None),
+                     dict(progress=None if kind < 2 else (i % 10) / 10, state=state)))
+    w.running = lambda: fake
+    for _ in range(3):
+        w.refresh()
+        pump(.3)
+    shot(strip, 'poste_strip_crowded', (1500, strip.height()))
+    w.running = real
+    w.refresh()
+    from PySide6.QtWidgets import QMenu
+    r = real()[0]
+    w.chip_menu(w._rows[0].chip, r[0], r[6], r[5], r[7].get('actions', ()) if len(r) > 7 and isinstance(r[7], dict) else (), r[4])
+    m = getattr(w, '_menu', None) or w.findChild(QMenu)
+    if m is not None:
+        pump(.3)
+        m.grab().save(str(OUT / 'poste_chip_menu.png'))
+        SHOTS.append('poste_chip_menu')
+        m.close()
+    st = Settings(w)
+    shot(st, 'poste_settings')
+    st.close()
+
+
+def poste_tools():
+    """The tools of the + menu that are new in 1.25: robustness, films (and a video's options), clouds, studies."""
+    w = POSTE['w']
+    from primordial import films as F
+    rb = w.robustness(F.source_code('Y015'))
+    wait(lambda: rb.runner is not None and rb.runner.test is not None and rb.runner.test.progress() > .02, 120)
+    pump(1)
+    shot(w, 'poste_robustness')
+    rb.runner.stop = True
+    v = w.see_live()                                               # the live world in 3D
+    v.resize(980, 720)
+    wait(lambda: v.look.drawn > 0, 60)
+    pump(1.5)
+    shot(v, 'window3d_live')
+    v.close()
+    w.show_tool('films')
+    pump(1)
+    shot(w, 'poste_films')
+    w.show_tool('nuages')
+    pump(1)
+    shot(w, 'poste_clouds')
+    w.show_tool('etudes')
+    pump(1)
+    shot(w, 'poste_studies')
+    from PySide6.QtWidgets import QDialog
+    from primordial.app import travaux
+    old = QDialog.exec
+
+    def grab_it(d):
+        shot(d, 'video_options')
+        return 0
+    QDialog.exec = grab_it
+    try:
+        travaux.ask_options(w, 'Petri: P021', by='nftech')
+    finally:
+        QDialog.exec = old
+
+
+def mirrors():
+    """The kit Mirrors and mixes (devkit/kits/miroirs), as its tab: a glider meets its reflection, then another glider."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('miroirs', ROOT / 'devkit' / 'kits' / 'miroirs' / 'miroirs.py')
+    M = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(M)
+
+    class Main:
+        def data_folder(self):
+            return TMP / 'donnees'
+
+        def setting(self, k, d=None):
+            return d
+
+        def with_workers(self, t):
+            pass
+
+        def folder_of(self, f):
+            pass
+    t = M.make(Main())
+    t.resize(1500, 950)
+    t.show()
+    t.side.setCurrentIndex(0)
+    t.gap.setValue(24)
+    t.steps.setValue(260)
+    t.toggle()
+    wait(lambda: t.run_ is None or (t.run_.t or 0) >= 250, 400)
+    pump(3)
+    shot(t, 'mirrors_reflection')
+    t.second.setCurrentIndex([t.second.itemData(i) for i in range(t.second.count())].index(('code', 'Y140')))
+    t.host.setCurrentIndex(1)
+    t.gap.setValue(30)
+    t.steps.setValue(160)
+    t.toggle()
+    wait(lambda: t.run_ is None or (t.run_.t or 0) >= 150, 400)
+    pump(3)
+    shot(t, 'mirrors_mix')
+    t.stop_all()
+    t.close()
+
+
+SCREENS = [launcher, welcome, live, live_views, live_worlds, bench, chambers, library, lab, look, situations, models, poste, poste_tools, mirrors]
 
 
 def main():
@@ -302,6 +462,8 @@ def main():
     need_live = {'live_views', 'live_worlds', 'bench', 'chambers', 'library'}
     if only and need_live & set(only) and 'live' not in only:
         only = ['live'] + only
+    if only and 'poste_tools' in only and 'poste' not in only:
+        only.insert(only.index('poste_tools'), 'poste')
     if only and 'chambers' in only and 'bench' not in only:
         only.insert(only.index('chambers'), 'bench')
     for fn in SCREENS:
@@ -317,6 +479,10 @@ def main():
     if w is not None:
         w.close()
         pump(.5)
+    w = POSTE.get('w')
+    if w is not None:
+        w.close()
+        pump(1)
     print(len(SHOTS), 'pictures in', OUT)
 
 

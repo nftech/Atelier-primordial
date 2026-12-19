@@ -1,0 +1,182 @@
+# Building on top of the Atelier · Construire sur l'Atelier
+
+*Dev kit 1.2.2, kit 1.25.6, 19 December 2026. English first, français ensuite.*
+
+The Atelier primordial is meant to be built on. You can add a **tool**, which becomes a tab of the window, and hand
+other people a **kit**: the Atelier plus your tools, in one zip. This guide goes up in three steps, each with a
+complete example that comes with the kit and runs:
+
+| Step | Example | What it teaches | Size |
+|---|---|---|---|
+| 0 | `devkit/nouvel_outil/exemple_outil.py` | the contract: a tab, a thread, the strip at the top | 80 lines |
+| 1 | `devkit/kits/vitesse/` · Speed and path | run a world of your own from a glider; measure it; show it with Regard; save | 150 lines |
+| 2 | `devkit/kits/corps_vivant/` · Bodies of the live world | watch a world that is already running, without stepping it; spot events | 230 lines |
+| 3 | `devkit/kits/miroirs/` · Mirrors and mixes | two gliders in one world, each body grown in its own; a guest rule planted; past runs; videos | 700 lines |
+
+## The rules that never bend
+
+1. **The engine is sealed.** `primordial/univers3d.py` is the engine Study 6 ran (its SHA-256 is checked by
+   `verifier.py`, and `make_kit.py` refuses to pack a kit if it changed). A tool **uses** the engine and never edits
+   it. A new physics is a new model with its own name, beside the engine (see the models of other researchers).
+2. **Nothing is declared alive.** Words like body, species, vesicle or cell are names for numbers.
+3. **A threshold is a proposal.** Say so in your tool, next to the number, as the examples do.
+4. **A finding made on your computer is a preview.** The lab's own checks (the daily run, the robustness test, a
+   sealed study) are the ones that count.
+
+## Step 0 · A tab, a thread, the strip
+
+Copy `devkit/nouvel_outil/exemple_outil.py` into `primordial/ajouts/` under a name of your own (letters, digits,
+`_`). Start the Atelier: your tool is in the **+** menu. The whole contract is in that file's first lines:
+
+```python
+TOOL = dict(key='mytool', nom='My tool', quoi='One line for the + menu')
+
+def make(main):                  # main is the window
+    return Panel(main)           # any QWidget
+
+class Panel(QWidget):
+    def running(self):           # what runs, for the strip at the top (optional)
+        return [(label, step, ms_per_step, paused, toggle, view, dict(progress=..., state=..., actions=[...]))]
+    def stop_all(self): ...      # stop your threads before the tab or the window closes
+```
+
+What `main` gives you: `main.data_folder()` (where to write), `main.live()` (the live world, or None),
+`main.bench()` (the Petri bench), `main.show_tool(key)`, `main.with_workers(thread)` (the cores the person chose),
+`main.export(folder, name)` (a zip in the background), `main.robustness(source)` (the lab's test on a glider),
+`main.window3d(key, title, grab)` (a 3D window above the Atelier's, for anything you can grab).
+
+In `running()`: `view` gives your chip a 👁 3D button; `state` is `'error'`, `'warning'` or `'interesting'` (red,
+orange, purple); `progress` fills the chip from 0 to 1; `actions` is the menu a click on the chip opens.
+
+## Step 1 · A world of your own: *Speed and path*
+
+`devkit/kits/vitesse/vitesse.py` runs one glider of the catalogue alone and measures its path. The heart of it:
+
+```python
+from primordial import robustesse as R, tournoi as T
+from primordial.app.regard import level_of
+
+s = R.Setting(T.entry_of('Y015'), 'ref')        # the lab's reference setting: a cube of 32
+while not s.done():
+    s.advance(s.t / s.F + 5)                     # five reference steps
+    m = measures(s.rows, float(s.u.A.sum()))     # s.rows: the path, followed across the wrapped edges
+    look.feed(s.t, rgba=s.u.rgba(level_of(s.u.A.sum(0)), show=look.view()), measures=m)
+```
+
+`T.entry_of(code)` gives a glider of the catalogue as an entry (its world, its seed, its start); the gliders tab's
+leads and your mined worlds come as entries too (`films.source_code`, `films.source_lead`, `films.source_day`).
+`s.u` is an engine universe: `u.step()`, `u.A` (the matter, channels × n × n × n), `u.G` (the rule each cell
+carries), `u.rgba(level, show=...)` (its picture). The engine conserves matter: a test of your tool can check it.
+
+**Seeing well: Regard.** `primordial/app/regard.py` is the panel the Atelier's own views use:
+
+```python
+look = Regard()                                   # in your panel
+look.set_series([('distance', 'distance travelled', False), ('asym', 'asymmetry', True)])   # True: log scale
+look.set_marks([dict(axis=1, at=47.5, width=4)])  # planes across the cube, drawn in 3D and on the flat views
+look.start('A title', folder)                     # clears; kept moments go to folder/moments
+look.feed(t, rgba=..., measures={...}, events=['two bodies meet'])   # from your thread, as often as you like
+look.open(folder)                                 # look at a past run again (its moments and serie.csv)
+```
+
+It follows and frames the matter, shows the whole cube from three sides, your curves with the events in purple, and
+kept moments with a slider. It draws on the processor, rests between pictures, and draws nothing while hidden.
+
+## Step 2 · Watch a world that runs: *Bodies of the live world*
+
+A tool must never step a world it did not make. To read the live world or a Petri dish, **ask** it: your function
+runs in the world's own thread, between two of its steps (also while it is paused), and you collect the result:
+
+```python
+st = main.live().stepper                          # the live world; a dish: main.bench().panels[i].runner
+job = st.ask(lambda u: dict(n=int(u.tick), matter=float(u.A.sum())), 'my look')
+...                                               # later, in a QTimer of your panel:
+if job.done:
+    use(job.result) if not job.error else say(job.error)
+```
+
+`devkit/kits/corps_vivant/corps_vivant.py` asks every few seconds for the bodies (`primordial.corps.label`, walls
+wrapping), tells which are **hollow** (a closed cavity: `scipy.ndimage.binary_fill_holes`), and marks in purple a
+change in their number once it has held for three looks (`Held`): a split, a merger, a vesicle forming or bursting.
+For a 3D window of any running world, one line: `main.window3d('key', 'title', lambda: ask_picture(st.ask))`
+(`regard.ask_picture`).
+
+## Step 3 · The complete one: *Mirrors and mixes*
+
+`devkit/kits/miroirs/miroirs.py` puts together everything above: two gliders, each grown alone in its own world
+(`grown`), turned to face each other (`turned`), placed in one world whose physics is the host's, the guest's rule
+planted where its body lies (`univers3d.plant`, through `build_mix`); measures per rule (`measure_mix`), events that
+must hold (`Steady`), runs kept and opened again, and videos of the run in four sizes (`app/travaux.py`: `SIZES`,
+`frame`). Read it last.
+
+## Making a kit
+
+Write a `kit.json` (each example has one):
+
+```json
+{"nom": "mykit", "ajouts": ["devkit/kits/mykit/mykit.py"],
+ "depart": ["planeurs", "mykit", "lanceur", "paillasse", "vivant"], "note": "devkit/kits/mykit/README.md"}
+```
+
+then `python devkit/make_kit.py devkit/kits/mykit/kit.json Atelier_primordial_mykit.zip`. The zip is the Atelier,
+your tools installed in `primordial/ajouts/`, your tabs open at start, your note at the top. The script refuses to
+pack a changed engine and never writes over a file.
+
+## Checking it
+
+1. A test beside the others: `tests/test_ajouts.py` loads each example and checks its measures and a short run.
+   Copy that pattern: your measures on a made-up world first, then a few real steps (matter conserved).
+2. **The walk**: `python -m primordial parcours` opens every tool of the kit, yours included, catches any error even
+   inside a thread, and runs the window's own checks. Run it from a fresh unpack of your zip before handing it on.
+
+## Sharing
+
+Post your kit on the Discord (https://discord.gg/6xhWtqsrdd) or open a GitHub issue. Say what it measures and which
+numbers are proposals. The Atelier is under the MIT licence; credit Lenia (Bert Chan) and Flow-Lenia (Plantec et
+al.), as the kit does. Some open ideas to build: a table of what happens when two gliders meet (pass, bounce, merge,
+split…, each with a test a program can apply), a batch that fills it for every pair and angle, a watcher that sends a
+vesicle found in the live world to a Petri dish.
+
+---
+
+## Français
+
+L'Atelier primordial est fait pour qu'on construise dessus : un **outil** devient un onglet de la fenêtre, un **kit**
+est l'Atelier plus vos outils, dans un seul zip. Ce guide monte en trois marches, chacune avec un exemple complet
+fourni avec le kit :
+
+| Marche | Exemple | Ce qu'il apprend |
+|---|---|---|
+| 0 | `devkit/nouvel_outil/exemple_outil.py` | le contrat : un onglet, un fil, la bande du haut |
+| 1 | `devkit/kits/vitesse/` · Vitesse et chemin | faire tourner son propre monde à partir d'un planeur ; le mesurer ; le montrer avec Regard ; enregistrer |
+| 2 | `devkit/kits/corps_vivant/` · Corps du monde vivant | regarder un monde qui tourne déjà, sans le faire tourner ; repérer des événements |
+| 3 | `devkit/kits/miroirs/` · Miroirs et mélanges | deux planeurs dans un monde, chaque corps grandi dans le sien ; une règle invitée plantée ; courses passées ; vidéos |
+
+**Les règles qui ne plient pas.** Le moteur est scellé (`primordial/univers3d.py`, vérifié par `verifier.py`) : un
+outil l'utilise et ne le modifie jamais ; une nouvelle physique est un nouveau modèle avec son propre nom. Rien n'est
+déclaré vivant. Un seuil est une proposition : dites-le à côté du nombre. Une trouvaille faite sur votre ordinateur
+est un aperçu : les vérifications du labo sont celles qui comptent.
+
+**Marche 0.** Copiez `exemple_outil.py` dans `primordial/ajouts/` sous un nom à vous ; votre outil est dans le menu
+**+**. Le contrat (`TOOL`, `make(main)`, `running()`, `stop_all()`) et ce que donne `main` (`data_folder()`,
+`live()`, `bench()`, `with_workers()`, `export()`, `robustness()`, `window3d()`) sont en tête du fichier.
+
+**Marche 1 — Vitesse et chemin.** `robustesse.Setting(tournoi.entry_of(code), 'ref')` fait tourner un planeur du
+catalogue dans le réglage de référence du labo ; `s.rows` est son chemin suivi à travers les bords ; `Regard.feed`
+le montre (vue 3D qui suit la matière, trois vues plates, courbes, moments gardés).
+
+**Marche 2 — Corps du monde vivant.** On ne fait jamais tourner un monde qu'on n'a pas fait : on lui **demande**.
+`main.live().stepper.ask(fn)` (ou `main.bench().panels[i].runner.ask(fn)`) exécute `fn(u)` dans le fil du monde, entre
+deux de ses pas, même en pause ; on lit `job.result` quand `job.done`. L'exemple compte les corps, repère les creux
+(une cavité fermée : des vésicules ?, une proposition de mot) et marque en violet un changement qui tient trois
+regards.
+
+**Marche 3 — Miroirs et mélanges.** Tout ensemble : deux corps grandis chacun dans son monde, tournés l'un vers
+l'autre, posés dans le monde de l'hôte avec la règle de l'invité plantée, mesures par règle, événements qui doivent
+tenir, courses rouvertes, vidéos.
+
+**Faire un kit.** Un `kit.json` (`nom`, `ajouts`, `depart`, `note`), puis
+`python devkit/make_kit.py devkit/kits/monkit/kit.json Atelier_primordial_monkit.zip`. **Le vérifier** : un test comme
+ceux de `tests/test_ajouts.py`, puis le parcours (`python -m primordial parcours`) depuis le zip fraîchement
+décompressé. **Le partager** : sur le Discord ou dans un ticket GitHub, en disant quels nombres sont des propositions ;
+licence MIT ; créditez Lenia (Bert Chan) et Flow-Lenia (Plantec et al.).

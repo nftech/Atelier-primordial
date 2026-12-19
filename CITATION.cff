@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use the Atelier primordial, please cite the software and the paper below."
 title: "Atelier primordial: a 3D artificial-life lab (Rouxel Lenia+), with the models of other researchers"
-version: "1.22.0"
-date-released: "2026-12-10"
+version: "1.25.6"
+date-released: "2026-12-19"
 license: MIT
 type: software
-doi: "10.5281/zenodo.25046241"
+doi: "10.5281/zenodo.25046240"   # all versions; 1.22.0, for the paper and Studies 6 to 10: 10.5281/zenodo.25046241
 repository-code: "https://github.com/nftech/Atelier-primordial"
 url: "https://nftech.github.io/Atelier-primordial/"
 authors:
@@ -18,7 +18,24 @@ keywords:
   - Flow-Lenia
   - cellular automata
   - open science
+  - gliders
+  - solitons
 references:
+  - type: software
+    title: "Atelier primordial 1.22.0: the version the paper and the sealed Studies 6 to 10 ran"
+    authors:
+      - family-names: Rouxel
+        given-names: Sébastien
+    year: 2026
+    version: "1.22.0"
+    doi: "10.5281/zenodo.25046241"
+  - type: dataset
+    title: "Study 10: data, seeds, method and videos"
+    authors:
+      - family-names: Rouxel
+        given-names: Sébastien
+    year: 2026
+    doi: "10.5281/zenodo.25317469"
   - type: report
     title: "A three-dimensional Flow-Lenia laboratory with sealed protocols: an effect found twice and not confirmed by a third pre-registered test, several negative results, and open observations"
     authors:

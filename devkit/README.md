@@ -24,7 +24,9 @@ study did not confirm that the targeting itself is the cause. Everything else is
 
 ![Four models from the same start](figures/four_models.png)
 
-**New in dev kit 1.2.2 (19 December 2026, with kit 1.25.4):** seeing well. `primordial/app/regard.py` (Regard) is one panel
+**Start here: `BUILD_ON_TOP.md`**, the guide to building on the Atelier, in steps, each with a complete example kit that runs: `kits/vitesse/` (Speed and path), `kits/corps_vivant/` (Bodies of the live world), `kits/miroirs/` (Mirrors and mixes).
+
+**New in dev kit 1.2.2 (19 December 2026, with kit 1.25.6):** seeing well. `primordial/app/regard.py` (Regard) is one panel
 a tool or a kit can drop in to show a 3D world: the 3D view follows the matter and frames it (drag to turn, wheel to
 come closer, double click to frame again), three flat views of the whole cube seen through (from above, the front, the
 side) with your marks (a plane, a slab) and the part the 3D view shows, curves of your measures with the moments where
@@ -45,5 +47,5 @@ template's docstring), and a tool can ask the window for an export, a film or a 
 - Issue templates for a bug, a tool, a model and a translation (`.github/ISSUE_TEMPLATE/`).
 A tool uses the engine and never changes it; a new physics is a new model, with its own name.
 
-Dev kit 1.1 beta, 10 December 2026: shared to be corrected, not archived yet. It lives in the `devkit/` folder of https://github.com/nftech/Atelier-primordial and on https://nftech.github.io/Atelier-primordial/devkit.html. New since 1.0 (9 December): the checker of the Atelier 1.22.0, and the seven models of the Atelier in `agent_writer/atelier_models/` as examples, each passing the checker. Tested on Linux, Python 3.13, NumPy 2.5. MIT licence.
+Dev kit 1.2.2 is archived on Zenodo inside kit 1.25.6 (19 December 2026, doi:10.5281/zenodo.25046240). Dev kit 1.1 beta, 10 December 2026: shared to be corrected, not archived. It lives in the `devkit/` folder of https://github.com/nftech/Atelier-primordial and on https://nftech.github.io/Atelier-primordial/devkit.html. New since 1.0 (9 December): the checker of the Atelier 1.22.0, and the seven models of the Atelier in `agent_writer/atelier_models/` as examples, each passing the checker. Tested on Linux, Python 3.13, NumPy 2.5. MIT licence.
 Built on Lenia (Bert Chan), Flow-Lenia (Plantec and colleagues) and MaCE (Papadopoulos and Guichard).

@@ -1,8 +1,8 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.25.5: the lab and the open kit in one
+# Atelier primordial 1.25.6: the lab and the open kit in one
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046241.svg)](https://doi.org/10.5281/zenodo.25046241)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046240.svg)](https://doi.org/10.5281/zenodo.25046240)
 
 *Français plus bas.*
 
@@ -99,7 +99,23 @@ spot (`primordial/bases.py`).
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
 
+## New in 1.25.6 (19 December 2026): the publishable version, archived on Zenodo
+
+**Archived on Zenodo** as a new version of the 1.22.0 record, with the whole kit and dev kit 1.2.2: the glider register
+(`planeurs/`) and the leads P001 to P021 (`pistes/`), each with its seed, are dated there. See « How to cite ».
+- **The user manual, redone** (`docs/MANUAL_EN.pdf`, `docs/MANUEL_FR.pdf`): new chapters on the window, the strip at the
+  top and the 3D windows, gliders and open space, the robustness test, Mirrors and mixes, films and videos, clouds,
+  the walk; every screen captured again on this version, in English and in French.
+- **Build on top** (`devkit/BUILD_ON_TOP.md`): a guide in steps, each with a complete example kit that runs:
+  *Speed and path* (`devkit/kits/vitesse/`: a world of your own, measured), *Bodies of the live world*
+  (`devkit/kits/corps_vivant/`: watch a running world without stepping it; hollow bodies, splits, mergers) and
+  *Mirrors and mixes*. The all-in-one download installs all three as tabs.
+- **The window fits the screen**: a long row of buttons on the bench and a long line on the Films tab no longer force
+  it wider than the screen (it stayed 1662 pixels wide at least, 3170 with a few tools beside); rows now wrap.
+- `outils/empreintes.py` writes and checks `EMPREINTES.txt`, the SHA-256 of every file of the deposit.
+
 ## New in 1.25.5 (19 December 2026): every 3D button opens a 3D view, drawn faster
+
 
 A fix of 1.25.4. Pressing 👁 3D, or « Its 3D view » on a dish, did not show the 3D for most things: a dish's view
 needed a graphics card and could open behind the window, and the live world, the robustness test and the clouds had
@@ -337,7 +353,7 @@ Since 1.22.0, the lab's editing tools are in it too (see above). Many of them ar
 - **Menus:** File (the data folder), Settings (background, lines between colours, colour strength, shading of kept pictures), Language (English, Français, Deutsch, Español, 日本語, 中文), Help.
 - **Buttons:** every command below, one click each. Long tasks show their lines in the panel at the bottom and can be stopped.
 
-The full manual is `docs/MANUAL_EN.pdf` (1.22.0, English) and `docs/MANUEL_FR.pdf` (1.22.0, French, added after the release: it is not in `EMPREINTES.txt` nor in the Zenodo archive; with the launcher in French, Help → Manual opens it). The shorter manuals of 1.21.0, in English and French, are kept in `docs/manuels_1.21.0/`.
+The full manual is `docs/MANUAL_EN.pdf` (1.25.6, English) and `docs/MANUEL_FR.pdf` (1.25.6, French; with the launcher in French, Help → Manual opens it). The shorter manuals of 1.21.0, in English and French, are kept in `docs/manuels_1.21.0/`.
 
 ## Install
 
@@ -415,13 +431,16 @@ All results will be put side by side, including the ones that disagree.
 
 ## How to cite
 
-S. Rouxel (2026). *A three-dimensional Flow-Lenia laboratory with sealed protocols: an effect found twice and not confirmed by a third pre-registered test, several negative results, and open observations* (version 3). Zenodo. doi:10.5281/zenodo.24926102
+The software: S. Rouxel (2026). *Atelier primordial* (version 1.25.6). Zenodo. [doi:10.5281/zenodo.25046240](https://doi.org/10.5281/zenodo.25046240)
+(this DOI covers every version; it opens the newest). It carries the glider register and the leads with their seeds.
+To reproduce the paper and the sealed Studies 6 to 10 exactly, cite and use version 1.22.0:
+[doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). The engine is the same in both (`verifier.py`).
+
+The paper: S. Rouxel (2026). *A three-dimensional Flow-Lenia laboratory with sealed protocols: an effect found twice and not confirmed by a third pre-registered test, several negative results, and open observations* (version 3). Zenodo. doi:10.5281/zenodo.24926102
 
 ## Credits and licence
 
 This kit builds on Lenia by Bert Wang-Chak Chan, and on Flow-Lenia by Erwan Plantec, Gautier Hamon, Mayalen Etcheverry, Pierre-Yves Oudeyer, Clément Moulin-Frier and Bert Wang-Chak Chan. The models folder also writes, from their papers, asymptotic Lenia (Takako Kawaguchi, Reiji Suzuki, Takaya Arita, Bert Chan), MaCE (Vassilis Papadopoulos, Etienne Guichard) and Gray-Scott as simulated by John E. Pearson; these are our implementations, not the authors' code, and no author has reviewed them (`modeles/README.md`). The code was written with Claude (Anthropic), an AI coding assistant, under rules set by the author.
-
-Software: S. Rouxel (2026). *Atelier primordial* (version 1.22.0). Zenodo. [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241)
 
 To cite the software itself: `CITATION.cff` (GitHub shows it as "Cite this repository"); `.zenodo.json` gives Zenodo the same record when a GitHub release is archived.
 
@@ -431,9 +450,16 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.25.5 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.25.6 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.25.6 (19 décembre 2026) : la version publiable, archivée sur Zenodo.** Le manuel refait
+(`docs/MANUEL_FR.pdf`, `docs/MANUAL_EN.pdf`), avec les chapitres de la fenêtre, de la bande du haut, des fenêtres 3D,
+des planeurs, du test de robustesse, de Miroirs et mélanges, des films, des nuages et du parcours, chaque écran repris
+sur cette version. Le guide `devkit/BUILD_ON_TOP.md` (construire sur l'Atelier) avec trois kits d'exemple complets :
+Vitesse et chemin, Corps du monde vivant (les corps creux, les divisions, les fusions), Miroirs et mélanges. La fenêtre
+tient dans l'écran : les rangées de boutons passent à la ligne.
 
 **Nouveau en 1.25.5 (19 décembre 2026) : chaque bouton 3D ouvre une vue 3D, dessinée plus vite.** Une correction de
 1.25.4 : la vue 3D d'une boîte demandait une carte graphique et pouvait s'ouvrir derrière la fenêtre ; le monde vivant,

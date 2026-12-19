@@ -1597,5 +1597,7 @@
  "lab.regard.attente": "Waiting for the first picture…",
  "lab.regard.pas_tourner": "step {t} · drag to turn, wheel to come closer",
  "lab.regard.vue_impossible": "View impossible: {e}",
- "lab.poste.vivant": "Live world"
+ "lab.poste.vivant": "Live world",
+ "lab.bibliotheque.banque_de": "bank · from « {m} »",
+ "lab.bibliotheque.corps_taille": "{n} cells a side, {m:.1f} of matter"
 }

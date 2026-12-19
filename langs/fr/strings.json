@@ -1597,5 +1597,7 @@
  "lab.regard.attente": "En attente de la première image…",
  "lab.regard.pas_tourner": "pas {t} · glisser pour tourner, molette pour s’approcher",
  "lab.regard.vue_impossible": "Vue impossible : {e}",
- "lab.poste.vivant": "Monde vivant"
+ "lab.poste.vivant": "Monde vivant",
+ "lab.bibliotheque.banque_de": "banque · de « {m} »",
+ "lab.bibliotheque.corps_taille": "{n} cases de côté, {m:.1f} de matière"
 }
