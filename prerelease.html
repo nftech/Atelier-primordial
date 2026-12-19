@@ -76,6 +76,17 @@ p.name{margin:.1rem 0 .2rem}.chips{margin:.3rem 0 .5rem}
 table.facts th{vertical-align:top}
 .leadcard video{width:100%;max-width:44rem;aspect-ratio:16/9;object-fit:contain;border-radius:10px;background:#000;display:block;margin:.4rem 0}
 code{font-size:.8rem;word-break:break-all}
+ul.news{list-style:none;padding:0;margin:.4rem 0}ul.news li{padding:.45rem 0;border-bottom:1px solid var(--line)}ul.news .when{display:inline-block;min-width:7.5rem;color:var(--soft);font-size:.88rem}
+.glance{border:1px solid var(--teal);border-radius:12px;padding:.2rem 1rem;margin:1rem 0;background:color-mix(in srgb,var(--teal) 10%,var(--panel))}
+details.fold>summary{cursor:pointer;list-style:none}details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary h3{display:inline;margin:0}details.fold>summary .sum{display:block;color:var(--soft);font-size:.92rem;margin:.2rem 0 .4rem}
+details.fold>summary::after{content:'+ details';display:inline-block;font-size:.8rem;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:0 .6rem;margin-bottom:.4rem}
+details.fold[open]>summary::after{content:'− hide'}
+.L.fr details.fold>summary::after{content:'+ détails'}.L.fr details.fold[open]>summary::after{content:'− masquer'}
+article.glider{border-top:1px solid var(--line);padding-top:.8rem;margin-top:1rem}
+table.leadsort tr.aside{display:none}body.showaside table.leadsort tr.aside{display:table-row}
+details.asidegroup>summary{cursor:pointer;list-style:none}details.asidegroup>summary::-webkit-details-marker{display:none}details.asidegroup>summary .sum{display:block;color:var(--soft);font-size:.9rem}
+details.asidegroup>summary h3.group::after{content:' +';color:var(--teal)}details.asidegroup[open]>summary h3.group::after{content:' −'}
 </style>
 <link rel="canonical" href="https://nftech.github.io/Atelier-primordial/prerelease.html">
 <meta property="og:type" content="website">
@@ -92,6 +103,7 @@ code{font-size:.8rem;word-break:break-all}
 <div class="L en" lang="en">
 <p class="by"><a href="./">Atelier primordial</a> · Sébastien Rouxel · 18 December 2026, the 18:00 France time update</p>
 <p class="note"><strong>The 18:00 update (France time).</strong> Runs made earlier today keep their results: this update changes none of them.</p>
+<div class="glance"><p><strong>From Sébastien, 19 December 2026.</strong> I caught a lung infection, an amazing discovery, and was overtaken, almost. Debugging the pre-release.</p><p><strong>Known problems in the download below</strong>, fixed and being tested: opening a lead or one of your own mined worlds in open space does nothing; a glider opened in open space on the Petri bench stops on an error when the bench saves its dishes. A corrected download will replace this one once it is checked.</p></div>
 <h1>Kit 1.25 pre-release</h1>
 <p class="lead">One window for the whole lab: every tool in a tab, everything that runs listed at the top, and films of the gliders made for Discord, in HD or in 4K.</p>
 <p><strong>An invitation to bigger machines.</strong> This pre-release was made on a small computer. Long runs, many dishes at once and 4K films want more cores and memory than it has. If you have a strong rig, this one is for you to push: it should work, and we would like to know how far it goes.</p>
@@ -130,6 +142,7 @@ code{font-size:.8rem;word-break:break-all}
 <div class="L fr" lang="fr">
 <p class="by"><a href="./">Atelier primordial</a> · Sébastien Rouxel · 18 décembre 2026, mise à jour de 18 h (heure de France)</p>
 <p class="note"><strong>La mise à jour de 18 h (heure de France).</strong> Les essais faits plus tôt dans la journée gardent leurs résultats : cette mise à jour n’en change aucun.</p>
+<div class="glance"><p><strong>De Sébastien, le 19 décembre 2026.</strong> J’ai attrapé une infection pulmonaire, une découverte incroyable, et j’ai été dépassé, presque. Je débogue la pré-version.</p><p><strong>Problèmes connus dans le téléchargement ci-dessous</strong>, corrigés et en cours d’essai : ouvrir une piste ou un de vos mondes minés en espace ouvert ne fait rien ; un planeur ouvert en espace ouvert sur la paillasse s’arrête sur une erreur quand la paillasse enregistre ses boîtes. Un téléchargement corrigé remplacera celui-ci une fois vérifié.</p></div>
 <h1>Kit 1.25, pré-version</h1>
 <p class="lead">Une seule fenêtre pour tout l’atelier : chaque outil dans un onglet, tout ce qui tourne en haut, et des films des planeurs pour Discord, en HD ou en 4K.</p>
 <p><strong>Une invitation aux grosses machines.</strong> Cette pré-version a été faite sur un petit ordinateur. Les longues séries, plusieurs boîtes à la fois et les films en 4K demandent plus de cœurs et de mémoire. Si vous avez une machine puissante, celle-ci est pour vous : ça devrait marcher, et nous aimerions savoir jusqu’où ça va.</p>
