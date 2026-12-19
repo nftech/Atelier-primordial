@@ -1,4 +1,4 @@
-# The drawing · Le dessin (dev kit 1.2.3, kit 1.25.7)
+# The drawing · Le dessin (dev kit 1.2.3, kit 1.25.8)
 
 *English first, français ensuite.*
 

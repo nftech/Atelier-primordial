@@ -26,6 +26,12 @@ study did not confirm that the targeting itself is the cause. Everything else is
 
 **Start here: `BUILD_ON_TOP.md`**, the guide to building on the Atelier, in steps, each with a complete example kit that runs: `kits/vitesse/` (Speed and path), `kits/corps_vivant/` (Bodies of the live world), `kits/miroirs/` (Mirrors and mixes).
 
+**New in dev kit 1.2.3 (19 December 2026, with the test build 1.25.8):** six more kits, to read as examples of
+questions put to the engine: `kits/vesicule/` (cut a body out of a running world into a dish cut for it),
+`kits/echelle/` (one recipe at several sizes, with a control and a guard against counting noise), `kits/dessin/`
+(paint a starting world), `kits/rencontres/` (a batch that gives each run one word and keeps every number; it builds
+on `kits/miroirs/`, so its `kit.json` lists both files), `kits/fondu/` and `kits/naissance/` (sweeps on one glider).
+
 **New in dev kit 1.2.2 (19 December 2026, with kit 1.25.6):** seeing well. `primordial/app/regard.py` (Regard) is one panel
 a tool or a kit can drop in to show a 3D world: the 3D view follows the matter and frames it (drag to turn, wheel to
 come closer, double click to frame again), three flat views of the whole cube seen through (from above, the front, the

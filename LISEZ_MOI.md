@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.7)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.8)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -428,6 +428,20 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
   sous Windows ce sera celui du système (H.264 demandé) : **pas essayé**.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
+
+### 1.25.8 — six kits pour poser des questions (19 décembre 2026, version d'essai)
+
+Seb : « 4 is priority, 5 and 6. And all the others too. » Six kits, chacun dans `devkit/kits/<nom>/` avec sa note et
+son test (`tests/test_ajouts.py`) : `vesicule` (`candidates`, `mask_of`, `cut`, `Sent` ; passe par
+`espace_ouvert.open_start` et la paillasse), `echelle` (`draws_for`, `plan`, `within`, `rung_row`, `scale_changes`,
+`tell` ; le nuage de départ comme témoin, le bruit de comptage comme garde-fou), `dessin` (`paint`, `start`,
+`colours`, `cut_open`, `ranked`), `rencontres` (`bodies_of`, `path_back`, `motion`, `outcome`, `judge`, `page` ;
+s'appuie sur `miroirs.build_mix`, qui accepte maintenant des corps déjà grandis et rend les caps de départ),
+`fondu` (`ball_like`, `blend`, `tip`, `reading`) et `naissance` (`spectrum`, `shape_change`, `first_low`, `clocks`).
+`organites.inside` : la membrane se juge sur la peau (deux couches, trous comblés) et le cœur (la moitié intérieure
+en profondeur), en matière ; le dessin peint est son test. Premiers essais (exploratoires) : Y015 voyage encore avec
+97,5 % de boule, seule la boule pure reste immobile (une symétrie, pas un seuil) ; décollage aux pas 60 et 65 pour
+les deux planeurs les plus rapides ; Y140 fait demi-tour dans le monde de Y015 dans trois rencontres sur quatre.
 
 ### 1.25.7 — passer à l'échelle, regarder dans les corps (19 décembre 2026 ; publiée le soir même : elle corrige 1.25.6)
 

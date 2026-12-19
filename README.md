@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.25.7: the lab and the open kit in one
+# Atelier primordial 1.25.8: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046240.svg)](https://doi.org/10.5281/zenodo.25046240)
 
@@ -98,6 +98,29 @@ spot (`primordial/bases.py`).
   Generations are counted by lineage: a mature mushroom's spores carry a copy of its rule, recorded as its child, so
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
+
+## New in 1.25.8 (19 December 2026, a test build, not on the website): six kits to ask questions with
+
+Each is a tab of the all-in-one, lives in `devkit/kits/<name>/` with its note, and saves what it does in your data
+folder. The words they use and their thresholds are proposals; what a first run gave is a lead, not a result.
+
+- **Vesicle to dish** (`vesicule`): look at the live world or a dish, see its bodies listed with the candidate
+  vesicles first (a membrane, organelles, a hollow), choose one, and send it alone to a dish cut for it. The vesicles
+  sent are followed: bodies, membrane, organelles, matter.
+- **Scale ladder** (`echelle`): the same cloud recipe at 32, 48, 64, 96 and more, the rungs sized from the measure of
+  your computer. At equal volume several small worlds stand for one large, so what the large one has more is an
+  effect of size. The starting cloud is the control, and a change of scale is said only past counting noise.
+- **The drawing** (`dessin`): a yellow outline, a purple lattice, a small green piece, painted in 3D (a ball or a
+  capsule) as a starting world, then run under one set of rules or many, ranked by what they keep of it.
+- **Table of meetings** (`rencontres`): every pair of the gliders ticked, in the four meetings, one word for each
+  outcome (pass, together, deflected, merged, new kind…), every number kept in `table.csv`.
+- **Blend to a ball** (`fondu`): a travelling body mixed step by step with a round ball of the same matter; where it
+  stops travelling, and whether suddenly.
+- **Birth clock** (`naissance`): from the starting ball to the travelling body: the calm, take-off, settled speed.
+
+The measure of a **membrane** changed (`primordial/organites.py`): one channel holds the skin (the two layers
+nearest the outside, holes filled) and another the core (the inner half by depth), judged by matter. The painted
+drawing is its test. *Mirrors and mixes* now tells the headings the two bodies start with.
 
 ## New in 1.25.7 (19 December 2026): the fix for 1.25.6, scaling up, and looking inside the bodies
 
@@ -481,9 +504,17 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.25.7 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.25.8 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.25.8 (19 décembre 2026, version d'essai, pas sur le site) : six kits pour poser des questions.**
+*Vésicule en boîte* (trouver un corps à membrane dans un monde qui tourne, l'envoyer seul dans une boîte taillée pour
+lui, le suivre), *Échelle des tailles* (la même recette à 32, 48, 64, 96… à volume égal, le nuage de départ comme
+témoin), *Le dessin* (le contour jaune, le treillis violet, la pièce verte, peints en 3D puis laissés au moteur),
+*Table des rencontres* (chaque paire de planeurs, quatre rencontres, un mot par issue, tous les nombres gardés),
+*Fondu vers la boule* (où un corps voyageur cesse de voyager quand on le mélange à une boule) et *Horloge des
+naissances* (accalmie, décollage, vitesse établie). Les mots et les seuils sont des propositions.
 
 **Nouveau en 1.25.7 (19 décembre 2026) : le correctif de 1.25.6, passer à l'échelle, et regarder dans les corps.**
 Fermer une fenêtre 3D puis la rouvrir pouvait faire quitter l'Atelier en 1.25.6 : c'est corrigé (la fenêtre est

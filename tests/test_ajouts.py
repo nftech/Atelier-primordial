@@ -398,6 +398,51 @@ class Mirrors(unittest.TestCase):
         self.assertTrue((w.run_.where / 'resultats.csv').exists())
         w.stop_all()
 
+    def test_kit_birth_clock(self):
+        """1.25.8: the spectrum does not see where the body is; the calm, take-off and settled speed of a made-up
+        birth; a short real run from a glider's own ball."""
+        import tempfile
+        import time
+        import numpy as np
+        from PySide6.QtCore import Qt
+        from PySide6.QtWidgets import QApplication
+        app = QApplication.instance() or QApplication([])
+        M = self.kit('naissance')
+        rng = np.random.default_rng(5)
+        A = np.zeros((2, 16, 16, 16))
+        A[:, 3:8, 4:9, 5:9] = rng.random((2, 5, 5, 4))
+        moved = np.roll(A, (9, -3, 5), axis=(1, 2, 3))
+        self.assertLess(M.shape_change(M.spectrum(A), M.spectrum(moved)), 1e-9)      # moved, not changed
+        self.assertGreater(M.shape_change(M.spectrum(A), M.spectrum(A ** 2)), 1.)
+        steps = list(range(5, 205, 5))
+        shape = np.array([30., 12, 6, 4, 3, 2, 2.5, 3, 4, 6] + [8.] * 30)
+        speed = np.array([.1] * 10 + [.3, .6, 1., 2., 3., 4., 5., 5.5] + [6.] * 22)
+        c = M.clocks(steps, shape, speed)
+        self.assertEqual((c['accalmie'], c['decollage'], c['vitesse_etablie'], c['voyage']), (30, 60, 85, True))
+        still = M.clocks(steps, shape, speed * .01)
+        self.assertEqual((still['decollage'], still['vitesse_etablie'], still['voyage']), (None, None, False))
+        self.assertEqual(M.for_good([True, False, True, True], [1, 2, 3, 4]), 3)
+        self.assertIsNone(M.for_good([True, True, False], [1, 2, 3]))
+
+        class Main(FakeWindow):
+            def data_folder(self):
+                return Path(tempfile.mkdtemp())
+        w = M.make(Main())
+        for i in range(w.list.count()):
+            w.list.item(i).setCheckState(Qt.CheckState.Checked if i == 0 else Qt.CheckState.Unchecked)
+        w.steps.setValue(60)
+        w.toggle()
+        t0 = time.time()
+        while w.run_.isRunning() and time.time() - t0 < 200:
+            app.processEvents()
+            time.sleep(.05)
+        self.assertIsNone(w.run_.error)
+        self.assertEqual(len(w.run_.results), 1)
+        self.assertTrue((w.run_.where / 'naissances.csv').exists())
+        w.tick()
+        self.assertIn('<table', w.say.text())
+        w.stop_all()
+
     def test_example_bodies_of_the_live_world(self):
         """Dev kit example 2 (1.25.6): a shell is hollow and a ball is not; a count is said once it holds; the job
         a live world would run gives its picture and its measures."""

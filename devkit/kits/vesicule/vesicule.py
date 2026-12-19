@@ -1,4 +1,4 @@
-"""Vesicle to dish (kit 'vesicule', dev kit 1.2.3, for kit 1.25.7): find a body with a membrane in a running world,
+"""Vesicle to dish (kit 'vesicule', dev kit 1.2.3, for kit 1.25.8): find a body with a membrane in a running world,
 cut it out, and let it grow alone in a dish of its own.
 
 Look: the live world, or a dish of the bench, is asked between two of its steps (also while paused) for its state and

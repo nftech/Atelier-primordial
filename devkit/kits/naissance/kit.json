@@ -1,0 +1,14 @@
+{
+ "nom": "naissance",
+ "ajouts": [
+  "devkit/kits/naissance/naissance.py"
+ ],
+ "depart": [
+  "planeurs",
+  "naissance",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/naissance/LISEZ_MOI_NAISSANCE.md"
+}

@@ -1,4 +1,4 @@
-"""Table of meetings (kit 'rencontres', dev kit 1.2.3, for kit 1.25.7): every pair of gliders, in the four meetings,
+"""Table of meetings (kit 'rencontres', dev kit 1.2.3, for kit 1.25.8): every pair of gliders, in the four meetings,
 run one after the other, and each run given ONE word for what came out. The table is the object to study, as the
 tables of collisions are for Conway's Game of Life: a first try at the rules of the game in this family of models.
 

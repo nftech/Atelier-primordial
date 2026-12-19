@@ -1,4 +1,4 @@
-# Table of meetings · Table des rencontres (dev kit 1.2.3, kit 1.25.7)
+# Table of meetings · Table des rencontres (dev kit 1.2.3, kit 1.25.8)
 
 *English first, français ensuite.*
 

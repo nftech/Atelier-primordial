@@ -1,8 +1,9 @@
-"""Birth clock (kit 'naissance', dev kit 1.2.3, for kit 1.25.7): from the starting ball to the travelling body, how
+"""Birth clock (kit 'naissance', dev kit 1.2.3, for kit 1.25.8): from the starting ball to the travelling body, how
 many steps does it take, species by species?
 
 Seb's eye says about 60 steps, with no noise, and that the body runs slowly while the shape takes its place. This
-tool puts two clocks on it. Each glider ticked starts from its own ball, in the lab's reference setting
+tool puts clocks on it. First run, 19 December 2026 (400 steps, the first five gliders of the list): the calm at about
+step 55, take-off at 60 and 65 for the two fastest, 120 for a third; two of the five did not travel in 400 steps. Each glider ticked starts from its own ball, in the lab's reference setting
 (robustesse.Setting, a cube of 32: the ball, the seed and the rules of the tournament), and every 5 steps two things
 are measured:
 
@@ -12,8 +13,9 @@ are measured:
   the speed   cells per 100 steps, over the last 10 steps.
 
 From them, three times (PROPOSALS of tests):
-  shape taken    the ball has relaxed: the first step from which the shape changes no more than TWICE what it does
-                 at the end of the run (its level over the last third), for good;
+  the calm       the ball has relaxed: the first step at which the shape stops changing less and less (the first
+                 low point of that curve). A travelling body does not then keep a fixed shape: it goes on changing
+                 as it travels (its level at the end of the run is given too), so there is no « shape taken for good »;
   take-off       the first step from which the body travels (TRAVEL, 0.5 cell per 100 steps, or more), for good;
   speed settled  the first step from which the speed stays at SHARE (80 %) or more of its settled value (the mean
                  over the last third), for good.
@@ -44,7 +46,7 @@ def L(fr, en):
 TOOL = dict(key='naissance', nom=L('Horloge des naissances', 'Birth clock'),
             quoi=L('De la boule de départ au corps qui voyage : en combien de pas la forme se prend, puis la vitesse, espèce par espèce',
                    'From the starting ball to the travelling body: how many steps for the shape, then for the speed, species by species'))
-TWICE, SHARE, TRAVEL, LOOK = 2., .8, .5, 5                # PROPOSALS (and a look every 5 steps)
+SHARE, TRAVEL, LOOK = .8, .5, 5                # PROPOSALS (and a look every 5 steps)
 SERIES = [('forme', L('la forme change (% de la matière en 5 pas)', 'the shape changes (% of the matter in 5 steps)'), False),
           ('vitesse', L('vitesse (cases par 100 pas)', 'speed (cells per 100 steps)'), False)]
 
@@ -69,6 +71,15 @@ def smooth(values, w=3):
     return np.array([np.median(pad[i:i + w]) for i in range(len(v))])
 
 
+def first_low(values, steps):
+    """The step of the first low point of a series (it stops falling), or None when it falls to the end."""
+    v = smooth(values)
+    for i in range(1, len(v) - 1):
+        if v[i] <= v[i - 1] and v[i] <= v[i + 1]:
+            return steps[i]
+    return None
+
+
 def for_good(ok, steps):
     """The first step from which `ok` stays true to the end (None when it is not true at the end)."""
     ok = list(ok)
@@ -81,12 +92,12 @@ def for_good(ok, steps):
 
 
 def clocks(steps, shape, speed):
-    """dict(forme_prise, decollage, vitesse_etablie, vitesse, niveau_forme, voyage) from the three series (same length)."""
+    """dict(accalmie, decollage, vitesse_etablie, vitesse, niveau_forme, voyage) from the three series (same length)."""
     k = max(1, len(steps) // 3)
     floor = float(np.median(shape[-k:]))
     v_end = float(np.mean(speed[-k:]))
     travels = v_end >= TRAVEL
-    return dict(forme_prise=for_good(smooth(shape) <= TWICE * max(floor, 1e-9), steps),
+    return dict(accalmie=first_low(shape, steps),
                 decollage=for_good(smooth(speed) >= TRAVEL, steps) if travels else None,
                 vitesse_etablie=for_good(smooth(speed) >= SHARE * v_end, steps) if travels else None,
                 vitesse=round(v_end, 3), niveau_forme=round(floor, 3), voyage=bool(travels))
@@ -139,9 +150,9 @@ class Run(QThread):
             d = self.folder / f'horloge_{k:03d}'
             d.mkdir(parents=True)
             self.where = d
-            (d / 'reglages.json').write_text(json.dumps(dict(format='naissance/1', codes=self.codes, TWICE=TWICE, SHARE=SHARE, TRAVEL=TRAVEL, **self.how),
+            (d / 'reglages.json').write_text(json.dumps(dict(format='naissance/1', codes=self.codes, SHARE=SHARE, TRAVEL=TRAVEL, **self.how),
                                                         ensure_ascii=False, indent=1), encoding='utf-8')
-            cols = ['code', 'forme_prise', 'decollage', 'vitesse_etablie', 'vitesse', 'niveau_forme', 'voyage']
+            cols = ['code', 'accalmie', 'decollage', 'vitesse_etablie', 'vitesse', 'niveau_forme', 'voyage']
             for i, code in enumerate(self.codes):
                 if self.stop:
                     break
@@ -158,11 +169,11 @@ class Run(QThread):
 
 
 def table(results, names):
-    head = ''.join(f'<th align="right">&nbsp;{h}&nbsp;</th>' for h in ('', L('forme prise (pas)', 'shape taken (step)'), L('décollage (pas)', 'take-off (step)'), L('vitesse établie (pas)', 'speed settled (step)'),
-                                                                     L('vitesse (cases / 100 pas)', 'speed (cells / 100 steps)')))
+    head = ''.join(f'<th align="right">&nbsp;{h}&nbsp;</th>' for h in ('', L('accalmie (pas)', 'the calm (step)'), L('décollage (pas)', 'take-off (step)'), L('vitesse établie (pas)', 'speed settled (step)'),
+                                                                     L('vitesse (cases / 100 pas)', 'speed (cells / 100 steps)'), L('la forme change encore (% en 5 pas)', 'the shape still changes (% in 5 steps)')))
     dash = lambda v: '—' if v is None else v
-    body = ''.join(f"<tr><td>{names.get(r['code'], r['code'])}</td><td align='right'>{dash(r['forme_prise'])}</td><td align='right'>{dash(r['decollage'])}</td><td align='right'>{dash(r['vitesse_etablie'])}</td>"
-                   f"<td align='right'>{r['vitesse']:.2f}{'' if r['voyage'] else ' ' + L('(ne voyage pas)', '(does not travel)')}</td></tr>"
+    body = ''.join(f"<tr><td>{names.get(r['code'], r['code'])}</td><td align='right'>{dash(r['accalmie'])}</td><td align='right'>{dash(r['decollage'])}</td><td align='right'>{dash(r['vitesse_etablie'])}</td>"
+                   f"<td align='right'>{r['vitesse']:.2f}{'' if r['voyage'] else ' ' + L('(ne voyage pas)', '(does not travel)')}</td><td align='right'>{r['niveau_forme']:.1f}</td></tr>"
                    for r in sorted(results, key=lambda r: (r['decollage'] is None, r['decollage'] or 0)))
     return f'<table cellspacing="0"><tr>{head}</tr>{body}</table>'
 
@@ -175,11 +186,11 @@ class Panel(QWidget):
         self.main, self.run_ = main, None
         lay = QHBoxLayout(self)
         left = QVBoxLayout()
-        note = QLabel(L('<b>Horloge des naissances</b><br>Chaque planeur coché part de sa boule de départ. Trois horloges : la forme est '
-                        'prise (elle ne change plus qu’à son niveau de fin de course), le décollage (il voyage, pour de bon), la vitesse '
+        note = QLabel(L('<b>Horloge des naissances</b><br>Chaque planeur coché part de sa boule de départ. Trois horloges : l’accalmie '
+                        '(la boule s’est posée : sa forme cesse de changer de moins en moins), le décollage (il voyage, pour de bon), la vitesse '
                         'établie (80 % de sa valeur finale). Une boule, une graine par espèce. Les tests sont des propositions.',
-                        '<b>Birth clock</b><br>Each glider ticked starts from its starting ball. Three clocks: the shape is taken (it '
-                        'changes no more than at the end of the run), take-off (it travels, for good), the speed has settled (80 % of '
+                        '<b>Birth clock</b><br>Each glider ticked starts from its starting ball. Three clocks: the calm (the ball has '
+                        'relaxed: its shape stops changing less and less), take-off (it travels, for good), the speed has settled (80 % of '
                         'its final value). One ball, one seed a species. The tests are proposals.'))
         note.setWordWrap(True)
         left.addWidget(note)

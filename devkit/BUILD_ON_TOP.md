@@ -13,6 +13,11 @@ complete example that comes with the kit and runs:
 | 2 | `devkit/kits/corps_vivant/` · Bodies of the live world | watch a world that is already running, without stepping it; spot events | 230 lines |
 | 3 | `devkit/kits/miroirs/` · Mirrors and mixes | two gliders in one world, each body grown in its own; a guest rule planted; past runs; videos | 700 lines |
 
+Six more kits (dev kit 1.2.3) show what a question looks like once it is a tool: `vesicule` (a body cut out of a
+running world), `echelle` (a ladder of sizes, with its control), `dessin` (a painted start), `rencontres` (a batch
+with one word a run, built on `miroirs`), `fondu` and `naissance` (sweeps on one glider). Each has its note and its
+test.
+
 ## The rules that never bend
 
 1. **The engine is sealed.** `primordial/univers3d.py` is the engine Study 6 ran (its SHA-256 is checked by

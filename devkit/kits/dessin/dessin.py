@@ -1,4 +1,4 @@
-"""The drawing (kit 'dessin', dev kit 1.2.3, for kit 1.25.7): paint a body as it was drawn, then let the physics
+"""The drawing (kit 'dessin', dev kit 1.2.3, for kit 1.25.8): paint a body as it was drawn, then let the physics
 decide what becomes of it.
 
 The drawing (Seb, 19 December 2026): a yellow outline, a purple lattice inside it, a small green piece; beside it the

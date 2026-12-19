@@ -1,8 +1,6 @@
-# Atelier primordial 1.25.7 — for testers / pour les testeurs
+# Atelier primordial 1.25.8 — for testers / pour les testeurs
 
-*English first, français ensuite. 1.25.7, 19 December 2026: it replaces 1.25.6, where closing a 3D window then opening it again could make the Atelier quit. New: `raccourcis/MESURER_CET_ORDINATEUR.cmd` measures your computer; the tab « Bodies of the live world » looks inside the bodies (membranes, organelles, turns). The manual is `docs/MANUAL_EN.pdf` (`docs/MANUEL_FR.pdf` en français); to build on top, `devkit/BUILD_ON_TOP.md`. (all in one: the kit, the dev kit 1.2.2 and the
-Mirrors tab; one file to start: `Atelier primordial.cmd` on Windows, `./atelier-primordial.sh` elsewhere). It follows 1.25.1 (the 1.25 window, fixed);
-1.25.0 (18 December) did not work properly and is archived as an example of what not to push.*
+*English first, français ensuite. 1.25.8, 19 December 2026, **a test build** (1.25.7 is the published version). New: six kits, each a tab of this all-in-one: **Vesicle to dish**, **Scale ladder**, **The drawing**, **Table of meetings**, **Blend to a ball**, **Birth clock**. Each has its note in `devkit/kits/<name>/`. The words they use (membrane, organelle, vesicle, the outcomes of a meeting) and their thresholds are proposals. The manual is `docs/MANUAL_EN.pdf` (`docs/MANUEL_FR.pdf` en français), still the one of 1.25.6; to build on top, `devkit/BUILD_ON_TOP.md`. One file to start: `Atelier primordial.cmd` on Windows, `./atelier-primordial.sh` elsewhere.*
 
 **First, the walk.** Before anything else, let the kit check itself on your computer: double-click
 `raccourcis/VERIFIER_CE_KIT.cmd` (Windows) or run `./atelier-primordial.sh parcours` (macOS, Linux). It opens every tool in turn with a

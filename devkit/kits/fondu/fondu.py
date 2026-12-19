@@ -1,4 +1,4 @@
-"""Blend to a ball (kit 'fondu', dev kit 1.2.3, for kit 1.25.7): how far can a travelling body be pushed towards a
+"""Blend to a ball (kit 'fondu', dev kit 1.2.3, for kit 1.25.8): how far can a travelling body be pushed towards a
 plain ball before it stops travelling, and does it stop suddenly or little by little?
 
 The question came from a reader (19 December 2026): Helus's travelling body holds under noise, while a ball of the

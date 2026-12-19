@@ -1,4 +1,4 @@
-"""Scale ladder (kit 'echelle', dev kit 1.2.3, for kit 1.25.7): the same recipe at several sizes, to see where
+"""Scale ladder (kit 'echelle', dev kit 1.2.3, for kit 1.25.8): the same recipe at several sizes, to see where
 something new appears: organelles, membranes, a body that takes over, a curve that turns.
 
 A recipe is a cloud of the Clouds tab (primordial/nuages.py): the rules (a glider's world, or a random draw of several

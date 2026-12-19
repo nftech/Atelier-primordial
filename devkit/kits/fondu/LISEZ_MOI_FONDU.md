@@ -1,4 +1,4 @@
-# Blend to a ball · Fondu vers la boule (dev kit 1.2.3, kit 1.25.7)
+# Blend to a ball · Fondu vers la boule (dev kit 1.2.3, kit 1.25.8)
 
 *English first, français ensuite.*
 

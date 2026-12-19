@@ -1,4 +1,4 @@
-# Scale ladder · Échelle des tailles (dev kit 1.2.3, kit 1.25.7)
+# Scale ladder · Échelle des tailles (dev kit 1.2.3, kit 1.25.8)
 
 *English first, français ensuite.*
 
