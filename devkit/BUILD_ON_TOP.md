@@ -132,7 +132,7 @@ a `Panel` that names its controls and writes its report.
 
 ## Step 5 · Quests for your kit
 
-Give your module a list `QUETES` (see `devkit/README.md`, dev kit 1.2.5): each quest is one question, what to tick,
+Give your module a list `QUETES` (see `devkit/README.md`, dev kit 1.3): each quest is one question, what to tick,
 what to count, and what is drawn at random when it starts. The tab « Quests » puts them under « Other kits », with a
 discovery quest of its own (your kit's largest world, four times its steps).
 

@@ -19,7 +19,7 @@ Making room (Seb: « offer to clean and pause any live world for speed … ergon
 launch, then remembered (the box « ⚡ Make room » changes it). When a quest starts it pauses the live world (unless the
 quest needs it), the dishes and the other kits' runs, and closes the tabs of the kits that are not running (what they
 did is in your data folder).
-The questline (1.25.13, Seb: « make the questline with achievements »): the quests are grouped in CHAPTERS, which
+The questline (1.26.0, Seb: « make the questline with achievements »): the quests are grouped in CHAPTERS, which
 open one after the other: a chapter opens once one quest of the chapter before it is logged (a chapter whose kits are
 not in this download is skipped). A kit's discovery opens once one other quest of that kit is logged. « Free mode »
 opens everything. ACHIEVEMENTS are read from the journal (nothing else is kept, but the sendings): each gives its XP
@@ -552,14 +552,20 @@ class Board(QWidget):
             self.select(keep)
 
     # ---------- a quest
-    def clear_form(self):
-        while self.form.count():
-            it = self.form.takeAt(0)
+    def clear_form(self, lay=None):
+        """Empty the card, the rows inside it too: a row's widgets belong to the board, not to the row, so they are
+        hidden and deleted one by one (1.26.0: two cards were drawn over each other)."""
+        lay = self.form if lay is None else lay
+        while lay.count():
+            it = lay.takeAt(0)
             w = it.widget()
             if w is not None:
+                w.hide()
+                w.setParent(None)
                 w.deleteLater()
             elif it.layout() is not None:
-                QWidget().setLayout(it.layout())
+                self.clear_form(it.layout())
+                it.layout().deleteLater()
 
     def choose(self, i):
         if i < 0 or i >= len(self.quests):

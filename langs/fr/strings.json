@@ -1659,5 +1659,7 @@
  "lab.paillasse.pipette_nom": "pipette de {name}",
  "lab.paillasse.pipette_dans_nouvelle": "Pipette : {matiere:.2f} de matière de « {name} » dans une boîte neuve.",
  "lab.poste.t_quetes": "Quêtes",
- "lab.poste.q_quetes": "Les kits un par un, en petites études : un tirage au hasard, ce que vous avez vu, de l’XP, votre journal"
+ "lab.poste.q_quetes": "Les kits un par un, en petites études : un tirage au hasard, ce que vous avez vu, de l’XP, votre journal",
+ "lab.poste.t_profil": "Profil",
+ "lab.poste.q_profil": "Votre profil, gardé d’une version à l’autre : pseudo, niveau, succès, favoris et notes ; l’exporter, l’importer"
 }

@@ -51,6 +51,7 @@ def tools():
         'paillasse': (tr('lab.poste.t_paillasse', 'Boîte de Petri'), tr('lab.poste.q_paillasse', 'La paillasse : boîtes avec ou sans murs, points de reprise, carte des chemins')),
         'vivant': (tr('lab.poste.t_vivant', 'Monde vivant'), tr('lab.poste.q_vivant', 'Rouxel Lenia+ en 3D, ses paramètres, la pipette')),
         'quetes': (tr('lab.poste.t_quetes', 'Quêtes'), tr('lab.poste.q_quetes', 'Les kits un par un, en petites études : un tirage au hasard, ce que vous avez vu, de l’XP, votre journal')),
+        'profil': (tr('lab.poste.t_profil', 'Profil'), tr('lab.poste.q_profil', 'Votre profil, gardé d’une version à l’autre : pseudo, niveau, succès, favoris et notes ; l’exporter, l’importer')),
         'kits': (tr('lab.poste.t_kits', 'Kits'), tr('lab.poste.q_kits', 'Tous les kits de ce téléchargement, par ce sur quoi ils se branchent, avec leurs règles')),
         'mur': (tr('lab.poste.t_mur', 'Tout voir'), tr('lab.poste.q_mur', 'Tout ce qui tourne sur un seul écran : la vue 3D et l’accéléré de chacun')),
         'etudes': (tr('lab.poste.t_etudes', 'Études'), tr('lab.poste.q_etudes', 'Les études 1 à 10 : protocoles, sceaux, résultats, et ce que le kit peut refaire')),
@@ -507,6 +508,9 @@ class Poste(QMainWindow):
         if key == 'quetes':
             from .quetes import Board
             return Board(self)
+        if key == 'profil':
+            from .profil import Profile
+            return Profile(self)
         if key == 'planeurs':
             from .onglet_planeurs import Gliders
             return Gliders(self)

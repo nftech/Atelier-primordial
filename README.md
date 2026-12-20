@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.25.13: the lab and the open kit in one
+# Atelier primordial 1.26.0: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046240.svg)](https://doi.org/10.5281/zenodo.25046240)
 
@@ -99,7 +99,18 @@ spot (`primordial/bases.py`).
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
 
-## New in 1.25.13 (20 December 2026, a test build, not on the website): the questline and achievements, the manuals, the dev kit 1.2.5
+## New in 1.26.0 (20 December 2026, a test build, not on the website): a kept profile, the questline and achievements, the manuals, the dev kit 1.3
+
+**Your profile is kept.** Until 1.25 the settings (language, nickname, data folder, the desk, the quests' options)
+were in `config.json` inside the kit's folder, so every new download started blank. From 1.26 they are a profile kept
+on your computer, outside the kit: `%APPDATA%\Atelier primordial\profil.json` (Windows),
+`~/Library/Application Support/Atelier primordial/profil.json` (macOS), `~/.config/atelier-primordial/profil.json`
+(Linux). The first time, 1.26 takes the settings of the newest kit unpacked next to it (copied; the old folder is left
+as it is). Your quests' journal, favourites and notes were already in your data folder, which it finds again. The new
+tab **Profile** shows it all (nickname, level, XP, achievements, favourites and notes, where it is kept) and carries it
+to another computer: « Export my profile » (one zip), « Import a profile » (adds, never removes). For a USB key, a file
+named `PORTABLE` in the kit's folder keeps the settings beside the kit as before.
+
 
 **The questline.** The quests are grouped in six chapters that open one after the other: *First steps* (a glider,
 its speed, its birth, its heartbeat), *Meetings*, *Bodies and vesicles*, *Put to the test*, *Scales*, *Confirm*; then
@@ -114,7 +125,7 @@ A new one is said when you log the quest that brings it, and so is a new level.
 
 **The manuals** (`docs/MANUAL_EN.pdf`, `docs/MANUEL_FR.pdf`) are redone on this version: the desk and its +, the
 tab Kits and where kits plug in, Quests and achievements, pause and speed in every view, the pipette into a new dish,
-notes and favourites on gliders, the nineteen kits. **The dev kit 1.2.5**: quests for your kit, the desk, scipy
+notes and favourites on gliders, the nineteen kits. **The dev kit 1.3**: quests for your kit, the desk, scipy
 optional, play and pause, threads (`devkit/README.md`, `devkit/BUILD_ON_TOP.md` steps 4 and 5).
 
 ## New in 1.25.12 (20 December 2026, a test build, not on the website): Quests, play and pause in every view, and fixes
@@ -621,16 +632,22 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.25.13 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.26.0 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
 
-**Nouveau en 1.25.13 (20 décembre 2026, version d'essai, pas sur le site) : la quête et les succès, les manuels, le kit de développement 1.2.5.**
+**Nouveau en 1.26.0 (20 décembre 2026, version d'essai, pas sur le site) : un profil gardé, la quête et les succès, les manuels, le kit de développement 1.3.**
+Vos réglages (langue, pseudo, dossier de données, bureau, options des quêtes) ne sont plus dans le dossier du kit mais
+dans un profil gardé sur l'ordinateur (`%APPDATA%\Atelier primordial\profil.json` sous Windows) : une nouvelle version
+les retrouve, et la première fois 1.26 reprend ceux du dernier kit décompressé à côté (copiés, l'ancien dossier reste
+tel quel). L'onglet **Profil** montre tout (pseudo, niveau, succès, favoris et notes) et l'emporte sur un autre
+ordinateur (exporter, importer : on ajoute, on ne retire rien). Un fichier `PORTABLE` dans le dossier du kit garde les
+réglages à côté du kit, comme avant (clé USB).
 Les quêtes sont rangées en six chapitres qui s'ouvrent l'un après l'autre (*Premiers pas*, *Rencontres*, *Corps et
 vésicules*, *À l'épreuve*, *Échelles*, *Confirmer*) ; « Mode libre » ouvre tout. Des **succès** lus dans votre journal
 (Premier pas, Touche-à-tout, Tout l'atelier, Découvreur, Explorateur, Le carnet, Semeur, La Lagune, L'œil ouvert, De
 la découverte à la preuve, Fidèle, Point de foule, un par chapitre), chacun avec son XP. Les **manuels** sont refaits
-sur cette version ; le **kit de développement 1.2.5** explique les quêtes d'un kit, le bureau, scipy facultatif.
+sur cette version ; le **kit de développement 1.3** explique les quêtes d'un kit, le bureau, scipy facultatif.
 
 **Nouveau en 1.25.12 (20 décembre 2026, version d'essai, pas sur le site) : les Quêtes, lecture et pause dans chaque vue, des corrections.**
 **Quêtes** : 23 petites études, une ou deux par kit ; « Lancer » ouvre le kit avec un tirage au hasard ; ensuite, ce que

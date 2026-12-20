@@ -76,6 +76,15 @@ class Quests(unittest.TestCase):
             del bench, B, done
             heads = sum(1 for r in range(b.list.count()) if b.list.item(r).data(0x0100) == -1)
             self.assertEqual(b.list.count() - heads, len(b.quests))         # the quests, under their chapters
+            b.select(1)
+            b.select(2)
+            b.show_achievements()
+            b.select(1)
+            from PySide6.QtWidgets import QWidget as W
+            shown = [c for c in b.findChildren(W) if c.isVisibleTo(b) and c.parent() is not None and b.form.indexOf(c) < 0
+                     and c.parentWidget() is b.form.parentWidget() and not any(c is b.form.itemAt(k).widget() for k in range(b.form.count()))]
+            self.assertFalse([c for c in shown if hasattr(c, 'text') and 'Log this quest' in str(c.text()).replace('Noter cette quête', 'Log this quest')][1:],
+                             'one card at a time')
             b.free.setChecked(True)
             m1 = next(i for i, q in enumerate(b.quests) if q['id'] == 'miroirs-1')
             b.select(m1)

@@ -7359,6 +7359,13 @@
    "function": "tools",
    "kind": "lab"
   },
+  "lab.poste.q_profil": {
+   "source": "Votre profil, gardé d’une version à l’autre : pseudo, niveau, succès, favoris et notes ; l’exporter, l’importer",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
   "lab.poste.q_quetes": {
    "source": "Les kits un par un, en petites études : un tirage au hasard, ce que vous avez vu, de l’XP, votre journal",
    "source_lang": "fr",
@@ -7508,6 +7515,13 @@
   },
   "lab.poste.t_planeurs": {
    "source": "Planeurs",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_profil": {
+   "source": "Profil",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "tools",

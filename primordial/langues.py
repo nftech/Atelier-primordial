@@ -2,13 +2,83 @@
 
 t('English text') gives the text in the chosen language; English is the key and the fallback.
 Only the interface is translated. Files, sheets and results stay as they are, so everyone can read each other's.
-The settings live in config.json beside the kit (portable: nothing is written elsewhere).
+Since 1.26 the settings are a profile kept on this computer, outside the kit's folder, so that a new version starts
+with them (language, nickname, data folder, the desk, the quests): profil.json in
+  Windows   %APPDATA%\\Atelier primordial\\
+  macOS     ~/Library/Application Support/Atelier primordial/
+  Linux     ~/.config/atelier-primordial/  (or $XDG_CONFIG_HOME)
+ATELIER_PROFIL=<folder> puts it elsewhere. A file named PORTABLE in the kit's folder keeps the settings in config.json
+beside the kit, as before 1.26 (for a USB key). The first time, the profile is taken from the config.json of this kit
+or of an earlier kit unpacked next to it (the newest), which is left as it is.
 """
 import json
+import os
+import sys
 from pathlib import Path
 
 LANGUAGES = (('en', 'English'), ('fr', 'Français'), ('de', 'Deutsch'), ('es', 'Español'), ('ja', '日本語'), ('zh', '中文'))
-CONFIG = Path(__file__).resolve().parent.parent / 'config.json'
+KIT = Path(__file__).resolve().parent.parent
+BESIDE = KIT / 'config.json'
+
+
+def profile_home():
+    """The folder of the kept profile (1.26)."""
+    if os.environ.get('ATELIER_PROFIL'):
+        return Path(os.environ['ATELIER_PROFIL'])
+    if sys.platform.startswith('win'):
+        return Path(os.environ.get('APPDATA') or Path.home() / 'AppData' / 'Roaming') / 'Atelier primordial'
+    if sys.platform == 'darwin':
+        return Path.home() / 'Library' / 'Application Support' / 'Atelier primordial'
+    return Path(os.environ.get('XDG_CONFIG_HOME') or Path.home() / '.config') / 'atelier-primordial'
+
+
+def portable():
+    return (KIT / 'PORTABLE').exists()
+
+
+DEFAULT = BESIDE if portable() else profile_home() / 'profil.json'
+CONFIG = DEFAULT
+_LOOKED = []
+
+
+def earlier_configs():
+    """config.json of this kit and of earlier kits unpacked next to it (one or two folders up), newest first."""
+    found = [BESIDE] if BESIDE.exists() else []
+    for up, pattern in ((KIT.parent, '*/config.json'), (KIT.parent.parent, '*/*/config.json')):
+        try:
+            for f in sorted(up.glob(pattern))[:400]:
+                if f.parent != KIT and (f.parent / 'primordial' / '__init__.py').exists() and f not in found:
+                    found.append(f)
+        except OSError:
+            pass
+    return sorted(found, key=lambda f: f.stat().st_mtime, reverse=True)
+
+
+def take_earlier():
+    """The first time, the profile is the settings of the newest earlier kit (copied, never moved). Returns its path."""
+    if CONFIG != DEFAULT or CONFIG.exists() or _LOOKED:
+        return None
+    _LOOKED.append(1)
+    for f in earlier_configs():
+        try:
+            s = json.loads(f.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        if isinstance(s, dict):
+            s['repris_de'] = str(f)
+            _write(s)
+            return f
+    return None
+
+
+def _write(s):
+    try:
+        CONFIG.parent.mkdir(parents=True, exist_ok=True)
+        tmp = CONFIG.with_name(CONFIG.name + '.tmp')
+        tmp.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding='utf-8')
+        tmp.replace(CONFIG)
+    except OSError:
+        pass
 
 T = {
     # ---- window: look and play ----
@@ -245,6 +315,7 @@ T = {
 
 
 def settings():
+    take_earlier()
     try:
         return json.loads(CONFIG.read_text(encoding='utf-8'))
     except (OSError, ValueError):
@@ -254,10 +325,7 @@ def settings():
 def save_settings(**changes):
     s = settings()
     s.update(changes)
-    try:
-        CONFIG.write_text(json.dumps(s, ensure_ascii=False, indent=1), encoding='utf-8')
-    except OSError:
-        pass
+    _write(s)
     return s
 
 

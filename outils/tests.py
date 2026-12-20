@@ -62,7 +62,8 @@ def main(argv=None):
     except (OSError, ValueError):
         times = {}
     groups = share(files, times, n)
-    env = dict(os.environ, QT_QPA_PLATFORM='offscreen', PYTHONDONTWRITEBYTECODE='1')
+    profile = tempfile.mkdtemp(prefix='profil_tests_')        # 1.26: the tests never touch your kept profile
+    env = dict(os.environ, QT_QPA_PLATFORM='offscreen', PYTHONDONTWRITEBYTECODE='1', ATELIER_PROFIL=profile)
     tmp = Path(tempfile.mkdtemp(prefix='tests_'))
     t0 = time.time()
     procs = []

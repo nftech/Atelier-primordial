@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.13)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.26.0)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -429,9 +429,14 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
 
-### 1.25.13 — la quête, les succès, les manuels, le kit de développement 1.2.5 (20 décembre 2026, version d'essai)
+### 1.26.0 — un profil gardé, la quête, les succès, les manuels, le kit de développement 1.3 (20 décembre 2026, version d'essai)
 
-Seb : « Make it 1.25.13 and update the manuals and all the devkit, make the questline with achievements ».
+Seb : « Make it 1.25.13 and update the manuals and all the devkit, make the questline with achievements », puis
+« actually make a 1.26 with a kept profile », « the manual etc ». `langues.py` : `CONFIG` est le profil
+(`profile_home()/profil.json`, `ATELIER_PROFIL` pour le déplacer, `PORTABLE` pour le garder à côté du kit),
+`take_earlier()` reprend la première fois le `config.json` le plus récent de ce kit ou d'un kit voisin (copié),
+écriture atomique. `app/profil.py` : l'onglet Profil, `summary`, `export_profile`, `import_profile` (ajoute, ne retire
+rien ; le dossier de données n'est pas emporté). `outils/tests.py` donne aux tests un profil à eux.
 `quetes.py` : `CHAPTERS`, `OTHERS`, `chapter_of`, `kit_quests` (la liste `QUETES` d'un kit), `opened` (ce qui est
 ouvert et pourquoi le reste ne l'est pas), `achievements`, `total_xp` ; le tableau : en-têtes de chapitres, 🔒,
 « Mode libre », le bouton 🏆 et sa page, les nouveaux succès et niveaux dits à l'enregistrement, `envois.jsonl`.

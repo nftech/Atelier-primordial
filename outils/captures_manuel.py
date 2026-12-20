@@ -454,7 +454,51 @@ def mirrors():
     t.close()
 
 
-SCREENS = [launcher, welcome, live, live_views, live_worlds, bench, chambers, library, lab, look, situations, models, poste, poste_tools, mirrors]
+def desk():
+    """1.26.0: the + of the desk, a kit beside at half, the tab Kits, the tab Quests (a few quests logged) and its
+    achievements. The kits are there only in the all-in-one download: run this from an unpacked all-in-one."""
+    import json as J
+    w = POSTE['w']
+    from primordial.app.poste import add_ons
+    from primordial.app import quetes as Q
+    d = Path(w.data_folder()) / 'quetes'
+    d.mkdir(parents=True, exist_ok=True)
+    log = [dict(quete='vitesse-1', kit='vitesse', niveau='facile', quand='2026-12-18T21:10:00', version='1.26.0', tire=dict(code='Y015'),
+                vu=['droit'], compte=dict(pas=300), note='Thalia goes straight, a little faster after step 150.', xp=0),
+           dict(quete='naissance-1', kit='naissance', niveau='facile', quand='2026-12-19T09:40:00', version='1.26.0', tire=dict(code='P021'),
+                vu=['nait'], compte=dict(pas=120), note='', xp=0),
+           dict(quete='miroirs-1', kit='miroirs', niveau='facile', quand='2026-12-20T08:05:00', version='1.26.0', tire=dict(code='Y140'),
+                vu=['surprise'], compte=dict(morceaux=2), note='It splits in two when it meets its reflection at 24 cells.', xp=0)]
+    for i, e in enumerate(log):
+        e['xp'] = Q.xp_for(e, True)
+    (d / 'journal.jsonl').write_text(''.join(J.dumps(e, ensure_ascii=False) + '\n' for e in log), encoding='utf-8')
+    kits = add_ons()
+    if 'masse' in kits:
+        w.open_tool('planeurs')
+        w.open_tool('masse', 'moitie')
+        pump(1.5)
+        shot(w, 'poste_desk_half')
+    w.fill_menu()
+    w.menu.popup(w.mapToGlobal(w.rect().topLeft()))
+    pump(.6)
+    w.menu.grab().save(str(OUT / 'poste_plus_menu.png'))
+    SHOTS.append('poste_plus_menu')
+    w.menu.close()
+    if kits:
+        w.open_tool('kits')
+        pump(1)
+        shot(w, 'poste_kits')
+    b = w.open_tool('quetes')
+    pump(1)
+    b.select(next(i for i, q in enumerate(b.quests) if q['id'] == 'rencontres-1'))
+    pump(.6)
+    shot(w, 'poste_quests')
+    b.show_achievements()
+    pump(.6)
+    shot(w, 'poste_achievements')
+
+
+SCREENS = [launcher, welcome, live, live_views, live_worlds, bench, chambers, library, lab, look, situations, models, poste, poste_tools, desk, mirrors]
 
 
 def main():
@@ -462,8 +506,9 @@ def main():
     need_live = {'live_views', 'live_worlds', 'bench', 'chambers', 'library'}
     if only and need_live & set(only) and 'live' not in only:
         only = ['live'] + only
-    if only and 'poste_tools' in only and 'poste' not in only:
-        only.insert(only.index('poste_tools'), 'poste')
+    for need in ('poste_tools', 'desk'):
+        if only and need in only and 'poste' not in only:
+            only.insert(only.index(need), 'poste')
     if only and 'chambers' in only and 'bench' not in only:
         only.insert(only.index('chambers'), 'bench')
     for fn in SCREENS:

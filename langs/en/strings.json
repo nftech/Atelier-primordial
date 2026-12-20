@@ -1659,5 +1659,7 @@
  "lab.paillasse.pipette_nom": "pipette from {name}",
  "lab.paillasse.pipette_dans_nouvelle": "Pipette: {matiere:.2f} of matter from « {name} » in a new dish.",
  "lab.poste.t_quetes": "Quests",
- "lab.poste.q_quetes": "The kits one by one, as small studies: a random draw, what you saw, XP, your log"
+ "lab.poste.q_quetes": "The kits one by one, as small studies: a random draw, what you saw, XP, your log",
+ "lab.poste.t_profil": "Profile",
+ "lab.poste.q_profil": "Your profile, kept from one version to the next: nickname, level, achievements, favourites and notes; export it, import it"
 }

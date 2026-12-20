@@ -1,4 +1,4 @@
-"""devkit/MANIFEST.sha256 written again (1.25.13): the SHA-256 of every file of the dev kit, as listed by git.
+"""devkit/MANIFEST.sha256 written again (1.26.0): the SHA-256 of every file of the dev kit, as listed by git.
 
     python outils/devkit_manifeste.py            write it
     python outils/devkit_manifeste.py --check    say what differs, exit 1 if anything does
