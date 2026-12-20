@@ -54,7 +54,7 @@ pre { background: #f2f3f5; border-radius: 6px; padding: 8px 10px; font-size: 8pt
 <body>
 
 <section class="cover">
-<div class="brand"><img src="img/icone.png" alt=""><h1>Atelier primordial 1.25.6</h1></div>
+<div class="brand"><img src="img/icone.png" alt=""><h1>Atelier primordial 1.26.0</h1></div>
 <div class="sub">User manual · how to use the lab, step by step, with every screen and every setting</div>
 <img src="img/live_main.png" alt="The live world: the 3D view and its three cuts">
 <div class="meta">Rouxel Lenia+, the model of S. Rouxel, <i>A three-dimensional Flow-Lenia laboratory with sealed protocols</i>, Version 3, Zenodo (2026), doi:10.5281/zenodo.24926102, beside Lenia (B. W.-C. Chan), asymptotic Lenia (Kawaguchi, Suzuki, Arita, Chan), Flow-Lenia (Plantec, Hamon, Etcheverry, Oudeyer, Moulin-Frier, Chan), MaCE (Papadopoulos, Guichard) and Gray-Scott (Pearson).<br>
@@ -71,6 +71,9 @@ Code under the MIT licence, texts under CC BY 4.0. Nothing here is declared aliv
 <li><a href="#mirrors">Mirrors and mixes: when two gliders meet</a></li>
 <li><a href="#films">Films and videos</a></li>
 <li><a href="#clouds">Clouds and big worlds; the studies tab</a></li>
+<li><a href="#kits">Kits: where they plug in</a></li>
+<li><a href="#quests">Quests, the questline and achievements</a></li>
+<li><a href="#profile">Your profile, kept from one version to the next</a></li>
 <li><a href="#walk">The walk: the kit checks itself</a></li>
 <li><a href="#launcher">The classic launcher</a></li>
 <li><a href="#live">The live world: the window</a></li>
@@ -111,7 +114,7 @@ Code under the MIT licence, texts under CC BY 4.0. Nothing here is declared aliv
 <!-- ============================================================ -->
 <h2 id="start">2 · Installing and starting</h2>
 <h3>What you need</h3>
-<p>Python 3.12 or later, 64-bit (NumPy 2.5 needs it), and a few hundred megabytes for the libraries. The Atelier installs nothing outside its own folder, except Python itself if you agree.</p>
+<p>Python 3.12 or later, 64-bit (NumPy 2.5 needs it), and a few hundred megabytes for the libraries. The Atelier installs nothing outside its own folder, except Python itself if you agree. It writes in two places outside it: your <b>profile</b> (your settings, chapter 3i) and your <b>data folder</b> (<code>Documents/Atelier primordial</code> unless you chose another): this is why a new version finds both again.</p>
 <h3>On Windows, one click</h3>
 <ol class="steps">
 <li>Unzip the kit anywhere (for example in <code>Documents</code>).</li>
@@ -123,13 +126,19 @@ Code under the MIT licence, texts under CC BY 4.0. Nothing here is declared aliv
 <p>In a terminal, in the kit's folder: <code>./atelier-primordial.sh</code> opens the launcher (the first time it prepares Python in <code>.venv</code>); <code>./atelier-primordial.sh vivant</code>, <code>… modeles</code>, <code>… atelier</code>, <code>… regarder</code>, <code>… bibliotheque</code>, <code>… situations</code> open one window. On Linux, <b>File → Shortcut on the desktop</b> in the launcher adds the Atelier, with its icon, to the applications menu and the desktop. With your own Python: <code>pip install -r requirements.txt</code>, then <code>python -m primordial</code> and the same names.</p>
 <p>Options of the live world: <code>vivant --champignon</code> opens the mushroom world, <code>vivant --essai</code> the shared test base, <code>--cpu</code> draws the 3D view without a graphics card. Optional libraries: SciPy (faster, but not for the sealed studies, whose fingerprints need NumPy's Fourier transform) and PySide6_Addons (to write mp4 films).</p>
 <h3>The first launch</h3>
-<p>The first time, a welcome window asks your language and a name (optional, used only for game scores). The language can be changed later in the <b>Language</b> menu; the Atelier speaks English and French, and private variants can be added (see <code>langs/</code>).</p>
+<p>The first time, a welcome window asks your language and a name (optional, used only for game scores). From 1.26, if an earlier kit is unpacked next to this one, its settings are taken over instead and nothing is asked (chapter 3i). The language can be changed later in the <b>Language</b> menu; the Atelier speaks English and French, and private variants can be added (see <code>langs/</code>).</p>
 <figure class="small"><img src="img/welcome.png"><figcaption>The welcome window of the first launch.</figcaption></figure>
 <div class="note">A graphics card with OpenGL 3.3 draws the 3D views. Without one, the Atelier draws them on the processor: plainer, but everything works.</div>
 
 <!-- ============================================================ -->
 <h2 id="window">3 · The window: tabs, the strip at the top, 3D windows</h2>
-<p>Since 1.25 the Atelier opens one window. Every tool is a <b>tab</b>; it opens on <b>Gliders</b>, the <b>Classic launcher</b>, the <b>Petri dish</b> and the <b>Live world</b> (the tools open at start are a setting). The <b>+</b> button opens any other tool, so nothing runs that you did not ask for. A tab can be pulled out into its own window (⧉), or put <b>beside</b> another one in a second pane (⫼): a glider opened in open space goes beside the list it came from, not into a tab behind it.</p>
+<p>Since 1.25 the Atelier opens one window, the <b>desk</b>. Every tool is a <b>tab</b>; it opens on <b>Gliders</b>, the <b>Classic launcher</b>, the <b>Petri dish</b> and the <b>Live world</b> (the tools open at start are a setting). Nothing opens anywhere else: a window an older tool used to open comes onto the desk as a tab too. A tab can be pulled out into its own window (⧉), or put <b>beside</b> another one in a second pane (⫼): a glider opened in open space goes beside the list it came from, not into a tab behind it.</p>
+<h3>The + of the desk: bring a tool or a kit to the table</h3>
+<p>The <b>+</b> at the top of the tabs lists, first, <b>where</b> what you add will land: on the whole desk, beside at half, or beside in small (kept for next time); then every <b>tool</b> (a ✓ marks the ones open, which are moved there); then the <b>kits</b>, grouped by what they plug into (chapter 3g). It is like putting one more thing on the table, at the size you need.</p>
+<div class="two">
+<figure><img src="img/poste_plus_menu.png"><figcaption>The + menu: where to put it, the tools, the kits by socket.</figcaption></figure>
+<figure><img src="img/poste_desk_half.png"><figcaption>A kit (Mass limits) beside the Gliders at half: the list stays in sight while the kit works.</figcaption></figure>
+</div>
 <figure><img src="img/poste_gliders.png"><figcaption>The window, on the Gliders tab: the catalogue and the leads on the left, the day's seed space on the right, and under the list the selected glider travelling in 3D. At the top, the strip: everything that runs.</figcaption></figure>
 <h3>The strip at the top: everything that runs</h3>
 <p>Each live world, Petri dish, preview, film, robustness test or cloud that runs has a <b>chip</b> in the strip: its name, its step and its time per step, with a pause button beside it. The colour says its state: <b>green</b> runs, <b>pastel blue</b> is paused, <b>orange</b> is very slow or warns, <b>red</b> stopped on an error, <b>purple</b> has something to look at (two bodies met, a lead was spotted). Long work fills its chip as it goes. When many run, the chips wrap over lines (three in sight, then the strip scrolls), shorten their names (the whole text on hover), and the label counts what needs a look.</p>
@@ -140,13 +149,14 @@ Code under the MIT licence, texts under CC BY 4.0. Nothing here is declared aliv
 <figure><img src="img/poste_settings.png"><figcaption>Settings: drawing on the graphics card or the processor, how many cores the engine may use (the numbers stay the same, bit for bit), the tools open at start, what a trial keeps.</figcaption></figure>
 </div>
 <h3>3D windows</h3>
-<p>The <b>👁 3D</b> button of a chip opens that simulation in its own window, above the Atelier's: a dish, the live world, a robustness test, a cloud. It is drawn on the processor, so no graphics card is needed. Pressing the button again brings the same window back. The view <b>follows the matter</b> and frames it, so a small body fills the view: <b>drag</b> to turn it, the <b>wheel</b> to come closer, a <b>double click</b> to frame it again. Beside it, three <b>flat views</b> show the whole cube seen through, from above, the front and the side; the blue frame is the part the 3D view shows. The <b>Moments</b> slider goes back to any picture seen since the window opened; <b>Live</b> comes back to now; <b>Picture</b> saves what is shown as a PNG. A view hidden behind another tab, or a folded window, draws nothing; a view turning by itself rests between pictures, so the simulations come first.</p>
+<p>The <b>👁 3D</b> button of a chip opens that simulation in a 3D view on the desk: a dish, the live world, a robustness test, a cloud. It is drawn on the processor, so no graphics card is needed. Pressing the button again brings the same window back. The view <b>follows the matter</b> and frames it, so a small body fills the view: <b>drag</b> to turn it, the <b>wheel</b> to come closer, a <b>double click</b> to frame it again. Beside it, three <b>flat views</b> show the whole cube seen through, from above, the front and the side; the blue frame is the part the 3D view shows. The <b>Moments</b> slider goes back to any picture seen since the window opened; <b>Live</b> comes back to now; <b>Picture</b> saves what is shown as a PNG. From 1.25.12 every such view, in a kit too, has <b>⏸ Pause</b> / <b>▶ Resume</b> (or the space bar), a <b>speed</b> (full, or a picture every 60, 250, 800 ms or 2 s) and <b>Replay</b>, which plays the kept moments again. A view hidden behind another tab, or a folded window, draws nothing; a view turning by itself rests between pictures, so the simulations come first.</p>
 <figure><img src="img/window3d_live.png"><figcaption>The live world in its 3D window, coloured by the rule each cell's matter carries.</figcaption></figure>
 
 <!-- ============================================================ -->
 <h2 id="gliders">3b · Gliders, leads and open space</h2>
 <p>A <b>glider</b> is a body that travels on its own. The Gliders tab lists the <b>catalogue</b> (the fourteen travellers of Study 10), the <b>leads</b> found since (each with the reason it is kept or set aside), and <b>my mined worlds</b>: every world this computer has mined that travels. A click on one plays it in 3D under the list, replayed as the lab's check replays it. The checkbox <b>Follow</b> keeps the view on the body.</p>
 <p>On the right, <b>Mine today's seed space</b>: each day has 100 universes of 1,000 worlds drawn by the code from the date, the same for everyone. <b>Mine</b> tries them one by one on your computer; <b>See the mined world</b> shows the one being tried. A world that travels can be sent to the tournament under a nickname; the lab's daily check is the one that counts.</p>
+<p>Under the 3D view: <b>★ Favourite</b> keeps a glider among your favourites (a ★ before its name in the list), <b>Note…</b> writes a private note on it (a ✎ before its name; for you, not a result), and <b>Ask a kit…</b> plugs it into a kit that takes a glider (chapter 3g). Favourites and notes are in your data folder, and in your profile's export (chapter 3i).</p>
 <p><b>Open in open space</b> puts the selected glider in a Petri dish with no walls: the box follows the body, so it can travel as far as it goes. The dish opens beside the list. <b>Test its robustness</b> runs the lab's test on it (chapter 3c).</p>
 <figure><img src="img/poste_open_space.png"><figcaption>A lead (P021, Lumiix purpurula) opened in open space: the Petri dish beside the list, with its picture, its numbers and its controls.</figcaption></figure>
 <figure><img src="img/window3d_dish.png"><figcaption>The same dish in its 3D window (👁 3D on its chip, or the 3D button of the dish).</figcaption></figure>
@@ -185,7 +195,58 @@ Code under the MIT licence, texts under CC BY 4.0. Nothing here is declared aliv
 </div>
 
 <!-- ============================================================ -->
-<h2 id="walk">3g · The walk: the kit checks itself</h2>
+<h2 id="kits">3g · Kits: where they plug in</h2>
+<p>A <b>kit</b> is a small tool that puts one question to the engine, written so that anyone can read it, run it and change it (the dev kit, <code>devkit/kits/</code>). The <b>all-in-one</b> download comes with nineteen of them installed as tabs. Each kit <b>plugs</b> into one thing: a glider, a world that runs, a recipe, or another kit's run. The tab <b>Kits</b> lists them by socket, each with the numbers it decides with (its rules), and opens one with what you have selected plugged in. The same kits are in the + menu and behind <b>Ask a kit…</b> under a glider.</p>
+<figure><img src="img/poste_kits.png"><figcaption>The tab Kits: every kit of this download, by what it plugs into, with its rules.</figcaption></figure>
+<p>Most kits answer yes or no. <b>Confirm this lead</b> takes another kit's result and runs it again at half the time step and on a finer grid: a result that holds only at one step or one grid is a property of the numbers, not of the world.</p>
+<table><tr><th>Kit</th><th>Plugs into</th><th>The question</th></tr>
+<tr><td><b>Mirrors and mixes</b></td><td>a glider</td><td>A glider meets its exact reflection, or another glider: head-on, from behind, crossing, side by side</td></tr>
+<tr><td><b>Speed and path</b></td><td>a glider</td><td>One glider alone: its speed, its path, how straight it goes (a dev kit example)</td></tr>
+<tr><td><b>Bodies of the live world</b></td><td>a world that runs</td><td>Counts the live world's bodies, spots the hollow ones (vesicles?), splits and mergers</td></tr>
+<tr><td><b>Noise and speed</b></td><td>a glider</td><td>Does a shaken glider travel faster? The same body, without noise then with it, several draws</td></tr>
+<tr><td><b>Vesicle to dish</b></td><td>a world that runs</td><td>Find a body with a membrane in a running world, cut it out, let it grow alone in a dish</td></tr>
+<tr><td><b>Scale ladder</b></td><td>a recipe</td><td>The same recipe at several sizes: where organelles appear, where the curves turn</td></tr>
+<tr><td><b>The drawing</b></td><td>a recipe</td><td>Paint a body as in the drawing (an outline, a lattice inside, a small piece) and see what becomes of it</td></tr>
+<tr><td><b>Table of meetings</b></td><td>a glider</td><td>Every pair of gliders, in the four meetings, and a word for what comes out: the table of the game</td></tr>
+<tr><td><b>Blend to a ball</b></td><td>a glider</td><td>Push a travelling body towards a plain ball: where does it stop travelling, suddenly or little by little?</td></tr>
+<tr><td><b>Birth clock</b></td><td>a glider</td><td>From the starting ball to the travelling body: how many steps for the shape, then for the speed, species by species</td></tr>
+<tr><td><b>Guest alone</b></td><td>a glider</td><td>Each glider, alone, in every other glider's world: the control for the table of meetings</td></tr>
+<tr><td><b>Noise baseline</b></td><td>a world that runs</td><td>Do the membranes and organelles counted in a world exceed what plain noise would give?</td></tr>
+<tr><td><b>Heartbeat</b></td><td>a glider</td><td>Does a travelling body pulse? The period of its changes of shape, species by species</td></tr>
+<tr><td><b>Steer the birth</b></td><td>a glider</td><td>How small a nudge makes a still ball take off, and does its side set the direction?</td></tr>
+<tr><td><b>Wound and heal</b></td><td>a glider</td><td>Cut a piece off a travelling body, front, back or side: does it still travel?</td></tr>
+<tr><td><b>Mass limits</b></td><td>a glider</td><td>The same glider with less or more matter: where does it stop travelling, where does it split?</td></tr>
+<tr><td><b>Family tree</b></td><td>a world that runs</td><td>Follow a body in its dish; when it splits, a dish a daughter, and the tree of who came from whom</td></tr>
+<tr><td><b>Gas of gliders</b></td><td>a glider</td><td>Many copies of one glider in one world: at what crowding do they stop passing and start merging?</td></tr>
+<tr><td><b>Confirm this lead</b></td><td>another kit's run</td><td>Run a kit's result again at dt/2 and on a finer grid: what holds, what comes from the step or the grid</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="quests">3h · Quests, the questline and achievements</h2>
+<p>Trying nineteen kits is slow. The tab <b>Quests</b> walks you through them as small try-and-see studies. A quest is one question of one kit: <b>Launch</b> draws something at random (a glider, a world, a seed) and opens the kit with it; you watch; then you tick <b>what you saw</b> (with « nothing worth noting », « something unexpected » and « a problem of the tool » always there), count what can be counted with the <b>+1</b> buttons (how many, at which step, for how long), write a note, and <b>Log this quest</b>. Each quest is in your journal (<code>&lt;data folder&gt;/quetes/journal.jsonl</code>) with the draw, so anyone can run it again.</p>
+<p>Quests come in three levels: <b>★ easy</b> (one look), <b>★★ study</b> (a few runs, numbers to count), and <b>★★★ discovery</b>, one per kit: the kit's largest world, four times its steps, no fixed question, note anything strange. The first time a quest is logged it is worth more. XP makes <b>levels</b> on a gentle logarithmic scale.</p>
+<h3>The questline</h3>
+<p>The quests are grouped in six chapters that open one after the other: <i>First steps</i> (a glider, its speed, its birth, its heartbeat), <i>Meetings</i>, <i>Bodies and vesicles</i>, <i>Put to the test</i>, <i>Scales</i> and <i>Confirm</i>, then <i>Other kits</i> (a kit you add brings its own quests there). A chapter opens once one quest of the chapter before it is logged; a kit's discovery opens once another quest of that kit is. A 🔒 quest says on its card what opens it. <b>Free mode</b> opens everything.</p>
+<figure><img src="img/poste_quests.png"><figcaption>The tab Quests: the level and its bar, the chapters with what is done (✓), open (○) and closed (🔒), and the card of the quest chosen: its question, Launch, what you saw, the counters, the note.</figcaption></figure>
+<h3>Achievements</h3>
+<p>Achievements are read from your journal, each worth XP once: <i>First step</i>, <i>Jack of all kits</i> (five kits), <i>The whole workshop</i> (every kit), <i>Discoverer</i> (three discoveries) and <i>Explorer</i> (ten), <i>The notebook</i> (ten notes), <i>Counter</i>, <i>Sower</i> (ten different draws), <i>Lagune</i>, <i>Eyes open</i> (« something unexpected » three times), <i>From discovery to proof</i> (a lead noted in a discovery, then a Confirm quest), <i>Faithful</i> (three days), <i>Crowd point</i> (your log sent once), and one per chapter finished. A new achievement, or a new level, is said when you log the quest that brings it.</p>
+<figure><img src="img/poste_achievements.png"><figcaption>🏆 Achievements: those got, and how far you are from the others.</figcaption></figure>
+<p>When a quest starts, the Atelier offers once to <b>make room</b>: pause the live world, the dishes and the other kits, and close the kits that are idle, so the quest runs at full speed. <b>Send my log to the lab…</b> opens a GitHub issue with your journal as text: one crowd point, read by people, never a result by itself.</p>
+
+<!-- ============================================================ -->
+<h2 id="profile">3i · Your profile, kept from one version to the next</h2>
+<p>Until 1.25, the settings (language, nickname, data folder, the desk, the quests' options) were in <code>config.json</code> inside the kit's folder: each new download started blank. From 1.26 they are a <b>profile</b> kept on your computer, outside the kit:</p>
+<ul>
+<li>Windows: <code>%APPDATA%\Atelier primordial\profil.json</code></li>
+<li>macOS: <code>~/Library/Application Support/Atelier primordial/profil.json</code></li>
+<li>Linux: <code>~/.config/atelier-primordial/profil.json</code></li>
+</ul>
+<p>The first time, 1.26 takes over the settings of the newest kit unpacked next to it (copied: the old folder is left as it is). Your journal of quests, your favourites and your notes were already in your data folder, which a new version finds again. The tab <b>Profile</b> shows it all in one place: your nickname, level and XP, quests, achievements, favourites and notes, and where each thing is kept.</p>
+<figure><img src="img/poste_profile.png"><figcaption>The tab Profile.</figcaption></figure>
+<p><b>Export my profile…</b> writes one zip (the settings, the journal, favourites and notes); <b>Import a profile…</b> reads it on another computer and <b>adds</b> what is not there yet: quests not yet in the journal, favourites, notes (a note already here is kept), settings not yet set. Nothing is removed, and the data folder, a path of one computer, is not carried. For a USB key, a file named <code>PORTABLE</code> in the kit's folder keeps the settings beside the kit, as before 1.26. <code>ATELIER_PROFIL=&lt;folder&gt;</code> puts the profile elsewhere.</p>
+
+<!-- ============================================================ -->
+<h2 id="walk">3j · The walk: the kit checks itself</h2>
 <p>Before trusting a download, let it check itself on your computer: double-click <code>raccourcis/VERIFIER_CE_KIT.cmd</code> (Windows) or run <code>./atelier-primordial.sh parcours</code>. It checks the engine's seal, opens the window with a temporary data folder (nothing of yours is read or written), opens every tool in turn, catches any error (even one inside a button or a thread), then runs the window's own checks (a glider previewed, a lead in open space, a dish past its first save, the live world closed with dishes running, an export, a video, the robustness test, the 3D views). A few minutes. The text is kept in <code>parcours_dernier.txt</code>: if something failed, send it on Discord or in a GitHub issue. <code>parcours --vite</code> skips the deeper checks.</p>
 <pre>ok    the sealed engine
 ok    the window opens
@@ -199,7 +260,7 @@ ok    deeper checks: test_poste (9 checks, 34 s)
 The walk went well: every step passed.</pre>
 
 <!-- ============================================================ -->
-<h2 id="launcher">3h · The classic launcher</h2>
+<h2 id="launcher">3k · The classic launcher</h2>
 <p>The classic launcher is the second tab, for those who like a list of words. It is the door to every older window. Each line is a button and what it does. Windows open in their own process: the launcher stays free, and its log (at the bottom) shows the command each button ran.</p>
 <figure><img src="img/launcher.png"><figcaption>The launcher. The cover picture at the top left is drawn from one of the worlds.</figcaption></figure>
 <table>
@@ -433,7 +494,7 @@ The walk went well: every step passed.</pre>
 <ol class="steps">
 <li>Press <b>Pipette</b> on the bench.</li>
 <li>Click the dish to take from (or press <b>Live world</b> to take from the live world). The pipette lifts a ball of radius 2 cells where the matter is densest, or, if a species is located there, where that species is densest.</li>
-<li>Click the dish to put it into (or <b>Live world</b>: it goes down at the point of the cuts). In a dish, the sample goes next to the body where there is room, else in the middle; its rules become new rules of that dish, followed from then on ("arrivals by pipette").</li>
+<li>Click the dish to put it into (or <b>Live world</b>: it goes down at the point of the cuts), or press <b>→ New dish</b>: a new dish is made for the sample alone, with the physics of the place it came from (no dish needs to exist beforehand). In a dish, the sample goes next to the body where there is room, else in the middle; its rules become new rules of that dish, followed from then on ("arrivals by pipette").</li>
 <li>The status line says how much matter moved and from where. If the destination dish was removed meanwhile, the sample is lost, and counted in the dish it came from.</li>
 </ol>
 <div class="note"><b>To take one particular species</b>: locate it first (in the live world, chapter 7; in the dish, chapter 9), then use the pipette. Without a located species, the pipette takes the densest matter, whatever it is.</div>

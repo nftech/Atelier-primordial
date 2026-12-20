@@ -456,7 +456,7 @@ def mirrors():
 
 def desk():
     """1.26.0: the + of the desk, a kit beside at half, the tab Kits, the tab Quests (a few quests logged) and its
-    achievements. The kits are there only in the all-in-one download: run this from an unpacked all-in-one."""
+    achievements, the tab Profile. The kits are there only in the all-in-one download: run this from an unpacked all-in-one."""
     import json as J
     w = POSTE['w']
     from primordial.app.poste import add_ons
@@ -496,6 +496,14 @@ def desk():
     b.show_achievements()
     pump(.6)
     shot(w, 'poste_achievements')
+    marks = {'Y015': dict(nom='Thalia indigans var. cyanescens', favori=True, note='Straight, a little faster after step 150.', quoi=['code', 'Y015']),
+             'Y140': dict(nom='Riliome thalassensis', favori=True, quoi=['code', 'Y140']),
+             'P021': dict(nom='P021 · Lumiix purpurula', note='Comes apart at dt/2: to try again at 64.', quoi=['piste', 'P021'])}
+    (Path(w.data_folder()) / 'planeurs_marques.json').write_text(J.dumps(marks, ensure_ascii=False), encoding='utf-8')
+    w.set_setting('pseudo', 'seb')
+    w.open_tool('profil')
+    pump(1)
+    shot(w, 'poste_profile')
 
 
 SCREENS = [launcher, welcome, live, live_views, live_worlds, bench, chambers, library, lab, look, situations, models, poste, poste_tools, desk, mirrors]
