@@ -33,7 +33,7 @@ from pathlib import Path
 import numpy as np
 from PySide6.QtCore import QPointF, QRectF, QThread, QTimer, Qt
 from PySide6.QtGui import QColor, QImage, QPainter, QPen, QPixmap, QPolygonF
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QGridLayout, QHBoxLayout, QLabel, QPushButton, QSizePolicy,
+from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QGridLayout, QHBoxLayout, QLabel, QPushButton, QSizePolicy,
                                QSlider, QVBoxLayout, QWidget)
 
 from .. import films as F
@@ -564,6 +564,7 @@ class Regard(QWidget):
         self.yaw, self.pitch, self.zoom, self.follow, self.turning, self.dragging = .6, -.35, 1., True, True, False
         self.t_turn, self.shown_yaw, self.version, self.pictures, self.drawn, self.error = time.time(), .6, 0, {}, 0, None
         self.title_text, self.shown = '', True
+        self.runner, self.held, self.delay, self._stopping = None, False, 0, False     # 1.25.12: play, pause, speed
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
         top = QHBoxLayout()
@@ -614,11 +615,32 @@ class Regard(QWidget):
         self.curves = Curves(self)
         lay.addWidget(self.curves)
         row = QHBoxLayout()
+        self.play = QPushButton(tr('lab.regard.pause', '⏸ Pause'))     # 1.25.12: the run itself, from its view
+        self.play.setToolTip(tr('lab.regard.pause_aide', 'Mettre en pause ce qui tourne, ou le relancer (barre d’espace quand la vue a le focus)'))
+        self.play.clicked.connect(self.toggle_run)
+        self.play.setEnabled(False)
+        row.addWidget(self.play)
+        self.speed = QComboBox()
+        for ms, text in ((0, tr('lab.regard.v_max', 'Vitesse : pleine')), (60, tr('lab.regard.v_vite', 'Vitesse : rapide')),
+                         (250, tr('lab.regard.v_moyen', 'Vitesse : moyenne')), (800, tr('lab.regard.v_lent', 'Vitesse : lente')),
+                         (2000, tr('lab.regard.v_tres_lent', 'Vitesse : très lente'))):
+            self.speed.addItem(text, ms)
+        self.speed.setToolTip(tr('lab.regard.vitesse_aide', 'Ralentir ce qui tourne pour le regarder (une attente à chaque image), et la vitesse du replay des moments'))
+        self.speed.currentIndexChanged.connect(lambda *_: setattr(self, 'delay', int(self.speed.currentData() or 0)))
+        row.addWidget(self.speed)
         self.slider = QSlider(Qt.Orientation.Horizontal)
         self.slider.setEnabled(False)
         self.slider.valueChanged.connect(self._slide)
         self.slider.setToolTip(tr('lab.regard.moments_aide', 'Revenir à un moment gardé'))
         row.addWidget(QLabel(tr('lab.regard.moments', 'Moments')))
+        self.replay = QPushButton(tr('lab.regard.rejouer', '▶ Rejouer'))
+        self.replay.setCheckable(True)
+        self.replay.setToolTip(tr('lab.regard.rejouer_aide', 'Rejouer les moments gardés, du début (ou d’où vous êtes) jusqu’au dernier, à la vitesse choisie'))
+        self.replay.toggled.connect(self._replay)
+        self.replay.setEnabled(False)
+        row.addWidget(self.replay)
+        self.replayer = QTimer(self)
+        self.replayer.timeout.connect(self._replay_step)
         row.addWidget(self.slider, 1)
         self.live = QPushButton(tr('lab.regard.direct', '● Direct'))
         self.live.clicked.connect(self.go_live)
@@ -675,6 +697,92 @@ class Regard(QWidget):
             self.newest = (t, vol)
         if self.moments.want(t):
             self.moments.add(t, vol)
+        self._wait_here()
+
+    # ----- play, pause, speed (1.25.12): the view holds the run that feeds it
+    def _wait_here(self):
+        """Called by feed. In the run's own thread: its pause and the chosen speed are kept here, between two pictures.
+        A run that has a `paused` flag is paused through it (the strip at the top shows it too); one that has not is
+        held here. Never in the window's own thread: nothing waits there."""
+        app = QApplication.instance()
+        me = QThread.currentThread()
+        if app is None or me is app.thread():
+            return
+        self.runner = me
+        end = time.time() + self.delay / 1000.
+        while True:
+            if self._stopping or me.isInterruptionRequested() or getattr(me, 'stop', False) is True:
+                return
+            if self.held and not hasattr(me, 'paused'):
+                time.sleep(.05)
+                continue
+            if getattr(me, 'paused', False) is True:          # its own pause: wait with it, so a slowed run stays slow
+                time.sleep(.05)
+                end = time.time() + self.delay / 1000.
+                continue
+            left = end - time.time()
+            if left <= 0:
+                return
+            time.sleep(min(left, .05))
+
+    def running_now(self):
+        r = self.runner
+        try:
+            return r is not None and r.isRunning()
+        except RuntimeError:
+            return False
+
+    def is_paused(self):
+        r = self.runner
+        return bool(getattr(r, 'paused', self.held)) if self.running_now() else False
+
+    def toggle_run(self):
+        r = self.runner
+        if not self.running_now():
+            return
+        if hasattr(r, 'paused'):
+            r.paused = not r.paused
+        else:
+            self.held = not self.held
+        self._show_play()
+
+    def _show_play(self):
+        on = self.running_now()
+        self.play.setEnabled(on)
+        self.play.setText(tr('lab.regard.reprendre', '▶ Reprendre') if on and self.is_paused() else tr('lab.regard.pause', '⏸ Pause'))
+
+    def keyPressEvent(self, e):
+        if e.key() == Qt.Key.Key_Space and self.running_now():
+            self.toggle_run()
+            return
+        super().keyPressEvent(e)
+
+    def _replay(self, on):
+        n = len(self.moments.items)
+        if on and n > 1:
+            if self.cursor is None or self.cursor >= n - 1:
+                self.cursor = 0
+                self.changed()
+            self.replayer.start(max(80, int(self.speed.currentData() or 0) or 150))
+            self.replay.setText(tr('lab.regard.arreter_replay', '⏹ Arrêter'))
+        else:
+            self.replayer.stop()
+            self.replay.setText(tr('lab.regard.rejouer', '▶ Rejouer'))
+            if on:
+                self.replay.setChecked(False)
+
+    def _replay_step(self):
+        n = len(self.moments.items)
+        i = 0 if self.cursor is None else self.cursor + 1
+        if i >= n:
+            self.replay.setChecked(False)
+            return
+        self.cursor = i
+        self.replayer.setInterval(max(80, int(self.speed.currentData() or 0) or 150))
+        self._moving = True
+        self.slider.setValue(i)
+        self._moving = False
+        self.changed()
 
     def open(self, folder, title=None):
         """Look again at a past run: its moments, and its serie.csv for the curves (first column: the step)."""
@@ -753,6 +861,8 @@ class Regard(QWidget):
     _moving = False
 
     def go_live(self):
+        if self.replay.isChecked():
+            self.replay.setChecked(False)
         self.cursor = None
         self.changed()
 
@@ -787,6 +897,8 @@ class Regard(QWidget):
                 self.slider.setValue(max(n - 1, 0))
             self._moving = False
         self.live.setEnabled(self.cursor is not None and self.newest is not None)
+        self.replay.setEnabled(len(self.moments.items) > 1)
+        self._show_play()
         if self.events and getattr(self, '_events_n', 0) != len(self.events):
             self._events_n = len(self.events)
             self._event_seen = (time.time(), self.events[-1][1])
@@ -827,6 +939,8 @@ class Regard(QWidget):
         return f
 
     def stop(self):
+        self._stopping = True                                    # a run held here goes on to its end
+        self.replayer.stop()
         self.drawer.stop = True
         self.drawer.wait(5000)
 

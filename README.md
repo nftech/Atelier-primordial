@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.25.11: the lab and the open kit in one
+# Atelier primordial 1.25.12: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046240.svg)](https://doi.org/10.5281/zenodo.25046240)
 
@@ -98,6 +98,15 @@ spot (`primordial/bases.py`).
   Generations are counted by lineage: a mature mushroom's spores carry a copy of its rule, recorded as its child, so
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
+
+## New in 1.25.12 (20 December 2026, a test build, not on the website): play, pause and speed in every view
+
+Seb: « there is no play button, speed, nothing ». The view every kit shows (the 3D picture, the curves, the
+moments) now has, under its curves: **⏸ Pause / ▶ Resume** for the run that feeds it (the space bar too; for a run
+that has its own pause, the chip at the top pauses with it), a **speed** (full, fast, medium, slow, very slow: a
+wait at each picture, to watch it happen) and **▶ Replay**, which plays the kept moments from the first (or from
+where you are) to the last at that speed. ● Live comes back to now. Mirrors and mixes and all the other kits get it
+at once (`primordial/app/regard.py`: `toggle_run`, `_wait_here`, `_replay`).
 
 ## New in 1.25.11 (19 December 2026, a pre-release: on the website to try; 1.25.7 stays the version to use and cite): nothing opens elsewhere, the release workflow in the repo, and details
 
@@ -569,9 +578,13 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.25.11 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.25.12 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.25.12 (20 décembre 2026, version d'essai, pas sur le site) : lecture, pause et vitesse dans chaque vue.**
+Sous les courbes de la vue de chaque kit : **⏸ Pause / ▶ Reprendre** (aussi la barre d'espace), une **vitesse** (pleine,
+rapide, moyenne, lente, très lente) et **▶ Rejouer**, qui rejoue les moments gardés à cette vitesse.
 
 **Nouveau en 1.25.11 (19 décembre 2026, pré-version : sur le site pour l'essayer ; la 1.25.7 reste celle à utiliser et à citer) : rien ne s'ouvre ailleurs, publier une version écrit et outillé.**
 `PUBLIER.md` dit les étapes et qui fait quoi ; `outils/version.py` met la version partout où elle est écrite ;

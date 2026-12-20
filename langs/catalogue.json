@@ -7583,6 +7583,13 @@
    "function": "View3D.__init__",
    "kind": "lab"
   },
+  "lab.regard.arreter_replay": {
+   "source": "⏹ Arrêter",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard._replay",
+   "kind": "lab"
+  },
   "lab.regard.attente": {
    "source": "En attente de la première image…",
    "source_lang": "fr",
@@ -7702,6 +7709,20 @@
    "function": "Window3D.tick",
    "kind": "lab"
   },
+  "lab.regard.pause": {
+   "source": "⏸ Pause",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.pause_aide": {
+   "source": "Mettre en pause ce qui tourne, ou le relancer (barre d’espace quand la vue a le focus)",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
   "lab.regard.photo": {
    "source": "Image",
    "source_lang": "fr",
@@ -7728,6 +7749,27 @@
    "source_lang": "fr",
    "module": "primordial/app/regard.py",
    "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.rejouer": {
+   "source": "▶ Rejouer",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.rejouer_aide": {
+   "source": "Rejouer les moments gardés, du début (ou d’où vous êtes) jusqu’au dernier, à la vitesse choisie",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.reprendre": {
+   "source": "▶ Reprendre",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard._show_play",
    "kind": "lab"
   },
   "lab.regard.suivre": {
@@ -7758,11 +7800,53 @@
    "function": "Regard.__init__",
    "kind": "lab"
   },
+  "lab.regard.v_lent": {
+   "source": "Vitesse : lente",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.v_max": {
+   "source": "Vitesse : pleine",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.v_moyen": {
+   "source": "Vitesse : moyenne",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.v_tres_lent": {
+   "source": "Vitesse : très lente",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.v_vite": {
+   "source": "Vitesse : rapide",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
+   "kind": "lab"
+  },
   "lab.regard.vide": {
    "source": "Rien à regarder pour l’instant.",
    "source_lang": "fr",
    "module": "primordial/app/regard.py",
    "function": "View3D.__init__",
+   "kind": "lab"
+  },
+  "lab.regard.vitesse_aide": {
+   "source": "Ralentir ce qui tourne pour le regarder (une attente à chaque image), et la vitesse du replay des moments",
+   "source_lang": "fr",
+   "module": "primordial/app/regard.py",
+   "function": "Regard.__init__",
    "kind": "lab"
   },
   "lab.regard.vue_impossible": {

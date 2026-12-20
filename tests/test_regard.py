@@ -240,3 +240,79 @@ class Window(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class PlayPauseSpeed(unittest.TestCase):
+    """1.25.12: from its view, a run can be paused and resumed, slowed down, and its kept moments replayed."""
+
+    def test_pause_resume_speed_and_replay(self):
+        import time as _time
+        import numpy as _np
+        from PySide6.QtCore import QThread
+        from PySide6.QtWidgets import QApplication
+        from primordial.app.regard import Regard
+        app = QApplication.instance() or QApplication([])
+
+        def spin(sec, until=lambda: False):
+            end = _time.time() + sec
+            while _time.time() < end and not until():
+                app.processEvents()
+                _time.sleep(.02)
+
+        vol = _np.zeros((16, 16, 16, 4), _np.uint8)
+        vol[6:10, 6:10, 6:10] = 200
+
+        class Run(QThread):
+            def __init__(self, look, flag):
+                super().__init__()
+                self.look, self.stop, self.t = look, False, 0
+                if flag:
+                    self.paused = False
+
+            def run(self):
+                while not self.stop and self.t < 100000:
+                    self.t += 1
+                    self.look.feed(self.t, rgba=vol, measures=dict(x=self.t))
+                    self.msleep(2)
+        for flag in (True, False):                          # a run with its own pause flag, and one without
+            look = Regard(every=1)
+            look.start('t')
+            r = Run(look, flag)
+            r.start()
+            spin(3, lambda: look.running_now() and r.t > 5)
+            spin(.3)                                        # the buttons follow at the next refresh
+            self.assertTrue(look.play.isEnabled())
+            look.toggle_run()
+            spin(.3)
+            a = r.t
+            spin(.5)
+            self.assertLessEqual(r.t - a, 1, flag)          # paused
+            self.assertTrue(look.is_paused())
+            self.assertIn('▶', look.play.text())
+            look.toggle_run()
+            spin(.5)
+            self.assertGreater(r.t - a, 3, flag)            # going again
+            look.speed.setCurrentIndex(look.speed.findData(250))
+            spin(.2)
+            b = r.t
+            spin(1.)
+            self.assertLessEqual(r.t - b, 6, flag)          # slowed: about 4 pictures a second
+            look.toggle_run()                               # paused, then the tool closes: the run still ends
+            r.stop = True
+            self.assertTrue(r.wait(3000), flag)
+            look.stop()
+        look = Regard(every=1)                              # the moments, replayed
+        look.start('m')
+        for t in range(1, 6):
+            look.moments.add(t, vol)
+        spin(.3)
+        look.speed.setCurrentIndex(0)
+        self.assertTrue(look.replay.isEnabled())
+        look.replay.setChecked(True)
+        self.assertEqual(look.cursor, 0)
+        spin(3, lambda: not look.replay.isChecked())
+        self.assertFalse(look.replay.isChecked())            # it stops at the last moment
+        self.assertEqual(look.cursor, 4)
+        look.go_live()
+        self.assertIsNone(look.cursor)
+        look.stop()

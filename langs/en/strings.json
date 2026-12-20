@@ -1641,5 +1641,17 @@
  "lab.poste.outils": "The tools",
  "lab.poste.les_kits": "The kits",
  "lab.poste.menu_arreter2": "Stop",
- "kit.on_the_desk.9a92": "on the desk"
+ "kit.on_the_desk.9a92": "on the desk",
+ "lab.regard.pause": "⏸ Pause",
+ "lab.regard.pause_aide": "Pause what runs, or start it again (space bar when the view has the focus)",
+ "lab.regard.reprendre": "▶ Resume",
+ "lab.regard.v_max": "Speed: full",
+ "lab.regard.v_vite": "Speed: fast",
+ "lab.regard.v_moyen": "Speed: medium",
+ "lab.regard.v_lent": "Speed: slow",
+ "lab.regard.v_tres_lent": "Speed: very slow",
+ "lab.regard.vitesse_aide": "Slow down what runs to watch it (a wait at each picture), and the speed of the replay of the moments",
+ "lab.regard.rejouer": "▶ Replay",
+ "lab.regard.rejouer_aide": "Replay the kept moments, from the start (or from where you are) to the last, at the speed chosen",
+ "lab.regard.arreter_replay": "⏹ Stop"
 }

@@ -1641,5 +1641,17 @@
  "lab.poste.outils": "Les outils",
  "lab.poste.les_kits": "Les kits",
  "lab.poste.menu_arreter2": "Arrêter",
- "kit.on_the_desk.9a92": "sur le bureau"
+ "kit.on_the_desk.9a92": "sur le bureau",
+ "lab.regard.pause": "⏸ Pause",
+ "lab.regard.pause_aide": "Mettre en pause ce qui tourne, ou le relancer (barre d’espace quand la vue a le focus)",
+ "lab.regard.reprendre": "▶ Reprendre",
+ "lab.regard.v_max": "Vitesse : pleine",
+ "lab.regard.v_vite": "Vitesse : rapide",
+ "lab.regard.v_moyen": "Vitesse : moyenne",
+ "lab.regard.v_lent": "Vitesse : lente",
+ "lab.regard.v_tres_lent": "Vitesse : très lente",
+ "lab.regard.vitesse_aide": "Ralentir ce qui tourne pour le regarder (une attente à chaque image), et la vitesse du replay des moments",
+ "lab.regard.rejouer": "▶ Rejouer",
+ "lab.regard.rejouer_aide": "Rejouer les moments gardés, du début (ou d’où vous êtes) jusqu’au dernier, à la vitesse choisie",
+ "lab.regard.arreter_replay": "⏹ Arrêter"
 }

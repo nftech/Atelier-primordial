@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.11)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.12)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -428,6 +428,14 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
   sous Windows ce sera celui du système (H.264 demandé) : **pas essayé**.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
+
+### 1.25.12 — lecture, pause et vitesse dans chaque vue (20 décembre 2026, version d'essai)
+
+Seb : « there is no play button, speed, nothing ». `Regard` : `play` (⏸/▶, `toggle_run`, barre d'espace), `speed`
+(attente par image : 0, 60, 250, 800, 2000 ms), `replay` (`_replay`, `_replay_step`). `feed` appelle `_wait_here` :
+dans le fil du calcul seulement (jamais dans celui de la fenêtre), il retient `runner` (le fil qui nourrit la vue),
+attend avec sa pause (`paused`) s'il en a une, sinon avec celle de la vue, puis le temps de la vitesse ; il rend la
+main dès que le calcul doit s'arrêter (`stop`, interruption, `Regard.stop`). Test : `test_regard.PlayPauseSpeed`.
 
 ### 1.25.11 — publier une version, écrit et outillé (19 décembre 2026, pré-version sur le site)
 
