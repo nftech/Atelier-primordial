@@ -1,0 +1,14 @@
+{
+ "nom": "musique",
+ "ajouts": [
+  "devkit/kits/musique/musique.py"
+ ],
+ "depart": [
+  "planeurs",
+  "musique",
+  "lanceur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/musique/LISEZ_MOI_MUSIQUE.md"
+}

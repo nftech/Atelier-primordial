@@ -437,6 +437,8 @@ Seb : « Make it 1.25.13 and update the manuals and all the devkit, make the que
 `take_earlier()` reprend la première fois le `config.json` le plus récent de ce kit ou d'un kit voisin (copié),
 écriture atomique. `app/profil.py` : l'onglet Profil, `summary`, `export_profile`, `import_profile` (ajoute, ne retire
 rien ; le dossier de données n'est pas emporté). `outils/tests.py` donne aux tests un profil à eux.
+Seb : « Can we have a music kit? To experience the vibration in audio » : `devkit/kits/musique/` (vingtième kit) :
+`levels`, `Synth.grain`, `Ear`, `Player` (QAudioSink nourri par le minuteur de l'onglet), `musique.wav` et `pas.csv`.
 `quetes.py` : `CHAPTERS`, `OTHERS`, `chapter_of`, `kit_quests` (la liste `QUETES` d'un kit), `opened` (ce qui est
 ouvert et pourquoi le reste ne l'est pas), `achievements`, `total_xp` ; le tableau : en-têtes de chapitres, 🔒,
 « Mode libre », le bouton 🏆 et sa page, les nouveaux succès et niveaux dits à l'enregistrement, `envois.jsonl`.

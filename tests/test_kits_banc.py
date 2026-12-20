@@ -68,7 +68,7 @@ class Bench(unittest.TestCase):
             self.assertIn(m.TOOL['prise'], ('planeur', 'monde', 'recette', 'essai'))
             sockets[d.name] = m.TOOL['prise']
             self.assertTrue((d / 'kit.json').exists() and list(d.glob('LISEZ_MOI_*.md')), d.name)
-        self.assertEqual(len(sockets), 19)
+        self.assertEqual(len(sockets), 20)
         self.assertEqual((sockets['invite'], sockets['temoin'], sockets['dessin'], sockets['confirmer']), ('planeur', 'monde', 'recette', 'essai'))
         self.assertEqual(prises.rules_of(kit('blessure')), {'HEAL': .8})
         self.assertIn('TURN', prises.rules_of(kit('rencontres')))

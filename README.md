@@ -112,6 +112,13 @@ to another computer: « Export my profile » (one zip), « Import a profile » (
 named `PORTABLE` in the kit's folder keeps the settings beside the kit as before.
 
 
+**A music kit.** « Music » (`devkit/kits/musique/`) lets you listen to a body vibrate: each matter (red, green, blue)
+is a voice of a chord, loud when the shape of that matter changes during the step and silent when it glides without
+changing, so a body that pulses beats; the chord rises with the speed, the sound goes left or right with the
+direction, a bell rings at a split. Nothing is composed: these are the world's numbers, step by step. It listens to a
+glider alone, or to the live world or a dish that runs; each run keeps `musique.wav` and `pas.csv`. Live sound needs a
+sound output and PySide6_Addons. A way to listen, not a measure.
+
 **The questline.** The quests are grouped in six chapters that open one after the other: *First steps* (a glider,
 its speed, its birth, its heartbeat), *Meetings*, *Bodies and vesicles*, *Put to the test*, *Scales*, *Confirm*; then
 *Other kits*. A chapter opens once one quest of the chapter before it is logged; a kit's discovery opens once another
@@ -125,7 +132,7 @@ A new one is said when you log the quest that brings it, and so is a new level.
 
 **The manuals** (`docs/MANUAL_EN.pdf`, `docs/MANUEL_FR.pdf`) are redone on this version: the desk and its +, the
 tab Kits and where kits plug in, Quests and achievements, pause and speed in every view, the pipette into a new dish,
-notes and favourites on gliders, the nineteen kits. **The dev kit 1.3**: quests for your kit, the desk, scipy
+notes and favourites on gliders, the twenty kits. **The dev kit 1.3**: quests for your kit, the desk, scipy
 optional, play and pause, threads (`devkit/README.md`, `devkit/BUILD_ON_TOP.md` steps 4 and 5).
 
 ## New in 1.25.12 (20 December 2026, a test build, not on the website): Quests, play and pause in every view, and fixes
@@ -643,6 +650,8 @@ les retrouve, et la première fois 1.26 reprend ceux du dernier kit décompress�
 tel quel). L'onglet **Profil** montre tout (pseudo, niveau, succès, favoris et notes) et l'emporte sur un autre
 ordinateur (exporter, importer : on ajoute, on ne retire rien). Un fichier `PORTABLE` dans le dossier du kit garde les
 réglages à côté du kit, comme avant (clé USB).
+Un kit **Musique** fait entendre un corps qui vibre : chaque matière est une voix, forte quand sa forme change,
+l'accord monte avec la vitesse ; rien n'est composé, et chaque essai garde `musique.wav` et `pas.csv`.
 Les quêtes sont rangées en six chapitres qui s'ouvrent l'un après l'autre (*Premiers pas*, *Rencontres*, *Corps et
 vésicules*, *À l'épreuve*, *Échelles*, *Confirmer*) ; « Mode libre » ouvre tout. Des **succès** lus dans votre journal
 (Premier pas, Touche-à-tout, Tout l'atelier, Découvreur, Explorateur, Le carnet, Semeur, La Lagune, L'œil ouvert, De

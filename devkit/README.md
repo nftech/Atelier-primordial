@@ -48,7 +48,8 @@ study did not confirm that the targeting itself is the cause. Everything else is
   not wait for it. A thread or a process kept as `runner`, `worker`, `proc`… shows in the strip with a Stop.
 - **Publishing.** `PUBLIER.md` and the tools in `outils/` (version, tests, the all-in-one zip, the checks before
   publishing, the release notes). `outils/devkit_manifeste.py` writes `devkit/MANIFEST.sha256` again.
-- Nineteen example kits now (`kits/`), each with its note and its test.
+- Twenty example kits now (`kits/`), each with its note and its test. The newest, `kits/musique/`, turns a run into
+  sound (a thread fills a queue, the tab's timer feeds Qt's sound output, a WAV is always written).
 
 **New in dev kit 1.2.4 (19 December 2026, with the test build 1.25.9):** where a kit plugs in, and the kit bench.
 A kit's `TOOL` now says its socket, `prise`: `'planeur'` (a glider), `'monde'` (a world that runs), `'recette'` (a
