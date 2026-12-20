@@ -25,7 +25,7 @@ SKIN = 2                  # PROPOSAL: the skin is the two layers of cells neares
 def inside(T, A=None, thr=.1, min_cells=MIN_CELLS):
     """(labels, bodies): bodies is a list of dict(label, cells, holes, hollow, membrane, organelles). T the matter
     (n, n, n); A the channels (C, n, n, n), without which membranes and organelles are not looked for."""
-    from scipy import ndimage
+    from .ndimage_lite import ndimage              # scipy.ndimage, or NumPy alone without scipy (1.25.12)
     from . import corps
     top = float(T.max())
     lab = corps.label(T > thr * top) if top > 0 else np.zeros(T.shape, np.int32)

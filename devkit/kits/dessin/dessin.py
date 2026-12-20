@@ -84,7 +84,7 @@ def fit_side(shape, radius, length):
 def start(masks, channels, per_cell=(.6, .6, .6), parts=(0, 1, 2), soft=.6):
     """A (channels, n, n, n): each part's cells filled with `per_cell` of matter in its channel (`parts`: the channel
     of the outline, of the lattice, of the piece), the edges softened a little (matter kept, faces joining)."""
-    from scipy import ndimage
+    from primordial.ndimage_lite import ndimage    # scipy.ndimage, or NumPy alone without scipy (1.25.12)
     outline, lattice, bit, _ = masks
     A = np.zeros((channels,) + outline.shape)
     for m, c, v in zip((outline, lattice, bit), parts, per_cell):

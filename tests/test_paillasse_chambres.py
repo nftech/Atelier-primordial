@@ -92,6 +92,24 @@ class BigBench(unittest.TestCase):
         self.bench.remove(one)
         self.assertIs(self.bench.chosen, two)
 
+    def test_the_pipette_into_a_new_dish(self):
+        """1.25.12: the pipette no longer needs a dish to put its sample in: « New dish » makes one, under the
+        physics the sample came from, holding the sample alone."""
+        one = self.bench.add(self.dish())
+        self.wait(lambda: one.runner.tick >= 2)
+        self.assertFalse(self.bench.to_new.isVisible())
+        self.bench.pipette.setChecked(True)
+        self.bench.clicked(one)                                  # where to take from
+        self.assertTrue(self.bench.to_new.isVisible())
+        self.assertIsNotNone(self.bench.into_new_dish())
+        self.wait(lambda: len(self.bench.panels) == 2)
+        new = self.bench.panels[1]
+        self.assertEqual(new.dish['physique'], one.dish['physique'])
+        self.assertGreater(float(new.dish['A'].sum()), 0)
+        self.assertLess(float(new.dish['A'].sum()), float(one.dish['A'].sum()))
+        self.assertFalse(self.bench.pipette.isChecked())
+        self.wait(lambda: new.runner.tick >= 2)
+
     def test_copy_twin_checkpoint_and_reopen(self):
         p = self.bench.add(self.dish(), 'nu', 'pauvre', (), 303.15)
         self.wait(lambda: p.runner.tick >= 4)

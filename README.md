@@ -99,7 +99,32 @@ spot (`primordial/bases.py`).
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
 
-## New in 1.25.12 (20 December 2026, a test build, not on the website): play, pause and speed in every view
+## New in 1.25.12 (20 December 2026, a test build, not on the website): Quests, play and pause in every view, and fixes
+
+**Quests** (a tab of its own, second in the all-in-one). Seb: « launch all the kits one by one as quests with xp ».
+Small try-and-see studies, up to three per kit: ★ easy (try it), ★★ study (one question asked more closely) and
+★★★ discovery (experimental: the kit as it is, but larger — a bigger world, four times the steps, more draws — no fixed
+question, note anything strange). « Launch » opens the kit on the desk with something drawn at random (a glider, a seed,
+a set of rules, the live world, or Lagune for the quests on its vesicles). Afterwards, the log: ticks for what you saw,
+counters with **+1** for how many, the step it happened at and how long it lasted, a note. Each logged quest gives XP
+(10, 15 or 20, more the first time) on an easy log scale: level 2 at 10 XP, then 25, 48, 81, 132… and no last level.
+It goes to `quetes/journal.jsonl` in your data folder. **Making room**: asked once, at the first launch, then kept (the
+box « ⚡ Make room » changes it): each launch pauses the live world (unless the quest needs it), the dishes and the
+other kits, and closes the tabs of the kits that are not running.
+« Send my log to the lab… » opens GitHub with the log written out; you read it, then send it, or not. Each line is a
+crowd point: one person's look at one run. Many of them together may say something; one alone is an observation.
+
+**Fixes.**
+- **No scipy, no problem.** scipy is optional in the Atelier (the engine and the sealed studies use NumPy's
+  Fourier transform), but the body measures (membranes, enclosed pieces) and two kits needed it: « Bodies of the live
+  world » failed with « No module named scipy » on a computer without it. They now use `primordial/ndimage_lite.py`,
+  NumPy versions of the few tools they need, which give the same results (tests/test_ndimage_lite.py). « Measure this
+  computer » and a click on a model's body work without scipy too.
+- **The pipette needs no dish first.** After choosing where to take from, « → New dish » puts the sample alone in a
+  new dish, under the physics it came from. And a Petri dish opened before the live world (as at every start) now
+  reaches it: its « Live world » button for the pipette is there.
+
+**Play, pause and speed in every view**
 
 Seb: « there is no play button, speed, nothing ». The view every kit shows (the 3D picture, the curves, the
 moments) now has, under its curves: **⏸ Pause / ▶ Resume** for the run that feeds it (the space bar too; for a run
@@ -582,7 +607,12 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
 
-**Nouveau en 1.25.12 (20 décembre 2026, version d'essai, pas sur le site) : lecture, pause et vitesse dans chaque vue.**
+**Nouveau en 1.25.12 (20 décembre 2026, version d'essai, pas sur le site) : les Quêtes, lecture et pause dans chaque vue, des corrections.**
+**Quêtes** : 23 petites études, une ou deux par kit ; « Lancer » ouvre le kit avec un tirage au hasard ; ensuite, ce que
+vous avez vu (cases à cocher, compteurs **+1**, le pas, la durée, une note), de l'XP, et votre journal
+(`quetes/journal.jsonl`), que vous pouvez envoyer au labo si vous le voulez. **Sans scipy** : les mesures des corps
+marchent maintenant sans (`primordial/ndimage_lite.py`). **La pipette** dépose aussi dans une boîte neuve, et la
+boîte de Petri ouverte avant le monde vivant l'atteint.
 Sous les courbes de la vue de chaque kit : **⏸ Pause / ▶ Reprendre** (aussi la barre d'espace), une **vitesse** (pleine,
 rapide, moyenne, lente, très lente) et **▶ Rejouer**, qui rejoue les moments gardés à cette vitesse.
 

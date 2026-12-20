@@ -429,7 +429,17 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
 
-### 1.25.12 — lecture, pause et vitesse dans chaque vue (20 décembre 2026, version d'essai)
+### 1.25.12 — Quêtes, lecture et pause, corrections (20 décembre 2026, version d'essai)
+
+Quêtes : `primordial/app/quetes.py` (`QUESTS`, `Board`, `xp_for`, `level_of`, `crowd_text`) ; l'onglet `quetes`
+dans `poste.tools()` et dans `devkit/kits/tout_en_un.json` ; test `tests/test_quetes.py` (dans le parcours). Sans scipy :
+`primordial/ndimage_lite.py` (`Lite` : `label`, `find_objects`, `binary_fill_holes`, `distance_transform_cdt`,
+`binary_dilation`, `gaussian_filter` ; `ndimage` est celui de scipy s'il est là), utilisé par `organites`,
+`corps_vivant`, `dessin`, `modeles.body_at` ; `machine.time_step` et `core_choices` sans scipy ; test
+`tests/test_ndimage_lite.py` (avec scipy masqué). Pipette : `Paillasse.into_new_dish`, `NEW_DISH`, `physics_of`,
+`set_live` (appelé par `Poste.live`).
+
+Lecture, pause et vitesse :
 
 Seb : « there is no play button, speed, nothing ». `Regard` : `play` (⏸/▶, `toggle_run`, barre d'espace), `speed`
 (attente par image : 0, 60, 250, 800, 2000 ms), `replay` (`_replay`, `_replay_step`). `feed` appelle `_wait_here` :

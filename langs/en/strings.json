@@ -1653,5 +1653,11 @@
  "lab.regard.vitesse_aide": "Slow down what runs to watch it (a wait at each picture), and the speed of the replay of the moments",
  "lab.regard.rejouer": "▶ Replay",
  "lab.regard.rejouer_aide": "Replay the kept moments, from the start (or from where you are) to the last, at the speed chosen",
- "lab.regard.arreter_replay": "⏹ Stop"
+ "lab.regard.arreter_replay": "⏹ Stop",
+ "lab.paillasse.pipette_nouvelle": "→ New dish",
+ "lab.paillasse.pipette_nouvelle_aide": "With the pipette: put the sample down in a new dish, alone, under the physics it came from",
+ "lab.paillasse.pipette_nom": "pipette from {name}",
+ "lab.paillasse.pipette_dans_nouvelle": "Pipette: {matiere:.2f} of matter from « {name} » in a new dish.",
+ "lab.poste.t_quetes": "Quests",
+ "lab.poste.q_quetes": "The kits one by one, as small studies: a random draw, what you saw, XP, your log"
 }

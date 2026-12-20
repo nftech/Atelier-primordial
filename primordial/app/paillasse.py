@@ -590,6 +590,20 @@ class DishPanel(QFrame):
                            + ''.join('\n' + n for n in r.notes[-2:]))
 
 
+NEW_DISH = object()                     # the pipette's « new dish »: a target that is not there yet (1.25.12)
+
+
+def physics_of(end):
+    """The physics a sample came from: a dish's own, or the live world's (as chambres.region keeps it)."""
+    if isinstance(end, LiveEnd):
+        st = getattr(end.live, 'stepper', None)
+        u = getattr(st, 'live', None)
+        settings = (u.us[0].settings if hasattr(u, 'us') else u.settings) if u is not None else end.live.settings
+        return {k: v for k, v in U.to_json(settings).items()
+                if k not in ('P', 'Q', 'seed', 'terrain', 'murs', 'origines', 'echanges', 'crispr', 'boite')}
+    return dict(end.dish['physique'])
+
+
 class LiveEnd:
     """The live world, for the pipette, the chambers and the saves: asked between two of its steps."""
     def __init__(self, live):
@@ -808,7 +822,11 @@ class Paillasse(QWidget):
         self.live_button.setToolTip(tr('lab.paillasse.avec_la_pipette_prelever_dans_le_monde_v', 'Avec la pipette : prélever dans le monde vivant (au plus dense) ou y déposer (au point des coupes)'))
         self.live_button.clicked.connect(lambda: self.live and self.clicked(LiveEnd(self.live)))
         self.live_button.setVisible(live is not None)
-        buttons = [self.pipette, self.live_button]
+        self.to_new = QPushButton(tr('lab.paillasse.pipette_nouvelle', '→ Nouvelle boîte'))     # 1.25.12
+        self.to_new.setToolTip(tr('lab.paillasse.pipette_nouvelle_aide', 'Avec la pipette : déposer le prélèvement dans une boîte neuve, seul, sous la physique d’où il vient'))
+        self.to_new.clicked.connect(self.into_new_dish)
+        self.to_new.setVisible(False)
+        buttons = [self.pipette, self.live_button, self.to_new]
         for text, fn, tip in ((tr('lab.paillasse.imprimante', 'Imprimante…'), self.show_printer, tr('lab.paillasse.poser_des_organismes_et_un_substrat_dans', 'Poser des organismes et un substrat dans une nouvelle boîte')),
                               (tr('lab.paillasse.contamination', 'Contamination…'), lambda: self.show_contamination(), tr('lab.paillasse.mettre_une_espece_un_corps_un_motif_un_c', 'Mettre une espèce, un corps, un motif, un cristal ou un monde dans des boîtes')),
                               (tr('lab.paillasse.sterilisation', 'Stérilisation…'), lambda: self.show_sterilization(), tr('lab.paillasse.le_cur_des_corps_devient_roche_le_reste', 'Le cœur des corps devient roche, le reste nourriture dure ; la structure gardée en cristal')),
@@ -918,8 +936,22 @@ class Paillasse(QWidget):
             else:
                 p.setStyleSheet('')
 
+    def set_live(self, live):
+        """The live world, when it opens after the bench (1.25.12): the pipette and the chambers reach it from then on."""
+        self.live = live
+        self.live_button.setVisible(live is not None)
+
+    def into_new_dish(self):
+        """The pipette's sample, into a new dish of its own (1.25.12): no dish needs to be there first."""
+        if not self.pipette.isChecked() or self._from is None or self._waiting:
+            return None
+        self._waiting = (self._from, NEW_DISH, self._from.ask_take())
+        self.to_new.setVisible(False)
+        return self._waiting
+
     def _pipette(self, on):
         self._from = self._waiting = None
+        self.to_new.setVisible(False)
         self._mark()
         self.status.setText(tr('lab.paillasse.pipette_clique_l_image_de_la_boite_ou_pr', 'Pipette : clique l\'image de la boîte où prélever (ou « Monde vivant »).') if on else tr('lab.paillasse.boite_s_sur', '{len} boîte(s) sur {most}').format(len=len(self.panels), most=MOST))
 
@@ -932,6 +964,7 @@ class Paillasse(QWidget):
             return
         if self._from is None:
             self._from = end
+            self.to_new.setVisible(True)
             self._mark()
             self.status.setText(tr('lab.paillasse.pipette_prelevement_dans_clique_maintena', 'Pipette : prélèvement dans « {name} ». Clique maintenant la boîte où déposer.').format(name=end.name()))
         elif end != self._from:
@@ -944,6 +977,19 @@ class Paillasse(QWidget):
             return
         sample = (job.result or {}).get('prelevement')
         alive = dst in self.ends()
+        if dst is NEW_DISH and not job.error and isinstance(sample, dict):
+            try:
+                element = dict(nom=tr('lab.paillasse.pipette_nom', 'pipette de {name}').format(name=src.name()), physique=physics_of(src),
+                               P=sample['P'], Q=sample['Q'], A=sample['A'], G=sample['G'], noms=list(sample['noms']))
+                panel = self.add(B.compose([element], ['centre']), 'nu', 'sans')
+                text = (tr('lab.paillasse.pipette_dans_nouvelle', 'Pipette : {matiere:.2f} de matière de « {name} » dans une boîte neuve.').format(matiere=sample['matiere'], name=src.name())
+                        if panel is not None else self.status.text())
+            except (ValueError, KeyError) as e:
+                text = tr('lab.paillasse.pipette_prelevement_impossible', 'Pipette : prélèvement impossible ({error}).').format(error=e)
+            self._waiting = None
+            self.pipette.setChecked(False)
+            self.status.setText(text)
+            return
         if job.error:
             text = tr('lab.paillasse.pipette_prelevement_impossible', 'Pipette : prélèvement impossible ({error}).').format(error=job.error)
         elif isinstance(sample, dict) and alive:

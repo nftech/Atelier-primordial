@@ -347,7 +347,7 @@ def body_at(field, at):
     """The body under a click: `at` holds a coordinate for each of the field's last axes seen (2D shadow or 1D line).
     The world wraps around, so it is first rolled to bring the click to the centre. Returns the body alone, cropped
     with a margin, or None. A cell belongs to a body when it holds at least twice the world's average (compare.bodies)."""
-    from scipy import ndimage
+    from ..ndimage_lite import HAS_SCIPY, ndimage       # scipy.ndimage, or NumPy alone (1.25.12)
     a = np.asarray(field, float)
     shift = [0] * a.ndim
     seen = list(range(a.ndim - len(at), a.ndim))
@@ -362,8 +362,12 @@ def body_at(field, at):
     if len(seen) == a.ndim:
         k = lab[centre]
         if not k:                                              # the nearest body to the click
-            d = ndimage.distance_transform_edt(lab == 0, return_indices=True)[1]
-            k = lab[tuple(idx[centre] for idx in d)]
+            if HAS_SCIPY:
+                d = ndimage.distance_transform_edt(lab == 0, return_indices=True)[1]
+                k = lab[tuple(idx[centre] for idx in d)]
+            else:
+                cells = np.argwhere(lab > 0)
+                k = lab[tuple(cells[int(np.argmin(((cells - np.array(centre)) ** 2).sum(1)))])]
     else:                                                      # a click on a shadow: the heaviest body along the depth
         column = lab[(slice(None),) * (a.ndim - len(seen)) + centre]
         ks = [x for x in np.unique(column) if x]

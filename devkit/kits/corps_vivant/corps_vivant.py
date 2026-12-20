@@ -53,7 +53,7 @@ TURNS = (('corps', L('le nombre de corps', 'the number of bodies')), ('organites
 def bodies(T, thr=.1, min_cells=MIN_CELLS, hollow=HOLLOW):
     """The bodies of a matter field T (n, n, n): (labels, list of dict(label, cells, holes, hollow)). Labels follow
     corps.label (walls wrapping); holes are the cells a filled body gains (its closed cavities)."""
-    from scipy import ndimage
+    from primordial.ndimage_lite import ndimage    # scipy.ndimage, or NumPy alone without scipy (1.25.12)
     from primordial import corps
     occ = T > thr * float(T.max()) if T.max() > 0 else np.zeros(T.shape, bool)
     lab = corps.label(occ)

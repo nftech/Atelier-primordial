@@ -47,12 +47,22 @@ def memory():
 
 
 def core_choices(cores):
+    """The numbers of cores worth measuring; one only without scipy (NumPy's Fourier transform uses one)."""
+    try:
+        import scipy  # noqa: F401
+    except ImportError:
+        return [1]
     return sorted({c for c in (1, 2, 4, cores // 2, cores - 1, cores, 8, 12, 16) if 1 <= c <= cores})
 
 
 def time_step(n, workers, steps=2, rules='Y015'):
     """Milliseconds a step of a cloud of side n takes with `workers` cores (the best of `steps`, after one to warm up)."""
-    from scipy import fft
+    import contextlib
+    try:
+        from scipy import fft
+        cores = fft.set_workers(workers)
+    except ImportError:                                    # NumPy's Fourier transform: one core, whatever is asked
+        cores = contextlib.nullcontext()
     from . import nuages, univers3d as U
     from .bases import universe
     settings, channels, emptied, _ = nuages.rules_of(rules)
@@ -62,7 +72,7 @@ def time_step(n, workers, steps=2, rules='Y015'):
     u.A[:] = nuages.cloud(n, channels, .05, 6., 1, emptied, 1.)
     u.G[:] = nuages.patches(n, len(u.P), 6., 1)
     best = None
-    with fft.set_workers(workers):
+    with cores:
         u.step()
         for _ in range(steps):
             t0 = time.perf_counter()

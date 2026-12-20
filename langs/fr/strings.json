@@ -1653,5 +1653,11 @@
  "lab.regard.vitesse_aide": "Ralentir ce qui tourne pour le regarder (une attente à chaque image), et la vitesse du replay des moments",
  "lab.regard.rejouer": "▶ Rejouer",
  "lab.regard.rejouer_aide": "Rejouer les moments gardés, du début (ou d’où vous êtes) jusqu’au dernier, à la vitesse choisie",
- "lab.regard.arreter_replay": "⏹ Arrêter"
+ "lab.regard.arreter_replay": "⏹ Arrêter",
+ "lab.paillasse.pipette_nouvelle": "→ Nouvelle boîte",
+ "lab.paillasse.pipette_nouvelle_aide": "Avec la pipette : déposer le prélèvement dans une boîte neuve, seul, sous la physique d’où il vient",
+ "lab.paillasse.pipette_nom": "pipette de {name}",
+ "lab.paillasse.pipette_dans_nouvelle": "Pipette : {matiere:.2f} de matière de « {name} » dans une boîte neuve.",
+ "lab.poste.t_quetes": "Quêtes",
+ "lab.poste.q_quetes": "Les kits un par un, en petites études : un tirage au hasard, ce que vous avez vu, de l’XP, votre journal"
 }

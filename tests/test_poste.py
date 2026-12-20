@@ -300,6 +300,19 @@ class Window(unittest.TestCase):
             pump(.3)
         self.assertIsNone(onglets.host())
 
+    def test_a_bench_opened_before_the_live_world_reaches_it(self):
+        """1.25.12: the Petri dish opened first (as at every start) gets the live world when it opens: its button for
+        the pipette is there."""
+        from primordial.app.poste import Poste
+        w = Poste(force_cpu=True)
+        try:
+            b = w.bench()
+            live = w.live()
+            self.assertIs(b.live, live)
+            self.assertFalse(b.live_button.isHidden())
+        finally:
+            w.close()
+
     def test_starts_with_gliders_dish_live_world_in_order(self):
         from primordial.app.poste import Poste, tools
         self.assertEqual(list(tools())[:3], ['planeurs', 'paillasse', 'vivant'])

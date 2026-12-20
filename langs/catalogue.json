@@ -6064,6 +6064,13 @@
    "function": "Paillasse._pipette",
    "kind": "lab"
   },
+  "lab.paillasse.pipette_dans_nouvelle": {
+   "source": "Pipette : {matiere:.2f} de matière de « {name} » dans une boîte neuve.",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Paillasse._pour",
+   "kind": "lab"
+  },
   "lab.paillasse.pipette_de_matiere_de_deposee_dans": {
    "source": "Pipette : {matiere:.2f} de matière de « {name} » déposée dans « {name2} ».",
    "source_lang": "fr",
@@ -6076,6 +6083,27 @@
    "source_lang": "fr",
    "module": "primordial/app/paillasse.py",
    "function": "Paillasse._pour",
+   "kind": "lab"
+  },
+  "lab.paillasse.pipette_nom": {
+   "source": "pipette de {name}",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Paillasse._pour",
+   "kind": "lab"
+  },
+  "lab.paillasse.pipette_nouvelle": {
+   "source": "→ Nouvelle boîte",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Paillasse.__init__",
+   "kind": "lab"
+  },
+  "lab.paillasse.pipette_nouvelle_aide": {
+   "source": "Avec la pipette : déposer le prélèvement dans une boîte neuve, seul, sous la physique d’où il vient",
+   "source_lang": "fr",
+   "module": "primordial/app/paillasse.py",
+   "function": "Paillasse.__init__",
    "kind": "lab"
   },
   "lab.paillasse.pipette_prelevement_dans_clique_maintena": {
@@ -7331,6 +7359,13 @@
    "function": "tools",
    "kind": "lab"
   },
+  "lab.poste.q_quetes": {
+   "source": "Les kits un par un, en petites études : un tirage au hasard, ce que vous avez vu, de l’XP, votre journal",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
   "lab.poste.q_regarder": {
    "source": "Les mondes de l’article, à la souris, et le jeu",
    "source_lang": "fr",
@@ -7473,6 +7508,13 @@
   },
   "lab.poste.t_planeurs": {
    "source": "Planeurs",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_quetes": {
+   "source": "Quêtes",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "tools",
