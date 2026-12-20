@@ -99,7 +99,7 @@ spot (`primordial/bases.py`).
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
 
-## New in 1.26.0 (20 December 2026, a test build, not on the website): a kept profile, the questline and achievements, the manuals, the dev kit 1.3
+## New in 1.26.0 (20 December 2026): a kept profile, the questline and achievements, the manuals, the dev kit 1.3
 
 **Your profile is kept.** Until 1.25 the settings (language, nickname, data folder, the desk, the quests' options)
 were in `config.json` inside the kit's folder, so every new download started blank. From 1.26 they are a profile kept
@@ -135,7 +135,7 @@ tab Kits and where kits plug in, Quests and achievements, pause and speed in eve
 notes and favourites on gliders, the twenty kits. **The dev kit 1.3**: quests for your kit, the desk, scipy
 optional, play and pause, threads (`devkit/README.md`, `devkit/BUILD_ON_TOP.md` steps 4 and 5).
 
-## New in 1.25.12 (20 December 2026, a test build, not on the website): Quests, play and pause in every view, and fixes
+## New in 1.25.12 (20 December 2026, a test build, published inside 1.26.0): Quests, play and pause in every view, and fixes
 
 **Quests** (a tab of its own, second in the all-in-one). Seb: « launch all the kits one by one as quests with xp ».
 Small try-and-see studies, up to three per kit: ★ easy (try it), ★★ study (one question asked more closely) and
@@ -643,7 +643,7 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
 
-**Nouveau en 1.26.0 (20 décembre 2026, version d'essai, pas sur le site) : un profil gardé, la quête et les succès, les manuels, le kit de développement 1.3.**
+**Nouveau en 1.26.0 (20 décembre 2026) : un profil gardé, la quête et les succès, les manuels, le kit de développement 1.3.**
 Vos réglages (langue, pseudo, dossier de données, bureau, options des quêtes) ne sont plus dans le dossier du kit mais
 dans un profil gardé sur l'ordinateur (`%APPDATA%\Atelier primordial\profil.json` sous Windows) : une nouvelle version
 les retrouve, et la première fois 1.26 reprend ceux du dernier kit décompressé à côté (copiés, l'ancien dossier reste
@@ -658,7 +658,7 @@ vésicules*, *À l'épreuve*, *Échelles*, *Confirmer*) ; « Mode libre » ouvre
 la découverte à la preuve, Fidèle, Point de foule, un par chapitre), chacun avec son XP. Les **manuels** sont refaits
 sur cette version ; le **kit de développement 1.3** explique les quêtes d'un kit, le bureau, scipy facultatif.
 
-**Nouveau en 1.25.12 (20 décembre 2026, version d'essai, pas sur le site) : les Quêtes, lecture et pause dans chaque vue, des corrections.**
+**Nouveau en 1.25.12 (20 décembre 2026, version d'essai, publiée dans 1.26.0) : les Quêtes, lecture et pause dans chaque vue, des corrections.**
 **Quêtes** : 23 petites études, une ou deux par kit ; « Lancer » ouvre le kit avec un tirage au hasard ; ensuite, ce que
 vous avez vu (cases à cocher, compteurs **+1**, le pas, la durée, une note), de l'XP, et votre journal
 (`quetes/journal.jsonl`), que vous pouvez envoyer au labo si vous le voulez. **Sans scipy** : les mesures des corps

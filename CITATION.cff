@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use the Atelier primordial, please cite the software and the paper below."
 title: "Atelier primordial: a 3D artificial-life lab (Rouxel Lenia+), with the models of other researchers"
-version: "1.25.7"
-date-released: "2026-12-19"
+version: "1.26.0"
+date-released: "2026-12-20"
 license: MIT
 type: software
 doi: "10.5281/zenodo.25046240"   # all versions; 1.22.0, for the paper and Studies 6 to 10: 10.5281/zenodo.25046241

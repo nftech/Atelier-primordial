@@ -429,7 +429,7 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
 
-### 1.26.0 — un profil gardé, la quête, les succès, les manuels, le kit de développement 1.3 (20 décembre 2026, version d'essai)
+### 1.26.0 — un profil gardé, la quête, les succès, les manuels, le kit de développement 1.3 (20 décembre 2026)
 
 Seb : « Make it 1.25.13 and update the manuals and all the devkit, make the questline with achievements », puis
 « actually make a 1.26 with a kept profile », « the manual etc ». `langues.py` : `CONFIG` est le profil
