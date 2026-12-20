@@ -316,7 +316,7 @@ def poste():
     dish, the strip crowded, a chip's menu, the settings."""
     from primordial import langues
     from PySide6.QtWidgets import QMessageBox
-    langues.CONFIG = TMP / 'config.json'
+    langues.CONFIG = TMP / 'profil.json'   # 1.26: the profile
     langues.save_settings(dossier=str(TMP / 'donnees'), langue=os.environ['ATELIER_VARIANT'], poste=dict(depart=['planeurs', 'lanceur', 'paillasse', 'vivant'], dessin='cpu'))
     QMessageBox.question = staticmethod(lambda *a, **k: QMessageBox.StandardButton.Yes)
     from primordial.app.poste import Poste, Settings
@@ -478,6 +478,8 @@ def desk():
         w.open_tool('masse', 'moitie')
         pump(1.5)
         shot(w, 'poste_desk_half')
+        total = max(w.panes.width(), 800)
+        w.panes.setSizes([total, 0])                               # the next pictures: the whole desk
     w.fill_menu()
     w.menu.popup(w.mapToGlobal(w.rect().topLeft()))
     pump(.6)
