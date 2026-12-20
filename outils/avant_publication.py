@@ -67,6 +67,11 @@ def checks(published=False, zip_path=None):
     spec = json.loads((KIT / 'devkit' / 'kits' / 'tout_en_un.json').read_text(encoding='utf-8'))
     lacking = [k for k in spec['kits'] if not (KIT / 'devkit' / 'kits' / k / f'{k}.py').exists() or not list((KIT / 'devkit' / 'kits' / k).glob('LISEZ_MOI_*.md'))]
     out.append(('every kit of the all-in-one, with its note', not lacking, ', '.join(lacking)))
+    sys.path.insert(0, str(KIT / 'outils'))
+    import devkit_manifeste as DM
+    old = (KIT / 'devkit' / 'MANIFEST.sha256').read_text(encoding='utf-8').splitlines() if (KIT / 'devkit' / 'MANIFEST.sha256').exists() else []
+    stale = sorted(set(DM.lines()) ^ set(old))
+    out.append(('the dev kit as listed in devkit/MANIFEST.sha256', not stale, f'{len(stale)} lines differ (python outils/devkit_manifeste.py)'))
     if published:
         cff = (KIT / 'CITATION.cff').read_text(encoding='utf-8')
         out.append((f'CITATION.cff says {v}', f'version: "{v}"' in cff, ''))

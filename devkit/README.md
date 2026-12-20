@@ -26,6 +26,26 @@ study did not confirm that the targeting itself is the cause. Everything else is
 
 **Start here: `BUILD_ON_TOP.md`**, the guide to building on the Atelier, in steps, each with a complete example kit that runs: `kits/vitesse/` (Speed and path), `kits/corps_vivant/` (Bodies of the live world), `kits/miroirs/` (Mirrors and mixes).
 
+**New in dev kit 1.2.5 (20 December 2026, with the test build 1.25.13): quests, the desk, and what a kit may count on.**
+- **Quests.** The tab « Quests » walks a user through the kits as small try-and-see studies, in chapters that open one
+  after the other, with XP, levels and achievements (`primordial/app/quetes.py`). Your kit can bring its own: a list
+  `QUETES` in its module, each a dict with `id`, `titre`, `question`, `voir` [(key, text)] (what to tick), `compter`
+  [(key, text)] (what to count), `hasard` ('planeur', 'monde', 'recette' or 'essai': what is drawn at launch) and
+  `niveau` ('facile' or 'etude'). Every kit also gets a discovery quest by itself (its largest world, four times its
+  steps). See `kits/masse/masse.py` for an example.
+- **Nothing opens elsewhere.** A window your tool would open goes on the desk instead: call
+  `primordial.app.onglets.show(widget, title, place)` where you would call `widget.show()` (place 'bureau', 'moitie'
+  or 'petit'). Without the main window it opens as before.
+- **No scipy.** scipy is optional in the Atelier. For labels, boxes, filled holes, distances or a blur, use
+  `from primordial.ndimage_lite import ndimage`: scipy's when it is there, NumPy's otherwise, same results.
+- **Play, pause, speed.** A run that feeds a `Regard` view from its own thread gets ⏸/▶, a speed and the replay of
+  its moments for free: `feed` waits there when asked. Give your run a `paused` flag and a `stop` flag and both are used.
+- **Threads.** No thread is destroyed while it runs any more (`primordial/app/fils.py`): ask yours to stop; you need
+  not wait for it. A thread or a process kept as `runner`, `worker`, `proc`… shows in the strip with a Stop.
+- **Publishing.** `PUBLIER.md` and the tools in `outils/` (version, tests, the all-in-one zip, the checks before
+  publishing, the release notes). `outils/devkit_manifeste.py` writes `devkit/MANIFEST.sha256` again.
+- Nineteen example kits now (`kits/`), each with its note and its test.
+
 **New in dev kit 1.2.4 (19 December 2026, with the test build 1.25.9):** where a kit plugs in, and the kit bench.
 A kit's `TOOL` now says its socket, `prise`: `'planeur'` (a glider), `'monde'` (a world that runs), `'recette'` (a
 recipe) or `'essai'` (another kit's run). The tab « Kits » lists it there with its rules: every name in capitals of
@@ -60,5 +80,5 @@ template's docstring), and a tool can ask the window for an export, a film or a 
 - Issue templates for a bug, a tool, a model and a translation (`.github/ISSUE_TEMPLATE/`).
 A tool uses the engine and never changes it; a new physics is a new model, with its own name.
 
-Dev kit 1.2.2 is archived on Zenodo inside kit 1.25.6 (19 December 2026, doi:10.5281/zenodo.25046240). Dev kit 1.1 beta, 10 December 2026: shared to be corrected, not archived. It lives in the `devkit/` folder of https://github.com/nftech/Atelier-primordial and on https://nftech.github.io/Atelier-primordial/devkit.html. New since 1.0 (9 December): the checker of the Atelier 1.22.0, and the seven models of the Atelier in `agent_writer/atelier_models/` as examples, each passing the checker. Tested on Linux, Python 3.13, NumPy 2.5. MIT licence.
+Dev kit 1.2.2 is archived on Zenodo inside kit 1.25.6 and kit 1.25.7 (19 December 2026, doi:10.5281/zenodo.25046240); dev kit 1.2.5 is in the test build 1.25.13, not yet archived. Dev kit 1.1 beta, 10 December 2026: shared to be corrected, not archived. It lives in the `devkit/` folder of https://github.com/nftech/Atelier-primordial and on https://nftech.github.io/Atelier-primordial/devkit.html. New since 1.0 (9 December): the checker of the Atelier 1.22.0, and the seven models of the Atelier in `agent_writer/atelier_models/` as examples, each passing the checker. Tested on Linux, Python 3.13, NumPy 2.5. MIT licence.
 Built on Lenia (Bert Chan), Flow-Lenia (Plantec and colleagues) and MaCE (Papadopoulos and Guichard).

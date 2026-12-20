@@ -118,8 +118,11 @@ For each, the path is the same: a small pilot to see if the measure works, then 
 | `scale.py`, `SCALING.md` | The four teaching models written to run on an accelerator and on many worlds at once, checked against `compare.py`; what was measured, and what a hundred-fold needs |
 | `make_figures.py`, `figures/` | Every picture of the guides, and the script that draws them from the kit's own code (needs Matplotlib) |
 | `MATHS.md` | Every formula, linked to the code that computes it |
+| `BUILD_ON_TOP.md` | The guide to building your own tools and kits on the Atelier, in steps |
+| `kits/` | Nineteen example kits, each a question put to the engine, with its note and its test: they run in the Atelier's all-in-one download, as tabs, and as quests |
+| `nouvel_outil/`, `make_kit.py`, `kit.json` | The template of a tool of the window, and the maker of a kit as one zip |
 
-The Atelier's own engine is a separate download: the Atelier primordial kit (https://github.com/nftech/Atelier-primordial; 1.25.6, doi:10.5281/zenodo.25046240; 1.22.0, the version of the paper's studies, doi:10.5281/zenodo.25046241), in which every model of the writer kit also runs in its window *Models of other researchers*. Study 7 (protocol,
+The Atelier's own engine is a separate download: the Atelier primordial kit (https://github.com/nftech/Atelier-primordial; 1.25.7, doi:10.5281/zenodo.25046240, all versions; 1.22.0, the version of the paper's studies, doi:10.5281/zenodo.25046241), in which every model of the writer kit also runs in its window *Models of other researchers*. Study 7 (protocol,
 script and math sheet) is a separate package that goes into that kit's folder.
 
 ## Quick start

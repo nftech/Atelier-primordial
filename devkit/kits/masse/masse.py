@@ -14,6 +14,14 @@ TOOL = dict(key='masse', nom=L('Limites de masse', 'Mass limits'), prise='planeu
                    'The same glider with less or more matter: where does it stop travelling, where does it split?'))
 K.TOOLS['masse'] = TOOL['nom']
 VERDICT = 'voyage'
+QUETES = [   # the quests this kit brings itself (the tab « Quests », dev kit 1.2.5): a model for yours
+    dict(id='scission', niveau='etude', hasard='planeur',
+         titre=L('Où se divise-t-il ?', 'Where does it split?'),
+         question=L('Donnez-lui de plus en plus de matière (× 2, × 3, × 4…) : à partir de combien se divise-t-il, et en combien ?',
+                    'Give it more and more matter (× 2, × 3, × 4…): from how much does it split, and into how many?'),
+         voir=[('divise', L('il se divise', 'it splits')), ('grossit', L('il grossit sans se diviser', 'it grows without splitting'))],
+         compter=[('facteur', L('à partir de × …', 'from × …')), ('morceaux', L('en … morceaux', 'into … pieces'))]),
+]
 
 
 def jobs(how, mode='ref'):

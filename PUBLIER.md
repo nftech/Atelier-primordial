@@ -22,7 +22,8 @@
 2. `python outils/version.py 1.25.12 --ecrire` — the version everywhere it is written (code, titles, the testers'
    note renamed, `devkit/kit.json`).
 3. `python outils/tests.py` — every test, on every core (about 4 minutes on a 2-core computer).
-4. `python outils/empreintes.py` — the list of every file's SHA-256, written again. Commit.
+4. `python outils/devkit_manifeste.py`, then `python outils/empreintes.py` — the dev kit's list and the list of every
+   file's SHA-256, written again. Commit.
 5. `python outils/tout_en_un.py dist/` — the all-in-one zip (kits from `devkit/kits/tout_en_un.json`).
 6. `python outils/avant_publication.py --zip dist/Atelier_primordial_1.25.12.zip` — must end with « ready ».
 7. The walk from a fresh unpack: unzip it elsewhere, then `./atelier-primordial.sh parcours` (Windows:

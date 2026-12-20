@@ -121,6 +121,28 @@ planted where its body lies (`univers3d.plant`, through `build_mix`); measures p
 must hold (`Steady`), runs kept and opened again, and videos of the run in four sizes (`app/travaux.py`: `SIZES`,
 `frame`). Read it last.
 
+## Step 4 · A question in 60 lines: the kit bench
+
+Most questions are « run this glider, changed this way, and say yes or no ». `primordial/app/banc_kit.py` holds what
+such kits share: grow a glider at the reference, at dt/2 or on the finer grid (`setting`, `grown`, `run_on`), follow a
+body (`speed`, `heading`, `travels`), run a list of jobs in a thread (`Batch`) and the tab around it (`Panel`). Read
+`kits/masse/masse.py` whole: `TOOL` (with `prise`, what it plugs into), `jobs(how, mode)` (one job a line of
+results), `VERDICT` (its yes-or-no, so that « Confirm this lead » can run it again at dt/2 and on the finer grid) and
+a `Panel` that names its controls and writes its report.
+
+## Step 5 · Quests for your kit
+
+Give your module a list `QUETES` (see `devkit/README.md`, dev kit 1.2.5): each quest is one question, what to tick,
+what to count, and what is drawn at random when it starts. The tab « Quests » puts them under « Other kits », with a
+discovery quest of its own (your kit's largest world, four times its steps).
+
+## What a tool may count on, and what it must not do
+
+- Nothing opens in a window of its own: `primordial.app.onglets.show(widget, title, place)` puts it on the desk.
+- scipy may be missing: use `from primordial.ndimage_lite import ndimage`.
+- Feed a `Regard` from your run's thread: the user can pause it, slow it and replay it from the view.
+- Ask your thread to stop; never wait forever for it (the window keeps it until it ends).
+
 ## Making a kit
 
 Write a `kit.json` (each example has one):

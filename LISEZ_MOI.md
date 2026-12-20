@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.12)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.25.13)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -428,6 +428,15 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
   sous Windows ce sera celui du système (H.264 demandé) : **pas essayé**.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
+
+### 1.25.13 — la quête, les succès, les manuels, le kit de développement 1.2.5 (20 décembre 2026, version d'essai)
+
+Seb : « Make it 1.25.13 and update the manuals and all the devkit, make the questline with achievements ».
+`quetes.py` : `CHAPTERS`, `OTHERS`, `chapter_of`, `kit_quests` (la liste `QUETES` d'un kit), `opened` (ce qui est
+ouvert et pourquoi le reste ne l'est pas), `achievements`, `total_xp` ; le tableau : en-têtes de chapitres, 🔒,
+« Mode libre », le bouton 🏆 et sa page, les nouveaux succès et niveaux dits à l'enregistrement, `envois.jsonl`.
+`kits/masse` apporte sa quête (`QUETES`), modèle pour les autres. `outils/devkit_manifeste.py` ; `avant_publication`
+vérifie aussi le manifeste du kit de développement. Manuels refaits (captures et chapitres nouveaux).
 
 ### 1.25.12 — Quêtes, lecture et pause, corrections (20 décembre 2026, version d'essai)
 

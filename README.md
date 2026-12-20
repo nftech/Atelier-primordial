@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.25.12: the lab and the open kit in one
+# Atelier primordial 1.25.13: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046240.svg)](https://doi.org/10.5281/zenodo.25046240)
 
@@ -98,6 +98,24 @@ spot (`primordial/bases.py`).
   Generations are counted by lineage: a mature mushroom's spores carry a copy of its rule, recorded as its child, so
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
+
+## New in 1.25.13 (20 December 2026, a test build, not on the website): the questline and achievements, the manuals, the dev kit 1.2.5
+
+**The questline.** The quests are grouped in six chapters that open one after the other: *First steps* (a glider,
+its speed, its birth, its heartbeat), *Meetings*, *Bodies and vesicles*, *Put to the test*, *Scales*, *Confirm*; then
+*Other kits*. A chapter opens once one quest of the chapter before it is logged; a kit's discovery opens once another
+quest of that kit is. « Free mode » opens everything. A kit can bring its own quests (a list `QUETES` in its module).
+
+**Achievements**, read from your journal, each worth XP once: First step, Jack of all kits (5 kits), The whole
+workshop (every kit), Discoverer (3 discoveries) and Explorer (10), The notebook (10 notes), Counter (25 numbers),
+Sower (10 different draws), Lagune, Eyes open (« something unexpected » 3 times), From discovery to proof (a lead
+noted, then a « Confirm » quest), Faithful (3 days), Crowd point (your log sent once), and one per chapter finished.
+A new one is said when you log the quest that brings it, and so is a new level.
+
+**The manuals** (`docs/MANUAL_EN.pdf`, `docs/MANUEL_FR.pdf`) are redone on this version: the desk and its +, the
+tab Kits and where kits plug in, Quests and achievements, pause and speed in every view, the pipette into a new dish,
+notes and favourites on gliders, the nineteen kits. **The dev kit 1.2.5**: quests for your kit, the desk, scipy
+optional, play and pause, threads (`devkit/README.md`, `devkit/BUILD_ON_TOP.md` steps 4 and 5).
 
 ## New in 1.25.12 (20 December 2026, a test build, not on the website): Quests, play and pause in every view, and fixes
 
@@ -603,9 +621,16 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.25.12 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.25.13 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.25.13 (20 décembre 2026, version d'essai, pas sur le site) : la quête et les succès, les manuels, le kit de développement 1.2.5.**
+Les quêtes sont rangées en six chapitres qui s'ouvrent l'un après l'autre (*Premiers pas*, *Rencontres*, *Corps et
+vésicules*, *À l'épreuve*, *Échelles*, *Confirmer*) ; « Mode libre » ouvre tout. Des **succès** lus dans votre journal
+(Premier pas, Touche-à-tout, Tout l'atelier, Découvreur, Explorateur, Le carnet, Semeur, La Lagune, L'œil ouvert, De
+la découverte à la preuve, Fidèle, Point de foule, un par chapitre), chacun avec son XP. Les **manuels** sont refaits
+sur cette version ; le **kit de développement 1.2.5** explique les quêtes d'un kit, le bureau, scipy facultatif.
 
 **Nouveau en 1.25.12 (20 décembre 2026, version d'essai, pas sur le site) : les Quêtes, lecture et pause dans chaque vue, des corrections.**
 **Quêtes** : 23 petites études, une ou deux par kit ; « Lancer » ouvre le kit avec un tirage au hasard ; ensuite, ce que
