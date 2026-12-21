@@ -96,6 +96,7 @@ const VS=`#version 300 es
 in vec2 q;out vec2 uv;void main(){uv=q;gl_Position=vec4(q,0.,1.);}`;
 const FS=`#version 300 es
 precision highp float;precision highp sampler3D;
+// textureLod, never texture: inside a loop, Direct3D (Chrome and Edge on Windows) cannot compile automatic detail levels, and draws nothing
 in vec2 uv;out vec4 o;
 uniform sampler3D tA,tB;uniform float mixf,stepV,n,tanh,zoom,D;uniform vec3 offA,offB,bmin,bmax;uniform mat3 R;
 uniform vec4 xf;   // transfer: surface from, surface to, halo share, opacity gain
@@ -113,8 +114,8 @@ void main(){
  for(int i=0;i<700;i++){
   if(t>tf)break;
   vec3 p=ro+rd*t,tc=vec3(p.z,p.x,p.y)+.5;
-  vec4 s=mix(texture(tA,tc+offA),texture(tB,tc+offB),mixf);
-  if(hk>0.){vec4 h=mix(texture(hA,tc+offA),texture(hB,tc+offB),mixf);   // density² · colour: faint matter, even the sea, as light
+  vec4 s=mix(textureLod(tA,tc+offA,0.),textureLod(tB,tc+offB,0.),mixf);
+  if(hk>0.){vec4 h=mix(textureLod(hA,tc+offA,0.),textureLod(hB,tc+offB,0.),mixf);   // density² · colour: faint matter, even the sea, as light
    if(h.a>.004){float g=h.a*h.a;glo+=tr*(h.rgb/h.a)*pow(g,1.35)*stepV*hk;}}
   if(s.a>.003){
    float d=min(1.,(smoothstep(xf.x,xf.y,s.a)+xf.z*s.a)*xf.w);
@@ -122,16 +123,16 @@ void main(){
    glo+=tr*s.rgb*(1.-smoothstep(.05,.5,s.a))*stepV;   // the faint edge of matter glows, as halos do
    if(d>.02){   // the slope of the matter: a surface, lit from the camera's upper left
     float e=1./n;vec3 ta=tc+offA,tb=tc+offB;
-    vec3 g=vec3(mix(texture(tA,ta+vec3(0,e,0)).a-texture(tA,ta-vec3(0,e,0)).a,texture(tB,tb+vec3(0,e,0)).a-texture(tB,tb-vec3(0,e,0)).a,mixf),
-                mix(texture(tA,ta+vec3(0,0,e)).a-texture(tA,ta-vec3(0,0,e)).a,texture(tB,tb+vec3(0,0,e)).a-texture(tB,tb-vec3(0,0,e)).a,mixf),
-                mix(texture(tA,ta+vec3(e,0,0)).a-texture(tA,ta-vec3(e,0,0)).a,texture(tB,tb+vec3(e,0,0)).a-texture(tB,tb-vec3(e,0,0)).a,mixf));
+    vec3 g=vec3(mix(textureLod(tA,ta+vec3(0,e,0),0.).a-textureLod(tA,ta-vec3(0,e,0),0.).a,textureLod(tB,tb+vec3(0,e,0),0.).a-textureLod(tB,tb-vec3(0,e,0),0.).a,mixf),
+                mix(textureLod(tA,ta+vec3(0,0,e),0.).a-textureLod(tA,ta-vec3(0,0,e),0.).a,textureLod(tB,tb+vec3(0,0,e),0.).a-textureLod(tB,tb-vec3(0,0,e),0.).a,mixf),
+                mix(textureLod(tA,ta+vec3(e,0,0),0.).a-textureLod(tA,ta-vec3(e,0,0),0.).a,textureLod(tB,tb+vec3(e,0,0),0.).a-textureLod(tB,tb-vec3(e,0,0),0.).a,mixf));
     float gl=length(g);
     if(gl>.01){vec3 N=-g/gl,V=-rd,Lw=normalize(R*vec3(-.45,.75,.55));
      float df=max(dot(N,Lw),0.),sp=pow(max(dot(reflect(-Lw,N),V),0.),28.),rm=pow(1.-max(dot(N,V),0.),2.5);
      float sh=1.;
      if(shs>0.){   // soft shadow: the matter between here and the light
       vec3 Lt=vec3(Lw.z,Lw.x,Lw.y);float oc=0.;
-      for(int k=1;k<=12;k++){if(float(k)>shs)break;vec3 q=tc+Lt*(float(k)*1.5/n);oc+=mix(texture(tA,q+offA).a,texture(tB,q+offB).a,mixf);}
+      for(int k=1;k<=12;k++){if(float(k)>shs)break;vec3 q=tc+Lt*(float(k)*1.5/n);oc+=mix(textureLod(tA,q+offA,0.).a,textureLod(tB,q+offB,0.).a,mixf);}
       sh=exp(-oc*shk);}
      vec3 lit=base*(lt.x+lt.y*df*sh)+lt.z*sp*sh+lt.w*rm*base;base=mix(base,lit,clamp(gl*4.,0.,1.));}}
    float al=1.-pow(1.-min(d,.995),stepV);col+=tr*al*base;tr*=1.-al;if(tr<.008)break;}
