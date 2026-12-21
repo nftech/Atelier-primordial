@@ -25,8 +25,10 @@ button{font:inherit;color:var(--ink);background:#161c28;border:1px solid var(--l
 button:active{background:#202838}
 #play{font-size:19px;min-width:56px}#cut[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
 input[type=range]{flex:1;height:48px;accent-color:var(--teal);min-width:0}
-#chaps{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:none}#chaps::-webkit-scrollbar{display:none}
-#chaps button{white-space:nowrap;flex:none;min-height:40px;font-size:14px;border-radius:20px}#chaps button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+#chaps,#scenes{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 6px}
+#chaps button{min-height:40px;font-size:14px;border-radius:20px;padding:0 13px}#chaps button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);background:#10201d}
+#scenes{padding-top:0;gap:6px}#scenes button{min-height:36px;font-size:13px;border-radius:10px;padding:0 10px;color:var(--dim);background:#0f141e}
+#scenes button[aria-pressed=true]{color:var(--ink);border-color:var(--gold)}
 section{padding:6px 16px 0}
 .count{color:var(--dim);font-size:13px;margin:4px 0 0}
 h1{font-size:23px;line-height:1.25;margin:4px 0 4px}.tag{color:var(--gold);font-size:14px;margin:0 0 6px}
@@ -45,6 +47,7 @@ p{margin:8px 0;color:#cfd6e2}a{color:var(--teal)}
  <div id="stage"><canvas id="c"></canvas><div id="bar"></div><div class="ov" id="chap"></div><div class="ov" id="step"></div><div class="ov" id="hint"></div><div id="msg"></div></div>
  <div class="row"><button id="play" aria-label="Play or pause">❚❚</button><input id="seek" type="range" min="0" max="1" value="0" step="1" aria-label="Step"><button id="cut" aria-pressed="false" title="Cut the cube in half">✂</button><button id="speed">1×</button></div>
  <div id="chaps"></div>
+ <div id="scenes"></div>
 </div>
 <div class="right">
  <section><p class="count" id="count"></p><h1 id="title"></h1><p class="tag" id="tag"></p><p class="facts" id="facts"></p><div id="text"></div></section>
@@ -232,8 +235,10 @@ function tick(t){const dt=Math.min(.1,(t-last)/1000||0);last=t;
 function words(){const w=W();document.documentElement.lang=L;$('lang').textContent=w.ui.lang;$('hint').textContent=w.ui.hint;
  $('cta').textContent=w.ui.cta;$('foot').textContent=w.ui.foot;$('cta').href='https://nftech.github.io/Atelier-primordial/prerelease.html'+(L=='fr'?'?lang=fr':'');
  $('chaps').innerHTML='';const seen=[];for(const s of STORY)if(!seen.includes(s.chapter))seen.push(s.chapter);
- for(const c of seen){const b=document.createElement('button');b.textContent=w.ch[c];b.setAttribute('aria-pressed',!!scene&&scene.chapter===c);b.onclick=()=>open(STORY.find(s=>s.chapter===c));$('chaps').append(b);
-  if(scene&&scene.chapter===c)setTimeout(()=>b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}),50)}
+ for(const c of seen){const b=document.createElement('button');b.textContent=w.ch[c]+' ('+STORY.filter(s=>s.chapter===c).length+')';b.setAttribute('aria-pressed',!!scene&&scene.chapter===c);b.onclick=()=>open(STORY.find(s=>s.chapter===c));$('chaps').append(b)}
+ $('scenes').innerHTML='';   // every scene of this chapter, to go straight to it
+ const mine=scene?STORY.filter(s=>s.chapter===scene.chapter):[];
+ if(mine.length>1)for(const s of mine){const b=document.createElement('button');b.textContent=(w.s[s.id]||[s.id])[0].replace(/ \(.*\)$/,'');b.setAttribute('aria-pressed',s===scene);b.onclick=()=>open(s);$('scenes').append(b)}
  if(!scene)return;const k=STORY.indexOf(scene),s=w.s[scene.id]||['','',''];
  $('count').textContent=w.ch[scene.chapter]+' · '+(k+1)+' / '+STORY.length;$('chap').textContent=w.ch[scene.chapter];
  $('title').textContent=s[0];$('tag').textContent=s[1];$('text').innerHTML=s[2];$('facts').textContent=facts(RUNS[scene.run]);
