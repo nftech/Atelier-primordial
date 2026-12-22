@@ -316,8 +316,8 @@ async function fromLink(u){$('facts').textContent=t('Ouverture du lien…','Open
   const f=new File([b],nm);f.src=a.href;await add([f])}
  catch(e){if(!now&&items.length)await show(items[0]);$('facts').textContent=t('Ce lien ne s’ouvre pas ici (%s) : le site qui garde le fichier ne laisse peut-être pas d’autres pages le lire. Téléchargez le fichier, puis déposez-le ici.','This link does not open here (%s): the site that keeps the file may not let other pages read it. Download the file, then drop it here.').replace('%s',e.message)}}
 $('link').onclick=()=>{const u=prompt(t('L’adresse d’un fichier .atelier (GitHub, Zenodo…)','The address of an .atelier file (GitHub, Zenodo…)'));if(u&&u.trim())fromLink(u.trim())};
-$('share').onclick=async()=>{if(!now)return;const base=location.origin+location.pathname,f=now.h.fiche||{},
-  u=now.src?base+'?run='+encodeURIComponent(now.src):(now.h.url&&f.adresse?base+'?a='+encodeURIComponent(f.adresse):'');
+$('share').onclick=async()=>{if(!now)return;const base=new URL('./',location.href).href,f=now.h.fiche||{},
+  u=now.src?base+'?run='+encodeURIComponent(now.src):(now.h.url&&f.adresse?base+(LG==='en'?'':LG+'/')+f.adresse.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/':'');
  if(!u){$('facts').textContent=t('Un fichier ouvert depuis votre appareil n’a pas de lien : envoyez le fichier lui-même.','A file opened from your device has no link: send the file itself.');return}
  try{await navigator.clipboard.writeText(u);$('share').textContent=t('Lien copié','Link copied')}catch(e){$('facts').textContent=u}setTimeout(()=>$('share').textContent=TXT.share,1600)};
 for(const k in LANGS)opt($('lang'),k,LANGS[k]);$('lang').value=LG;
