@@ -298,7 +298,8 @@ function facts(m){const f=m.faits||{},w=W().ui,out=[w.cube.replace('{n}',m.n)];
  if(f.vitesse_100!=null&&f.vitesse_100>.3)out.push(w.speed.replace('{v}',f.vitesse_100.toLocaleString(L,{maximumFractionDigits:1})));
  if(f.corps!=null&&m.kind!=='world'&&!(sceneFollow&&f.corps===1))out.push((f.corps===1?w.body1:w.bodies).replace('{k}',f.corps).replace('{t}',m.steps[m.steps.length-1]));
  if(m.kind==='world')out.push(w.seed.replace('{g}',f.graine));out.push(w.frames.replace('{s}',m.steps[m.steps.length-1]));return out.join(' · ')}
-async function open(s){scene=s;sceneFollow=!!s.follow;played=false;$('next').classList.remove('glow');
+const gc=(p,t)=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,title:t||p,event:true})}catch(e){}};
+async function open(s){scene=s;gc('tour/'+s.id);sceneFollow=!!s.follow;played=false;$('next').classList.remove('glow');
  const m=RUNS[s.run];zoom=s.zoom||1;auto=true;pitch=s.pitch!=null?s.pitch:-.38;held=0;words();
  if(!gl){$('msg').style.display='flex';$('msg').innerHTML=W().ui.nogl;return}
  $('bar').style.width='0';$('bar').style.opacity=1;

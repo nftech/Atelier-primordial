@@ -263,7 +263,7 @@ function draw(pair,mix,w,h,C,q,on){const[a,b]=pair,n=a.n;bind(pair);gl.viewport(
 let picked=false,items=[],now=null,run=null,pos=0,playing=true,turning=true,follow=true,glow=true,cut=false,dirty=true,scale=1,cache=new Map(),shown=[],hold=0;
 const get=i=>{const k=i+$('view').value;if(!cache.has(k)){if(cache.size>5)cache.delete(cache.keys().next().value);cache.set(k,frame(run,i,$('view').value))}return cache.get(k)};
 async function show(item){$('shelf').hidden=true;now=item;mark();$('side').classList.remove('open');$('name').textContent=name(item);$('facts').textContent=t('Ouverture…','Opening…');
- try{const r=await open(item);if(now!==item)return;run=r;cache.clear();pos=0;hold=.5;cam.frame=0;cam.low=null;follow=item.h.fiche.genre==='glider';if(!picked)$('view').value=item.h.fiche.genre==='meeting'?'especes':'canaux';sync();$('seek').max=r.h.steps.length-1;$('facts').textContent=facts(item.h);$('copy').hidden=!item.h.fiche.adresse;
+ try{const r=await open(item);if(now!==item)return;run=r;gc('library/'+(item.mine?'mined':item.file&&!item.src?'file':(r.h.fiche||{}).adresse||'link'),name(item));cache.clear();pos=0;hold=.5;cam.frame=0;cam.low=null;follow=item.h.fiche.genre==='glider';if(!picked)$('view').value=item.h.fiche.genre==='meeting'?'especes':'canaux';sync();$('seek').max=r.h.steps.length-1;$('facts').textContent=facts(item.h);$('copy').hidden=!item.h.fiche.adresse;
   for(const o of $('view').options)o.hidden=(o.value==='especes'&&!(r.h.regles||[]).length);$('drop').classList.remove('show');dirty=true}
  catch(e){$('facts').textContent=t('Ce run ne s’ouvre pas : ','This run does not open: ')+e.message}}
 const name=i=>(i.h.fiche||{}).nom||i.file||'?';
@@ -344,6 +344,7 @@ $('all').onclick=()=>shelf();
 async function mined(){try{const db=await new Promise((ok,no)=>{const q=indexedDB.open('atelier-primordial',1);q.onupgradeneeded=()=>q.result.createObjectStore('runs',{keyPath:'adresse'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
  const rs=await new Promise((ok,no)=>{const g=db.transaction('runs').objectStore('runs').getAll();g.onsuccess=()=>ok(g.result);g.onerror=()=>no(g.error)});
  for(const r of rs.sort((a,b)=>b.quand-a.quand)){try{const f=new File([r.blob],r.adresse.replace(/\//g,'_')+'.atelier');const i={h:await head(f),blob:f,file:f.name,mine:true};i.h.fiche=i.h.fiche||{};items.push(i)}catch(e){}}}catch(e){}}
+const gc=(p,t)=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,title:t||p,event:true})}catch(e){}};
 sync();
 try{setup();items=JSON.parse($('runs').textContent).map((h,k)=>({h,k}));mined().then(()=>{values();list();const Q=new URLSearchParams(location.search),qa=Q.get('a'),qr=Q.get('run'),qm=Q.get('mine'),pick=qm&&items.find(i=>i.mine&&(i.h.fiche||{}).adresse===qm)||qa&&items.find(i=>!i.mine&&(i.h.fiche||{}).adresse===qa);if(qr)fromLink(qr);else if(pick)show(pick);else if(items.length)shelf();else $('drop').classList.add('show')});}
 catch(e){$('drop').classList.add('show');$('drop').querySelector('strong').textContent=e.message;$('drop').querySelector('span').textContent=''}

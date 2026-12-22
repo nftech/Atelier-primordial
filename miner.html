@@ -465,6 +465,7 @@ dialog#guide::backdrop{background:rgba(0,0,0,.55)}
           if (!shown) { if (f.t % 250 === 0) { strip(); list(); } dirty = true; }
         }
       } else if (m.type === 'done') {
+        try { if (window.goatcounter && goatcounter.count) { goatcounter.count({path: 'miner/world', title: 'a world mined', event: true}); if (m.voyage) goatcounter.count({path: 'miner/traveller', title: 'a traveller found', event: true}); } } catch (e) {}
         cur.done = m; var tu = m.univers === U ? tried : loadTried(m.univers || 1); tu[m.numero] = {d: m.distance, s: m.rectitude, c: m.cases, v: m.voyage ? 1 : 0}; store(ukey(m.univers || 1), JSON.stringify(tu));
         $('bar').style.width = '0'; all();
         if (mining) { if (m.voyage) { mining = false; all(); } else launch(); }
