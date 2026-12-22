@@ -292,7 +292,7 @@ function words(){const w=W();document.documentElement.lang=L;$('lang').value=L;$
  if(mine.length>1)for(const s of mine){const b=document.createElement('button');b.textContent=(w.s[s.id]||[s.id])[0].replace(/ \(.*\)$/,'');b.setAttribute('aria-pressed',s===scene);b.onclick=()=>open(s);$('scenes').append(b)}
  if(!scene)return;const k=STORY.indexOf(scene),s=w.s[scene.id]||['','',''];
  $('count').textContent=w.ch[scene.chapter]+' · '+(k+1)+' / '+STORY.length;$('chap').textContent=w.ch[scene.chapter];
- $('title').textContent=s[0];$('tag').textContent=s[1];$('text').innerHTML=s[2]+(scene.chapter==='especes'||scene.chapter==='debut'?'<p class="small"><a href="#" id="gname">'+w.gl.link+'</a></p>':'')+(scene.id==='fin'?'<p><a href="../lecteur/" target="_blank" rel="noopener" data-goatcounter-click="player-lecteur">'+w.ui.explore+'</a></p>':'');$('facts').textContent=facts(RUNS[scene.run]);
+ $('title').textContent=s[0];$('tag').textContent=s[1];$('text').innerHTML=s[2]+(scene.chapter==='especes'||scene.chapter==='debut'?'<p class="small"><a href="#" id="gname">'+w.gl.link+'</a></p>':'')+(scene.id==='fin'?'<p><a href="../lecteur/?lang='+L+'" target="_blank" rel="noopener" data-goatcounter-click="player-lecteur">'+w.ui.explore+'</a></p>':'');$('facts').textContent=facts(RUNS[scene.run]);
  $('next').textContent=k===STORY.length-1?w.ui.again:w.ui.next;$('share').textContent=w.ui.share;$('said').textContent='';$('prev').style.visibility=k?'visible':'hidden';$('play').textContent=playing?'❚❚':'▶'}
 function facts(m){const f=m.faits||{},w=W().ui,out=[w.cube.replace('{n}',m.n)];
  if(f.vitesse_100!=null&&f.vitesse_100>.3)out.push(w.speed.replace('{v}',f.vitesse_100.toLocaleString(L,{maximumFractionDigits:1})));
