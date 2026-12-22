@@ -77,7 +77,7 @@ const DATA="data/";            // folder of the runs' files
 const EXT=".bin";
 const SHARE='https://nftech.github.io/Atelier-primordial/joueur/';   // the scenes' own links, each with its picture              // .bin, or .txt: the same bytes as base64, for a host that serves no .bin
 const $=id=>document.getElementById(id);
-let L=(new URLSearchParams(location.search).get('lang')||navigator.language||'en').toLowerCase().slice(0,2);if(!WORDS[L])L='en';
+let L=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q&&WORDS[q])return q;try{const s=localStorage.getItem('lang');if(s&&WORDS[s])return s}catch(e){}const n=(navigator.language||'en').toLowerCase().slice(0,2);return WORDS[n]?n:'en'})();
 const W=()=>WORDS[L];
 
 // ---------- loading a run: fetched once, inflated, read frame by frame when needed
@@ -332,7 +332,7 @@ if(window.ResizeObserver)new ResizeObserver(()=>tell(false)).observe(document.bo
 $('glow').onclick=()=>{glow=glow==='on'?'fort':glow==='fort'?'off':'on';try{localStorage.setItem('joueur_lueur',glow)}catch(e){}setGlow()};
 $('speed').onclick=()=>{rate=rate==1?2:rate==2?.5:1;$('speed').textContent=(rate==.5?'½':rate)+'×'};
 for(const k of Object.keys(WORDS)){const o=document.createElement('option');o.value=k;o.textContent=WORDS[k].ui.lang;$('lang').append(o)}
-$('lang').onchange=e=>{L=e.target.value;words();showQual();setGlow();if(!$('glo').hidden)glossary()};
+$('lang').onchange=e=>{L=e.target.value;try{localStorage.setItem('lang',L)}catch(x){}words();showQual();setGlow();if(!$('glo').hidden)glossary()};
 // the glossary: the lab's words, and what the species names are made of (the same recipe as primordial/especes.py)
 const SPECIES=['Thalia indigans','Riliome thalassensis','Thaloina viridalis','Moriix roseina','Itheoma chlorula','Ulaodon cyanescens','Quoroome thalassula',
  'Pelaix chloroides','Verioma thalassescens','Heleites thalassula','Veseoma violacata','Saboia chloroides','Xanites cyanalis','Tarooma flavella'];
