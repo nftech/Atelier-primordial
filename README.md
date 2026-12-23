@@ -1,6 +1,6 @@
 <img src="primordial/data/icone/atelier_primordial.png" width="112" align="right" alt="">
 
-# Atelier primordial 1.26.0: the lab and the open kit in one
+# Atelier primordial 1.29.0: the lab and the open kit in one
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25046240.svg)](https://doi.org/10.5281/zenodo.25046240)
 
@@ -98,6 +98,37 @@ spot (`primordial/bases.py`).
   Generations are counted by lineage: a mature mushroom's spores carry a copy of its rule, recorded as its child, so
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
+
+## New in 1.29.0 (22 December 2026, a test build, not published): the light, recorded runs, four batches, the hunt
+
+**The graphics card draws every 3D view, with light.** Until now the OpenGL view (`app/volume.py`) served the live world
+only; the gliders, the kits, the miner, the 3D windows and « See everything » were computed on the processor at 200 to
+320 pixels, flat, a few times a second. They now go through one shader (`data/eclat.glsl`, `app/eclat.py`): soft shadows,
+dark corners, a glow for faint matter, a floor that carries the shadow and passes under a body that travels. The light
+shades the measured colour and never turns one hue into another. The live world's surfaces have shadows too. OpenGL 3.3
+is enough (Intel Iris Xe); without a graphics card, or with « Processor » in the settings, the old drawing is used. The
+engine is untouched: same numbers, same seeds, same seals. Settings: « Fineness of the 3D views ».
+
+**A run is recorded once and seen as often as you like** (`primordial/runs.py`). A `.atelier` file holds the matter of
+every kept step and what each view measures: channels, one channel alone, energy, rotation, movement, rule. Every world
+mined is recorded as it is computed (the tab Player says all, travellers only, or none).
+
+**The tab Player.** « Mine a world » draws a world of the day and shows it live, with its distance against the 15 cells of
+the tournament's rule; a find is replayed from its first step. The library sorts every run by batch, kingdom, channels,
+kernel or action. **An address** says a world in one line (`jour/2026-12-22/u7/w123`, `planeur/Y015`, `monde/Lagune/plante`,
+`rencontre/Y015/Y234/face`): « Go » opens it, or computes it when it is not here. The website's addresses of a glider work too.
+
+**Four batches** (`python -m primordial lots`, or `raccourcis/LOT_*.cmd`): **Lily** by dominant kingdom, **Toad** by
+channels, **Hoper** by kernel, **Peter** by action. They skip what is made, so they can be stopped and started again;
+`--part 1/2` and `--part 2/2` share them between two computers.
+
+**The universal player** (`python -m primordial lecteur`): one HTML page, no installation, no network, for any computer or
+phone: drop runs on it, or make a page with runs inside to share. It uses the same shader. The website is unchanged.
+
+**Fixed:** a tab pulled out with ⧉ opened an empty window.
+
+**Not tested:** Windows, and a real graphics card (here, OpenGL imitated by the processor). The batches' division is a
+proposal. Nothing here is declared alive.
 
 ## New in 1.26.0 (20 December 2026): a kept profile, the questline and achievements, the manuals, the dev kit 1.3
 
@@ -639,7 +670,7 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 
 ---
 
-# Atelier primordial 1.26.0 : l'atelier et le kit ouvert réunis
+# Atelier primordial 1.29.0 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
 

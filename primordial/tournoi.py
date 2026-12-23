@@ -802,7 +802,7 @@ def draw_worlds(master, count, avoid=()):
     return out
 
 
-def follow_in_cube(settings, seed, channels=3, steps=STEPS, progress=None, watch=None, watch_every=250, emptied=-1):
+def follow_in_cube(settings, seed, channels=3, steps=STEPS, progress=None, watch=None, watch_every=250, emptied=-1, see=None):
     """A world started as in Study 10 in its wrapped cube of 32, its body followed as the largest piece (hops left
     out): (distance, rectitude, cells at the end, hops)."""
     from .bases import universe
@@ -836,6 +836,8 @@ def follow_in_cube(settings, seed, channels=3, steps=STEPS, progress=None, watch
             progress(t, steps)
         if watch and t % watch_every == 0:
             watch(t, u.A, pos.copy())
+        if see and t % watch_every == 0:                       # 1.29: the world itself, to record it (runs.py); read only
+            see(t, u, pos.copy(), prev)
         if t < steps:
             u.step()
     dist = float(np.linalg.norm(pos))

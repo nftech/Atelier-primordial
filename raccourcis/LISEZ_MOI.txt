@@ -24,3 +24,6 @@ ETUDE_8.cmd       Study 8, fungal transit (draft: refuses to start while its pro
 REPLICATION.cmd   replication of the two glider candidates
 BANC_AVEUGLE.cmd  the Petri bench in double blind; BANC_VUES.cmd its coded dishes as resume points
 FILM.cmd          frames for a film
+LOT_LILY.cmd, LOT_TOAD.cmd, LOT_HOPER.cmd, LOT_PETER.cmd  the four batches: every world recorded for the players (1.29)
+LOTS_ORDINATEUR_1.cmd and LOTS_ORDINATEUR_2.cmd  the four batches shared between two computers (1.29)
+LECTEUR.cmd       the universal player: drop recorded runs on it (1.29)

@@ -29,7 +29,7 @@ from .. import VERSION
 from ..i18n import tr
 from ..langues import save_settings, settings
 
-DEFAULT_START = ['planeurs', 'lanceur', 'paillasse', 'vivant']
+DEFAULT_START = ['planeurs', 'lecteur', 'lanceur', 'paillasse', 'vivant']
 
 
 def default_start():
@@ -50,6 +50,7 @@ def tools():
         'planeurs': (tr('lab.poste.t_planeurs', 'Planeurs'), tr('lab.poste.q_planeurs', 'Les planeurs, les pistes et les trouvailles ; miner l’espace du jour')),
         'paillasse': (tr('lab.poste.t_paillasse', 'Boîte de Petri'), tr('lab.poste.q_paillasse', 'La paillasse : boîtes avec ou sans murs, points de reprise, carte des chemins')),
         'vivant': (tr('lab.poste.t_vivant', 'Monde vivant'), tr('lab.poste.q_vivant', 'Rouxel Lenia+ en 3D, ses paramètres, la pipette')),
+        'lecteur': (tr('lab.poste.t_lecteur', 'Lecteur'), tr('lab.poste.q_lecteur', 'Chasser un planeur en 3D, revoir chaque run enregistré, aller droit à une adresse')),
         'quetes': (tr('lab.poste.t_quetes', 'Quêtes'), tr('lab.poste.q_quetes', 'Les kits un par un, en petites études : un tirage au hasard, ce que vous avez vu, de l’XP, votre journal')),
         'profil': (tr('lab.poste.t_profil', 'Profil'), tr('lab.poste.q_profil', 'Votre profil, gardé d’une version à l’autre : pseudo, niveau, succès, favoris et notes ; l’exporter, l’importer')),
         'kits': (tr('lab.poste.t_kits', 'Kits'), tr('lab.poste.q_kits', 'Tous les kits de ce téléchargement, par ce sur quoi ils se branchent, avec leurs règles')),
@@ -104,6 +105,12 @@ class Settings(QDialog):
         self.draw.addItem(tr('lab.poste.dessin_cpu', 'Processeur'), 'cpu')
         self.draw.setCurrentIndex(1 if s.get('dessin') == 'cpu' else 0)
         form.addRow(tr('lab.poste.dessin', 'Dessin des vues 3D'), self.draw)
+        self.fine = QComboBox()                                  # 1.29
+        for k, name in (('auto', tr('lab.poste.fin_auto', 'Automatique : suit la carte graphique')), ('hd', 'HD'),
+                        ('ultra', tr('lab.poste.fin_ultra', 'Ultra : pour une carte graphique puissante'))):
+            self.fine.addItem(name, k)
+        self.fine.setCurrentIndex(max(0, self.fine.findData(s.get('finesse', 'auto'))))
+        form.addRow(tr('lab.poste.fin', 'Finesse des vues 3D'), self.fine)
         self.cores = QSpinBox()
         n = os.cpu_count() or 1
         self.cores.setRange(1, n)
@@ -141,7 +148,7 @@ class Settings(QDialog):
     def value(self):
         start = [self.start.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.start.count())
                  if self.start.item(i).checkState() == Qt.CheckState.Checked]
-        return dict(dessin=self.draw.currentData(), coeurs=self.cores.value(), stockage=self.level.currentData(), depart=start)
+        return dict(dessin=self.draw.currentData(), finesse=self.fine.currentData(), coeurs=self.cores.value(), stockage=self.level.currentData(), depart=start)
 
 
 class Chip(QToolButton):
@@ -269,6 +276,7 @@ class Poste(QMainWindow):
         self.settings = dict(settings().get('poste') or {})
         if force_cpu:
             self.settings['dessin'] = 'cpu'
+        self._apply_drawing()
         self.widgets, self.windows, self._live, self._bench = {}, {}, None, None
         self.docked = []                                      # 1.25.11: what older tools used to open as windows
         from . import onglets
@@ -420,6 +428,12 @@ class Poste(QMainWindow):
             self.settings.update(d.value())
             save_settings(poste=self.settings)
             self._apply_storage()
+            self._apply_drawing()
+
+    def _apply_drawing(self):
+        from . import eclat
+        eclat.want(self.settings.get('dessin') != 'cpu')
+        eclat.quality = self.settings.get('finesse') if self.settings.get('finesse') in eclat.QUALITIES else 'auto'
 
     def workers(self):
         return max(1, int(self.settings.get('coeurs', max(1, (os.cpu_count() or 1) - 1))))
@@ -514,6 +528,9 @@ class Poste(QMainWindow):
         if key == 'planeurs':
             from .onglet_planeurs import Gliders
             return Gliders(self)
+        if key == 'lecteur':
+            from .onglet_lecteur import Theatre
+            return Theatre(self)
         if key == 'paillasse':
             return self.bench()
         if key == 'vivant':
@@ -1023,7 +1040,7 @@ class Poste(QMainWindow):
             self.chip_box.setMinimumHeight(need)
             if self.chip_scroll.height() != tall:
                 self.chip_scroll.setFixedHeight(tall)
-        for key in ('planeurs', 'films', 'nuages', *add_ons()):
+        for key in ('planeurs', 'lecteur', 'films', 'nuages', *add_ons()):
             w = self.widgets.get(key)
             if w is not None and hasattr(w, 'tick'):
                 w.tick()
@@ -1082,6 +1099,7 @@ class Holder(QMainWindow):
         self.main, self.key, self.w, self.title, self.closing = main, key, w, title, False
         self.setWindowTitle(f'{title} · Atelier primordial {VERSION}')
         self.setCentralWidget(w)
+        w.show()                                               # a page taken out of the tabs is hidden (1.29: the window was empty)
 
     def closeEvent(self, e):
         if not self.closing:

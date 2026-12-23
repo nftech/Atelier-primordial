@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.26.0)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.29.0)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 
@@ -428,6 +428,26 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
   sous Windows ce sera celui du système (H.264 demandé) : **pas essayé**.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
+
+### 1.29.0 — la lumière, les runs enregistrés, quatre lots, la chasse (22 décembre 2026, version d'essai, non publiée)
+
+- **La carte graphique dessine toutes les vues 3D, avec de la lumière.** Ce que l'ancienne vue OpenGL avait de trop court :
+  elle ne servait qu'au monde vivant ; les planeurs, les kits, le mineur, les fenêtres 3D et « Tout voir » étaient calculés
+  sur le processeur, en 200 à 320 pixels, sans ombre. Tout passe maintenant par un seul shader (`data/eclat.glsl`) : ombres
+  douces, recoins assombris, lueur de la matière diffuse, un sol qui porte l'ombre et défile sous le corps qui voyage. La
+  lumière éclaircit ou assombrit la couleur mesurée, elle n'en change jamais la teinte. OpenGL 3.3 suffit (Iris Xe). Sans
+  carte graphique, ou avec « Processeur » dans les réglages, l'ancien dessin sert. Le moteur n'est pas touché.
+- **Un run s'enregistre une fois et se revoit autant qu'on veut** (`.atelier`, `primordial/runs.py`) : canaux, un canal seul,
+  énergie, rotation, mouvement, règle, au choix pendant la lecture. Chaque monde miné est enregistré pendant son calcul.
+- **L'onglet Lecteur** : miner un monde en direct avec sa distance, la bibliothèque triée par lot, règne, canaux, noyau ou
+  action, et **une adresse par monde** (`jour/2026-12-22/u7/w123`…), qui l'ouvre ou le calcule.
+- **Quatre lots** : Lily (règne dominant), Toad (canaux), Hoper (noyau), Peter (actions). Ils reprennent où ils en étaient ;
+  `--part 1/2` et `--part 2/2` les partagent entre deux ordinateurs. Raccourcis `LOT_*.cmd` et `LOTS_ORDINATEUR_*.cmd`.
+- **Le lecteur universel** : une page HTML, sans installation ni réseau, pour tout ordinateur ou téléphone. Le site ne change pas.
+- **Corrigé** : un onglet sorti avec ⧉ s'ouvrait vide.
+
+Non testé : Windows, une vraie carte graphique (ici, OpenGL imité par le processeur). Le partage entre les lots est une
+PROPOSITION. Rien n'est déclaré vivant.
 
 ### 1.26.0 — un profil gardé, la quête, les succès, les manuels, le kit de développement 1.3 (20 décembre 2026)
 

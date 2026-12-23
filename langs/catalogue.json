@@ -4223,6 +4223,482 @@
    "function": "label",
    "kind": "label"
   },
+  "lab.lecteur.adresse": {
+   "source": "Une adresse : planeur/Y015, jour/2026-12-22/u7/w123, monde/Lagune…",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.adresse_non": {
+   "source": "Adresse inconnue : {a}. Exemples : planeur/Y015, piste/P020, jour/2026-12-22/u7/w123, monde/Lagune/plante, rencontre/Y015/Y234/face.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.go",
+   "kind": "lab"
+  },
+  "lab.lecteur.aller": {
+   "source": "Aller",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.arret": {
+   "source": "Le mineur s’arrête…",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.toggle_hunt",
+   "kind": "lab"
+  },
+  "lab.lecteur.arreter": {
+   "source": "■ Arrêter le mineur",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.start_hunt",
+   "kind": "lab"
+  },
+  "lab.lecteur.arreter_lot": {
+   "source": "Arrêter le lot",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.run_batch",
+   "kind": "lab"
+  },
+  "lab.lecteur.b_arriere": {
+   "source": "blessé à l’arrière",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.b_avant": {
+   "source": "blessé à l’avant",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.b_cote": {
+   "source": "blessé sur un côté",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.calcul": {
+   "source": "Ce run n’est pas encore ici : le moteur le calcule et l’enregistre…",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.go",
+   "kind": "lab"
+  },
+  "lab.lecteur.champignons": {
+   "source": "champignons",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.chercher": {
+   "source": "Chercher un nom",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.copiee": {
+   "source": "Adresse copiée : {a}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.copy",
+   "kind": "lab"
+  },
+  "lab.lecteur.copier": {
+   "source": "Copier l’adresse",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.couper": {
+   "source": "Couper",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.court": {
+   "source": "noyau court",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.croix": {
+   "source": "rencontre en croix",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.deja": {
+   "source": "Un run est déjà en calcul : attendez sa fin ou arrêtez-le (menu de sa pastille, en haut).",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.go",
+   "kind": "lab"
+  },
+  "lab.lecteur.en_chasse": {
+   "source": "univers {u}, monde {w} · {d:.1f} cases depuis le départ, il en faut {r:g} · pas {t} / {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.beat_live",
+   "kind": "lab"
+  },
+  "lab.lecteur.encore": {
+   "source": "Enchaîner jusqu’à un planeur",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.face": {
+   "source": "rencontre de face",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.garder_aide": {
+   "source": "Environ 2 à 5 Mo par monde. Vaut aussi pour le mineur de l’onglet Planeurs.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.garder_non": {
+   "source": "Ne rien enregistrer",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.garder_tous": {
+   "source": "Enregistrer chaque monde miné",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.garder_voy": {
+   "source": "Enregistrer ceux qui voyagent",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.illisible": {
+   "source": "Ce run ne s’ouvre pas : {e}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.beat",
+   "kind": "lab"
+  },
+  "lab.lecteur.jauge": {
+   "source": "{d:.1f} / {r:g} cases",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.beat_live",
+   "kind": "lab"
+  },
+  "lab.lecteur.les_deux": {
+   "source": "plantes et champignons",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.long": {
+   "source": "noyau long",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.lot_part": {
+   "source": "Le lot démarre…",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.run_batch",
+   "kind": "lab"
+  },
+  "lab.lecteur.lots": {
+   "source": "Lancer un lot",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.lueur": {
+   "source": "Lueur",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.mangeurs": {
+   "source": "mangeurs",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.miner": {
+   "source": "⛏ Miner un monde",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.miner_aide": {
+   "source": "Tire un monde du jour que cet ordinateur n’a pas essayé et le montre pendant que le moteur le calcule",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.moitie": {
+   "source": "Les quatre, ordinateur {k} sur 2",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.batches",
+   "kind": "lab"
+  },
+  "lab.lecteur.monde": {
+   "source": "monde",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.moyen": {
+   "source": "noyau moyen",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.n_canaux": {
+   "source": "canaux : {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "facts_text",
+   "kind": "lab"
+  },
+  "lab.lecteur.n_noyau": {
+   "source": "{t} n° {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "facts_text",
+   "kind": "lab"
+  },
+  "lab.lecteur.n_runs": {
+   "source": "{k} runs sur {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.fill",
+   "kind": "lab"
+  },
+  "lab.lecteur.ouverture": {
+   "source": "Ouverture du run…",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.open",
+   "kind": "lab"
+  },
+  "lab.lecteur.page": {
+   "source": "Une page à partager…",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.page_aide": {
+   "source": "Un seul fichier HTML avec les runs de la liste : il s’ouvre sur tout ordinateur ou téléphone, sans rien installer",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.page_faite": {
+   "source": "{k} page(s) écrite(s), {n} runs : {f}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.make_page",
+   "kind": "lab"
+  },
+  "lab.lecteur.page_vide": {
+   "source": "La liste est vide : rien à mettre dans la page.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.make_page",
+   "kind": "lab"
+  },
+  "lab.lecteur.par": {
+   "source": "trouvé par {p}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "facts_text",
+   "kind": "lab"
+  },
+  "lab.lecteur.par_action": {
+   "source": "Par action",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.par_canaux": {
+   "source": "Par canaux",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.par_lot": {
+   "source": "Par lot",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.par_noyau": {
+   "source": "Par noyau",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.par_regne": {
+   "source": "Par règne",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.pas_voyage": {
+   "source": "{n} ne voyage pas ({d:g} cases).",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.on_found",
+   "kind": "lab"
+  },
+  "lab.lecteur.pastille": {
+   "source": "Run : {a}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.running",
+   "kind": "lab"
+  },
+  "lab.lecteur.pastille_lot": {
+   "source": "Lot : {l}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.running",
+   "kind": "lab"
+  },
+  "lab.lecteur.plantes": {
+   "source": "plantes",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.poursuite": {
+   "source": "poursuite",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.quatre": {
+   "source": "Les quatre",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.batches",
+   "kind": "lab"
+  },
+  "lab.lecteur.seul": {
+   "source": "seul",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lecteur.site": {
+   "source": "Le voir sur le site",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.tout": {
+   "source": "Tout",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.fill_which",
+   "kind": "lab"
+  },
+  "lab.lecteur.vide": {
+   "source": "Minez un monde, ou choisissez un run dans la liste.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.vitesse": {
+   "source": "{v:g} cases par 100 pas",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "facts_text",
+   "kind": "lab"
+  },
+  "lab.lecteur.voisins": {
+   "source": "nés côte à côte",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
+   "kind": "lab"
+  },
+  "lab.lots.hoper": {
+   "source": "par noyau",
+   "source_lang": "fr",
+   "module": "primordial/lots.py",
+   "function": "about",
+   "kind": "lab"
+  },
+  "lab.lots.lily": {
+   "source": "par règne dominant",
+   "source_lang": "fr",
+   "module": "primordial/lots.py",
+   "function": "about",
+   "kind": "lab"
+  },
+  "lab.lots.peter": {
+   "source": "par action",
+   "source_lang": "fr",
+   "module": "primordial/lots.py",
+   "function": "about",
+   "kind": "lab"
+  },
+  "lab.lots.toad": {
+   "source": "par canaux",
+   "source_lang": "fr",
+   "module": "primordial/lots.py",
+   "function": "about",
+   "kind": "lab"
+  },
   "lab.modeles.ajouter": {
    "source": "Votre modèle : écrivez-le avec le kit d’écriture (modeles/README.md) et posez le fichier dans ce dossier.",
    "source_lang": "fr",
@@ -6522,8 +6998,8 @@
   "lab.poste.bleu": {
    "source": "bleu",
    "source_lang": "fr",
-   "module": "primordial/app/onglet_planeurs.py",
-   "function": "Gliders.refresh",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
    "kind": "lab"
   },
   "lab.poste.boite_de": {
@@ -6579,7 +7055,7 @@
    "source": "Choisissez d’abord un monde dont le corps voyage.",
    "source_lang": "fr",
    "module": "primordial/app/onglet_planeurs.py",
-   "function": "Gliders.send_glider",
+   "function": "Gliders.send",
    "kind": "lab"
   },
   "lab.poste.coeurs": {
@@ -6746,8 +7222,8 @@
   "lab.poste.envoyer_planeur": {
    "source": "Envoyer au tournoi",
    "source_lang": "fr",
-   "module": "primordial/app/onglet_planeurs.py",
-   "function": "Gliders.__init__",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
    "kind": "lab"
   },
   "lab.poste.envoyer_resultats": {
@@ -6855,6 +7331,27 @@
    "function": "Poste.closeEvent",
    "kind": "lab"
   },
+  "lab.poste.fin": {
+   "source": "Finesse des vues 3D",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.fin_auto": {
+   "source": "Automatique : suit la carte graphique",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Settings.__init__",
+   "kind": "lab"
+  },
+  "lab.poste.fin_ultra": {
+   "source": "Ultra : pour une carte graphique puissante",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Settings.__init__",
+   "kind": "lab"
+  },
   "lab.poste.garde": {
    "source": "Disposition gardée : {n} outils au démarrage, dont {c} à côté.",
    "source_lang": "fr",
@@ -6956,8 +7453,8 @@
   "lab.poste.menu_arreter_mineur": {
    "source": "Arrêter le mineur",
    "source_lang": "fr",
-   "module": "primordial/app/onglet_planeurs.py",
-   "function": "Gliders.running",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.running",
    "kind": "lab"
   },
   "lab.poste.menu_dossier": {
@@ -7201,8 +7698,8 @@
   "lab.poste.ouvrir_espace_ouvert": {
    "source": "Ouvrir en espace ouvert",
    "source_lang": "fr",
-   "module": "primordial/app/onglet_planeurs.py",
-   "function": "Gliders.__init__",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
    "kind": "lab"
   },
   "lab.poste.ouvrir_trouvaille": {
@@ -7324,6 +7821,13 @@
    "function": "tools",
    "kind": "lab"
   },
+  "lab.poste.q_lecteur": {
+   "source": "Chasser un planeur en 3D, revoir chaque run enregistré, aller droit à une adresse",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
   "lab.poste.q_modeles": {
    "source": "Lenia, Flow-Lenia, MaCE… à côté de Rouxel Lenia+",
    "source_lang": "fr",
@@ -7425,8 +7929,8 @@
   "lab.poste.rouge": {
    "source": "rouge",
    "source_lang": "fr",
-   "module": "primordial/app/onglet_planeurs.py",
-   "function": "Gliders.refresh",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
    "kind": "lab"
   },
   "lab.poste.sortir_aide": {
@@ -7480,6 +7984,13 @@
   },
   "lab.poste.t_lanceur": {
    "source": "Lanceur classique",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "tools",
+   "kind": "lab"
+  },
+  "lab.poste.t_lecteur": {
+   "source": "Lecteur",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "tools",
@@ -7586,8 +8097,8 @@
   "lab.poste.vert": {
    "source": "vert",
    "source_lang": "fr",
-   "module": "primordial/app/onglet_planeurs.py",
-   "function": "Gliders.refresh",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "words",
    "kind": "lab"
   },
   "lab.poste.vivant": {
@@ -7621,8 +8132,8 @@
   "lab.poste.voyage_trouve": {
    "source": "{n} voyage : {d} cases depuis le départ, rectitude {s}. Envoyez-le au tournoi : le labo le vérifiera.",
    "source_lang": "fr",
-   "module": "primordial/app/onglet_planeurs.py",
-   "function": "Gliders.on_found",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.on_found",
    "kind": "lab"
   },
   "lab.presse.coller_ici": {
@@ -7698,8 +8209,8 @@
   "lab.regard.enregistre": {
    "source": "Image enregistrée : {f}",
    "source_lang": "fr",
-   "module": "primordial/app/regard.py",
-   "function": "Regard.save_picture",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.picture",
    "kind": "lab"
   },
   "lab.regard.erreur": {
@@ -7782,8 +8293,8 @@
   "lab.regard.photo": {
    "source": "Image",
    "source_lang": "fr",
-   "module": "primordial/app/regard.py",
-   "function": "Regard.__init__",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
    "kind": "lab"
   },
   "lab.regard.photo_aide": {
@@ -7852,8 +8363,8 @@
   "lab.regard.tourner": {
    "source": "Tourner",
    "source_lang": "fr",
-   "module": "primordial/app/regard.py",
-   "function": "Regard.__init__",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
    "kind": "lab"
   },
   "lab.regard.v_lent": {
@@ -8071,6 +8582,62 @@
    "source_lang": "fr",
    "module": "primordial/app/onglet_robustesse.py",
    "function": "Robustness.tick",
+   "kind": "lab"
+  },
+  "lab.runs.v_bleu": {
+   "source": "Canal 3 seul (bleu)",
+   "source_lang": "fr",
+   "module": "primordial/runs.py",
+   "function": "view_names",
+   "kind": "lab"
+  },
+  "lab.runs.v_canaux": {
+   "source": "Les trois canaux",
+   "source_lang": "fr",
+   "module": "primordial/runs.py",
+   "function": "view_names",
+   "kind": "lab"
+  },
+  "lab.runs.v_energie": {
+   "source": "Énergie : orange attire, bleu chasse",
+   "source_lang": "fr",
+   "module": "primordial/runs.py",
+   "function": "view_names",
+   "kind": "lab"
+  },
+  "lab.runs.v_especes": {
+   "source": "La règle portée",
+   "source_lang": "fr",
+   "module": "primordial/runs.py",
+   "function": "view_names",
+   "kind": "lab"
+  },
+  "lab.runs.v_mouvement": {
+   "source": "Mouvement de la matière",
+   "source_lang": "fr",
+   "module": "primordial/runs.py",
+   "function": "view_names",
+   "kind": "lab"
+  },
+  "lab.runs.v_rotation": {
+   "source": "Rotation du flot",
+   "source_lang": "fr",
+   "module": "primordial/runs.py",
+   "function": "view_names",
+   "kind": "lab"
+  },
+  "lab.runs.v_rouge": {
+   "source": "Canal 1 seul (rouge)",
+   "source_lang": "fr",
+   "module": "primordial/runs.py",
+   "function": "view_names",
+   "kind": "lab"
+  },
+  "lab.runs.v_vert": {
+   "source": "Canal 2 seul (vert)",
+   "source_lang": "fr",
+   "module": "primordial/runs.py",
+   "function": "view_names",
    "kind": "lab"
   },
   "lab.situations.apercu_d_une_situation": {

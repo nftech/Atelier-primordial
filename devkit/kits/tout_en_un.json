@@ -23,7 +23,7 @@
   "confirmer"
  ],
  "depart": [
-  "planeurs",
+  "planeurs", "lecteur",
   "quetes",
   "kits",
   "miroirs",

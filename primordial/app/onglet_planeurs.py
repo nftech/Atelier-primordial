@@ -5,10 +5,13 @@ check is what counts. What each run keeps follows the storage level (poste.py):
   light    the entry, one line of numbers, the body's path every 10 steps
   normal   + the three channels seen from above every 250 steps, a picture at the end; every 10th step for travellers
   full     + every 10th step for every run
+Since 1.29 each world mined is also recorded as a run file for the players (runs.py), in <data folder>/runs/hoper/, unless
+the Player tab says otherwise: the matter and every view of it, at no extra computing.
 Everything goes to <data folder>/tournoi/jour_DATE/uU_wN/. Nothing is written over. Nothing here is declared alive."""
 import datetime
 import json
 import random
+import shutil
 import time
 import urllib.parse
 from pathlib import Path
@@ -45,9 +48,11 @@ def picture(A, path, side=256):
 class Miner(QThread):
     """Runs worlds of one universe of the day, one after another, until a body travels or it is stopped."""
     found = Signal(dict)
+    nick = ''
 
-    def __init__(self, date, univers, tried, folder, level, keep_going=False):
+    def __init__(self, date, univers, tried, folder, level, keep_going=False, runs='tous', runs_in=None, first=None):
         super().__init__()
+        self.runs, self.runs_in, self.first, self.trip, self.recorded = runs, runs_in, first, None, None    # 1.29
         self.date, self.univers, self.tried, self.folder, self.level, self.keep_going = date, univers, set(tried), folder, level, keep_going
         self.stop, self.paused, self.tick, self.ms, self.world, self.name, self.error = False, False, 0, None, None, '', None
         self.last = None             # (matter, step) of the world being mined, for the viewer (1.25)
@@ -61,7 +66,8 @@ class Miner(QThread):
                 free = [k for k in range(T.DAY_WORLDS) if k not in self.tried]
                 if not free:
                     return
-                k = random.choice(free)
+                k = self.first if self.first in free else random.choice(free)
+                self.first = None
                 self.world, self.tick = k, 0
                 r = self.one(k)
                 if r is None:
@@ -92,6 +98,7 @@ class Miner(QThread):
             self.tick = t
             self.ms = (time.time() - t0) * 1000 / max(t, 1)
             self.last = (np.array(A, copy=True), t)
+            self.trip = np.array(pos)
             path.append([t, *[round(float(x), 3) for x in pos]])
             if self.level != 'leger' and t % 250 == 0:
                 views.append(A.max(axis=3).astype(np.float32))
@@ -99,15 +106,36 @@ class Miner(QThread):
                 steps.append(np.clip(A / max(float(A.max()), 1e-12) * 255, 0, 255).astype(np.uint8))
             if t == T.STEPS and self.level != 'leger':
                 picture(A, d / 'fin.png')
+        from .. import lots, runs
+        rec = None
+        if self.runs in ('tous', 'voyageurs'):
+            rec = runs.Recorder(dict(adresse=f'jour/{self.date}/u{self.univers}/w{k}', lot='hoper', action='seul', genre='glider', nom=self.name,
+                                     par=self.nick or None), e)
+        final = {}
+
+        def see(t, u, pos, centre):
+            final['u'] = u
+            rec.keep(t, u, travel=pos, centre=centre)
         try:
             dist, st, cells, hops = T.follow_in_cube(w['reglages'], w['graine'], watch=watch, watch_every=10,
-                                                     emptied=T.TWO_CHANNEL.get(self.univers, -1))
+                                                     emptied=T.TWO_CHANNEL.get(self.univers, -1), see=see if rec else None)
         except Stop:
             return None
         travels = bool(dist >= T.TRAVEL and st >= T.STRAIGHT)
         row = dict(date=self.date, univers=self.univers, numero=k, nom=self.name, distance=round(dist, 2), rectitude=round(st, 3),
                    cases=int(cells), sauts_suivi=int(hops), voyage=travels, secondes=round(time.time() - t0), niveau=self.level,
                    moteur=T._engine())
+        self.recorded = None
+        if rec and (travels or self.runs == 'tous'):               # the run, for the players; a disk that fills up stops nothing
+            try:
+                root = self.runs_in or lots.folder()
+                root.mkdir(parents=True, exist_ok=True)
+                if shutil.disk_usage(root).free > lots.DISK_LEFT:
+                    lots.facts_of(final['u'], rec)
+                    rec.fiche.update(voyage=travels, distance=row['distance'], rectitude=row['rectitude'])
+                    self.recorded = rec.save(lots.file_of(dict(lot='hoper', adresse=rec.fiche['adresse']), root))
+            except OSError as err:
+                self.error = f'{type(err).__name__}: {err}'
         if not (d / 'resultat.json').exists():
             (d / 'resultat.json').write_text(json.dumps(dict(row, entree=e), ensure_ascii=False, indent=1), encoding='utf-8')
         if not (d / 'chemin.csv').exists():
@@ -536,7 +564,7 @@ class Gliders(QWidget):
             if last is None:
                 return None
             A, t = last
-            return A, t, tr('lab.apercu.legende_mineur', 'univers {u}, monde {w} · {n} · pas {t}').format(u=m.univers, w=m.world, n=m.name, t=t)
+            return A, t, tr('lab.apercu.legende_mineur', 'univers {u}, monde {w} · {n} · pas {t}').format(u=m.univers, w=m.world, n=m.name, t=t), m.trip
         self.preview.watch(grab, tr('lab.apercu.titre_mineur', 'Le mineur, en direct'))
 
     def open_selected(self):
@@ -611,7 +639,9 @@ class Gliders(QWidget):
             return
         u = self.univ.value()
         tried = {r['numero'] for r in self.rows() if r.get('univers', 1) == u}
-        self.miner = Miner(self.date, u, tried, self.folder(), self.main.setting('stockage', 'normal'))
+        self.miner = Miner(self.date, u, tried, self.folder(), self.main.setting('stockage', 'normal'),
+                           runs=self.main.setting('enregistrer', 'tous'), runs_in=self.main.data_folder() / 'runs')
+        self.miner.nick = self.nick.text().strip()
         self.miner.found.connect(self.on_found)
         self.miner.finished.connect(self.after)
         self.main.with_workers(self.miner)
@@ -698,7 +728,10 @@ class Gliders(QWidget):
         self.main.show_beside('paillasse', of='planeurs')
 
     def send_glider(self):
-        r = self.chosen()
+        self.send(self.chosen())
+
+    def send(self, r):
+        """Open GitHub with the entry of a mined world written in (also for the Player tab, 1.29): the person sends it."""
         if not r or not r['voyage']:
             QMessageBox.information(self, tr('lab.poste.envoyer_planeur', 'Envoyer au tournoi'),
                                     tr('lab.poste.choisir_voyageur', 'Choisissez d’abord un monde dont le corps voyage.'))

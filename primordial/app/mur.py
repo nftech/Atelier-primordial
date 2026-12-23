@@ -6,8 +6,8 @@ its name in the colour of its state, its 3D view (follows the matter; drag to tu
 to frame again), and its time-lapse (⤢ puts one in big, like one cube picked up from a table of cubes): a slider over the pictures kept since the wall opened (40 at most, thinned as
 they come), ▶ plays them again. A double click on a name shows its tool.
 
-All the cells are drawn by ONE thread of low priority, each in turn, on the processor: the views are centralised here,
-none makes its own thread or window. Hidden (another tab in front), the wall draws nothing and asks nothing.
+ONE thread of low priority asks the worlds for their pictures, each in turn: the views are centralised here, none makes
+its own thread or window. The graphics card draws them (1.29); without one, that thread does, on the processor. Hidden (another tab in front), the wall draws nothing and asks nothing.
 A tool offers its picture with `grab` in the dict of its running() entry: a function that returns None (nothing new),
 (step, rgba or matter), or a job of chambres (a dish, the live world).
 """
@@ -15,7 +15,6 @@ import time
 
 import numpy as np
 from PySide6.QtCore import QThread, QTimer, Qt
-from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLabel, QPushButton, QScrollArea, QSlider, QVBoxLayout, QWidget
 
 from ..i18n import tr
@@ -265,8 +264,7 @@ class Wall(QWidget):
             img = c.image
             if img is not None and img is not getattr(c, '_shown', None):
                 c._shown = img
-                s = max(min(c.view.width(), c.view.height()) - 4, 80)
-                c.view.setPixmap(QPixmap.fromImage(img).scaled(s, s, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
+                c.view.put(img)
                 c.when.setText(tr('lab.regard.pas', 'pas {t}').format(t=getattr(c, 'shown_t', c.t)))
 
     def running(self):

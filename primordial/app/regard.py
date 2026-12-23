@@ -22,7 +22,9 @@ A kit feeds it from its own thread:
     look.open(folder)                                 # look at a past run again
 The colouring list (look.view()) is the engine's: channels, energy, rotation, movement (set_views to change it). A
 kit that has only matter gives A= instead of rgba= (the channels as red, green and blue).
-Pictures are drawn on the processor (films.volume_picture), in a thread of low priority. Nothing is declared alive.
+Since 1.29 the 3D view is drawn by the graphics card, lit, at the screen's pace (eclat.py); without OpenGL 3.3, or with
+« Processor » in the settings, it is drawn on the processor as before. The flat views are always the processor's, in a
+thread of low priority. Nothing is declared alive.
 """
 import csv
 import math
@@ -38,6 +40,7 @@ from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QGridLayout, 
 
 from .. import films as F
 from ..i18n import tr
+from . import eclat
 from .apercu import rgba_of
 
 SIDE, DRAG_SIDE, FLAT = 320, 150, 156   # the 3D picture, while dragging, a flat view (pixels, then smoothed up)
@@ -329,6 +332,7 @@ class Camera:
     def __init__(self):
         self.yaw, self.pitch, self.zoom, self.follow, self.turning, self.dragging = .6, -.35, 1., True, True, False
         self.t_turn, self.shown_yaw, self.version, self.shown = time.time(), .6, 0, True
+        self.gpu, self._last = False, (None, None)                 # True: a View3D draws with the graphics card (1.29)
 
     def changed(self):
         self.version += 1
@@ -342,8 +346,13 @@ class Camera:
         self.zoom, self.pitch, self.turning, self.t_turn, self.yaw = 1., -.35, True, time.time(), self.shown_yaw
         self.changed()
 
-    def draw(self, vol, side=SIDE):
-        """The picture of vol from here, as a QImage (smaller while dragged, to follow the hand)."""
+    def draw(self, vol, side=SIDE, channels=False, travel=None):
+        """The picture of vol from here, as a QImage (smaller while dragged, to follow the hand); with a graphics card,
+        the volume made ready for it (eclat.Frame), the same object as long as vol is the same."""
+        if self.gpu:
+            if self._last[0] is not vol:
+                self._last = (vol, eclat.Frame(vol, channels=channels, soft=True, travel=travel))
+            return self._last[1]
         turning = self.turning and not self.dragging
         yaw = self.yaw + (2 * math.pi * (time.time() - self.t_turn) / self.TURN_S if turning else 0.)
         self.shown_yaw = yaw
@@ -409,6 +418,44 @@ class View3D(QLabel):
         self.setStyleSheet('background:#0b0e14;border-radius:8px;color:#9aa5ad')
         self.setToolTip(tr('lab.regard.aide_3d', 'Glisser : tourner · molette : s’approcher · double clic : recadrer'))
         self.setCursor(Qt.CursorShape.OpenHandCursor)
+        self.glass = None
+        if eclat.available():
+            self.glass = eclat.Eclat(look, self)
+            self.glass.failed.connect(self._no_gl)
+            self.glass.hide()
+        look.gpu = self.glass is not None
+
+    def _no_gl(self, why):
+        """The card refused after all: the processor takes over, and it is said once."""
+        self.look.gpu = False
+        glass, self.glass = self.glass, None
+        if glass is not None:
+            glass.hide()
+            glass.timer.stop()
+            glass.deleteLater()
+        self.look.changed()
+        print(f'OpenGL: {why[:300]}')
+
+    def resizeEvent(self, e):
+        super().resizeEvent(e)
+        if self.glass is not None:
+            self.glass.setGeometry(self.rect())
+
+    def setText(self, text):
+        if getattr(self, 'glass', None) is not None:
+            self.glass.hide()
+        super().setText(text)
+
+    def put(self, what, side=None):
+        """Show a picture (QImage) or a volume ready for the card (eclat.Frame), as Camera.draw gave it."""
+        if isinstance(what, eclat.Frame):
+            if self.glass is not None:
+                self.glass.setGeometry(self.rect())
+                self.glass.show_frame(what)
+                self.glass.show()
+            return
+        s = side or max(min(self.width(), self.height()) - 6, 80)
+        self.setPixmap(QPixmap.fromImage(what).scaled(s, s, Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation))
 
     def mousePressEvent(self, e):
         self._from = e.position()
@@ -529,6 +576,24 @@ class Drawer(QThread):
                 time.sleep(.04)
                 continue
             key, vol, t, drag = job
+            if lk.gpu:                                             # the card turns the view: here, only a new volume
+                key = (id(vol), key[3], lk.version_marks)
+                if key == last_key:
+                    time.sleep(.03)
+                    continue
+                last_key = key
+                try:
+                    new = dict(lk.pictures)
+                    new['3d'], new['t'] = eclat.Frame(vol, soft=lk.softly), t
+                    shown = framed(vol, lk.follow)[1:]
+                    for a in range(3):
+                        new[a] = flat_picture(vol, a, lk.marks, shown)
+                    lk.pictures = new
+                    lk.drawn += 1
+                except Exception as e:
+                    lk.error = f'{type(e).__name__}: {e}'
+                    time.sleep(.5)
+                continue
             turning = lk.turning and not drag and not lk.dragging
             if key == last_key and not (turning and time.time() - last_turn > max(.25, 3 * cost)):
                 time.sleep(.04)
@@ -564,6 +629,7 @@ class Regard(QWidget):
         self.yaw, self.pitch, self.zoom, self.follow, self.turning, self.dragging = .6, -.35, 1., True, True, False
         self.t_turn, self.shown_yaw, self.version, self.pictures, self.drawn, self.error = time.time(), .6, 0, {}, 0, None
         self.title_text, self.shown = '', True
+        self.gpu, self.softly, self.version_marks = False, True, 0     # 1.29: set by View3D when there is a graphics card
         self.runner, self.held, self.delay, self._stopping = None, False, 0, False     # 1.25.12: play, pause, speed
         lay = QVBoxLayout(self)
         lay.setContentsMargins(0, 0, 0, 0)
@@ -572,6 +638,7 @@ class Regard(QWidget):
         top.addWidget(self.title, 1)
         self.view_box = QComboBox()
         self.set_views(views)
+        self.view_box.currentIndexChanged.connect(lambda *_: setattr(self, 'view_now', self.view_box.currentData()))
         self.view_box.setToolTip(tr('lab.regard.couleurs_aide', 'Ce que disent les couleurs (pour les moments à venir)'))
         top.addWidget(self.view_box)
         self.follow_box = QCheckBox(tr('lab.regard.suivre', 'Suivre la matière'))
@@ -662,6 +729,7 @@ class Regard(QWidget):
         self.view_box.clear()
         for k in views:
             self.view_box.addItem(F.labels().get(k, k), k)
+        self.view_now = self.view_box.currentData()                # read by feed(), which another thread may call
 
     def view(self):
         return self.view_box.currentData() or 'canaux'
@@ -673,6 +741,9 @@ class Regard(QWidget):
 
     def set_marks(self, marks):
         self.marks = [dict(m) for m in marks]
+        self.version_marks += 1
+        if self.view3d.glass is not None:
+            self.view3d.glass.marks = self.marks
         self.changed()
 
     def start(self, title, folder=None, every=None):
@@ -688,7 +759,8 @@ class Regard(QWidget):
     def feed(self, t, rgba=None, A=None, measures=None, events=None):
         """From any thread: what the world is at step t. rgba (n, n, n, 4) uint8 as the engine draws it, or A the
         matter (channels, n, n, n); measures {key: value}; events: texts of what happened at that step."""
-        vol = shrink_rgba(rgba) if rgba is not None else rgba_of(shrink_matter(A))
+        self.softly = rgba is None or self.view_now == 'canaux'
+        vol = shrink_rgba(rgba) if rgba is not None else (eclat.picture_of if self.gpu else rgba_of)(shrink_matter(A))
         with self.lock:
             for k, v in (measures or {}).items():
                 self.values.setdefault(k, []).append((t, float(v)))
@@ -909,9 +981,7 @@ class Regard(QWidget):
         img = self.pictures.get('3d')
         if img is not None and img is not self._seen:
             self._seen = img
-            s = max(min(self.view3d.width(), self.view3d.height()) - 6, 100)
-            self.view3d.setPixmap(QPixmap.fromImage(img).scaled(s, s, Qt.AspectRatioMode.KeepAspectRatio,
-                                                               Qt.TransformationMode.SmoothTransformation))
+            self.view3d.put(img)
             for a, lab in enumerate(self.flats):
                 if a in self.pictures:
                     lab.setPixmap(QPixmap.fromImage(self.pictures[a]))
@@ -965,8 +1035,8 @@ def ask_picture(ask, show='especes', focus=None):
 
 
 class Window3D(QWidget):
-    """A simulation in 3D, in its own window kept above the Atelier's (it cannot hide behind it), drawn on the
-    processor: no graphics card needed (1.25.5; before, a dish's 3D used the graphics card, and the live world, the
+    """A simulation in 3D, in its own window kept above the Atelier's (it cannot hide behind it), drawn by the graphics
+    card when there is one, else on the processor (1.29; 1.25.5: the processor only; before, a dish's 3D used the graphics card, and the live world, the
     robustness test and the clouds had none). It holds a Regard: follow and frame, drag to turn, the flat views, and
     the moments seen since it opened, with a slider.
 

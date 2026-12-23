@@ -11,6 +11,7 @@ from PySide6.QtWidgets import QGridLayout, QHBoxLayout, QLabel, QPushButton, QVB
 from .. import films as F
 from .. import robustesse as R
 from ..i18n import tr
+from .regard import Camera, View3D
 from .apercu import to_image
 
 COLOURS = {'holds': '#4fd1a5', 'space': '#f2a65a', 'time': '#f2a65a', 'artefact': '#ef6b6b', 'still': '#ef6b6b'}
@@ -31,8 +32,9 @@ def verdict_text(v):
 
 
 class Runner(QThread):
-    def __init__(self, source, folder):
+    def __init__(self, source, folder, cams=None):
         super().__init__()
+        self.cams = cams or {}
         self.source, self.folder = source, folder
         self.stop, self.paused, self.test, self.error, self.images, self.result = False, False, None, None, {}, None
 
@@ -50,7 +52,9 @@ class Runner(QThread):
                     for m, s in self.test.settings.items():
                         Tm = s.u.A.sum(0)
                         level = max(float(Tm.max()) * .6, 1e-6)
-                        self.images[m] = to_image(F.volume_picture(s.u.rgba(level=level, show='canaux'), 150, zoom=1.))
+                        rgba, cam = s.u.rgba(level=level, show='canaux'), self.cams.get(m)
+                        self.images[m] = (cam.draw(rgba, channels=True, travel=s.pos) if cam is not None and cam.gpu
+                                          else to_image(F.volume_picture(rgba, 150, zoom=1.)))
             self.test.save()
             self.result = self.test.results()
         except Exception as e:
@@ -77,10 +81,9 @@ class Robustness(QWidget):
             head = QLabel('<b>' + name + '</b>')
             head.setWordWrap(True)
             grid.addWidget(head, 0, i)
-            pic = QLabel()
+            pic = View3D(Camera())
+            pic.setText('')
             pic.setMinimumSize(220, 220)
-            pic.setAlignment(Qt.AlignmentFlag.AlignCenter)
-            pic.setStyleSheet('background:#0b0e14;border-radius:8px;color:#9aa5ad')
             grid.addWidget(pic, 1, i)
             fact = QLabel()
             fact.setWordWrap(True)
@@ -116,9 +119,9 @@ class Robustness(QWidget):
         self.verdict.setText(tr('lab.robustesse.en_cours', 'Les trois réglages tournent…'))
         self.verdict.setStyleSheet('font-size: 15px; padding: 8px; border-radius: 8px;')
         for m in self.pics:
-            self.pics[m].clear()
+            self.pics[m].setText('')
             self.facts[m].setText('')
-        self.runner = Runner(source, self.folder())
+        self.runner = Runner(source, self.folder(), {m: p.look for m, p in self.pics.items()})
         self.main.with_workers(self.runner)
         self.runner.start()
 
@@ -132,9 +135,7 @@ class Robustness(QWidget):
                 img = r.images.get(m)
                 if img is not None and self.pics[m].property('img') is not id(img):
                     self.pics[m].setProperty('img', id(img))
-                    side = max(min(self.pics[m].width(), self.pics[m].height()) - 8, 100)
-                    self.pics[m].setPixmap(QPixmap.fromImage(img).scaled(side, side, Qt.AspectRatioMode.KeepAspectRatio,
-                                                                         Qt.TransformationMode.SmoothTransformation))
+                    self.pics[m].put(img)
                 res = s.result()
                 self.facts[m].setText(tr('lab.robustesse.fait', 'pas {t} / {e} · {d:.1f} cases · rectitude {r:.2f}{v}').format(
                     t=s.t, e=s.end, d=res['distance'], r=res['rectitude'],

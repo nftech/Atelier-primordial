@@ -88,7 +88,18 @@ void main() {
                 float dif = max(dot(n, L), 0.0);
                 float spec = pow(max(dot(reflect(-L, n), -dir), 0.0), 28.0);
                 float rim = pow(1.0 - max(dot(n, -dir), 0.0), 2.5);
-                vec3 c = base * (0.28 + 0.72 * dif) + vec3(0.42) * spec + base * rim * 0.30;
+                vec3 at_ = eye + dir * a1;                   // 1.29: what stands between here and the light, and the corners
+                float oc = 0.0, ao = 0.0, go = 1.5 / m, w_ = 1.5;
+                for (int k = 0; k < 9; k++) {
+                    vec3 z_ = (at_ + n * 0.8 / m + L * go + h) / (2.0 * h);
+                    if (any(lessThan(z_, vec3(0.0))) || any(greaterThan(z_, vec3(1.0)))) break;
+                    oc += smoothstep(iso * 0.4, iso * 1.3, texture(vol, z_).a) * w_;
+                    go += w_ / m; w_ *= 1.35;
+                }
+                for (int k = 1; k <= 4; k++) ao += smoothstep(iso * 0.3, iso * 1.2, texture(vol, (at_ + n * (1.7 * float(k)) / m + h) / (2.0 * h)).a) / float(k);
+                float sh = exp(-oc * 0.30);
+                ao = clamp(1.0 - 0.42 * ao, 0.25, 1.0);
+                vec3 c = base * (0.34 * ao * (0.75 + 0.25 * n.z) + 0.84 * dif * sh) + vec3(0.42) * spec * sh + base * rim * 0.26 * ao;
                 c = mix(c, bg, 0.35 * (a1 - t0) / (t1 - t0 + 1e-6));
                 c = mix(c, vec3(0.45, 0.5, 0.6), 0.45 * nearEdge);
                 vec4 rf = rims(eye + dir * t0, h);

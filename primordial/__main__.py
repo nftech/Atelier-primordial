@@ -5,6 +5,9 @@ The 1.25 window (the default):
   nuage [options]    a huge world started as a diffuse cloud of matter, for big computers (--estimer: memory and time)
   films [options]    gliders filmed as the check replays them, every view side by side (Discord, HD or 4K MP4)
 
+  lots [lily toad hoper peter | tous]   the four batches: every world recorded once, for the players (1.29; --part 1/2: two computers)
+  lecteur [files, folders]   one page that plays recorded runs on any computer or phone, no installation (1.29)
+
 The lab (windows):
   atelier            the lab's window: worlds, views, bench, chambers, situations, searches
   vivant             the live world in a large window, with its parameters
@@ -173,6 +176,12 @@ def main():
         return m(args[1:])
     elif what == 'films':
         from .films import main as m
+        return m(args[1:])
+    elif what == 'lots':
+        from .lots import main as m
+        return m(args[1:])
+    elif what == 'lecteur':
+        from .lecteur import main as m
         return m(args[1:])
     elif what == 'poste':
         from .app.poste import main as m

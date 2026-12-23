@@ -5,7 +5,7 @@ Two ways to feed it:
                  in its own thread, the camera turning; the view can be the channels, energy, rotation or movement.
   watch(grab)    shows what grab() returns, every half second: (A, step, caption), A the matter (channels, n, n, n) of
                  a world being computed elsewhere (the miner's world, for the eye button of the running strip).
-Pictures are drawn on the processor (films.volume_picture), at a small size, then smoothed up. Nothing is written.
+Drawn by the graphics card since 1.29 (eclat.py); without one, on the processor, at a small size, then smoothed up.
 Since 1.25.2 the view follows the matter and frames it (regard.framed: a small body fills the view, a big world shows
 whole); drag to turn it (it then stops turning by itself), the wheel to come closer, a double click to frame again.
 Nothing here is declared alive.
@@ -14,7 +14,7 @@ import time
 
 import numpy as np
 from PySide6.QtCore import QThread, QTimer, Qt
-from PySide6.QtGui import QImage, QPixmap
+from PySide6.QtGui import QImage
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QPushButton, QVBoxLayout, QWidget
 
 from .. import films as F
@@ -61,11 +61,12 @@ class Player(QThread):
             t0 = drawn = time.time()
             drawn = 0.
             for t, fr in F.replay(self.source, every=2, views=[self.view], stop=lambda: self.stop):
-                vol, seen = fr['views'][self.view], None
+                vol, seen, ch = fr['views'][self.view], None, self.view == 'canaux'
+                far = fr['chemin'][-1][1:]
                 while self.paused and not self.stop:                                  # paused: it can still be turned
                     if self.cam.version != seen:
                         seen = self.cam.version
-                        self.image = self.cam.draw(vol)
+                        self.image = self.cam.draw(vol, channels=ch, travel=far)
                     time.sleep(.05)
                 if self.stop:
                     return
@@ -74,7 +75,7 @@ class Player(QThread):
                 if (time.time() - drawn < rest or not self.cam.shown) and t < F.T.STEPS:
                     continue
                 drawn = time.time()
-                self.image = self.cam.draw(vol)
+                self.image = self.cam.draw(vol, channels=ch, travel=far)
                 self.cost = time.time() - drawn if not self.cam.dragging else self.cost
                 self.caption = tr('lab.apercu.legende', '{nom} · pas {t} / {n} · {d:.1f} cases depuis le départ').format(
                     nom=self.source['nom'], t=t, n=F.T.STEPS, d=fr['distance'])
@@ -100,14 +101,21 @@ class Watcher(QThread):
                     if got is None:
                         time.sleep(.3)
                         continue
-                    A, t, caption = got
-                    vol, last = rgba_of(A), time.time()
+                    A, t, caption = got[:3]
+                    if A is not getattr(self, '_A', None):        # nothing new: the picture stays the same object
+                        self._A, self.trip = A, got[3] if len(got) > 3 else None
+                        if self.cam.gpu:
+                            from .eclat import picture_of
+                            vol = picture_of(A)
+                        else:
+                            vol = rgba_of(A)
+                    last = time.time()
                     self.caption = caption
                 if not self.cam.shown:                                                # hidden: nothing drawn
                     time.sleep(.3)
                     continue
                 t_ = time.time()
-                self.image = self.cam.draw(vol)
+                self.image = self.cam.draw(vol, channels=True, travel=self.trip)
                 cost = time.time() - t_
                 time.sleep(.05 if self.cam.dragging else max(.35, 3 * cost))
         except Exception as e:
@@ -207,9 +215,7 @@ class Preview(QWidget):
         img = w.image
         if img is not None and img is not self._shown:
             self._shown = img
-            s = min(self.picture.width(), self.picture.height()) - 8
-            self.picture.setPixmap(QPixmap.fromImage(img).scaled(max(s, 100), max(s, 100), Qt.AspectRatioMode.KeepAspectRatio,
-                                                                 Qt.TransformationMode.SmoothTransformation))
+            self.picture.put(img)
             self.caption.setText(w.caption)
 
     def running(self):

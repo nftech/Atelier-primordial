@@ -63,7 +63,8 @@ class DailyRun(unittest.TestCase):
             self.assertEqual(len(out), 3)
             reg = json.loads((home / 'registre.json').read_text(encoding='utf-8'))
             self.assertEqual([r['nom'] for r in reg['lignes']], ['Thalia indigans var. cyanescens'])
-            self.assertEqual(reg['lignes'][0]['semaine'], '2026-W51')
+            import datetime                                          # a folder's entries are sent now: this week, whatever the day
+            self.assertEqual(reg['lignes'][0]['semaine'], '%d-W%02d' % datetime.datetime.now(datetime.timezone.utc).isocalendar()[:2])
             self.assertEqual(len((home / 'verifications.jsonl').read_text(encoding='utf-8').splitlines()), 2)
             again = T.day(T.from_folder(src), home, '2026-12-19', say=lambda *a: None)
             self.assertTrue(again[0][1].startswith('Already checked'))
