@@ -193,8 +193,12 @@ class Theatre(QWidget):
         self.batch = QPushButton(tr('lab.lecteur.lots', 'Lancer un lot'))
         self.batch.clicked.connect(self.batches)
         ll.addWidget(self.batch)
+        self.now = QPushButton(tr('lab.lecteur.enregistrer', '● Enregistrer un monde qui tourne'))
+        self.now.setToolTip(tr('lab.lecteur.enregistrer_aide', 'Le monde vivant ou une boîte de Petri, gardé en .atelier depuis maintenant : pour le revoir ici, l’ouvrir sur le site ou l’envoyer. Il continue pendant ce temps.'))
+        self.now.clicked.connect(self.record_menu)
+        ll.addWidget(self.now)
         share = QPushButton(tr('lab.lecteur.page', 'Une page à partager…'))
-        share.setToolTip(tr('lab.lecteur.page_aide', 'Un seul fichier HTML avec les runs de la liste : il s’ouvre sur tout ordinateur ou téléphone, sans rien installer'))
+        share.setToolTip(tr('lab.lecteur.page_aide', 'Un seul fichier HTML avec les simulations de la liste : il s’ouvre sur tout ordinateur ou téléphone, sans rien installer'))
         share.clicked.connect(self.make_page)
         ll.addWidget(share)
         split.addWidget(left)
@@ -213,7 +217,7 @@ class Theatre(QWidget):
         self.cam = Camera()
         self.cam.pitch = -.38
         self.view = View3D(self.cam)
-        self.view.setText(tr('lab.lecteur.vide', 'Minez un monde, ou choisissez un run dans la liste.'))
+        self.view.setText(tr('lab.lecteur.vide', 'Minez un monde, ou choisissez une simulation dans la liste.'))
         rl.addWidget(self.view, 1)
         self.gauge = QProgressBar()                              # how far the body is, against the tournament's rule
         self.gauge.setRange(0, 1000)
@@ -305,7 +309,7 @@ class Theatre(QWidget):
                 it.setData(Qt.ItemDataRole.UserRole, str(path))
                 it.setToolTip(f.get('adresse', ''))
                 self.list.addItem(it)
-        self.count.setText(tr('lab.lecteur.n_runs', '{k} runs sur {n}').format(k=self.list.count(), n=len(self.items)))
+        self.count.setText(tr('lab.lecteur.n_runs', '{k} simulations sur {n}').format(k=self.list.count(), n=len(self.items)))
 
     def open(self, path):
         """Play a run file. A hunt going on goes on, out of sight."""
@@ -313,7 +317,7 @@ class Theatre(QWidget):
         self.loader.want = self.pending
         self.mode, self.pos, self.playing = 'run', 0., True
         self.gauge.hide()
-        self.view.setText(tr('lab.lecteur.ouverture', 'Ouverture du run…'))
+        self.view.setText(tr('lab.lecteur.ouverture', 'Ouverture de la simulation…'))
 
     # ---------- the hunt
     def toggle_hunt(self):
@@ -389,14 +393,14 @@ class Theatre(QWidget):
             self.open(path)
             return
         if self.maker is not None and self.maker.isRunning():
-            self.say.setText(tr('lab.lecteur.deja', 'Un run est déjà en calcul : attendez sa fin ou arrêtez-le (menu de sa pastille, en haut).'))
+            self.say.setText(tr('lab.lecteur.deja', 'Une simulation est déjà en calcul : attendez sa fin ou arrêtez-la (menu de sa pastille, en haut).'))
             return
         k = self.maker = Maker(job, path)
         k.finished.connect(self.after_make)
         self.main.with_workers(k)
         k.start()
         self.mode = 'calcul'
-        self.view.setText(tr('lab.lecteur.calcul', 'Ce run n’est pas encore ici : le moteur le calcule et l’enregistre…'))
+        self.view.setText(tr('lab.lecteur.calcul', 'Cette simulation n’est pas encore ici : le moteur la calcule et l’enregistre…'))
         self.say.setText('')
 
     def after_make(self):
@@ -417,7 +421,7 @@ class Theatre(QWidget):
             self.items, lo.found = lo.found, None
             self.fill_which()
         if lo.error:
-            self.say.setText(tr('lab.lecteur.illisible', 'Ce run ne s’ouvre pas : {e}').format(e=lo.error))
+            self.say.setText(tr('lab.lecteur.illisible', 'Cette simulation ne s’ouvre pas : {e}').format(e=lo.error))
             lo.error = None
         self.cam.shown = self.isVisible() and not self.window().isMinimized()
         if not self.cam.shown:
@@ -584,10 +588,31 @@ class Theatre(QWidget):
         except OSError as e:
             self.say.setText(str(e))
             return
-        self.say.setText(tr('lab.lecteur.page_faite', '{k} page(s) écrite(s), {n} runs : {f}').format(k=len(got), n=len(files), f=got[0]))
+        self.say.setText(tr('lab.lecteur.page_faite', '{k} page(s) écrite(s), {n} simulations : {f}').format(k=len(got), n=len(files), f=got[0]))
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(got[0])))
 
     # ---------- the batches
+    def record_menu(self):
+        """What runs in the window, to record one as a .atelier (1.29.1); a second click finishes the one going on."""
+        from .travaux import Recording
+        m = QMenu(self)
+        for j in getattr(self.main, 'jobs', []):
+            if isinstance(j, Recording) and j.isRunning():
+                m.addAction('■ ' + tr('lab.travaux.terminer', 'Terminer et garder') + ' : ' + j.name, lambda j=j: setattr(j, 'finish', True))
+        m.addSeparator()
+        found = self.main.what_runs()
+        for name, runner, dish in found:
+            m.addAction('● ' + name, lambda name=name, runner=runner, dish=dish: self.record_now(runner, name, dish))
+        if not found:
+            self.say.setText(tr('lab.lecteur.rien_ne_tourne', 'Rien ne tourne : ouvrez le monde vivant ou une boîte de Petri, puis revenez ici.'))
+            return
+        m.popup(self.now.mapToGlobal(self.now.rect().topLeft()))
+        self._menu = m
+
+    def record_now(self, runner, name, dish):
+        self.main.record_run(runner, name, dish=dish).finished.connect(self.reload)
+        self.say.setText(tr('lab.lecteur.enregistre_maintenant', '{n} s’enregistre depuis maintenant. Pour finir : le même bouton, ou le menu de sa pastille, en haut.').format(n=name))
+
     def batches(self):
         if self.process is not None:
             self.process.terminate()
@@ -641,7 +666,7 @@ class Theatre(QWidget):
             out.append((m.label(), m.tick, m.ms, m.paused, lambda: setattr(m, 'paused', not m.paused), lambda: setattr(self, 'mode', 'chasse'),
                         dict(progress=m.tick / T.STEPS, actions=[(tr('lab.poste.menu_arreter_mineur', 'Arrêter le mineur'), self.toggle_hunt)])))
         if k is not None and k.isRunning():
-            out.append((tr('lab.lecteur.pastille', 'Run : {a}').format(a=k.job['adresse']), int(k.share * lots.STEPS), None, k.paused, lambda: setattr(k, 'paused', not k.paused),
+            out.append((tr('lab.lecteur.pastille', 'Simulation : {a}').format(a=k.job['adresse']), int(k.share * lots.STEPS), None, k.paused, lambda: setattr(k, 'paused', not k.paused),
                         lambda: setattr(self, 'mode', 'calcul'), dict(progress=k.share, actions=[(tr('lab.poste.arreter', 'Arrêter'), lambda: setattr(k, 'stop', True))])))
         if self.process is not None:
             out.append((tr('lab.lecteur.pastille_lot', 'Lot : {l}').format(l=getattr(self, 'batch_line', '')), None, None, False, None, None,

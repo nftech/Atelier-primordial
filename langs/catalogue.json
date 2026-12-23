@@ -4287,7 +4287,7 @@
    "kind": "lab"
   },
   "lab.lecteur.calcul": {
-   "source": "Ce run n’est pas encore ici : le moteur le calcule et l’enregistre…",
+   "source": "Cette simulation n’est pas encore ici : le moteur la calcule et l’enregistre…",
    "source_lang": "fr",
    "module": "primordial/app/onglet_lecteur.py",
    "function": "Theatre.go",
@@ -4343,7 +4343,7 @@
    "kind": "lab"
   },
   "lab.lecteur.deja": {
-   "source": "Un run est déjà en calcul : attendez sa fin ou arrêtez-le (menu de sa pastille, en haut).",
+   "source": "Une simulation est déjà en calcul : attendez sa fin ou arrêtez-la (menu de sa pastille, en haut).",
    "source_lang": "fr",
    "module": "primordial/app/onglet_lecteur.py",
    "function": "Theatre.go",
@@ -4358,6 +4358,27 @@
   },
   "lab.lecteur.encore": {
    "source": "Enchaîner jusqu’à un planeur",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.enregistre_maintenant": {
+   "source": "{n} s’enregistre depuis maintenant. Pour finir : le même bouton, ou le menu de sa pastille, en haut.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.record_now",
+   "kind": "lab"
+  },
+  "lab.lecteur.enregistrer": {
+   "source": "● Enregistrer un monde qui tourne",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.__init__",
+   "kind": "lab"
+  },
+  "lab.lecteur.enregistrer_aide": {
+   "source": "Le monde vivant ou une boîte de Petri, gardé en .atelier depuis maintenant : pour le revoir ici, l’ouvrir sur le site ou l’envoyer. Il continue pendant ce temps.",
    "source_lang": "fr",
    "module": "primordial/app/onglet_lecteur.py",
    "function": "Theatre.__init__",
@@ -4399,7 +4420,7 @@
    "kind": "lab"
   },
   "lab.lecteur.illisible": {
-   "source": "Ce run ne s’ouvre pas : {e}",
+   "source": "Cette simulation ne s’ouvre pas : {e}",
    "source_lang": "fr",
    "module": "primordial/app/onglet_lecteur.py",
    "function": "Theatre.beat",
@@ -4504,14 +4525,14 @@
    "kind": "lab"
   },
   "lab.lecteur.n_runs": {
-   "source": "{k} runs sur {n}",
+   "source": "{k} simulations sur {n}",
    "source_lang": "fr",
    "module": "primordial/app/onglet_lecteur.py",
    "function": "Theatre.fill",
    "kind": "lab"
   },
   "lab.lecteur.ouverture": {
-   "source": "Ouverture du run…",
+   "source": "Ouverture de la simulation…",
    "source_lang": "fr",
    "module": "primordial/app/onglet_lecteur.py",
    "function": "Theatre.open",
@@ -4525,14 +4546,14 @@
    "kind": "lab"
   },
   "lab.lecteur.page_aide": {
-   "source": "Un seul fichier HTML avec les runs de la liste : il s’ouvre sur tout ordinateur ou téléphone, sans rien installer",
+   "source": "Un seul fichier HTML avec les simulations de la liste : il s’ouvre sur tout ordinateur ou téléphone, sans rien installer",
    "source_lang": "fr",
    "module": "primordial/app/onglet_lecteur.py",
    "function": "Theatre.__init__",
    "kind": "lab"
   },
   "lab.lecteur.page_faite": {
-   "source": "{k} page(s) écrite(s), {n} runs : {f}",
+   "source": "{k} page(s) écrite(s), {n} simulations : {f}",
    "source_lang": "fr",
    "module": "primordial/app/onglet_lecteur.py",
    "function": "Theatre.make_page",
@@ -4595,7 +4616,7 @@
    "kind": "lab"
   },
   "lab.lecteur.pastille": {
-   "source": "Run : {a}",
+   "source": "Simulation : {a}",
    "source_lang": "fr",
    "module": "primordial/app/onglet_lecteur.py",
    "function": "Theatre.running",
@@ -4629,6 +4650,13 @@
    "function": "Theatre.batches",
    "kind": "lab"
   },
+  "lab.lecteur.rien_ne_tourne": {
+   "source": "Rien ne tourne : ouvrez le monde vivant ou une boîte de Petri, puis revenez ici.",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.record_menu",
+   "kind": "lab"
+  },
   "lab.lecteur.seul": {
    "source": "seul",
    "source_lang": "fr",
@@ -4651,7 +4679,7 @@
    "kind": "lab"
   },
   "lab.lecteur.vide": {
-   "source": "Minez un monde, ou choisissez un run dans la liste.",
+   "source": "Minez un monde, ou choisissez une simulation dans la liste.",
    "source_lang": "fr",
    "module": "primordial/app/onglet_lecteur.py",
    "function": "Theatre.__init__",
@@ -7457,6 +7485,13 @@
    "function": "Theatre.running",
    "kind": "lab"
   },
+  "lab.poste.menu_atelier": {
+   "source": "Enregistrer en .atelier (à revoir, à envoyer)",
+   "source_lang": "fr",
+   "module": "primordial/app/poste.py",
+   "function": "Poste.running",
+   "kind": "lab"
+  },
   "lab.poste.menu_dossier": {
    "source": "Ses données (le dossier)",
    "source_lang": "fr",
@@ -7822,7 +7857,7 @@
    "kind": "lab"
   },
   "lab.poste.q_lecteur": {
-   "source": "Chasser un planeur en 3D, revoir chaque run enregistré, aller droit à une adresse",
+   "source": "Chasser un planeur en 3D, revoir chaque simulation enregistrée, aller droit à une adresse",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "tools",
@@ -8004,7 +8039,7 @@
    "kind": "lab"
   },
   "lab.poste.t_mur": {
-   "source": "Tout voir",
+   "source": "Toutes les simulations",
    "source_lang": "fr",
    "module": "primordial/app/poste.py",
    "function": "tools",
@@ -8960,6 +8995,27 @@
    "source_lang": "fr",
    "module": "primordial/app/travaux.py",
    "function": "ask_options",
+   "kind": "lab"
+  },
+  "lab.travaux.run": {
+   "source": "● .atelier : {n} · {k} images, {m:.0f} Mo",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "Recording.label",
+   "kind": "lab"
+  },
+  "lab.travaux.run_cube": {
+   "source": "un fichier .atelier garde un cube de 256 cases de côté au plus, pas {s}",
+   "source_lang": "fr",
+   "module": "primordial/app/travaux.py",
+   "function": "Recording.run.copy",
+   "kind": "lab"
+  },
+  "lab.travaux.terminer": {
+   "source": "Terminer et garder",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.record_menu",
    "kind": "lab"
   },
   "lab.travaux.titre": {

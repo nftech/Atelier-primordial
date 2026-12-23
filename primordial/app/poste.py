@@ -50,11 +50,11 @@ def tools():
         'planeurs': (tr('lab.poste.t_planeurs', 'Planeurs'), tr('lab.poste.q_planeurs', 'Les planeurs, les pistes et les trouvailles ; miner l’espace du jour')),
         'paillasse': (tr('lab.poste.t_paillasse', 'Boîte de Petri'), tr('lab.poste.q_paillasse', 'La paillasse : boîtes avec ou sans murs, points de reprise, carte des chemins')),
         'vivant': (tr('lab.poste.t_vivant', 'Monde vivant'), tr('lab.poste.q_vivant', 'Rouxel Lenia+ en 3D, ses paramètres, la pipette')),
-        'lecteur': (tr('lab.poste.t_lecteur', 'Lecteur'), tr('lab.poste.q_lecteur', 'Chasser un planeur en 3D, revoir chaque run enregistré, aller droit à une adresse')),
+        'lecteur': (tr('lab.poste.t_lecteur', 'Lecteur'), tr('lab.poste.q_lecteur', 'Chasser un planeur en 3D, revoir chaque simulation enregistrée, aller droit à une adresse')),
         'quetes': (tr('lab.poste.t_quetes', 'Quêtes'), tr('lab.poste.q_quetes', 'Les kits un par un, en petites études : un tirage au hasard, ce que vous avez vu, de l’XP, votre journal')),
         'profil': (tr('lab.poste.t_profil', 'Profil'), tr('lab.poste.q_profil', 'Votre profil, gardé d’une version à l’autre : pseudo, niveau, succès, favoris et notes ; l’exporter, l’importer')),
         'kits': (tr('lab.poste.t_kits', 'Kits'), tr('lab.poste.q_kits', 'Tous les kits de ce téléchargement, par ce sur quoi ils se branchent, avec leurs règles')),
-        'mur': (tr('lab.poste.t_mur', 'Tout voir'), tr('lab.poste.q_mur', 'Tout ce qui tourne sur un seul écran : la vue 3D et l’accéléré de chacun')),
+        'mur': (tr('lab.poste.t_mur', 'Toutes les simulations'), tr('lab.poste.q_mur', 'Tout ce qui tourne sur un seul écran : la vue 3D et l’accéléré de chacun')),
         'etudes': (tr('lab.poste.t_etudes', 'Études'), tr('lab.poste.q_etudes', 'Les études 1 à 10 : protocoles, sceaux, résultats, et ce que le kit peut refaire')),
         'robustesse': (tr('lab.poste.t_robustesse', 'Robustesse'), tr('lab.poste.q_robustesse', 'Le test du labo : référence, pas de temps divisé par deux, grille plus fine, côte à côte')),
         'nuages': (tr('lab.poste.t_nuages', 'Nuages'), tr('lab.poste.q_nuages', 'Un monde immense parti d’un nuage de matière, pour les grosses machines')),
@@ -817,6 +817,7 @@ class Poste(QMainWindow):
                                               (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda r=r: self.folder_of(r.folder)),
                                               (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda r=r, p=p: self.export(r.folder, p.name())),
                                               (tr('lab.poste.menu_video_boite2', 'Une vidéo… (tour en 3D ou ce qu’elle a enregistré)'), lambda r=r, p=p: self.dish_video(r.folder, p.name(), panel=p)),
+                                              (tr('lab.poste.menu_atelier', 'Enregistrer en .atelier (à revoir, à envoyer)'), lambda r=r, p=p: self.record_run(r, p.name(), dish=True)),
                                               *self.kit_actions(id(p)),
                                               (tr('lab.poste.menu_retirer', 'Arrêter et retirer'), lambda p=p, b=b: b.remove(p))])))
                 elif r is not None and r.error:
@@ -834,6 +835,7 @@ class Poste(QMainWindow):
                                       (tr('lab.poste.menu_tout', 'Tout sauvegarder'), lambda live=live: live.save_states('tout')),
                                       (tr('lab.poste.menu_dossier', 'Ses données (le dossier)'), lambda live=live: self.folder_of(live.base_folder)),
                                       (tr('lab.poste.menu_export', 'Exporter ses données (un zip)'), lambda live=live, st=st: self.export(live.base_folder, st.name)),
+                                      (tr('lab.poste.menu_atelier', 'Enregistrer en .atelier (à revoir, à envoyer)'), lambda st=st: self.record_run(st, st.name)),
                                       *self.kit_actions('vivant')])))
         for key, w in list(self.widgets.items()):           # 1.25.11: every tool, not five of them
             if key in ('paillasse', 'vivant'):
@@ -915,6 +917,35 @@ class Poste(QMainWindow):
             return None
         return self._job(DishVideo(Path(folder) / 'images', self.data_folder() / 'films', o['title'], size=o['size'], by=o['by']))
 
+    def record_run(self, runner, name, dish=False):
+        """Record a world or a dish that runs, from now, as a .atelier file of <data folder>/runs/mondes/ (1.29.1). The same
+        one is not recorded twice at once."""
+        from .travaux import Recording
+        for j in getattr(self, 'jobs', []):
+            if isinstance(j, Recording) and j.runner is runner and j.isRunning():
+                return j
+        return self._job(Recording(runner, self.data_folder() / 'runs' / 'mondes', name, dish=dish, by=self.setting('pseudo', '') or None))
+
+    def what_runs(self):
+        """[(name, runner, is it a dish)]: what can be recorded as a .atelier now (the Player tab's button)."""
+        out = []
+        st = getattr(self._live, 'stepper', None) if self._live is not None else None
+        if st is not None and st.isRunning():
+            out.append((st.name, st, False))
+        for p in list(getattr(self._bench, 'panels', [])) if self._bench is not None else []:
+            r = getattr(p, 'runner', None)
+            if r is not None and r.isRunning():
+                out.append((p.name(), r, True))
+        return out
+
+    def play_run(self, path):
+        """A run file, played in the Player tab."""
+        w = self.show_tool('lecteur')
+        w = getattr(w, '_inner', w)
+        w.reload()
+        w.open(path)
+        return w
+
     def _job(self, job):
         self.jobs = getattr(self, 'jobs', [])
         self.jobs.append(job)
@@ -926,7 +957,8 @@ class Poste(QMainWindow):
         for j in list(getattr(self, 'jobs', [])):
             if j.isRunning():
                 out.append(('jobs', j.label(), None, None, j.paused, lambda j=j: setattr(j, 'paused', not j.paused), None,
-                            dict(progress=j.progress(), actions=[(tr('lab.travaux.annuler', 'Annuler'), lambda j=j: setattr(j, 'stop', True))])))
+                            dict(progress=j.progress(), actions=([(tr('lab.travaux.terminer', 'Terminer et garder'), lambda j=j: setattr(j, 'finish', True))] if hasattr(j, 'finish') else [])
+                                 + [(tr('lab.travaux.annuler', 'Annuler'), lambda j=j: setattr(j, 'stop', True))])))
             elif j.error:
                 out.append(('jobs', j.label() + ' · ' + j.error[:60], None, None, False, None, None,
                             dict(state='error', actions=[(tr('lab.poste.menu_vu', 'Vu : retirer de la barre'), lambda j=j: self.jobs.remove(j))])))
@@ -934,7 +966,7 @@ class Poste(QMainWindow):
                 p = Path(j.result)
                 out.append(('jobs', tr('lab.travaux.pret', '{l} : prêt').format(l=j.label()), None, None, False, None, None,
                             dict(state='interesting', actions=[
-                                (tr('lab.travaux.ouvrir', 'Ouvrir'), lambda p=p, j=j: (QDesktopServices.openUrl(QUrl.fromLocalFile(str(p))), self.jobs.remove(j))),
+                                (tr('lab.travaux.ouvrir', 'Ouvrir'), lambda p=p, j=j: (self.play_run(p) if p.suffix == '.atelier' else QDesktopServices.openUrl(QUrl.fromLocalFile(str(p))), self.jobs.remove(j))),
                                 (tr('lab.travaux.ouvrir_dossier', 'Ouvrir le dossier'), lambda p=p: self.folder_of(p.parent)),
                                 (tr('lab.poste.menu_vu', 'Vu : retirer de la barre'), lambda j=j: self.jobs.remove(j))])))
             else:
@@ -1064,6 +1096,15 @@ class Poste(QMainWindow):
             if self._live is not None:
                 self._live.bench = None
 
+    def keep_recordings(self, most=60):
+        """Quitting keeps what a .atelier recording has so far (1.29.1): each is finished and written before anything stops."""
+        from .travaux import Recording
+        going = [j for j in getattr(self, 'jobs', []) if isinstance(j, Recording) and j.isRunning()]
+        for j in going:
+            j.finish = True
+        for j in going:
+            j.wait(int(most * 1000))
+
     def closeEvent(self, e):
         if self.running():
             if QMessageBox.question(self, tr('lab.poste.fermer', 'Fermer'),
@@ -1072,6 +1113,7 @@ class Poste(QMainWindow):
                 e.ignore()
                 return
         self.timer.stop()
+        self.keep_recordings()
         QApplication.instance().removeEventFilter(self)
         for w3 in list(getattr(self, 'views3d', {}).values()):        # the 3D windows first: their drawing threads stop
             w3.end()

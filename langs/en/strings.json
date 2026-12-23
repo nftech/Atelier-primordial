@@ -1604,7 +1604,7 @@
  "lab.nuages.mesure_arreter": "Stop measuring",
  "lab.nuages.sur_memoire": " of {t:.0f}",
  "lab.nuages.estimation_mesuree": "Cube of {n}: about {g:.1f} GB of memory{m}; on this computer (measured), about {ms:,.0f} ms a step with {c} core(s), so {h:.1f} h for {p} steps. Comfortable to watch up to {a}; for a long run, {l}.",
- "lab.poste.t_mur": "See everything",
+ "lab.poste.t_mur": "All simulations",
  "lab.poste.q_mur": "Everything that runs on one screen: each one's 3D view and time-lapse",
  "lab.poste.garder_aide": "Keep this layout: the tools open, their order and the ones beside will come back at the next start",
  "lab.poste.garde": "Layout kept: {n} tools at start, {c} of them beside.",
@@ -1742,5 +1742,13 @@
  "lab.runs.v_mouvement": "Movement of the matter",
  "lab.runs.v_rotation": "Rotation of the flow",
  "lab.runs.v_rouge": "Channel 1 alone (red)",
- "lab.runs.v_vert": "Channel 2 alone (green)"
+ "lab.runs.v_vert": "Channel 2 alone (green)",
+ "lab.travaux.run": "● .atelier: {n} · {k} pictures, {m:.0f} MB",
+ "lab.travaux.run_cube": "a .atelier file keeps a cube of 256 cells a side at most, not {s}",
+ "lab.travaux.terminer": "Finish and keep",
+ "lab.poste.menu_atelier": "Record as .atelier (to watch again, to send)",
+ "lab.lecteur.enregistrer": "● Record a world that runs",
+ "lab.lecteur.enregistrer_aide": "The live world or a Petri dish, kept as a .atelier from now on: to watch it again here, open it on the website or send it. It goes on meanwhile.",
+ "lab.lecteur.rien_ne_tourne": "Nothing runs: open the live world or a Petri dish, then come back here.",
+ "lab.lecteur.enregistre_maintenant": "{n} is being recorded from now on. To finish: the same button, or the menu of its chip, at the top."
 }

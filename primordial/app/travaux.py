@@ -1,5 +1,5 @@
-"""Background jobs of the 1.25 window (travaux = jobs): exporting a run's data as one zip, and a video of a dish from
-the pictures it recorded. Each shows in the running strip with its progress; when it is done it stays there, purple,
+"""Background jobs of the 1.25 window (travaux = jobs): exporting a run's data as one zip, a video of a dish from
+the pictures it recorded, and a world or a dish that runs recorded as a .atelier file (1.29.1). Each shows in the running strip with its progress; when it is done it stays there, purple,
 until it is opened or marked as seen. They run below the simulations, which come first. Files are created, never
 written over. Nothing here is declared alive."""
 import time
@@ -264,3 +264,121 @@ class DishTour(Job):
             self.result = enc.close()
         except Exception as e:
             self.error = f'{type(e).__name__}: {e}'
+
+
+class Recording(Job):
+    """A world or a dish that runs, recorded as a run file (runs.py, .atelier) while it goes on: from now, a picture
+    every `every` steps, until it is finished by hand, the simulation stops, or the file is as long or as heavy as a
+    phone still opens well (MOST pictures, MOST_MB: PROPOSALS). `runner` is the thread that steps it (vivant.Stepper or
+    paillasse.Runner): its state is copied between two of its steps (chambres.Job), then written here; nothing in it
+    changes. « Finish » keeps what is recorded; « Cancel » keeps nothing."""
+    kind = 'run'
+    MOST, MOST_MB = 301, 60.
+
+    def __init__(self, runner, folder, name, dish=False, by=None, every=None):
+        super().__init__(name)
+        self.runner, self.folder, self.dish, self.by, self.every = runner, Path(folder), dish, by, int(every or (5 if dish else 10))
+        self.finish, self.total, self.mb = False, self.MOST, 0.
+
+    def label(self):
+        return tr('lab.travaux.run', '● .atelier : {n} · {k} images, {m:.0f} Mo').format(n=self.name, k=self.done, m=self.mb)
+
+    def progress(self):
+        return min(max(self.done / self.MOST, self.mb / self.MOST_MB), 1.)
+
+    def _tick(self):
+        """The step the simulation is at, as far as it has said."""
+        t = getattr(self.runner, 'tick', None)
+        return int(t if t is not None else (getattr(self.runner, 'facts', None) or {}).get('tick', 0))
+
+    def _ask(self, fn):
+        """What fn gives of the world, between two of its steps; None when the simulation has ended."""
+        job = self.runner.ask(fn, 'enregistrement')
+        while not job.done:
+            if self.stop or not self.runner.isRunning():
+                return None
+            time.sleep(.004)
+        if job.error and self.runner.isRunning():
+            raise RuntimeError(job.error)
+        return job.result or None
+
+    def run(self):
+        try:
+            from types import SimpleNamespace
+            from .. import runs
+            space = lambda: getattr(self.runner, 'space', None)      # a dish in open space: where its box is  # noqa: E731
+
+            def copy(u):
+                shape = np.asarray(u.A).shape[1:]
+                if len(shape) != 3 or len(set(shape)) != 1 or shape[0] > 256:
+                    raise ValueError(tr('lab.travaux.run_cube', 'un fichier .atelier garde un cube de 256 cases de côté au plus, pas {s}').format(s=' × '.join(map(str, shape))))
+                own = lambda x: None if x is None else np.array(x, copy=True)      # noqa: E731
+                p = space().position() if space() is not None else None
+                return dict(monde=SimpleNamespace(A=own(u.A), G=own(u.G), P=own(u.P), Q=own(getattr(u, 'Q', None)), settings=u.settings,
+                                                  last_energy=own(getattr(u, 'last_energy', None)), last_flow=own(getattr(u, 'last_flow', None)),
+                                                  last_speed=own(getattr(u, 'last_speed', None))), pas=int(u.tick), place=own(p))
+            r, last, start, place, following = None, None, 0, None, 0
+            while not (self.stop or self.finish) and self.done < self.MOST and self.mb < self.MOST_MB:
+                if not self.runner.isRunning():
+                    break
+                if self.paused:
+                    time.sleep(.1)
+                    continue
+                if r is not None and self._tick() < following - 1:     # asked just before the step wanted, not at every one
+                    time.sleep(.01)
+                    continue
+                got = self._ask(copy)
+                if got is None:
+                    break
+                t = got['pas']
+                if r is None:
+                    start = t
+                    r = runs.Recorder(origine=self._origin(got), dense=not self.dish)
+                elif t < following:                                    # not there yet, or paused
+                    time.sleep(.01)
+                    continue
+                trip = None
+                if got['place'] is not None:
+                    place = got['place'] if place is None else place
+                    trip = got['place'] - place
+                elif place is not None:                                # the body was lost from sight for a moment
+                    trip = r.travel[-1]
+                r.keep(t, got['monde'], travel=trip)
+                last, following = got, t + self.every
+                self.done, self.mb = len(r.steps), sum(map(len, r._parts)) / 1e6
+            if self.stop or r is None:
+                return
+            r.fiche = {k: v for k, v in self._card(last['monde'], r, start).items() if v is not None}
+            self.result = r.save(free(self.folder, plain(self.name)[:80], runs.SUFFIX))
+        except Exception as e:
+            self.error = f'{type(e).__name__}: {e}'
+
+    def _origin(self, got):
+        """What is known of where this world comes from. Recorded from a step on, maybe changed by hand before: the
+        settings and the seed say how it was made, not always how to come back to this very state."""
+        from .. import univers3d as U
+        w = got['monde']
+        out = dict(cote=int(w.A.shape[1]), depuis_le_pas=got['pas'], boite=self.dish or None)
+        try:
+            out['monde'] = U.to_json(w.settings)
+        except Exception:                                              # another base: its settings are in its own folder
+            pass
+        for k in ('seed', 'substrat', 'milieu'):
+            v = getattr(self.runner, k, None)
+            if isinstance(v, (int, str, np.integer)):
+                out[k] = int(v) if isinstance(v, np.integer) else v
+        return {k: v for k, v in out.items() if v is not None}
+
+    def _card(self, w, r, start):
+        from .. import runs
+        from ..tournoi import _engine
+        n, main = runs.channels_of(w)
+        king = kernel = None
+        try:
+            king = {'plantes': 'plante', 'champignons': 'champignon', 'mangeurs': 'mangeur'}.get(runs.kingdom_of(w))
+            kernel = runs.kernel_of(w.settings)
+        except Exception:                                              # another base has no such kernels or genes
+            pass
+        return dict(nom=self.name, genre='glider' if self.dish and r.travel[0] is not None else 'world', action='seul' if self.dish else 'monde', par=self.by or None,
+                    canaux=n, canal=main, regne=king, noyau=kernel and kernel[0], portee=kernel and kernel[1], taille_noyau=kernel and kernel[2],
+                    vitesse=runs.speed_of(r.steps, r.travel), pas=r.steps[-1] - start, tous_les=self.every, moteur=_engine())
