@@ -136,11 +136,10 @@ Give your module a list `QUETES` (see `devkit/README.md`, dev kit 1.3): each que
 what to count, and what is drawn at random when it starts. The tab « Quests » puts them under « Other kits », with a
 discovery quest of its own (your kit's largest world, four times its steps).
 
-## Step 6 · A kit that gives something back: *The tree*, and run files
+## Step 6 · Run files from your kit
 
-`kits/sapin/sapin.py` paints a starting world and lets the engine decide. Read `paint()`, change it, and it is your
-kit. It also shows how a kit writes **run files** (`.atelier`), which play in the tab Player and in a browser, on any
-device. Three lines, in the thread that steps the world, between two steps:
+A kit can write **run files** (`.atelier`), which play in the tab Player and in a browser, on any device. Three lines,
+in the thread that steps the world, between two steps:
 
 ```python
 from primordial.runs import Recorder
@@ -194,8 +193,8 @@ what it plugs into.
 
 | The question | How to start | Its control |
 |---|---|---|
-| **Your own shape** (a recipe): how long does a snowman, a house or a letter stand? | change `paint()` in `kits/sapin/` | the same matter in a ball |
-| **The shape that lasts** (a recipe): ball, cube, ring or tube, the same matter: which one holds the longest? | `kits/sapin/`, one job a shape | several draws of rules |
+| **Your own shape** (a recipe): how long does a snowman, a house or a letter stand? | change `paint()` in `kits/dessin/` | the same matter in a ball |
+| **The shape that lasts** (a recipe): ball, cube, ring or tube, the same matter: which one holds the longest? | `kits/dessin/`, one run a shape | several draws of rules |
 | **Melting snow** (a recipe): many small flakes: how many bodies are left after 100, 200, 400 steps? | `banc_kit.bodies` at each look | the same matter, spread evenly |
 | **The reunion** (a glider): cut a body in two and move the halves apart: from what distance do they come back together? | `kits/blessure/`, `banc_kit.offsets` | each half alone |
 | **Two clocks** (a glider): two gliders that beat, side by side: do they end up beating together? | `kits/pouls/` and `kits/rencontres/` | the same two, far apart |
@@ -244,10 +243,9 @@ regards.
 l'autre, posés dans le monde de l'hôte avec la règle de l'invité plantée, mesures par règle, événements qui doivent
 tenir, courses rouvertes, vidéos.
 
-**Marche 6 — Le sapin, et les fichiers `.atelier`.** `kits/sapin/sapin.py` peint un monde de départ et laisse le
-moteur décider. Changez `paint()`, et c'est votre kit. Il montre aussi comment un kit écrit un fichier `.atelier`, à
-revoir dans l'onglet Lecteur ou dans un navigateur : `film = Recorder(dense=True)`, `film.keep(t, u)` entre deux pas,
-`film.save(chemin)` (`primordial.runs.Recorder`). **Ajouter un kit à l'Atelier que vous avez déjà** : copiez son
+**Marche 6 — Les fichiers `.atelier`.** Un kit peut écrire un fichier `.atelier`, à revoir dans l'onglet Lecteur ou dans
+un navigateur : `film = Recorder(dense=True)`, `film.keep(t, u)` entre deux pas, `film.save(chemin)`
+(`primordial.runs.Recorder`). **Ajouter un kit à l'Atelier que vous avez déjà** : copiez son
 fichier `.py` dans `primordial/ajouts/`, relancez. Pas besoin d'une nouvelle version. Un kit est du code qui tourne sur
 votre ordinateur : lisez-le avant de l'ajouter, et n'ajoutez que ce en quoi vous avez confiance.
 
@@ -261,8 +259,8 @@ licence MIT ; créditez Lenia (Bert Chan) et Flow-Lenia (Plantec et al.).
 
 | La question | Pour commencer | Son témoin |
 |---|---|---|
-| **Votre forme** : combien de temps tient un bonhomme de neige, une maison, une lettre ? | `paint()` dans `kits/sapin/` | la même matière en boule |
-| **La forme qui dure** : boule, cube, anneau ou tube, à matière égale : laquelle tient le plus longtemps ? | `kits/sapin/`, un essai par forme | plusieurs tirages de règles |
+| **Votre forme** : combien de temps tient un bonhomme de neige, une maison, une lettre ? | `paint()` dans `kits/dessin/` | la même matière en boule |
+| **La forme qui dure** : boule, cube, anneau ou tube, à matière égale : laquelle tient le plus longtemps ? | `kits/dessin/`, un essai par forme | plusieurs tirages de règles |
 | **La neige qui fond** : beaucoup de petits flocons : combien de corps reste-t-il après 100, 200, 400 pas ? | `banc_kit.bodies` | la même matière, étalée |
 | **Les retrouvailles** : on coupe un corps en deux et on écarte les moitiés : de quelle distance se rejoignent-elles ? | `kits/blessure/` | chaque moitié seule |
 | **Deux horloges** : deux planeurs qui battent, côte à côte : finissent-ils par battre ensemble ? | `kits/pouls/`, `kits/rencontres/` | les deux mêmes, loin l'un de l'autre |

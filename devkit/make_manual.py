@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-PARTS = ['BUILD_ON_TOP.md', 'kits/sapin/LISEZ_MOI_SAPIN.md', 'MANUAL.md', 'MATHS.md', 'SCALING.md', 'agent_writer/README.md', 'agent_writer/0_THE_MATH_IN_PYTHON.md', 'agent_writer/1_WRITE_YOUR_MODEL.md',
+PARTS = ['BUILD_ON_TOP.md', 'MANUAL.md', 'MATHS.md', 'SCALING.md', 'agent_writer/README.md', 'agent_writer/0_THE_MATH_IN_PYTHON.md', 'agent_writer/1_WRITE_YOUR_MODEL.md',
          'agent_writer/2_CHECK_BY_HAND.md', 'agent_writer/3_CALIBRATE_THE_WRITER.md']
 CSS = """@page{size:A4;margin:18mm 17mm 18mm}body{font:10.6pt/1.5 "Noto Sans","DejaVu Sans",sans-serif;color:#1b1e27}
 h1{font-size:21pt;line-height:1.15;margin:0 0 6mm;color:#0f6f64}section{break-before:page}h1:not(:first-child){margin-top:10mm}h2{font-size:14pt;margin:8mm 0 2mm;color:#0f6f64}h3{font-size:11.5pt;margin:5mm 0 1mm}
@@ -20,7 +20,7 @@ table{border-collapse:collapse;width:100%;font-size:9.2pt;margin:3mm 0}td,th{bor
 img{max-width:100%;max-height:120mm;display:block;margin:4mm auto;break-inside:avoid}a{color:#0f6f64;overflow-wrap:anywhere}.cover h1{font-size:30pt;margin-top:30mm}.cover p{max-width:130mm}"""
 COVER = """<div class="cover"><h1>Atelier primordial: open dev kit 1.4 (beta)</h1><p><b>Build on the Atelier, build a kit, write a model.</b></p>
 <p>Dev kit 1.4 · 23 December 2026 · for the Atelier 1.29.1 · Sébastien Rouxel · code MIT, texts and pictures CC BY 4.0</p>
-<img src="figures/three_trees.png" alt=""><p>Three trees of matter with the same start and three draws of rules, at steps 0, 6, 16, 40 and 150 (example kit « The tree »).</p>
+<img src="figures/noel.jpg" alt=""><p>Merry Christmas from the lab: a tree made of matter.</p>
 <p>A beta, shared to be corrected. Nothing here is declared alive. Built on Lenia (Bert Chan), Flow-Lenia (Plantec and colleagues) and MaCE (Papadopoulos and Guichard).</p>
 <p>https://github.com/nftech/Atelier-primordial (folder devkit/) · https://nftech.github.io/Atelier-primordial/devkit.html</p></div>"""
 

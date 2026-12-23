@@ -26,13 +26,11 @@ study did not confirm that the targeting itself is the cause. Everything else is
 
 **Start here: `BUILD_ON_TOP.md`**, the guide to building on the Atelier, in steps, each with a complete example kit that runs: `kits/vitesse/` (Speed and path), `kits/corps_vivant/` (Bodies of the live world), `kits/miroirs/` (Mirrors and mixes).
 
-**New in dev kit 1.4 (23 December 2026, for kit 1.29.1, nothing to update): a tree, run files, and leads to build.**
+**New in dev kit 1.4 (23 December 2026, for kit 1.29.1, nothing to update): run files, and leads to build.**
 - **A kit is one file.** Copy it into `primordial/ajouts/` of the Atelier you have, start again: it is a tab. The dev
   kit moves on; the Atelier's own version does not have to.
-- **The tree** (`kits/sapin/`), the twenty-first example: a Christmas tree painted with matter, its rules drawn from a
-  first name. How long does it stand? To make another shape, change one function, `paint()`.
 - **Your kit can write `.atelier` files**, the run files of 1.29 that play in the tab Player and in a browser: three
-  lines, marked RUN FILE in `kits/sapin/sapin.py`. They only read the world.
+  lines, in step 6 of `BUILD_ON_TOP.md`. They only read the world.
 - **Leads to build**: nine questions nobody has turned into a kit yet, at the end of `BUILD_ON_TOP.md`.
 - Every guide brought up to kit 1.29.1; the dev kit's own checks (`replicate.py --kit`) pass with it: 6 of 6.
 
