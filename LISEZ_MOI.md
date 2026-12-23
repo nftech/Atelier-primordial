@@ -2,7 +2,7 @@
 
 *2 décembre 2026 · application autonome à côté de Baloo. Ce n'est pas une release de Baloo et rien n'a été modifié dans Baloo.*
 
-*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.29.0)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
+*Ce journal raconte la construction de l'atelier, version par version : les noms de fichiers sont ceux de chaque époque. **Pour commencer aujourd'hui (1.29.1)** : `Atelier primordial.cmd` sous Windows, `./atelier-primordial.sh` sous macOS et Linux ; les raccourcis de chaque fenêtre sont dans `raccourcis/` ; le manuel est `docs/MANUAL_EN.pdf`.*
 
 ## 1.0.0 — première version complète
 

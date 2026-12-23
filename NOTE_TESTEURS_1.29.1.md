@@ -1,4 +1,4 @@
-# Atelier primordial 1.29.0 — for testers / pour les testeurs
+# Atelier primordial 1.29.1 — for testers / pour les testeurs
 
 **1.29.0, a test build of 22 December 2026, not published / version d’essai, non publiée.** Look first at the tab **Player**: mine a world, then change the view while its run plays. Tell us whether the 3D views are smooth on your graphics card, and send a screenshot if one is black. / Regardez d’abord l’onglet **Lecteur** : minez un monde, puis changez de vue pendant sa lecture. Dites-nous si les vues 3D sont fluides sur votre carte graphique, et envoyez une capture si l’une est noire.
 
