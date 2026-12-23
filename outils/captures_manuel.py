@@ -30,6 +30,7 @@ QSurfaceFormat.setDefaultFormat(_fmt)
 APP = QApplication.instance() or QApplication(sys.argv)
 from primordial import i18n, theme                                            # noqa: E402
 
+os.environ.setdefault('PRIMORDIAL_GL', '1')   # 1.29: the light, also when the virtual screen's OpenGL is the processor's
 i18n.reset(os.environ['ATELIER_VARIANT'])   # en, or fr for the French manual (1.25.5)
 theme.apply(APP, True)
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else 'captures_manuel')
@@ -317,10 +318,10 @@ def poste():
     from primordial import langues
     from PySide6.QtWidgets import QMessageBox
     langues.CONFIG = TMP / 'profil.json'   # 1.26: the profile
-    langues.save_settings(dossier=str(TMP / 'donnees'), langue=os.environ['ATELIER_VARIANT'], poste=dict(depart=['planeurs', 'lanceur', 'paillasse', 'vivant'], dessin='cpu'))
+    langues.save_settings(dossier=str(TMP / 'donnees'), langue=os.environ['ATELIER_VARIANT'], poste=dict(depart=['planeurs', 'lanceur', 'paillasse', 'vivant'], dessin='gpu' if GL else 'cpu'))
     QMessageBox.question = staticmethod(lambda *a, **k: QMessageBox.StandardButton.Yes)
     from primordial.app.poste import Poste, Settings
-    w = Poste(force_cpu=True)
+    w = Poste(force_cpu=not GL)
     POSTE['w'] = w
     w.resize(1500, 900)
     w.show()
@@ -508,7 +509,47 @@ def desk():
     shot(w, 'poste_profile')
 
 
-SCREENS = [launcher, welcome, live, live_views, live_worlds, bench, chambers, library, lab, look, situations, models, poste, poste_tools, desk, mirrors]
+def player():
+    """1.29.1: the tab Player: a glider played again, a world being mined, what runs to be recorded as a .atelier."""
+    from primordial import lots
+    w = POSTE['w']
+    root = Path(w.data_folder()) / 'runs'
+    for a in ('planeur/Y015', 'planeur/Y140'):
+        job = lots.read_address(a)
+        lots.record(job, lots.file_of(job, root), steps=300)
+    t = w.open_tool('lecteur')
+    t = getattr(t, '_inner', t)
+    t.go('planeur/Y015')
+    wait(lambda: t.run_ is not None and t.pos > 45, 120)
+    t.toggle_play()
+    pump(2)
+    shot(w, 'player_run')
+    t.start_hunt(date='2026-12-22', univers=7, world=123)
+    wait(lambda: t.miner.last is not None and t.miner.last[1] >= 300, 300)
+    pump(1)
+    shot(w, 'player_mine')
+    t.miner.stop = True
+    w.open_tool('vivant')
+    wait(lambda: len(w.what_runs()) > 0, 60)
+    w.open_tool('lecteur')
+    name, runner, dish = w.what_runs()[0]
+    t.record_now(runner, name, dish)
+    wait(lambda: w.jobs and w.jobs[-1].done >= 2, 120)
+    w.refresh()
+    t.record_menu()
+    pump(.8)
+    from PySide6.QtGui import QPainter
+    pic = w.grab()                                                 # the menu is a window of its own: drawn over the picture
+    p = QPainter(pic)
+    p.drawPixmap(w.mapFromGlobal(t._menu.pos()), t._menu.grab())
+    p.end()
+    t._menu.close()
+    pic.save(str(OUT / 'player_record.png'))
+    SHOTS.append('player_record')
+    w.jobs[-1].stop = True
+
+
+SCREENS = [launcher, welcome, live, live_views, live_worlds, bench, chambers, library, lab, look, situations, models, poste, poste_tools, desk, player, mirrors]
 
 
 def main():
@@ -516,7 +557,7 @@ def main():
     need_live = {'live_views', 'live_worlds', 'bench', 'chambers', 'library'}
     if only and need_live & set(only) and 'live' not in only:
         only = ['live'] + only
-    for need in ('poste_tools', 'desk'):
+    for need in ('poste_tools', 'desk', 'player'):
         if only and need in only and 'poste' not in only:
             only.insert(only.index(need), 'poste')
     if only and 'chambers' in only and 'bench' not in only:

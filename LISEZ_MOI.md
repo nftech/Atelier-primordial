@@ -429,7 +429,15 @@ direct mais fluide, pour obtenir une vidéo mp4 régulière.
 - **Propositions** : 30 images par seconde, la qualité du codeur, l'espacement et la longueur des flèches.
 - **Pas encore** : cacher le cadre du cube ; filmer une boîte de Petri ; filmer les coupes ; son.
 
-### 1.29.0 — la lumière, les runs enregistrés, quatre lots, la chasse (22 décembre 2026, version d'essai, non publiée)
+### 1.29.1 — enregistrer un monde en .atelier, les manuels (23 décembre 2026)
+
+- **Le monde vivant et les boîtes s'enregistrent en `.atelier`** (`app/travaux.Recording`) : bouton du Lecteur ou menu de la
+  pastille. L'état est copié entre deux pas (`chambres.Job`), puis écrit à côté. 301 images ou 60 Mo au plus (PROPOSITION).
+  Quitter, ou arrêter le monde, garde ce qui est enregistré (`Poste.keep_recordings`).
+- **Mots** : l'onglet `mur` s'appelle « Toutes les simulations » ; en français, « run » devient « simulation » (Flow-Lenia).
+- **Les manuels** refaits : chapitre 3l, le Lecteur. Le moteur n'est pas touché.
+
+### 1.29.0 — la lumière, les runs enregistrés, quatre lots, la chasse (22 décembre 2026, version d'essai, publiée dans 1.29.1)
 
 - **La carte graphique dessine toutes les vues 3D, avec de la lumière.** Ce que l'ancienne vue OpenGL avait de trop court :
   elle ne servait qu'au monde vivant ; les planeurs, les kits, le mineur, les fenêtres 3D et « Tout voir » étaient calculés

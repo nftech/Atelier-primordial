@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Atelier primordial 1.25.6 · User manual</title>
+<title>Atelier primordial 1.29.1 · User manual</title>
 <style>
 @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
 :root { --ink: #1d2230; --soft: #5b6275; --line: #d9dce4; --teal: #0e7c74; --pale: #f3f5f8; }
@@ -54,7 +54,7 @@ pre { background: #f2f3f5; border-radius: 6px; padding: 8px 10px; font-size: 8pt
 <body>
 
 <section class="cover">
-<div class="brand"><img src="img/icone.png" alt=""><h1>Atelier primordial 1.26.0</h1></div>
+<div class="brand"><img src="img/icone.png" alt=""><h1>Atelier primordial 1.29.1</h1></div>
 <div class="sub">User manual · how to use the lab, step by step, with every screen and every setting</div>
 <img src="img/live_main.png" alt="The live world: the 3D view and its three cuts">
 <div class="meta">Rouxel Lenia+, the model of S. Rouxel, <i>A three-dimensional Flow-Lenia laboratory with sealed protocols</i>, Version 3, Zenodo (2026), doi:10.5281/zenodo.24926102, beside Lenia (B. W.-C. Chan), asymptotic Lenia (Kawaguchi, Suzuki, Arita, Chan), Flow-Lenia (Plantec, Hamon, Etcheverry, Oudeyer, Moulin-Frier, Chan), MaCE (Papadopoulos, Guichard) and Gray-Scott (Pearson).<br>
@@ -76,6 +76,7 @@ Code under the MIT licence, texts under CC BY 4.0. Nothing here is declared aliv
 <li><a href="#profile">Your profile, kept from one version to the next</a></li>
 <li><a href="#walk">The walk: the kit checks itself</a></li>
 <li><a href="#launcher">The classic launcher</a></li>
+<li><a href="#player">The Player: hunt a glider, watch again, send a world</a></li>
 <li><a href="#live">The live world: the window</a></li>
 <li><a href="#create">Choosing or creating a world</a></li>
 <li><a href="#settings">Every setting of the live world</a></li>
@@ -108,6 +109,7 @@ Code under the MIT licence, texts under CC BY 4.0. Nothing here is declared aliv
 <li>Find a species in the 3D view, take a body into a Petri dish, move matter with the pipette from one dish to another.</li>
 <li>Build a world cell by cell in the voxel lab, with a brush, an eraser and a pipette.</li>
 <li>Run other researchers' models side by side, correct their code, mix them.</li>
+<li>Save any world or dish as a <b>.atelier</b> file, to watch it again, send it, or open it on the website (chapter 3l).</li>
 <li>Run the studies of the paper again, with the same seeds, and check the verdict.</li>
 </ul>
 
@@ -128,7 +130,7 @@ Code under the MIT licence, texts under CC BY 4.0. Nothing here is declared aliv
 <h3>The first launch</h3>
 <p>The first time, a welcome window asks your language and a name (optional, used only for game scores). From 1.26, if an earlier kit is unpacked next to this one, its settings are taken over instead and nothing is asked (chapter 3i). The language can be changed later in the <b>Language</b> menu; the Atelier speaks English and French, and private variants can be added (see <code>langs/</code>).</p>
 <figure class="small"><img src="img/welcome.png"><figcaption>The welcome window of the first launch.</figcaption></figure>
-<div class="note">A graphics card with OpenGL 3.3 draws the 3D views. Without one, the Atelier draws them on the processor: plainer, but everything works.</div>
+<div class="note">A graphics card with OpenGL 3.3 (Intel Iris Xe is enough) draws every 3D view, with light: soft shadows, a glow for faint matter, a floor under a body that travels. The light brightens or darkens the measured colour and never changes its hue. Without a graphics card, or with <b>Processor</b> in the settings, the Atelier draws them on the processor: plainer, but everything works. The engine always computes on the processor: the numbers are the same either way.</div>
 
 <!-- ============================================================ -->
 <h2 id="window">3 · The window: tabs, the strip at the top, 3D windows</h2>
@@ -145,11 +147,11 @@ Code under the MIT licence, texts under CC BY 4.0. Nothing here is declared aliv
 <figure><img src="img/poste_strip.png"><figcaption>The strip with a dish in open space, the live world and the 3D preview of a glider. The yellow 👁 3D button of a chip opens its 3D window.</figcaption></figure>
 <figure><img src="img/poste_strip_crowded.png"><figcaption>Twenty-two at once: every chip stays in sight, and the label on the left counts the paused ones, the ones to look at and the one in error.</figcaption></figure>
 <div class="two">
-<figure><img src="img/poste_chip_menu.png"><figcaption>A click on a chip: show its tool, its 3D view, pause, keep its state (a save point), its folder, export its data as a zip, make a video, stop it.</figcaption></figure>
-<figure><img src="img/poste_settings.png"><figcaption>Settings: drawing on the graphics card or the processor, how many cores the engine may use (the numbers stay the same, bit for bit), the tools open at start, what a trial keeps.</figcaption></figure>
+<figure><img src="img/poste_chip_menu.png"><figcaption>A click on a chip: show its tool, its 3D view, pause, keep its state (a save point), its folder, export its data as a zip, make a video, record it as .atelier (chapter 3l), stop it.</figcaption></figure>
+<figure><img src="img/poste_settings.png"><figcaption>Settings: drawing on the graphics card or the processor, the fineness of the 3D views (automatic follows the graphics card), how many cores the engine may use (the numbers stay the same, bit for bit), the tools open at start, what a trial keeps.</figcaption></figure>
 </div>
 <h3>3D windows</h3>
-<p>The <b>👁 3D</b> button of a chip opens that simulation in a 3D view on the desk: a dish, the live world, a robustness test, a cloud. It is drawn on the processor, so no graphics card is needed. Pressing the button again brings the same window back. The view <b>follows the matter</b> and frames it, so a small body fills the view: <b>drag</b> to turn it, the <b>wheel</b> to come closer, a <b>double click</b> to frame it again. Beside it, three <b>flat views</b> show the whole cube seen through, from above, the front and the side; the blue frame is the part the 3D view shows. The <b>Moments</b> slider goes back to any picture seen since the window opened; <b>Live</b> comes back to now; <b>Picture</b> saves what is shown as a PNG. From 1.25.12 every such view, in a kit too, has <b>⏸ Pause</b> / <b>▶ Resume</b> (or the space bar), a <b>speed</b> (full, or a picture every 60, 250, 800 ms or 2 s) and <b>Replay</b>, which plays the kept moments again. A view hidden behind another tab, or a folded window, draws nothing; a view turning by itself rests between pictures, so the simulations come first.</p>
+<p>The <b>👁 3D</b> button of a chip opens that simulation in a 3D view on the desk: a dish, the live world, a robustness test, a cloud. The graphics card draws it, or the processor when there is none. Pressing the button again brings the same window back. The view <b>follows the matter</b> and frames it, so a small body fills the view: <b>drag</b> to turn it, the <b>wheel</b> to come closer, a <b>double click</b> to frame it again. Beside it, three <b>flat views</b> show the whole cube seen through, from above, the front and the side; the blue frame is the part the 3D view shows. The <b>Moments</b> slider goes back to any picture seen since the window opened; <b>Live</b> comes back to now; <b>Picture</b> saves what is shown as a PNG. From 1.25.12 every such view, in a kit too, has <b>⏸ Pause</b> / <b>▶ Resume</b> (or the space bar), a <b>speed</b> (full, or a picture every 60, 250, 800 ms or 2 s) and <b>Replay</b>, which plays the kept moments again. A view hidden behind another tab, or a folded window, draws nothing; a view turning by itself rests between pictures, so the simulations come first. The tab <b>All simulations</b> (in the + menu) shows every one that runs on one screen, each with its 3D view and its time-lapse.</p>
 <figure><img src="img/window3d_live.png"><figcaption>The live world in its 3D window, coloured by the rule each cell's matter carries.</figcaption></figure>
 
 <!-- ============================================================ -->
@@ -291,6 +293,33 @@ The walk went well: every step passed.</pre>
 <li><b>Settings</b>: the look of pictures, and <b>Night mode</b> (dark windows, easier on the eyes).</li>
 <li><b>Language</b>: every language and variant found. <b>Help</b>: about the kit.</li>
 </ul>
+
+<!-- ============================================================ -->
+<h2 id="player">3l · The Player: hunt a glider, watch again, send a world</h2>
+<p>The tab <b>Player</b> (1.29) is one large lit view, and three ways to fill it: mine a world and watch it being computed, play a recorded run again, or go straight to an address. A <b>run</b> is one simulation followed from a start: a world, a dish, a glider alone, a meeting.</p>
+<h3>Mine a world and watch it</h3>
+<p><b>⛏ Mine a world</b> draws a world of the day this computer has not tried and shows it while the engine computes it. The bar under the view says how far the body is from its start, against the 15 cells of the tournament's rule. <b>Go on until a glider</b> tries world after world and stops at the first that travels; the find is then played again from its first step, and <b>Send to the tournament</b> gives it to the lab's check. The list beside it says what to record: every mined world, those that travel, or none (about 2 to 5 MB a world).</p>
+<figure><img src="img/player_mine.png"><figcaption>Mining a world: the body as the engine computes it, and how far it has gone.</figcaption></figure>
+<h3>Watch a run again</h3>
+<p>The list on the left holds every run recorded on this computer (★ travels), sorted by batch, kingdom, channels, kernel or action, with a search by name. A click plays one from its file: nothing is computed again. While it plays, choose what the colour shows (the three channels, one channel alone, energy, rotation, movement, the rule carried), the speed, <b>Turn</b>, <b>Follow</b>, <b>Glow</b>, <b>Cut</b>; the slider goes to any step, and <b>Picture</b> saves the view.</p>
+<figure><img src="img/player_run.png"><figcaption>A recorded run, <i>Thalia indigans</i> var. <i>cyanescens</i>, in its three channels.</figcaption></figure>
+<h3>Save a world as .atelier</h3>
+<p>From 1.29.1 the live world and any Petri dish can be kept as a <b>.atelier</b> file, one file that plays in the Player, on the website and on a phone. Three steps:</p>
+<ol class="steps">
+<li>Let it run, then press <b>● Record a world that runs</b> in the Player and choose it; or click its chip at the top, <b>Record as .atelier</b>. The recording starts from that moment; the world goes on, and nothing in it changes.</li>
+<li>Its own chip counts the pictures and the megabytes. <b>Finish and keep</b> writes the file; <b>Cancel</b> keeps nothing. It finishes by itself at 301 pictures or 60 MB. If the world stops, or you quit the Atelier, what was recorded is kept.</li>
+<li><b>Open</b> on the chip plays it. The file is in <code>runs/mondes</code> of your data folder.</li>
+</ol>
+<p>A picture is kept every 5 steps for a dish, every 10 for a world. The world must be one cube, 256 cells a side at most (not a stack of rooms). A recording is a picture of a run, for the eyes: numbers come from the engine, and to come back to an exact state, use a checkpoint.</p>
+<figure><img src="img/player_record.png"><figcaption>What runs in the window, to record one of them; the chip of the recording is at the top.</figcaption></figure>
+<h3>Send it, or show it on the website</h3>
+<ul>
+<li><b>Send the file.</b> Anyone can open it in the website's library, https://nftech.github.io/Atelier-primordial/lecteur/, with « Open .atelier files ». It is read on their device: nothing is uploaded, and the run stays private until you share the file.</li>
+<li><b>A page to share…</b> makes one HTML file with the runs of the list inside: it opens on any computer or phone, with nothing to install and no network. More than 100 MB of runs are shared among several pages.</li>
+<li><b>Copy the address</b> gives one line that says a world, the same on every computer: <code>planeur/Y015</code>, <code>piste/P020</code>, <code>jour/2026-12-22/u7/w123</code>, <code>monde/Lagune/plante</code>, <code>rencontre/Y015/Y234/face</code>. Paste it at the top and press <b>Go</b>: it opens, or is computed when it is not here yet. A world of your own has no address: send its file.</li>
+</ul>
+<h3>The four batches</h3>
+<p><b>Run a batch</b> records many runs at once, on every core but one: <b>Lily</b> (whole worlds, by dominant kingdom), <b>Toad</b> (the public gliders and the leads, by channels), <b>Hoper</b> (mined worlds, by kernel), <b>Peter</b> (meetings and wounds, by action). They can take hours; what is made is skipped, so stop and start again as you like. <b>All four, computer 1 of 2</b> and <b>2 of 2</b> share them between two computers. From a terminal: <code>python -m primordial lots</code>; on Windows, <code>raccourcis/LOT_*.cmd</code>.</p>
 
 <!-- ============================================================ -->
 <h2 id="live">4 · The live world: the window</h2>
@@ -668,6 +697,7 @@ __EXAMPLE_TABLE__
 <tr><td><code>sauvegardes</code></td><td>"Keep the last 5 minutes" and "Save everything", each in a new folder with a manifest and the SHA-256 of each file.</td></tr>
 <tr><td><code>banque</code>, <code>cristaux</code></td><td>Kept species; crystals from sterilizations.</td></tr>
 <tr><td><code>carnet</code></td><td>The research notebook of Look and play; game files.</td></tr>
+<tr><td><code>runs</code></td><td>Recorded runs (<code>.atelier</code>), played by the Player: <code>mondes</code> for the worlds and dishes you recorded, a folder for each batch, <code>images</code>.</td></tr>
 <tr><td><code>series</code></td><td>The series of situations.</td></tr>
 <tr><td>study folders</td><td>One per study run, with its key, its numbers and its verdict.</td></tr>
 </table>
@@ -687,6 +717,7 @@ __EXAMPLE_TABLE__
 <tr><td>Point of the cuts</td><td>The cell where the three cuts meet: where the bench takes a body and the pipette puts matter down.</td></tr>
 <tr><td>Locate</td><td>Highlight a species and find its densest cell.</td></tr>
 <tr><td>Dish</td><td>A small closed world on the bench, holding a body taken from a world.</td></tr>
+<tr><td>Run, .atelier</td><td>One simulation followed from a start; the file that keeps its pictures, to watch it again or send it. Not its exact state: that is a checkpoint.</td></tr>
 <tr><td>Checkpoint</td><td>The exact state of a world or a dish, from which it can start again.</td></tr>
 <tr><td>Base</td><td>The law that moves and grows the matter (Rouxel Lenia+ by default).</td></tr>
 <tr><td>Sealed study</td><td>A study whose protocol, seeds and decision rule were written and fingerprinted before it ran.</td></tr>

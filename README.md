@@ -99,7 +99,22 @@ spot (`primordial/bases.py`).
   a colony or a mushroom grown from spores is generation 2 wherever it stands.
   `outils/film_champignon.py` films it. Every number and step is a proposal; nothing here is declared alive.
 
-## New in 1.29.0 (22 December 2026, a test build, not published): the light, recorded runs, four batches, the hunt
+## New in 1.29.1 (23 December 2026): save any world as a .atelier file, the manuals
+
+The first published version of 1.29: everything of 1.29.0 below, and:
+
+**Save a world or a dish as `.atelier`.** In 1.29.0 only mined worlds and the batches were recorded. Now the live world and
+any Petri dish can be: « ● Record a world that runs » in the Player, or « Record as .atelier » in the menu of its chip. The
+state is copied between two steps, so nothing in the world changes (`tests/test_travaux.py` checks it to the last bit). It
+stops at 301 pictures or 60 MB; if the world stops, or you quit, what was recorded is kept. The file plays in the Player and
+in the website's library (https://nftech.github.io/Atelier-primordial/lecteur/), where nothing is uploaded.
+
+**The tab « See everything » is now « All simulations ».** In French a run is a « simulation », the word of Flow-Lenia.
+
+**The manuals** (English and French) are redone on this version: the Player, .atelier files, addresses, the batches, the
+light. The engine is the sealed one, unchanged. Not tested: Windows. Nothing here is declared alive.
+
+## New in 1.29.0 (22 December 2026, a test build, published inside 1.29.1): the light, recorded runs, four batches, the hunt
 
 **The graphics card draws every 3D view, with light.** Until now the OpenGL view (`app/volume.py`) served the live world
 only; the gliders, the kits, the miner, the 3D windows and « See everything » were computed on the processor at 200 to
@@ -673,6 +688,17 @@ MIT licence (`LICENSE`) for the code; the texts, the manual and the example bank
 # Atelier primordial 1.29.1 : l'atelier et le kit ouvert réunis
 
 **Logiciel :** [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). **Pour commencer :** sous Windows, double-cliquez `Atelier primordial.cmd` ; sous macOS et Linux, lancez `./atelier-primordial.sh`. Les deux ouvrent la fenêtre de 1.25, d'où tout s'ouvre. Le dossier `raccourcis` ouvre directement une fenêtre ou une tâche ; `docs` garde le manuel et les notes.
+
+**Nouveau en 1.29.1 (23 décembre 2026) : enregistrer n'importe quel monde en .atelier, les manuels.**
+La première version publiée de la 1.29. **Enregistrer un monde ou une boîte en `.atelier`** : « ● Enregistrer un monde qui
+tourne » dans le Lecteur, ou « Enregistrer en .atelier » dans le menu de sa pastille. L'état est copié entre deux pas : rien ne
+change dans le monde (un test le vérifie au bit près). Si le monde s'arrête, ou si vous quittez, ce qui était enregistré est
+gardé. Le fichier se lit dans le Lecteur et dans la bibliothèque du site, où rien n'est envoyé. L'onglet « Tout voir »
+s'appelle maintenant **Toutes les simulations**, et un « run » se dit **simulation**, le mot de Flow-Lenia. Les **manuels** sont
+refaits sur cette version. **De la 1.29.0** : la carte graphique dessine chaque vue 3D, avec de la lumière ; l'onglet
+**Lecteur** mine un monde en direct et rejoue chaque simulation dans la vue de votre choix ; une **adresse** dit un monde en
+une ligne ; quatre **lots** (Lily, Toad, Hoper, Peter) enregistrent tout ce que le labo connaît ; une page HTML les partage,
+sans installation ni réseau. Le moteur est celui qui est scellé, inchangé. Pas essayé : Windows.
 
 **Nouveau en 1.26.0 (20 décembre 2026) : un profil gardé, la quête et les succès, les manuels, le kit de développement 1.3.**
 Vos réglages (langue, pseudo, dossier de données, bureau, options des quêtes) ne sont plus dans le dossier du kit mais

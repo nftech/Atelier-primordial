@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Atelier primordial 1.25.6 · Manuel d’utilisation</title>
+<title>Atelier primordial 1.29.1 · Manuel d’utilisation</title>
 <style>
 @page { size: A4; margin: 16mm 15mm 18mm 15mm; }
 :root { --ink: #1d2230; --soft: #5b6275; --line: #d9dce4; --teal: #0e7c74; --pale: #f3f5f8; }
@@ -54,7 +54,7 @@ pre { background: #f2f3f5; border-radius: 6px; padding: 8px 10px; font-size: 8pt
 <body>
 
 <section class="cover">
-<div class="brand"><img src="img/icone.png" alt=""><h1>Atelier primordial 1.26.0</h1></div>
+<div class="brand"><img src="img/icone.png" alt=""><h1>Atelier primordial 1.29.1</h1></div>
 <div class="sub">Manuel d’utilisation · comment se servir du laboratoire, pas à pas, avec chaque écran et chaque réglage</div>
 <img src="img/live_main.png" alt="Le monde vivant : la vue 3D et ses trois coupes">
 <div class="meta">Rouxel Lenia+, le modèle de S. Rouxel, <i>A three-dimensional Flow-Lenia laboratory with sealed protocols</i>, version 3, Zenodo (2026), doi:10.5281/zenodo.24926102, à côté de Lenia (B. W.-C. Chan), Lenia asymptotique (Kawaguchi, Suzuki, Arita, Chan), Flow-Lenia (Plantec, Hamon, Etcheverry, Oudeyer, Moulin-Frier, Chan), MaCE (Papadopoulos, Guichard) et Gray-Scott (Pearson).<br>
@@ -76,6 +76,7 @@ Code sous licence MIT, textes sous CC BY 4.0. Rien ici n’est déclaré vivant.
 <li><a href="#profile">Votre profil, gardé d’une version à l’autre</a></li>
 <li><a href="#walk">Le parcours : le kit se vérifie lui-même</a></li>
 <li><a href="#launcher">Le lanceur classique</a></li>
+<li><a href="#player">Le Lecteur : chasser un planeur, revoir, envoyer un monde</a></li>
 <li><a href="#live">Le monde vivant : la fenêtre</a></li>
 <li><a href="#create">Choisir ou créer un monde</a></li>
 <li><a href="#settings">Tous les réglages du monde vivant</a></li>
@@ -108,6 +109,7 @@ Code sous licence MIT, textes sous CC BY 4.0. Rien ici n’est déclaré vivant.
 <li>Trouver une espèce dans la vue 3D, emmener un corps dans une boîte de Petri, déplacer de la matière d’une boîte à l’autre avec la pipette.</li>
 <li>Construire un monde case par case dans l’atelier des voxels, avec un pinceau, une gomme et une pipette.</li>
 <li>Faire tourner les modèles d’autres chercheurs côte à côte, corriger leur code, les mélanger.</li>
+<li>Enregistrer un monde ou une boîte dans un fichier <b>.atelier</b>, pour le revoir, l’envoyer ou l’ouvrir sur le site (chapitre 3l).</li>
 <li>Refaire les études de l’article, avec les mêmes graines, et vérifier le verdict.</li>
 </ul>
 
@@ -128,7 +130,7 @@ Code sous licence MIT, textes sous CC BY 4.0. Rien ici n’est déclaré vivant.
 <h3>Le premier lancement</h3>
 <p>La première fois, une fenêtre de bienvenue demande votre langue et un nom (facultatif, utilisé seulement pour les scores du jeu). Depuis 1.26, si un kit plus ancien est décompressé à côté de celui-ci, ses réglages sont repris à la place et rien n’est demandé (chapitre 3i). La langue se change ensuite dans le menu <b>Langue</b> ; l’Atelier parle français et anglais, et des variantes privées peuvent être ajoutées (voir <code>langs/</code>).</p>
 <figure class="small"><img src="img/welcome.png"><figcaption>La fenêtre de bienvenue du premier lancement, ici avant le choix de la langue.</figcaption></figure>
-<div class="note">Une carte graphique avec OpenGL 3.3 dessine les vues 3D. Sans elle, l’Atelier les dessine sur le processeur : c’est plus simple à l’œil, mais tout fonctionne.</div>
+<div class="note">Une carte graphique avec OpenGL 3.3 (une Intel Iris Xe suffit) dessine chaque vue 3D, avec de la lumière : ombres douces, lueur de la matière diffuse, un sol sous un corps qui voyage. La lumière éclaircit ou assombrit la couleur mesurée, elle n’en change jamais la teinte. Sans carte graphique, ou avec <b>Processeur</b> dans les réglages, l’Atelier les dessine sur le processeur : c’est plus simple à l’œil, mais tout fonctionne. Le moteur calcule toujours sur le processeur : les nombres sont les mêmes dans les deux cas.</div>
 
 <!-- ============================================================ -->
 <h2 id="window">3 · La fenêtre : les onglets, la bande du haut, les fenêtres 3D</h2>
@@ -145,11 +147,11 @@ Code sous licence MIT, textes sous CC BY 4.0. Rien ici n’est déclaré vivant.
 <figure><img src="img/poste_strip.png"><figcaption>La bande avec une boîte en espace ouvert, le monde vivant et l’aperçu 3D d’un planeur. Le bouton jaune 👁 3D d’une pastille ouvre sa fenêtre 3D.</figcaption></figure>
 <figure><img src="img/poste_strip_crowded.png"><figcaption>Vingt-deux à la fois : chaque pastille reste visible, et l’étiquette à gauche compte celles en pause, celles à regarder et celle en erreur.</figcaption></figure>
 <div class="two">
-<figure><img src="img/poste_chip_menu.png"><figcaption>Un clic sur une pastille : montrer son outil, sa vue 3D, pause, garder son état (point de reprise), son dossier, exporter ses données en zip, faire une vidéo, l’arrêter.</figcaption></figure>
-<figure><img src="img/poste_settings.png"><figcaption>Réglages : dessiner sur la carte graphique ou le processeur, combien de cœurs le moteur peut prendre (les nombres restent les mêmes, au bit près), les outils ouverts au départ, ce qu’un essai garde.</figcaption></figure>
+<figure><img src="img/poste_chip_menu.png"><figcaption>Un clic sur une pastille : montrer son outil, sa vue 3D, pause, garder son état (point de reprise), son dossier, exporter ses données en zip, faire une vidéo, l’enregistrer en .atelier (chapitre 3l), l’arrêter.</figcaption></figure>
+<figure><img src="img/poste_settings.png"><figcaption>Réglages : dessiner sur la carte graphique ou le processeur, la finesse des vues 3D (automatique : elle suit la carte graphique), combien de cœurs le moteur peut prendre (les nombres restent les mêmes, au bit près), les outils ouverts au départ, ce qu’un essai garde.</figcaption></figure>
 </div>
 <h3>Les fenêtres 3D</h3>
-<p>Le bouton <b>👁 3D</b> d’une pastille ouvre cette simulation dans une vue 3D sur le bureau : une boîte, le monde vivant, un test de robustesse, un nuage. Elle est dessinée sur le processeur : pas besoin de carte graphique. Appuyer de nouveau ramène la même fenêtre. La vue <b>suit la matière</b> et la cadre, si bien qu’un petit corps remplit la vue : <b>glisser</b> pour la tourner, la <b>molette</b> pour s’approcher, un <b>double clic</b> pour recadrer. À côté, trois <b>vues plates</b> montrent tout le cube vu à travers, de dessus, de face et de côté ; le cadre bleu est la partie que montre la vue 3D. Le curseur <b>Moments</b> revient à n’importe quelle image vue depuis l’ouverture ; <b>Direct</b> revient à maintenant ; <b>Image</b> enregistre ce qui est montré en PNG. Depuis 1.25.12, chacune de ces vues, dans un kit aussi, a <b>⏸ Pause</b> / <b>▶ Reprendre</b> (ou la barre d’espace), une <b>vitesse</b> (pleine, ou une image toutes les 60, 250, 800 ms ou 2 s) et <b>Rejouer</b>, qui repasse les moments gardés. Une vue cachée derrière un autre onglet, ou une fenêtre réduite, ne dessine rien ; une vue qui tourne seule se repose entre deux images : les simulations passent d’abord.</p>
+<p>Le bouton <b>👁 3D</b> d’une pastille ouvre cette simulation dans une vue 3D sur le bureau : une boîte, le monde vivant, un test de robustesse, un nuage. La carte graphique la dessine, ou le processeur s’il n’y en a pas. Appuyer de nouveau ramène la même fenêtre. La vue <b>suit la matière</b> et la cadre, si bien qu’un petit corps remplit la vue : <b>glisser</b> pour la tourner, la <b>molette</b> pour s’approcher, un <b>double clic</b> pour recadrer. À côté, trois <b>vues plates</b> montrent tout le cube vu à travers, de dessus, de face et de côté ; le cadre bleu est la partie que montre la vue 3D. Le curseur <b>Moments</b> revient à n’importe quelle image vue depuis l’ouverture ; <b>Direct</b> revient à maintenant ; <b>Image</b> enregistre ce qui est montré en PNG. Depuis 1.25.12, chacune de ces vues, dans un kit aussi, a <b>⏸ Pause</b> / <b>▶ Reprendre</b> (ou la barre d’espace), une <b>vitesse</b> (pleine, ou une image toutes les 60, 250, 800 ms ou 2 s) et <b>Rejouer</b>, qui repasse les moments gardés. Une vue cachée derrière un autre onglet, ou une fenêtre réduite, ne dessine rien ; une vue qui tourne seule se repose entre deux images : les simulations passent d’abord. L’onglet <b>Toutes les simulations</b> (dans le menu +) montre sur un seul écran tout ce qui tourne, chacune avec sa vue 3D et son accéléré.</p>
 <figure><img src="img/window3d_live.png"><figcaption>Le monde vivant dans sa fenêtre 3D, coloré par la règle que porte la matière de chaque case.</figcaption></figure>
 
 <!-- ============================================================ -->
@@ -288,6 +290,33 @@ The walk went well: every step passed.</pre>
 <li><b>Réglages</b> : l’aspect des images, et le <b>Mode nuit</b> (fenêtres sombres, plus reposantes pour les yeux).</li>
 <li><b>Langue</b> : toutes les langues et variantes trouvées. <b>Aide</b> : à propos du kit.</li>
 </ul>
+
+<!-- ============================================================ -->
+<h2 id="player">3l · Le Lecteur : chasser un planeur, revoir, envoyer un monde</h2>
+<p>L’onglet <b>Lecteur</b> (1.29) est une grande vue éclairée, et trois façons de la remplir : miner un monde et le regarder se calculer, revoir une simulation enregistrée, ou aller droit à une adresse. Une <b>simulation</b> est un monde suivi depuis un départ : un monde entier, une boîte, un planeur seul, une rencontre. C’est le mot de Flow-Lenia (Plantec et al.).</p>
+<h3>Miner un monde et le regarder</h3>
+<p><b>⛏ Miner un monde</b> tire un monde du jour que cet ordinateur n’a pas essayé et le montre pendant que le moteur le calcule. La barre sous la vue dit à quelle distance de son départ se trouve le corps, face aux 15 cases de la règle du tournoi. <b>Enchaîner jusqu’à un planeur</b> essaie un monde après l’autre et s’arrête au premier qui voyage ; la trouvaille est alors rejouée depuis son premier pas, et <b>Envoyer au tournoi</b> la confie à la vérification du labo. La liste à côté dit quoi enregistrer : chaque monde miné, ceux qui voyagent, ou rien (environ 2 à 5 Mo par monde).</p>
+<figure><img src="img/player_mine.png"><figcaption>Un monde qu’on mine : le corps pendant que le moteur le calcule, et la distance parcourue.</figcaption></figure>
+<h3>Revoir une simulation</h3>
+<p>La liste de gauche garde chaque simulation enregistrée sur cet ordinateur (★ : elle voyage), triée par lot, règne, canaux, noyau ou action, avec une recherche par nom. Un clic la joue depuis son fichier : rien n’est recalculé. Pendant la lecture, choisissez ce que montre la couleur (les trois canaux, un canal seul, l’énergie, la rotation, le mouvement, la règle portée), la vitesse, <b>Tourner</b>, <b>Suivre</b>, <b>Lueur</b>, <b>Couper</b> ; le curseur va à n’importe quel pas, et <b>Image</b> enregistre la vue.</p>
+<figure><img src="img/player_run.png"><figcaption>Une simulation enregistrée, <i>Thalia indigans</i> var. <i>cyanescens</i>, dans ses trois canaux.</figcaption></figure>
+<h3>Enregistrer un monde en .atelier</h3>
+<p>Depuis 1.29.1, le monde vivant et n’importe quelle boîte de Petri peuvent être gardés dans un fichier <b>.atelier</b> : un seul fichier, qui se lit dans le Lecteur, sur le site et sur un téléphone. En trois étapes :</p>
+<ol class="steps">
+<li>Laissez-le tourner, puis appuyez sur <b>● Enregistrer un monde qui tourne</b> dans le Lecteur et choisissez-le ; ou cliquez sur sa pastille, en haut, puis <b>Enregistrer en .atelier</b>. L’enregistrement part de ce moment ; le monde continue, et rien n’y change.</li>
+<li>Sa propre pastille compte les images et les mégaoctets. <b>Terminer et garder</b> écrit le fichier ; <b>Annuler</b> ne garde rien. Il se termine tout seul à 301 images ou 60 Mo. Si le monde s’arrête, ou si vous quittez l’Atelier, ce qui était enregistré est gardé.</li>
+<li><b>Ouvrir</b>, sur la pastille, le joue. Le fichier est dans <code>runs/mondes</code>, dans votre dossier de données.</li>
+</ol>
+<p>Une image est gardée tous les 5 pas pour une boîte, tous les 10 pour un monde. Le monde doit être un seul cube, de 256 cases de côté au plus (pas une pile de pièces). Un enregistrement est une image d’une simulation, pour les yeux : les nombres viennent du moteur, et pour revenir à un état exact, utilisez un point de reprise.</p>
+<figure><img src="img/player_record.png"><figcaption>Ce qui tourne dans la fenêtre, pour en enregistrer un ; la pastille de l’enregistrement est en haut.</figcaption></figure>
+<h3>L’envoyer, ou le montrer sur le site</h3>
+<ul>
+<li><b>Envoyez le fichier.</b> N’importe qui peut l’ouvrir dans la bibliothèque du site, https://nftech.github.io/Atelier-primordial/lecteur/fr/, avec « Ouvrir des fichiers .atelier ». Il est lu sur son appareil : rien n’est envoyé, et la simulation reste privée tant que vous ne partagez pas le fichier.</li>
+<li><b>Une page à partager…</b> fait un seul fichier HTML avec les simulations de la liste : il s’ouvre sur tout ordinateur ou téléphone, sans rien installer et sans réseau. Au-delà de 100 Mo, elles sont réparties sur plusieurs pages.</li>
+<li><b>Copier l’adresse</b> donne une ligne qui dit un monde, la même sur tous les ordinateurs : <code>planeur/Y015</code>, <code>piste/P020</code>, <code>jour/2026-12-22/u7/w123</code>, <code>monde/Lagune/plante</code>, <code>rencontre/Y015/Y234/face</code>. Collez-la en haut et appuyez sur <b>Aller</b> : elle s’ouvre, ou se calcule si elle n’est pas encore ici. Un monde à vous n’a pas d’adresse : envoyez son fichier.</li>
+</ul>
+<h3>Les quatre lots</h3>
+<p><b>Lancer un lot</b> enregistre beaucoup de simulations d’un coup, sur tous les cœurs sauf un : <b>Lily</b> (des mondes entiers, par règne dominant), <b>Toad</b> (les planeurs publics et les pistes, par canaux), <b>Hoper</b> (les mondes minés, par noyau), <b>Peter</b> (rencontres et blessures, par action). Cela peut prendre des heures ; ce qui est fait n’est pas refait, donc arrêtez et relancez quand vous voulez. <b>Les quatre, ordinateur 1 sur 2</b> et <b>2 sur 2</b> les partagent entre deux ordinateurs. Dans un terminal : <code>python -m primordial lots</code> ; sous Windows, <code>raccourcis/LOT_*.cmd</code>.</p>
 
 <!-- ============================================================ -->
 <h2 id="live">4 · Le monde vivant : la fenêtre</h2>
@@ -665,6 +694,7 @@ __EXAMPLE_TABLE__
 <tr><td><code>sauvegardes</code></td><td>« Garder les 5 dernières minutes » et « Tout sauvegarder », chacun dans un nouveau dossier avec un manifeste et le SHA-256 de chaque fichier.</td></tr>
 <tr><td><code>banque</code>, <code>cristaux</code></td><td>Les espèces gardées ; les cristaux des stérilisations.</td></tr>
 <tr><td><code>carnet</code></td><td>Le carnet de recherche de Regarder et jouer ; les fichiers de partie.</td></tr>
+<tr><td><code>runs</code></td><td>Les simulations enregistrées (<code>.atelier</code>), que joue le Lecteur : <code>mondes</code> pour les mondes et les boîtes que vous avez enregistrés, un dossier par lot, <code>images</code>.</td></tr>
 <tr><td><code>series</code></td><td>Les séries de situations.</td></tr>
 <tr><td>dossiers d’étude</td><td>Un par étude lancée, avec sa clé, ses nombres et son verdict.</td></tr>
 </table>
@@ -685,6 +715,7 @@ __EXAMPLE_TABLE__
 <tr><td>Point des coupes</td><td>La case où les trois coupes se croisent : là où la paillasse prend un corps et où la pipette dépose la matière.</td></tr>
 <tr><td>Localiser</td><td>Mettre une espèce en valeur et trouver sa case la plus dense.</td></tr>
 <tr><td>Boîte</td><td>Un petit monde fermé sur la paillasse, qui contient un corps pris dans un monde.</td></tr>
+<tr><td>Simulation, .atelier</td><td>Un monde suivi depuis un départ ; le fichier qui en garde les images, pour le revoir ou l’envoyer. Pas son état exact : c’est un point de reprise.</td></tr>
 <tr><td>Point de reprise</td><td>L’état exact d’un monde ou d’une boîte, d’où il peut repartir.</td></tr>
 <tr><td>Base</td><td>La loi qui déplace et fait croître la matière (Rouxel Lenia+ par défaut).</td></tr>
 <tr><td>Étude scellée</td><td>Une étude dont le protocole, les graines et la règle de décision ont été écrits et munis d’une empreinte avant qu’elle ne tourne.</td></tr>
