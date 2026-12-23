@@ -1750,5 +1750,6 @@
  "lab.lecteur.enregistrer": "● Enregistrer un monde qui tourne",
  "lab.lecteur.enregistrer_aide": "Le monde vivant ou une boîte de Petri, gardé en .atelier depuis maintenant : pour le revoir ici, l’ouvrir sur le site ou l’envoyer. Il continue pendant ce temps.",
  "lab.lecteur.rien_ne_tourne": "Rien ne tourne : ouvrez le monde vivant ou une boîte de Petri, puis revenez ici.",
- "lab.lecteur.enregistre_maintenant": "{n} s’enregistre depuis maintenant. Pour finir : le même bouton, ou le menu de sa pastille, en haut."
+ "lab.lecteur.enregistre_maintenant": "{n} s’enregistre depuis maintenant. Pour finir : le même bouton, ou le menu de sa pastille, en haut.",
+ "lab.lecteur.terminer_nom": "Terminer et garder {n}"
 }

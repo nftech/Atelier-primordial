@@ -1750,5 +1750,6 @@
  "lab.lecteur.enregistrer": "● Record a world that runs",
  "lab.lecteur.enregistrer_aide": "The live world or a Petri dish, kept as a .atelier from now on: to watch it again here, open it on the website or send it. It goes on meanwhile.",
  "lab.lecteur.rien_ne_tourne": "Nothing runs: open the live world or a Petri dish, then come back here.",
- "lab.lecteur.enregistre_maintenant": "{n} is being recorded from now on. To finish: the same button, or the menu of its chip, at the top."
+ "lab.lecteur.enregistre_maintenant": "{n} is being recorded from now on. To finish: the same button, or the menu of its chip, at the top.",
+ "lab.lecteur.terminer_nom": "Finish and keep {n}"
 }

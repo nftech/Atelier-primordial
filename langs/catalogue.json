@@ -4671,6 +4671,13 @@
    "function": "Theatre.__init__",
    "kind": "lab"
   },
+  "lab.lecteur.terminer_nom": {
+   "source": "Terminer et garder {n}",
+   "source_lang": "fr",
+   "module": "primordial/app/onglet_lecteur.py",
+   "function": "Theatre.record_menu",
+   "kind": "lab"
+  },
   "lab.lecteur.tout": {
    "source": "Tout",
    "source_lang": "fr",
@@ -9014,8 +9021,8 @@
   "lab.travaux.terminer": {
    "source": "Terminer et garder",
    "source_lang": "fr",
-   "module": "primordial/app/onglet_lecteur.py",
-   "function": "Theatre.record_menu",
+   "module": "primordial/app/poste.py",
+   "function": "Poste._jobs_running",
    "kind": "lab"
   },
   "lab.travaux.titre": {

@@ -596,17 +596,19 @@ class Theatre(QWidget):
         """What runs in the window, to record one as a .atelier (1.29.1); a second click finishes the one going on."""
         from .travaux import Recording
         m = QMenu(self)
-        for j in getattr(self.main, 'jobs', []):
-            if isinstance(j, Recording) and j.isRunning():
-                m.addAction('■ ' + tr('lab.travaux.terminer', 'Terminer et garder') + ' : ' + j.name, lambda j=j: setattr(j, 'finish', True))
+        going = [j for j in getattr(self.main, 'jobs', []) if isinstance(j, Recording) and j.isRunning()]
+        for j in going:
+            m.addAction('■ ' + tr('lab.lecteur.terminer_nom', 'Terminer et garder {n}').format(n=j.name), lambda j=j: setattr(j, 'finish', True))
         m.addSeparator()
-        found = self.main.what_runs()
+        found = [x for x in self.main.what_runs() if not any(j.runner is x[1] for j in going)]
         for name, runner, dish in found:
             m.addAction('● ' + name, lambda name=name, runner=runner, dish=dish: self.record_now(runner, name, dish))
-        if not found:
+        if not found and not going:
             self.say.setText(tr('lab.lecteur.rien_ne_tourne', 'Rien ne tourne : ouvrez le monde vivant ou une boîte de Petri, puis revenez ici.'))
             return
-        m.popup(self.now.mapToGlobal(self.now.rect().topLeft()))
+        up = self.now.mapToGlobal(self.now.rect().topLeft())
+        up.setY(up.y() - m.sizeHint().height())                  # above the button: it is at the bottom of the window
+        m.popup(up)
         self._menu = m
 
     def record_now(self, runner, name, dish):

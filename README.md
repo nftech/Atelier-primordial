@@ -666,7 +666,7 @@ All results will be put side by side, including the ones that disagree.
 
 ## How to cite
 
-The software: S. Rouxel (2026). *Atelier primordial* (version 1.25.7). Zenodo. [doi:10.5281/zenodo.25046240](https://doi.org/10.5281/zenodo.25046240)
+The software: S. Rouxel (2026). *Atelier primordial* (version 1.29.1). Zenodo. [doi:10.5281/zenodo.25046240](https://doi.org/10.5281/zenodo.25046240)
 (this DOI covers every version; it opens the newest). It carries the glider register and the leads with their seeds.
 To reproduce the paper and the sealed Studies 6 to 10 exactly, cite and use version 1.22.0:
 [doi:10.5281/zenodo.25046241](https://doi.org/10.5281/zenodo.25046241). The engine is the same in both (`verifier.py`).
