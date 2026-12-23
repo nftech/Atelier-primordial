@@ -68,7 +68,7 @@ class Bench(unittest.TestCase):
             self.assertIn(m.TOOL['prise'], ('planeur', 'monde', 'recette', 'essai'))
             sockets[d.name] = m.TOOL['prise']
             self.assertTrue((d / 'kit.json').exists() and list(d.glob('LISEZ_MOI_*.md')), d.name)
-        self.assertEqual(len(sockets), 20)
+        self.assertEqual(len(sockets), 21)
         self.assertEqual((sockets['invite'], sockets['temoin'], sockets['dessin'], sockets['confirmer']), ('planeur', 'monde', 'recette', 'essai'))
         self.assertEqual(prises.rules_of(kit('blessure')), {'HEAL': .8})
         self.assertIn('TURN', prises.rules_of(kit('rencontres')))
@@ -98,6 +98,25 @@ class Bench(unittest.TestCase):
         self.assertEqual((old.source.at, old.source.filled), (2, True))
         hub = prises.Hub(Main())                                        # no add-on in the plain kit: it says so, and opens
         self.assertEqual(hub.running(), [])
+
+    def test_the_tree_stands_up_and_writes_its_run_file(self):
+        S = kit('sapin')
+        A, shape = S.paint(32)
+        T = A.sum(axis=0)
+        self.assertGreater(T[:, 16, 16].nonzero()[0].max(), 24)             # the star is at the top of the first axis
+        self.assertGreater(shape[:10].sum(), shape[-12:].sum())             # and the wide tier at the bottom
+        self.assertEqual(S.seed_of(' Noël '), S.seed_of('noël'))
+        d = Path(tempfile.mkdtemp())
+        how = dict(arbres=[['Noël\'s: tree/1', 'tirage:5']], cote=32, steps=6, every=2, temoin=True, atelier=True)
+        rows = [fn(None, d) for _, fn in S.jobs(how)]
+        self.assertEqual([r['temoin'] for r in rows], [False, True])
+        u, _ = S.plant('tirage:5', 32)
+        b, _ = S.plant('tirage:5', 32, ball=True)
+        self.assertAlmostEqual(float(u.A.sum()), float(b.A.sum()), places=6)     # the control has the same matter
+        from primordial import runs
+        files = sorted(d.glob('*.atelier'))
+        self.assertEqual(len(files), 2)
+        self.assertEqual(runs.read_header(files[0])['steps'], [0, 2, 4, 6])
 
     def test_guest_alone_and_noise_baseline(self):
         I, N = kit('invite'), kit('temoin')

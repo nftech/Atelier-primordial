@@ -7,7 +7,7 @@ blind studies for anyone's model.
 We are not looking for life, or its meaning. We look for analogues: behaviours of simple rules that resemble
 principles of living things, and can be measured. Nothing here is declared alive.
 
-Start with **MANUAL.md** (part 1 for everyone, part 2 for developers). Every formula is in **MATHS.md**. All of it, with the scaling note and the writer kit, is in one PDF: `Atelier_primordial_devkit_1.1_beta_manual.pdf`.
+Start with **MANUAL.md** (part 1 for everyone, part 2 for developers). Every formula is in **MATHS.md**. All of it, with the scaling note and the writer kit, is in one PDF: `Atelier_primordial_devkit_1.4_manual.pdf`.
 
 The strongest result so far that we can confidently not attribute to luck: in the Atelier's engine, a simulated
 CRISPR raised the variety of rules in two blind, sealed studies (16 of 18 paired worlds each time). A third sealed
@@ -25,6 +25,16 @@ study did not confirm that the targeting itself is the cause. Everything else is
 ![Four models from the same start](figures/four_models.png)
 
 **Start here: `BUILD_ON_TOP.md`**, the guide to building on the Atelier, in steps, each with a complete example kit that runs: `kits/vitesse/` (Speed and path), `kits/corps_vivant/` (Bodies of the live world), `kits/miroirs/` (Mirrors and mixes).
+
+**New in dev kit 1.4 (23 December 2026, for kit 1.29.1, nothing to update): a tree, run files, and leads to build.**
+- **A kit is one file.** Copy it into `primordial/ajouts/` of the Atelier you have, start again: it is a tab. The dev
+  kit moves on; the Atelier's own version does not have to.
+- **The tree** (`kits/sapin/`), the twenty-first example: a Christmas tree painted with matter, its rules drawn from a
+  first name. How long does it stand? To make another shape, change one function, `paint()`.
+- **Your kit can write `.atelier` files**, the run files of 1.29 that play in the tab Player and in a browser: three
+  lines, marked RUN FILE in `kits/sapin/sapin.py`. They only read the world.
+- **Leads to build**: nine questions nobody has turned into a kit yet, at the end of `BUILD_ON_TOP.md`.
+- Every guide brought up to kit 1.29.1; the dev kit's own checks (`replicate.py --kit`) pass with it: 6 of 6.
 
 **New in dev kit 1.3 (20 December 2026, with kit 1.26.0): quests, the desk, the kept profile, and what a kit may count on.**
 - **The profile.** Settings are kept outside the kit's folder from 1.26 (`primordial/langues.py`: `settings()`,
@@ -85,5 +95,5 @@ template's docstring), and a tool can ask the window for an export, a film or a 
 - Issue templates for a bug, a tool, a model and a translation (`.github/ISSUE_TEMPLATE/`).
 A tool uses the engine and never changes it; a new physics is a new model, with its own name.
 
-Dev kit 1.2.2 is archived on Zenodo inside kit 1.25.6 and kit 1.25.7 (19 December 2026, doi:10.5281/zenodo.25046240); dev kit 1.3 is in kits 1.26.0 (20 December 2026) and 1.29.1 (23 December 2026), archived under the same DOI once a GitHub release is made. Dev kit 1.1 beta, 10 December 2026: shared to be corrected, not archived. It lives in the `devkit/` folder of https://github.com/nftech/Atelier-primordial and on https://nftech.github.io/Atelier-primordial/devkit.html. New since 1.0 (9 December): the checker of the Atelier 1.22.0, and the seven models of the Atelier in `agent_writer/atelier_models/` as examples, each passing the checker. Tested on Linux, Python 3.13, NumPy 2.5. MIT licence.
+Dev kit 1.4, 23 December 2026: the newest, not archived yet. Dev kit 1.2.2 is archived on Zenodo inside kit 1.25.6 and kit 1.25.7 (19 December 2026, doi:10.5281/zenodo.25046240); dev kit 1.3 is in kits 1.26.0 (20 December 2026) and 1.29.1 (23 December 2026), archived under the same DOI (1.29.1: doi:10.5281/zenodo.25557382). Dev kit 1.1 beta, 10 December 2026: shared to be corrected, not archived. It lives in the `devkit/` folder of https://github.com/nftech/Atelier-primordial and on https://nftech.github.io/Atelier-primordial/devkit.html. New since 1.0 (9 December): the checker of the Atelier 1.22.0, and the seven models of the Atelier in `agent_writer/atelier_models/` as examples, each passing the checker. Tested on Linux, Python 3.13, NumPy 2.5. MIT licence.
 Built on Lenia (Bert Chan), Flow-Lenia (Plantec and colleagues) and MaCE (Papadopoulos and Guichard).

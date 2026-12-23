@@ -1,7 +1,7 @@
 # The writer kit
 
 Bring a model from a paper's math into the Atelier's comparison tool, by hand or with an AI agent, and check it the
-same way in both cases. Part of the Atelier primordial dev kit (1.1 beta). MIT licence. Nothing here is declared alive.
+same way in both cases. Part of the Atelier primordial dev kit (1.4, beta). MIT licence. Nothing here is declared alive.
 
 ## Three parts
 

@@ -1,9 +1,9 @@
 # Building on top of the Atelier · Construire sur l'Atelier
 
-*Dev kit 1.2.2, kit 1.25.6, 19 December 2026. English first, français ensuite.*
+*Dev kit 1.4, kit 1.29.1, 23 December 2026. English first, français ensuite.*
 
 The Atelier primordial is meant to be built on. You can add a **tool**, which becomes a tab of the window, and hand
-other people a **kit**: the Atelier plus your tools, in one zip. This guide goes up in three steps, each with a
+other people a **kit**: the Atelier plus your tools, in one zip. This guide goes up in steps, each with a
 complete example that comes with the kit and runs:
 
 | Step | Example | What it teaches | Size |
@@ -106,7 +106,7 @@ if job.done:
 ```
 
 `devkit/kits/corps_vivant/corps_vivant.py` asks every few seconds for the bodies (`primordial.corps.label`, walls
-wrapping), tells which are **hollow** (a closed cavity: `scipy.ndimage.binary_fill_holes`), and marks in purple a
+wrapping), tells which are **hollow** (a closed cavity: `ndimage.binary_fill_holes`), and marks in purple a
 change in their number once it has held for three looks (`Held`): a split, a merger, a vesicle forming or bursting.
 Since 1.25.7 it also looks inside each body (`primordial.organites.inside`: hollow, membrane, organelles), marks the
 turns of its curves (`organites.Inflexions`), and says the cube size the content needs (`machine.side_for`, `machine.cost`).
@@ -135,6 +135,24 @@ a `Panel` that names its controls and writes its report.
 Give your module a list `QUETES` (see `devkit/README.md`, dev kit 1.3): each quest is one question, what to tick,
 what to count, and what is drawn at random when it starts. The tab « Quests » puts them under « Other kits », with a
 discovery quest of its own (your kit's largest world, four times its steps).
+
+## Step 6 · A kit that gives something back: *The tree*, and run files
+
+`kits/sapin/sapin.py` paints a starting world and lets the engine decide. Read `paint()`, change it, and it is your
+kit. It also shows how a kit writes **run files** (`.atelier`), which play in the tab Player and in a browser, on any
+device. Three lines, in the thread that steps the world, between two steps:
+
+```python
+from primordial.runs import Recorder
+film = Recorder(dense=True)                # dense: a world full of matter; False for one body alone
+film.keep(t, u)                            # at each picture wanted; it reads the world and changes nothing
+film.fiche = dict(nom='My world', genre='world'); film.save(folder / 'my_world.atelier')
+```
+
+Keep 301 pictures and 60 MB at most (proposals), so that a phone still opens the file.
+
+**Adding a kit to an Atelier you already have**: copy its `.py` file into `primordial/ajouts/` and start again. No new
+version is needed. A kit is code, and it runs on your computer: read it before you add it, and add only what you trust.
 
 ## What a tool may count on, and what it must not do
 
@@ -167,17 +185,34 @@ pack a changed engine and never writes over a file.
 
 Post your kit on the Discord (https://discord.gg/6xhWtqsrdd) or open a GitHub issue. Say what it measures and which
 numbers are proposals. The Atelier is under the MIT licence; credit Lenia (Bert Chan) and Flow-Lenia (Plantec et
-al.), as the kit does. Some open ideas to build: a table of what happens when two gliders meet (pass, bounce, merge,
-split…, each with a test a program can apply), a batch that fills it for every pair and angle, a watcher that sends a
-vesicle found in the live world to a Petri dish.
+al.), as the kit does.
+
+## Leads: kits nobody has built yet
+
+Each one is a question the engine can answer. None is a result, and each needs its control. The word in brackets says
+what it plugs into.
+
+| The question | How to start | Its control |
+|---|---|---|
+| **Your own shape** (a recipe): how long does a snowman, a house or a letter stand? | change `paint()` in `kits/sapin/` | the same matter in a ball |
+| **The shape that lasts** (a recipe): ball, cube, ring or tube, the same matter: which one holds the longest? | `kits/sapin/`, one job a shape | several draws of rules |
+| **Melting snow** (a recipe): many small flakes: how many bodies are left after 100, 200, 400 steps? | `banc_kit.bodies` at each look | the same matter, spread evenly |
+| **The reunion** (a glider): cut a body in two and move the halves apart: from what distance do they come back together? | `kits/blessure/`, `banc_kit.offsets` | each half alone |
+| **Two clocks** (a glider): two gliders that beat, side by side: do they end up beating together? | `kits/pouls/` and `kits/rencontres/` | the same two, far apart |
+| **The life of an enclosed space** (a world): how long does a cavity last, and how many times does it open? | `primordial.organites.inside`, `kits/corps_vivant/` | the same world on a finer grid |
+| **The crowd effect** (a glider): does a glider travel faster behind another one? | `kits/gaz/`, two in a line | the same glider alone |
+| **Family likeness** (another kit's run): sort the `.atelier` files by the shape of their bodies | `primordial.runs.Run`, `banc_kit.spectrum` | two runs of the same glider |
+| **A kit in your language** (any): the words of one kit, by someone who speaks it | the `L(fr, en)` pairs of a kit | a reader who does not know the kit |
+
+Took one? Say so on the Discord, so that two people do not build the same.
 
 ---
 
 ## Français
 
 L'Atelier primordial est fait pour qu'on construise dessus : un **outil** devient un onglet de la fenêtre, un **kit**
-est l'Atelier plus vos outils, dans un seul zip. Ce guide monte en trois marches, chacune avec un exemple complet
-fourni avec le kit :
+est l'Atelier plus vos outils, dans un seul zip. Ce guide monte par marches, avec des exemples complets
+fournis avec le kit :
 
 | Marche | Exemple | Ce qu'il apprend |
 |---|---|---|
@@ -209,8 +244,31 @@ regards.
 l'autre, posés dans le monde de l'hôte avec la règle de l'invité plantée, mesures par règle, événements qui doivent
 tenir, courses rouvertes, vidéos.
 
+**Marche 6 — Le sapin, et les fichiers `.atelier`.** `kits/sapin/sapin.py` peint un monde de départ et laisse le
+moteur décider. Changez `paint()`, et c'est votre kit. Il montre aussi comment un kit écrit un fichier `.atelier`, à
+revoir dans l'onglet Lecteur ou dans un navigateur : `film = Recorder(dense=True)`, `film.keep(t, u)` entre deux pas,
+`film.save(chemin)` (`primordial.runs.Recorder`). **Ajouter un kit à l'Atelier que vous avez déjà** : copiez son
+fichier `.py` dans `primordial/ajouts/`, relancez. Pas besoin d'une nouvelle version. Un kit est du code qui tourne sur
+votre ordinateur : lisez-le avant de l'ajouter, et n'ajoutez que ce en quoi vous avez confiance.
+
 **Faire un kit.** Un `kit.json` (`nom`, `ajouts`, `depart`, `note`), puis
 `python devkit/make_kit.py devkit/kits/monkit/kit.json Atelier_primordial_monkit.zip`. **Le vérifier** : un test comme
 ceux de `tests/test_ajouts.py`, puis le parcours (`python -m primordial parcours`) depuis le zip fraîchement
 décompressé. **Le partager** : sur le Discord ou dans un ticket GitHub, en disant quels nombres sont des propositions ;
 licence MIT ; créditez Lenia (Bert Chan) et Flow-Lenia (Plantec et al.).
+
+**Des pistes : les kits que personne n'a encore construits.** Aucune n'est un résultat, et chacune demande son témoin.
+
+| La question | Pour commencer | Son témoin |
+|---|---|---|
+| **Votre forme** : combien de temps tient un bonhomme de neige, une maison, une lettre ? | `paint()` dans `kits/sapin/` | la même matière en boule |
+| **La forme qui dure** : boule, cube, anneau ou tube, à matière égale : laquelle tient le plus longtemps ? | `kits/sapin/`, un essai par forme | plusieurs tirages de règles |
+| **La neige qui fond** : beaucoup de petits flocons : combien de corps reste-t-il après 100, 200, 400 pas ? | `banc_kit.bodies` | la même matière, étalée |
+| **Les retrouvailles** : on coupe un corps en deux et on écarte les moitiés : de quelle distance se rejoignent-elles ? | `kits/blessure/` | chaque moitié seule |
+| **Deux horloges** : deux planeurs qui battent, côte à côte : finissent-ils par battre ensemble ? | `kits/pouls/`, `kits/rencontres/` | les deux mêmes, loin l'un de l'autre |
+| **La vie d'un espace fermé** : combien de temps dure une cavité, combien de fois s'ouvre-t-elle ? | `organites.inside`, `kits/corps_vivant/` | le même monde sur une grille plus fine |
+| **L'effet de groupe** : un planeur va-t-il plus vite derrière un autre ? | `kits/gaz/` | le même planeur seul |
+| **L'air de famille** : classer les fichiers `.atelier` par la forme de leurs corps | `runs.Run`, `banc_kit.spectrum` | deux simulations du même planeur |
+| **Un kit dans votre langue** : les mots d'un kit, par quelqu'un qui la parle | les paires `L(fr, en)` | un lecteur qui ne connaît pas le kit |
+
+Vous en prenez une ? Dites-le sur le Discord, pour que deux personnes ne construisent pas la même.

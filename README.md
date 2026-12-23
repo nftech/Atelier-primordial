@@ -603,7 +603,7 @@ You need Python 3.12 or later, 64-bit.
 - `Atelier primordial.cmd`, `atelier-primordial.sh`: start here.
 - `raccourcis/`: Windows shortcuts that open one window or task directly (the table below).
 - `docs/`: the manual, the dated record, the release notes and the lab's notes.
-- `devkit/`: the open dev kit (beta), to write your own math model by hand or with an AI agent and check it, with its manual (`devkit/Atelier_primordial_devkit_1.1_beta_manual.pdf`) and seven finished models to learn from. Also on the website: https://nftech.github.io/Atelier-primordial/devkit.html
+- `devkit/`: the open dev kit (beta), to write your own math model by hand or with an AI agent and check it, with its manual (`devkit/Atelier_primordial_devkit_1.4_manual.pdf`) and seven finished models to learn from. Also on the website: https://nftech.github.io/Atelier-primordial/devkit.html
 - `PROTOCOLE_RECHERCHE*.md` and `SCEAU_ETUDE_6.txt`: the research protocols and Study 6's seal. They stay at the top because the sealed code and `verifier.py` read them there.
 - `primordial/` (the lab), `modeles/` (the models of other researchers), `tests/`, `langs/` and `modeles_langue/` (languages), `outils/` (tools), `resultats/` (results), `sceaux/` (the sealed engine).
 

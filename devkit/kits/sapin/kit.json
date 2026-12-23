@@ -1,0 +1,14 @@
+{
+ "nom": "sapin",
+ "ajouts": [
+  "devkit/kits/sapin/sapin.py"
+ ],
+ "depart": [
+  "planeurs",
+  "sapin",
+  "lecteur",
+  "paillasse",
+  "vivant"
+ ],
+ "note": "devkit/kits/sapin/LISEZ_MOI_SAPIN.md"
+}

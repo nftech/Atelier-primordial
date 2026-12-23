@@ -1,6 +1,6 @@
 # Atelier primordial — open dev kit (beta)
 
-Manual of the dev kit 1.1 beta, 10 December 2026. MIT licence. A beta: shared to be corrected, and it may change.
+Manual of the dev kit 1.4 (beta), 23 December 2026, for the Atelier 1.29.1. MIT licence. A beta: shared to be corrected, and it may change.
 
 # Part 1 — For everyone
 
@@ -119,10 +119,10 @@ For each, the path is the same: a small pilot to see if the measure works, then 
 | `make_figures.py`, `figures/` | Every picture of the guides, and the script that draws them from the kit's own code (needs Matplotlib) |
 | `MATHS.md` | Every formula, linked to the code that computes it |
 | `BUILD_ON_TOP.md` | The guide to building your own tools and kits on the Atelier, in steps |
-| `kits/` | Twenty example kits, each a question put to the engine, with its note and its test: they run in the Atelier's all-in-one download, as tabs, and as quests |
+| `kits/` | Twenty-one example kits, each a question put to the engine, with its note and its test: twenty run in the Atelier's all-in-one download, as tabs and as quests; the newest, the tree, is one file to add |
 | `nouvel_outil/`, `make_kit.py`, `kit.json` | The template of a tool of the window, and the maker of a kit as one zip |
 
-The Atelier's own engine is a separate download: the Atelier primordial kit (https://github.com/nftech/Atelier-primordial; 1.25.7, doi:10.5281/zenodo.25046240, all versions; 1.22.0, the version of the paper's studies, doi:10.5281/zenodo.25046241), in which every model of the writer kit also runs in its window *Models of other researchers*. Study 7 (protocol,
+The Atelier's own engine is a separate download: the Atelier primordial kit (https://github.com/nftech/Atelier-primordial; the version to use is 1.29.1, doi:10.5281/zenodo.25557382; all versions, doi:10.5281/zenodo.25046240; 1.22.0, the version of the paper's studies, doi:10.5281/zenodo.25046241), in which every model of the writer kit also runs in its window *Models of other researchers*. Study 7 (protocol,
 script and math sheet) is a separate package that goes into that kit's folder.
 
 ## Quick start

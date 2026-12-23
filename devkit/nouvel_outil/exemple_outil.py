@@ -1,4 +1,4 @@
-"""A template for a new tool of the 1.25 window (dev kit 1.2.2, for kit 1.25.6; the guide: devkit/BUILD_ON_TOP.md, step 0). Copy this file into primordial/ajouts/ under a name of
+"""A template for a new tool of the 1.25 window (dev kit 1.4, kit 1.25.6 to 1.29.1; the guide: devkit/BUILD_ON_TOP.md, step 0). Copy this file into primordial/ajouts/ under a name of
 its own (letters, digits and _), change TOOL, and build your panel in make(). The window opens it from the + menu;
 it can be pulled out into its own window like every tab.
 
