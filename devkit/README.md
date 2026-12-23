@@ -27,6 +27,7 @@ study did not confirm that the targeting itself is the cause. Everything else is
 **Start here: `BUILD_ON_TOP.md`**, the guide to building on the Atelier, in steps, each with a complete example kit that runs: `kits/vitesse/` (Speed and path), `kits/corps_vivant/` (Bodies of the live world), `kits/miroirs/` (Mirrors and mixes).
 
 **New in dev kit 1.4 (23 December 2026, for kit 1.29.1, nothing to update): run files, and leads to build.**
+- **Your first kit** (`nouvel_outil/premier_kit.py`): a whole kit in under 40 lines, to copy and change.
 - **A kit is one file.** Copy it into `primordial/ajouts/` of the Atelier you have, start again: it is a tab. The dev
   kit moves on; the Atelier's own version does not have to.
 - **Your kit can write `.atelier` files**, the run files of 1.29 that play in the tab Player and in a browser: three

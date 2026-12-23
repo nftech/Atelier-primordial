@@ -18,7 +18,10 @@ running world), `echelle` (a ladder of sizes, with its control), `dessin` (a pai
 with one word a run, built on `miroirs`), `fondu` and `naissance` (sweeps on one glider). Each has its note and its
 test.
 
-**The shortest way to a kit (dev kit 1.2.4)** is the kit bench, `primordial/app/banc_kit.py`: read
+**Your first kit, whole**: `devkit/nouvel_outil/premier_kit.py`, under 40 lines: which of these gliders goes the fastest?
+Copy it into `primordial/ajouts/`, start again, then change what it changes and what it measures.
+
+**The next step (dev kit 1.2.4)** is the kit bench, `primordial/app/banc_kit.py`: read
 `devkit/kits/masse/masse.py`, 60 lines, whole. It gives `TOOL` (with `prise`, what it plugs into), `jobs(how, mode)`
 (one job a line of results), `VERDICT` (its yes-or-no, so « Confirm this lead » can run it again at dt/2 and on the
 finer grid) and a `Panel` that names its controls and writes its report. Nine kits are built that way.
@@ -224,6 +227,9 @@ fournis avec le kit :
 outil l'utilise et ne le modifie jamais ; une nouvelle physique est un nouveau modèle avec son propre nom. Rien n'est
 déclaré vivant. Un seuil est une proposition : dites-le à côté du nombre. Une trouvaille faite sur votre ordinateur
 est un aperçu : les vérifications du labo sont celles qui comptent.
+
+**Votre premier kit, en entier** : `devkit/nouvel_outil/premier_kit.py`, moins de 40 lignes : lequel de ces planeurs va le
+plus vite ? Copiez-le dans `primordial/ajouts/`, relancez, puis changez ce qu'il change et ce qu'il mesure.
 
 **Marche 0.** Copiez `exemple_outil.py` dans `primordial/ajouts/` sous un nom à vous ; votre outil est dans le menu
 **+**. Le contrat (`TOOL`, `make(main)`, `running()`, `stop_all()`) et ce que donne `main` (`data_folder()`,
