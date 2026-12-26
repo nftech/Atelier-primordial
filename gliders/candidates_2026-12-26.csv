@@ -1,0 +1,201 @@
+address,name,world_seed,ball_seed,matter,diffusion,speed_alone_wide_world,holds_together,speed_dt_0.1,speed_dt_0.05,speed_grid_x1.5,highest_diffusion,shape_by_eye
+candidat/50014,Tareome flavoides,50014,9005,700,1.0,3.65,one piece,1.21,5.04,2.42,,
+candidat/50019,Doraus flavina,50019,9001,700,0.25,2.77,one piece,2.23,2.28,1.69,,
+candidat/50023,Sabeix chlorescens,50023,9005,700,1.0,6.3,one piece,11.23,11.38,3.4,,
+candidat/50032,Lumoites caerulula,50032,9001,700,0.25,3.13,one piece,3.38,3.4,3.29,,
+candidat/50037,Thaloella chlorata,50037,9003,700,1.0,3.73,one piece,2.61,2.2,2.16,,
+candidat/50040,Ostaina cyanans,50040,9005,700,1.0,1.88,one piece,1.19,1.27,2.67,,
+candidat/50052,Naroara roseella,50052,9001,700,2.0,2.1,one piece,1.95,1.8,1.39,,
+candidat/50053,Doreix purpuroides,50053,9004,700,1.0,4.0,one piece,4.38,4.23,2.47,,
+candidat/50055,Xanoara flavoides,50055,9001,700,0.5,0.82,one piece,0.69,0.64,1.14,,
+candidat/50063,Peleites indigoides,50063,9004,700,1.0,1.17,one piece,1.46,1.48,1.42,,
+candidat/50066,Veriodon chlorella,50066,9001,700,0.25,2.01,one piece,1.95,1.95,2.54,,
+candidat/50074,Pyroma violacina,50074,9003,700,1.0,1.06,one piece,0.81,0.69,0.69,,
+candidat/50079,Helome viridina,50079,9002,700,1.0,3.69,one piece,3.39,3.01,0.66,,
+candidat/50080,Seliella chlorata,50080,9001,700,0.5,2.05,one piece,1.87,1.85,2.18,,
+candidat/50081,Doreus violacina,50081,9001,700,0.5,2.12,one piece,2.07,2.02,1.45,,
+candidat/50082,Riloites indigula,50082,9002,700,1.0,1.6,one piece,1.63,1.63,1.65,,
+candidat/50089,Peliella cyanula,50089,9001,700,1.0,2.65,one piece,2.84,2.84,2.78,,
+candidat/50091,Uleia violacata,50091,9002,700,1.0,1.56,one piece,1.62,1.64,1.67,,
+candidat/50097,Rilina caerulans,50097,9001,700,1.0,0.88,one piece,0.68,0.69,0.6,,
+candidat/60003/low,Xanodon roseina,60003,9001,700,0.5,3.18,one piece,1.47,1.47,1.06,,Round
+candidat/60010/small,Sabius thalassina,60010,9001,300,1.0,3.95,one piece,4.85,5.0,6.63,2.0,Caps and shells
+candidat/60012/ball1,Galus aurantoides,60012,9001,700,1.0,3.47,one piece,3.52,3.53,3.59,2.83,Chains and rods
+candidat/60012/ball2,Galus aurantoides,60012,9002,700,1.0,7.76,one piece,7.92,7.92,8.15,,Pairs
+candidat/60012/big,Galus aurantoides,60012,9001,1400,1.0,3.38,breaks into pieces,0.71,0.71,0.78,,Pairs
+candidat/60012/high,Galus aurantoides,60012,9001,700,2.0,2.49,one piece,2.54,2.55,3.3,2.83,Pairs
+candidat/60012/low,Galus aurantoides,60012,9001,700,0.5,1.85,one piece,1.99,1.92,1.84,2.83,Chains and rods
+candidat/60012/small,Galus aurantoides,60012,9001,300,1.0,0.68,one piece,0.67,0.67,0.63,1.41,Round
+candidat/60028/ball1,Lumaina purpurina,60028,9001,700,1.0,1.95,one piece,1.75,1.67,1.88,,Pairs
+candidat/60028/ball2,Lumaina purpurina,60028,9002,700,1.0,2.28,one piece,2.01,1.91,2.7,,Arms and mushrooms
+candidat/60028/big,Lumaina purpurina,60028,9001,1400,1.0,1.53,one piece,1.43,1.41,1.66,,Arms and mushrooms
+candidat/60028/low,Lumaina purpurina,60028,9001,700,0.5,1.53,one piece,0.72,0.62,0.94,,Pairs
+candidat/60028/small,Lumaina purpurina,60028,9001,300,1.0,3.26,one piece,2.32,1.98,2.59,1.68,Pairs
+candidat/60032/ball2,Galeome flavifera,60032,9002,700,1.0,1.04,one piece,1.35,1.34,0.77,1.19,Round
+candidat/60032/low,Galeome flavifera,60032,9001,700,0.5,1.14,one piece,1.15,1.04,0.87,1.19,Round
+candidat/60036/ball1,Vesiia chloralis,60036,9001,700,1.0,8.15,one piece,7.84,7.67,5.83,,Caps and shells
+candidat/60036/ball2,Vesiia chloralis,60036,9002,700,1.0,6.08,one piece,5.66,5.49,3.67,,Caps and shells
+candidat/60040/ball1,Itheodon flavata,60040,9001,700,1.0,9.22,one piece,0.98,0.97,2.18,,Threes
+candidat/60040/ball2,Itheodon flavata,60040,9002,700,1.0,8.82,one piece,3.79,3.34,2.78,,Threes
+candidat/60040/high,Itheodon flavata,60040,9001,700,2.0,4.29,one piece,4.4,4.4,6.23,2.0,Chains and rods
+candidat/60044/high,Thaloma chloralis,60044,9001,700,2.0,1.17,one piece,1.19,1.23,1.74,,Pairs
+candidat/60051/high,Vesoome caeruloides,60051,9001,700,2.0,7.72,one piece,7.84,7.62,8.98,3.36,Round
+candidat/60055/low,Xania aurantata,60055,9001,700,0.5,1.12,one piece,1.07,1.08,1.3,0.84,Arms and mushrooms
+candidat/60056/big,Ostaix aurantella,60056,9001,1400,1.0,3.52,breaks into pieces,1.33,1.47,2.17,,Round
+candidat/60058/big,Dorella flavata,60058,9001,1400,1.0,1.05,one piece,1.04,1.12,0.98,,Pairs
+candidat/60070/ball1,Galeia aurantalis,60070,9001,700,1.0,0.99,one piece,1.22,1.26,1.29,,Pairs
+candidat/60073/big,Saboites caerulella,60073,9001,1400,1.0,2.54,one piece,3.51,3.91,3.91,,Arms and mushrooms
+candidat/60076/big,Narius chlorella,60076,9001,1400,1.0,1.24,one piece,1.35,1.36,1.42,,Rings and discs
+candidat/60076/small,Narius chlorella,60076,9001,300,1.0,1.79,one piece,1.31,1.89,2.13,,Caps and shells
+candidat/60088/ball1,Ithiara purpurensis,60088,9001,700,1.0,1.21,one piece,0.8,0.74,2.29,,Caps and shells
+candidat/60088/big,Ithiara purpurensis,60088,9001,1400,1.0,1.05,one piece,0.98,0.94,0.7,,Caps and shells
+candidat/60102/small,Veraites caeruloides,60102,9001,300,1.0,4.83,one piece,1.42,1.43,1.09,,Chains and rods
+candidat/60107/ball1,Balioma cyanoides,60107,9001,700,1.0,1.28,one piece,1.26,1.25,1.17,2.0,Pairs
+candidat/60107/high,Balioma cyanoides,60107,9001,700,2.0,0.8,one piece,0.8,0.8,0.64,2.0,Round
+candidat/60107/low,Balioma cyanoides,60107,9001,700,0.5,1.19,one piece,1.15,1.13,1.14,,Pairs
+candidat/60115/big,Verara violacescens,60115,9001,1400,1.0,2.0,one piece,1.92,1.78,2.11,,Caps and shells
+candidat/60121/big,Ithella cyanans,60121,9001,1400,1.0,2.59,one piece,6.63,6.58,3.62,,Pairs
+candidat/60121/low,Ithella cyanans,60121,9001,700,0.5,4.06,breaks into pieces,3.05,2.95,3.3,,Pairs
+candidat/60129/big,Xanoara flavata,60129,9001,1400,1.0,0.63,one piece,0.7,0.78,1.18,1.0,Round
+candidat/60130/ball1,Selina purpurans,60130,9001,700,1.0,3.01,one piece,2.36,2.41,2.31,,Arms and mushrooms
+candidat/60130/high,Selina purpurans,60130,9001,700,2.0,1.65,one piece,0.58,0.58,2.12,,Round
+candidat/60131/ball2,Thaleodon cyanina,60131,9002,700,1.0,2.02,one piece,2.29,2.41,3.8,,Chains and rods
+candidat/60134/big,Quoroma caerulifera,60134,9001,1400,1.0,3.02,breaks into pieces,1.58,1.8,3.14,,Rings and discs
+candidat/60143/ball1,Doreome purpurifera,60143,9001,700,1.0,2.49,one piece,2.76,2.74,3.56,1.68,Caps and shells
+candidat/60143/low,Doreome purpurifera,60143,9001,700,0.5,2.62,one piece,2.83,2.76,3.66,1.68,Caps and shells
+candidat/60145/ball1,Moraodon violacescens,60145,9001,700,1.0,3.19,one piece,3.17,3.16,2.57,1.19,Chains and rods
+candidat/60145/big,Moraodon violacescens,60145,9001,1400,1.0,2.5,one piece,2.31,2.32,2.18,,Round
+candidat/60145/low,Moraodon violacescens,60145,9001,700,0.5,4.94,one piece,5.01,5.05,4.2,1.19,Chains and rods
+candidat/60145/small,Moraodon violacescens,60145,9001,300,1.0,2.72,one piece,2.68,2.67,2.51,1.19,Round
+candidat/60148/big,Zelaina indigescens,60148,9001,1400,1.0,1.2,one piece,1.24,1.24,1.31,1.41,Pairs
+candidat/60149/low,Balara viridans,60149,9001,700,0.5,5.77,one piece,5.74,5.09,3.3,,Round
+candidat/60151/ball1,Vesaodon indigescens,60151,9001,700,1.0,6.95,one piece,7.06,7.11,9.17,2.38,Caps and shells
+candidat/60151/high,Vesaodon indigescens,60151,9001,700,2.0,5.67,one piece,5.38,5.46,6.21,2.38,Caps and shells
+candidat/60151/low,Vesaodon indigescens,60151,9001,700,0.5,1.47,one piece,1.35,1.45,7.24,,Caps and shells
+candidat/60154/ball1,Narara indigella,60154,9001,700,1.0,2.19,one piece,1.92,1.91,1.95,,Caps and shells
+candidat/60154/big,Narara indigella,60154,9001,1400,1.0,0.9,one piece,0.97,0.97,0.92,1.19,Caps and shells
+candidat/60154/high,Narara indigella,60154,9001,700,2.0,0.77,one piece,0.76,0.74,1.01,2.83,Caps and shells
+candidat/60154/low,Narara indigella,60154,9001,700,0.5,1.11,one piece,1.06,0.98,0.79,2.38,Caps and shells
+candidat/60156/ball1,Morella thalassoides,60156,9001,700,1.0,1.8,one piece,2.08,1.66,1.15,1.0,Round
+candidat/60160/ball2,Baleara violacoides,60160,9002,700,1.0,0.77,one piece,1.19,1.27,1.3,,Arms and mushrooms
+candidat/60160/low,Baleara violacoides,60160,9001,700,0.5,0.89,one piece,4.52,3.96,3.58,,Arms and mushrooms
+candidat/60163/big,Galeoma chlorensis,60163,9001,1400,1.0,7.89,breaks into pieces,5.13,4.48,2.64,,Pairs
+candidat/60163/high,Galeoma chlorensis,60163,9001,700,2.0,5.42,one piece,5.53,5.53,5.61,2.83,Round
+candidat/60163/low,Galeoma chlorensis,60163,9001,700,0.5,13.48,one piece,15.14,14.47,14.56,,Pairs
+candidat/60167/ball1,Galeina violacensis,60167,9001,700,1.0,2.26,one piece,2.41,2.59,4.24,,Threes
+candidat/60167/ball2,Galeina violacensis,60167,9002,700,1.0,2.46,one piece,2.22,2.55,5.08,,Threes
+candidat/60167/high,Galeina violacensis,60167,9001,700,2.0,1.64,one piece,1.78,1.79,4.16,2.83,Threes
+candidat/60174/ball1,Coraoma chlorella,60174,9001,700,1.0,6.22,one piece,6.16,6.14,7.4,2.38,Rings and discs
+candidat/60174/big,Coraoma chlorella,60174,9001,1400,1.0,5.22,one piece,4.04,3.92,6.78,,Rings and discs
+candidat/60174/high,Coraoma chlorella,60174,9001,700,2.0,5.66,one piece,6.0,6.52,8.41,2.38,Rings and discs
+candidat/60177/ball1,Selooma aurantescens,60177,9001,700,1.0,2.13,one piece,2.0,1.93,2.74,1.68,Pairs
+candidat/60177/big,Selooma aurantescens,60177,9001,1400,1.0,3.4,one piece,3.38,3.32,4.58,1.41,Pairs
+candidat/60188/big,Xanoina viridoides,60188,9001,1400,1.0,2.08,one piece,1.94,1.9,1.77,,Caps and shells
+candidat/60190/low,Helaella chlorata,60190,9001,700,0.5,3.3,one piece,4.97,4.79,5.82,,Round
+candidat/60192/big,Sabodon cyanata,60192,9001,1400,1.0,1.93,one piece,1.94,1.95,2.01,2.0,Caps and shells
+candidat/60196/high,Rilaara flavifera,60196,9001,700,2.0,5.95,one piece,7.29,7.29,11.37,2.0,Round
+candidat/60201/ball2,Moraome chlorella,60201,9002,700,1.0,2.42,one piece,2.04,1.5,0.7,,Caps and shells
+candidat/60215/ball1,Tareara viridula,60215,9001,700,1.0,2.81,one piece,2.56,2.62,0.99,2.0,Round
+candidat/60215/low,Tareara viridula,60215,9001,700,0.5,4.55,one piece,3.93,3.82,1.21,2.0,Round
+candidat/60223/small,Quoriina viridoides,60223,9001,300,1.0,3.85,one piece,4.12,4.29,4.12,,Caps and shells
+candidat/61002/low,Quorous flavifera,61002,9001,700,0.5,1.06,one piece,1.13,1.14,0.54,1.0,Caps and shells
+candidat/61003/big,Vesaara viridans,61003,9001,1400,1.0,1.51,one piece,1.73,1.76,2.26,1.19,Round
+candidat/61003/low,Vesaara viridans,61003,9001,700,0.5,1.4,one piece,1.4,1.45,1.24,0.71,Round
+candidat/61004/low,Helioma aurantensis,61004,9001,700,0.5,3.12,one piece,1.79,1.37,6.59,0.59,Round
+candidat/61010/low,Coraina flavans,61010,9001,700,0.5,1.88,one piece,1.82,1.82,1.54,1.0,Pairs
+candidat/61016/high,Helix flavifera,61016,9001,700,2.0,0.74,one piece,0.73,0.73,0.94,3.36,Rings and discs
+candidat/61016/small,Helix flavifera,61016,9001,300,1.0,0.79,one piece,0.88,0.92,0.98,,Threes
+candidat/61021/ball1,Helaites indigensis,61021,9001,700,1.0,1.07,one piece,0.93,1.23,2.16,1.19,Caps and shells
+candidat/61021/big,Helaites indigensis,61021,9001,1400,1.0,1.92,one piece,2.46,2.59,2.79,,Caps and shells
+candidat/61025/low,Balites flavoides,61025,9001,700,0.5,0.73,one piece,0.71,0.69,3.87,,Arms and mushrooms
+candidat/61027/big,Xanius chlorina,61027,9001,1400,1.0,3.39,one piece,2.17,2.16,2.21,,Round
+candidat/61027/small,Xanius chlorina,61027,9001,300,1.0,2.88,one piece,3.06,3.05,3.85,1.0,Round
+candidat/61029/ball1,Rilooma indigensis,61029,9001,700,1.0,3.74,one piece,3.54,4.0,2.72,,Caps and shells
+candidat/61029/small,Rilooma indigensis,61029,9001,300,1.0,3.77,one piece,5.83,5.73,6.27,,Caps and shells
+candidat/61032/low,Ithella chlorella,61032,9001,700,0.5,3.86,breaks into pieces,2.96,3.1,3.93,,Caps and shells
+candidat/61035/ball1,Veroites chlorula,61035,9001,700,1.0,3.33,one piece,3.22,3.14,2.84,,Pairs
+candidat/61035/big,Veroites chlorula,61035,9001,1400,1.0,5.99,one piece,4.94,4.86,5.64,,Pairs
+candidat/61035/low,Veroites chlorula,61035,9001,700,0.5,2.47,one piece,1.67,1.22,1.39,,Pairs
+candidat/61036/ball1,Doroites caerulata,61036,9001,700,1.0,5.5,one piece,5.17,5.23,5.1,2.0,Pairs
+candidat/61036/big,Doroites caerulata,61036,9001,1400,1.0,1.83,one piece,1.61,0.91,4.7,,Pairs
+candidat/61036/low,Doroites caerulata,61036,9001,700,0.5,4.56,one piece,4.48,4.45,5.19,2.0,Caps and shells
+candidat/61036/small,Doroites caerulata,61036,9001,300,1.0,8.03,one piece,7.99,7.95,8.85,1.41,Caps and shells
+candidat/61041/small,Seloina indigula,61041,9001,300,1.0,2.54,one piece,2.6,2.56,2.73,1.19,Threes
+candidat/61042/big,Thalome caerulensis,61042,9001,1400,1.0,3.11,one piece,3.99,4.07,4.72,,Pairs
+candidat/61045/ball1,Doroella cyanoides,61045,9001,700,1.0,3.58,one piece,4.87,4.84,5.34,2.0,Rings and discs
+candidat/61045/small,Doroella cyanoides,61045,9001,300,1.0,3.38,one piece,3.0,2.73,4.18,,Pairs
+candidat/61049/ball1,Baliella caerulifera,61049,9001,700,1.0,2.14,one piece,2.03,1.95,0.79,,Round
+candidat/61049/ball2,Baliella caerulifera,61049,9002,700,1.0,2.07,one piece,2.02,1.96,0.74,,Round
+candidat/61049/big,Baliella caerulifera,61049,9001,1400,1.0,1.75,one piece,1.79,1.74,0.79,,Round
+candidat/61056/ball1,Coraia indigescens,61056,9001,700,1.0,4.69,one piece,1.68,1.33,4.56,,Pairs
+candidat/61056/big,Coraia indigescens,61056,9001,1400,1.0,4.83,one piece,8.35,8.24,2.05,,Pairs
+candidat/61056/low,Coraia indigescens,61056,9001,700,0.5,5.3,one piece,3.68,4.64,6.17,,Pairs
+candidat/61056/small,Coraia indigescens,61056,9001,300,1.0,3.35,one piece,3.3,3.32,4.36,,Round
+candidat/61059/ball1,Doroella chlorescens,61059,9001,700,1.0,4.17,one piece,3.93,3.9,4.05,2.38,Caps and shells
+candidat/61059/ball2,Doroella chlorescens,61059,9002,700,1.0,4.12,one piece,3.85,3.83,4.07,2.38,Caps and shells
+candidat/61059/high,Doroella chlorescens,61059,9001,700,2.0,3.64,one piece,3.5,3.47,3.77,2.38,Round
+candidat/61059/small,Doroella chlorescens,61059,9001,300,1.0,2.97,one piece,2.97,2.98,2.93,1.68,Chains and rods
+candidat/61066/ball1,Ithiix viridans,61066,9001,700,1.0,0.83,one piece,0.93,0.97,0.85,1.0,Round
+candidat/61067/ball1,Morome aurantifera,61067,9001,700,1.0,8.66,breaks into pieces,4.86,4.85,4.77,,Arms and mushrooms
+candidat/61067/ball2,Morome aurantifera,61067,9002,700,1.0,7.16,breaks into pieces,3.63,3.43,7.39,,Arms and mushrooms
+candidat/61067/big,Morome aurantifera,61067,9001,1400,1.0,7.06,breaks into pieces,3.25,3.09,5.12,,Arms and mushrooms
+candidat/61067/low,Morome aurantifera,61067,9001,700,0.5,8.01,breaks into pieces,7.02,7.23,10.67,,Arms and mushrooms
+candidat/61068/ball1,Ithaella caerulula,61068,9001,700,1.0,5.78,one piece,5.12,4.76,4.68,,Pairs
+candidat/61068/big,Ithaella caerulula,61068,9001,1400,1.0,2.96,one piece,2.01,1.63,2.09,,Pairs
+candidat/61068/small,Ithaella caerulula,61068,9001,300,1.0,9.59,one piece,11.61,11.37,12.21,,Pairs
+candidat/61073/small,Ithiella chlorina,61073,9001,300,1.0,1.19,one piece,1.22,1.22,1.53,2.0,Round
+candidat/61074/ball1,Balaus caerulella,61074,9001,700,1.0,7.25,one piece,8.83,8.05,10.84,,Arms and mushrooms
+candidat/61074/small,Balaus caerulella,61074,9001,300,1.0,3.99,one piece,7.32,7.35,7.36,,Round
+candidat/61088/big,Heloella cyanina,61088,9001,1400,1.0,2.8,one piece,2.24,2.58,8.21,,Arms and mushrooms
+candidat/61088/high,Heloella cyanina,61088,9001,700,2.0,0.71,one piece,0.98,1.42,0.54,,Pairs
+candidat/61090/small,Helodon caerulata,61090,9001,300,1.0,4.14,one piece,4.47,4.45,5.51,,Caps and shells
+candidat/61095/big,Pyreus thalassata,61095,9001,1400,1.0,4.94,one piece,4.13,3.99,2.79,,Pairs
+candidat/61096/ball1,Veroina aurantifera,61096,9001,700,1.0,3.98,one piece,3.83,3.8,3.42,,Pairs
+candidat/61096/big,Veroina aurantifera,61096,9001,1400,1.0,4.68,one piece,4.6,4.56,4.12,2.38,Pairs
+candidat/61096/low,Veroina aurantifera,61096,9001,700,0.5,4.04,one piece,3.45,3.28,2.62,,Pairs
+candidat/61097/big,Uliara flavalis,61097,9001,1400,1.0,1.31,one piece,1.26,0.78,2.36,,Rings and discs
+candidat/61102/small,Zelaodon violacata,61102,9001,300,1.0,1.86,one piece,1.77,1.74,0.81,1.68,Round
+candidat/61103/big,Taraites caerulensis,61103,9001,1400,1.0,0.7,one piece,1.91,2.12,2.97,2.38,Caps and shells
+candidat/61103/low,Taraites caerulensis,61103,9001,700,0.5,1.27,one piece,1.39,1.63,2.7,0.84,Caps and shells
+candidat/61111/low,Helooma aurantoides,61111,9001,700,0.5,2.04,one piece,1.31,1.29,1.19,,Caps and shells
+candidat/61111/small,Helooma aurantoides,61111,9001,300,1.0,3.26,one piece,2.78,2.74,3.88,,Threes
+candidat/61112/low,Quoreara indigans,61112,9001,700,0.5,2.07,one piece,2.71,2.16,1.18,,Caps and shells
+candidat/61124/ball1,Sabia flavalis,61124,9001,700,1.0,1.07,one piece,0.97,0.95,1.48,1.41,Round
+candidat/61124/big,Sabia flavalis,61124,9001,1400,1.0,1.4,one piece,1.25,1.22,1.61,,Round
+candidat/61124/low,Sabia flavalis,61124,9001,700,0.5,1.88,one piece,1.8,1.75,1.76,,Round
+candidat/61125/ball1,Corites flavoides,61125,9001,700,1.0,4.04,one piece,2.94,2.67,0.56,2.0,Round
+candidat/61125/low,Corites flavoides,61125,9001,700,0.5,5.49,one piece,4.89,4.53,0.71,2.0,Round
+candidat/61128/small,Galeara thalassifera,61128,9001,300,1.0,2.35,one piece,2.68,2.59,1.77,,Round
+candidat/61132/big,Sabaoma caeruloides,61132,9001,1400,1.0,0.97,one piece,3.67,4.31,4.3,,Caps and shells
+candidat/61135/big,Doroodon violacans,61135,9001,1400,1.0,2.1,one piece,1.97,1.93,1.58,1.68,Caps and shells
+candidat/61142/low,Peloma chloroides,61142,9001,700,0.5,3.51,one piece,4.08,4.27,5.21,,Caps and shells
+candidat/61143/low,Ithix violacula,61143,9001,700,0.5,2.93,one piece,2.7,2.61,3.08,,Pairs
+candidat/61148/big,Nareia roseina,61148,9001,1400,1.0,4.2,one piece,4.1,3.73,6.73,1.68,Chains and rods
+candidat/61148/small,Nareia roseina,61148,9001,300,1.0,2.71,one piece,2.36,2.21,0.72,1.19,Round
+candidat/61151/small,Sabooma indigella,61151,9001,300,1.0,0.77,one piece,0.78,0.78,0.65,1.41,Pairs
+candidat/61153/low,Saboma chlorula,61153,9001,700,0.5,1.25,one piece,1.97,2.09,2.11,1.0,Round
+candidat/61160/ball1,Fenara flavalis,61160,9001,700,1.0,0.86,one piece,0.81,0.8,0.55,2.0,Pairs
+candidat/61160/small,Fenara flavalis,61160,9001,300,1.0,0.58,one piece,0.57,0.57,0.59,1.0,Pairs
+candidat/61166/ball1,Naroome aurantans,61166,9001,700,1.0,3.39,one piece,3.47,3.33,2.23,,Round
+candidat/61167/ball1,Veriome viridata,61167,9001,700,1.0,11.87,one piece,11.42,11.24,10.0,,Pairs
+candidat/61167/ball2,Veriome viridata,61167,9002,700,1.0,11.95,one piece,11.55,11.39,9.97,,Pairs
+candidat/61170/ball1,Fenix caerulata,61170,9001,700,1.0,0.67,one piece,0.64,0.64,0.59,1.41,Pairs
+candidat/61170/ball2,Fenix caerulata,61170,9002,700,1.0,2.34,one piece,1.51,1.58,2.21,1.19,Threes
+candidat/61171/ball1,Galeoma thalassoides,61171,9001,700,1.0,2.66,one piece,0.72,0.51,0.67,,Caps and shells
+candidat/61173/small,Tariara caerulata,61173,9001,300,1.0,3.68,one piece,1.68,1.51,1.18,,Pairs
+candidat/61175/ball2,Coroome purpurans,61175,9002,700,1.0,4.54,one piece,3.85,3.86,1.51,,Round
+candidat/61175/big,Coroome purpurans,61175,9001,1400,1.0,0.9,one piece,0.73,0.75,0.89,,Rings and discs
+candidat/61190/big,Peloma caerulata,61190,9001,1400,1.0,1.29,one piece,1.01,0.83,0.99,1.41,Pairs
+candidat/61195/high,Riloix thalassina,61195,9001,700,2.0,7.47,one piece,7.4,7.39,9.07,2.83,Caps and shells
+candidat/61195/small,Riloix thalassina,61195,9001,300,1.0,3.53,one piece,3.52,3.53,5.62,2.0,Chains and rods
+candidat/61196/ball1,Selella roseensis,61196,9001,700,1.0,1.27,one piece,1.25,1.24,1.41,2.38,Pairs
+candidat/61196/high,Selella roseensis,61196,9001,700,2.0,1.29,one piece,1.3,1.29,1.37,2.38,Pairs
+candidat/61202/small,Baloia caerulans,61202,9001,300,1.0,10.61,one piece,11.2,11.12,13.09,,Threes
+candidat/61205/big,Balaodon thalassalis,61205,9001,1400,1.0,2.64,one piece,2.8,2.83,2.57,2.38,Caps and shells
+candidat/61207/ball1,Galodon caerulalis,61207,9001,700,1.0,4.88,one piece,5.24,5.62,5.19,,Caps and shells
+candidat/61207/big,Galodon caerulalis,61207,9001,1400,1.0,1.98,one piece,2.14,2.19,2.04,4.0,Caps and shells
+candidat/61207/high,Galodon caerulalis,61207,9001,700,2.0,3.09,one piece,3.16,3.24,3.6,3.36,Caps and shells
+candidat/61207/low,Galodon caerulalis,61207,9001,700,0.5,4.92,one piece,5.79,6.28,5.2,3.36,Caps and shells
+candidat/61207/small,Galodon caerulalis,61207,9001,300,1.0,4.94,one piece,3.52,2.94,1.42,1.68,Round
+candidat/61216/high,Ostaara indigans,61216,9001,700,2.0,1.33,one piece,2.4,2.36,0.99,,Rings and discs
+candidat/61218/ball1,Tareites chlorifera,61218,9001,700,1.0,3.54,one piece,3.58,3.59,3.21,1.19,Round
